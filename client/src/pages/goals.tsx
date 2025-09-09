@@ -9,6 +9,8 @@ import { Progress } from "@/components/ui/progress";
 import { GoalCard } from "@/components/goal-card";
 import { GoalSelector } from "@/components/goal-selector";
 import { AddGoalDialog } from "@/components/add-goal-dialog";
+import { AchievementCelebration } from "@/components/achievement-celebration";
+import { DailyEngagement } from "@/components/daily-engagement";
 import { popularGoals, type PopularGoal } from "@/data/popular-goals";
 
 export default function Goals() {
@@ -60,25 +62,106 @@ export default function Goals() {
     return (priorityOrder[b.priority] || 0) - (priorityOrder[a.priority] || 0);
   }) || [];
 
+  // Calculate achievements for motivation
+  const completedGoals = goals?.filter(goal => {
+    const current = parseFloat(goal.currentAmount);
+    const target = parseFloat(goal.targetAmount);
+    return current >= target;
+  }).length || 0;
+
+  const totalSaved = goals?.reduce((sum, goal) => {
+    return sum + parseFloat(goal.currentAmount);
+  }, 0) || 0;
+
+  const dailyMotivation = [
+    "🌟 כל יום חדש הוא הזדמנות להתקרב למשאלותיך!",
+    "💪 צעד קטן היום = הישג גדול מחר!",
+    "🎯 המשאלות שלך מחכות לך - בוא נגשים אותן יחד!",
+    "✨ כל שקל שתחסוך מקרב אותך לחלום!",
+    "🚀 היעדים שלך הם לא רק חלומות - הם התוכנית שלך להצלחה!"
+  ];
+
+  const randomMotivation = dailyMotivation[Math.floor(Math.random() * dailyMotivation.length)];
+
+  // Mock data for achievements and daily engagement
+  const recentAchievements = [
+    {
+      id: "1",
+      title: "פגישה עם חברה הושלמה!",
+      description: "יצאת לפגישה חברתית והשקעת בקשרים האישיים שלך",
+      icon: "star" as const,
+      type: "small" as const,
+      isNew: true
+    },
+    {
+      id: "2", 
+      title: "קנית נעליים חדשות",
+      description: "השקעת בבגדים איכותיים שישרתו אותך לזמן רב",
+      icon: "gift" as const,
+      type: "small" as const,
+      isNew: true
+    },
+    {
+      id: "3",
+      title: "חסכת 500 ש\"ח השבוע!",
+      description: "עברת את יעד החיסכון השבועי - כל הכבוד!",
+      icon: "trophy" as const,
+      type: "medium" as const,
+      isNew: false
+    }
+  ];
+
+  const streakDays = 7; // This would come from user data
+  const todayGoalChecked = false; // This would come from user data
+  const lastVisit = "היום בבוקר"; // This would be calculated from user data
+
   return (
     <div className="p-4 lg:p-8 fade-in" data-testid="page-goals">
       <div className="max-w-7xl mx-auto">
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h2 className="text-2xl font-bold text-foreground mb-2" data-testid="text-goals-title">
-              {t('goals.title')}
-            </h2>
-            <p className="text-muted-foreground" data-testid="text-goals-subtitle">
-              {t('goals.subtitle')}
-            </p>
+        {/* Hero Section with Daily Motivation */}
+        <div className="mb-8 bg-gradient-to-r from-primary/10 via-primary/5 to-transparent rounded-2xl p-6 border border-primary/20">
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex-1">
+              <h1 className="text-4xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent mb-3">
+                לוח המשאלות שלי 🌟
+              </h1>
+              <p className="text-lg text-muted-foreground mb-4">
+                המקום שבו החלומות הופכים למציאות
+              </p>
+              <div className="bg-white/50 dark:bg-black/20 rounded-lg p-4 border border-primary/10">
+                <p className="text-base font-medium text-foreground">
+                  {randomMotivation}
+                </p>
+              </div>
+            </div>
           </div>
-          <div className="flex gap-2">
+
+          {/* Achievement Stats */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <div className="bg-green-50 dark:bg-green-950/30 rounded-xl p-4 text-center border border-green-200 dark:border-green-800">
+              <div className="text-2xl font-bold text-green-600 dark:text-green-400">{completedGoals}</div>
+              <div className="text-sm text-green-600 dark:text-green-400">משאלות שהושגו 🎉</div>
+            </div>
+            <div className="bg-blue-50 dark:bg-blue-950/30 rounded-xl p-4 text-center border border-blue-200 dark:border-blue-800">
+              <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">{goals?.length || 0}</div>
+              <div className="text-sm text-blue-600 dark:text-blue-400">משאלות פעילות 🎯</div>
+            </div>
+            <div className="bg-purple-50 dark:bg-purple-950/30 rounded-xl p-4 text-center border border-purple-200 dark:border-purple-800">
+              <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">
+                {new Intl.NumberFormat('he-IL', { minimumFractionDigits: 0 }).format(totalSaved)}
+              </div>
+              <div className="text-sm text-purple-600 dark:text-purple-400">סה"כ נחסך 💰</div>
+            </div>
+          </div>
+
+          {/* Action Buttons */}
+          <div className="flex gap-3 justify-center">
             <GoalSelector 
               onSelectGoal={handleSelectPopularGoal}
               trigger={
-                <Button variant="outline" data-testid="button-choose-popular-goal">
-                  <Plus className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
-                  {t('goals.choose_popular_goal')}
+                <Button variant="outline" size="lg" className="border-2 hover:border-primary transition-colors" data-testid="button-choose-popular-goal">
+                  <Plus className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
+                  בחר משאלה פופולרית
                 </Button>
               }
             />
@@ -86,8 +169,37 @@ export default function Goals() {
           </div>
         </div>
 
-        {/* Goals Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Vision Board Grid - Enhanced Layout */}
+        <div className="mb-6">
+          <h2 className="text-2xl font-bold text-foreground mb-4 text-center">
+            לוח החזון שלי - משאלות בדרך להגשמה ✨
+          </h2>
+        </div>
+
+        {/* Daily Engagement Component */}
+        <DailyEngagement
+          streakDays={streakDays}
+          todayGoalChecked={todayGoalChecked}
+          lastVisit={lastVisit}
+          onDailyCheckIn={() => {
+            // Handle daily check-in
+            console.log("Daily check-in clicked");
+          }}
+          onQuickSave={() => {
+            // Handle quick save
+            console.log("Quick save clicked");
+          }}
+        />
+
+        {/* Achievement Celebration */}
+        <AchievementCelebration
+          achievements={recentAchievements}
+          onCelebrate={(achievementId) => {
+            console.log("Celebrating achievement:", achievementId);
+          }}
+        />
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {sortedGoals.length === 0 ? (
             <div className="col-span-full text-center py-12">
               <div className="bg-muted/20 rounded-lg p-8 max-w-md mx-auto">
