@@ -1,6 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
-import { type Transaction, type Goal, type SavingsGoal, type Category } from "@shared/schema";
+import { type Transaction, type Goal, type SavingsGoal, type Category, type Investment } from "@shared/schema";
 import { useToast } from "@/hooks/use-toast";
 
 export function useTransactions() {
@@ -24,6 +24,12 @@ export function useSavingsGoals() {
 export function useGoals() {
   return useQuery<Goal[]>({
     queryKey: ["/api/goals"],
+  });
+}
+
+export function useInvestments() {
+  return useQuery<Investment[]>({
+    queryKey: ["/api/investments"],
   });
 }
 
@@ -186,6 +192,84 @@ export function useUpdateGoal() {
       toast({
         title: "Error",
         description: "Failed to update goal",
+        variant: "destructive",
+      });
+    },
+  });
+}
+
+export function useCreateInvestment() {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+
+  return useMutation({
+    mutationFn: async (data: any) => {
+      const response = await apiRequest("POST", "/api/investments", data);
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/investments"] });
+      toast({
+        title: "Success",
+        description: "Investment created successfully",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to create investment",
+        variant: "destructive",
+      });
+    },
+  });
+}
+
+export function useUpdateInvestment() {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+
+  return useMutation({
+    mutationFn: async ({ id, data }: { id: string; data: any }) => {
+      const response = await apiRequest("PUT", `/api/investments/${id}`, data);
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/investments"] });
+      toast({
+        title: "Success",
+        description: "Investment updated successfully",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to update investment",
+        variant: "destructive",
+      });
+    },
+  });
+}
+
+export function useDeleteInvestment() {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const response = await apiRequest("DELETE", `/api/investments/${id}`);
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/investments"] });
+      toast({
+        title: "Success",
+        description: "Investment deleted successfully",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "Error",
+        description: "Failed to delete investment",
         variant: "destructive",
       });
     },
