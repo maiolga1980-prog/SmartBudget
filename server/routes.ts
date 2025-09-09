@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertTransactionSchema, insertSavingsGoalSchema, insertGoalSchema, insertCategorySchema } from "@shared/schema";
+import { insertTransactionSchema, insertSavingsGoalSchema, insertGoalSchema, insertCategorySchema, insertInvestmentSchema } from "@shared/schema";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -257,6 +257,65 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch dashboard summary" });
+    }
+  });
+
+  // Investments
+  app.get("/api/investments", async (_req, res) => {
+    try {
+      const investments = await storage.getInvestments();
+      res.json(investments);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch investments" });
+    }
+  });
+
+  app.post("/api/investments", async (req, res) => {
+    try {
+      const validatedData = insertInvestmentSchema.parse(req.body);
+      const investment = await storage.createInvestment(validatedData);
+      res.json(investment);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid investment data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to create investment" });
+      }
+    }
+  });
+
+  app.put("/api/investments/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const validatedData = insertInvestmentSchema.partial().parse(req.body);
+      const investment = await storage.updateInvestment(id, validatedData);
+      
+      if (!investment) {
+        return res.status(404).json({ message: "Investment not found" });
+      }
+      
+      res.json(investment);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid investment data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to update investment" });
+      }
+    }
+  });
+
+  app.delete("/api/investments/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const deleted = await storage.deleteInvestment(id);
+      
+      if (!deleted) {
+        return res.status(404).json({ message: "Investment not found" });
+      }
+      
+      res.json({ message: "Investment deleted successfully" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to delete investment" });
     }
   });
 

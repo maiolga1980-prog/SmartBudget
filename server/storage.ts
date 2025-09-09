@@ -9,6 +9,8 @@ import {
   type InsertGoal,
   type Category,
   type InsertCategory,
+  type Investment,
+  type InsertInvestment,
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -42,6 +44,13 @@ export interface IStorage {
   createGoal(goal: InsertGoal): Promise<Goal>;
   updateGoal(id: string, goal: Partial<InsertGoal>): Promise<Goal | undefined>;
   deleteGoal(id: string): Promise<boolean>;
+
+  // Investments
+  getInvestments(): Promise<Investment[]>;
+  getInvestment(id: string): Promise<Investment | undefined>;
+  createInvestment(investment: InsertInvestment): Promise<Investment>;
+  updateInvestment(id: string, investment: Partial<InsertInvestment>): Promise<Investment | undefined>;
+  deleteInvestment(id: string): Promise<boolean>;
 }
 
 export class MemStorage implements IStorage {
@@ -50,6 +59,7 @@ export class MemStorage implements IStorage {
   private savingsGoals: Map<string, SavingsGoal>;
   private goals: Map<string, Goal>;
   private categories: Map<string, Category>;
+  private investments: Map<string, Investment>;
 
   constructor() {
     this.users = new Map();
@@ -57,9 +67,11 @@ export class MemStorage implements IStorage {
     this.savingsGoals = new Map();
     this.goals = new Map();
     this.categories = new Map();
+    this.investments = new Map();
 
-    // Initialize with default categories
+    // Initialize with default categories and demo investments
     this.initializeDefaultCategories();
+    this.initializeDemoInvestments();
   }
 
   private initializeDefaultCategories() {
@@ -127,6 +139,56 @@ export class MemStorage implements IStorage {
     defaultCategories.forEach(category => {
       const id = randomUUID();
       this.categories.set(id, { ...category, id });
+    });
+  }
+
+  private initializeDemoInvestments() {
+    const demoInvestments: InsertInvestment[] = [
+      {
+        name: "חשבון חיסכון בנק",
+        description: "חשבון חיסכון קצר טווח עם תשואה נמוכה",
+        accountType: "short_term",
+        initialAmount: "50000",
+        currentAmount: "52000",
+        targetAmount: "60000",
+        annualReturn: "4.0",
+        investmentDate: new Date('2024-01-01'),
+      },
+      {
+        name: "קרן הון ארוכת טווח",
+        description: "השקעה בקרן הון לטווח ארוך",
+        accountType: "long_term",
+        initialAmount: "100000",
+        currentAmount: "118500",
+        targetAmount: "150000",
+        annualReturn: "12.5",
+        investmentDate: new Date('2023-06-01'),
+      },
+      {
+        name: "תיק מניות אגרסיבי",
+        description: "תיק מניות עם תשואה גבוהה",
+        accountType: "long_term",
+        initialAmount: "75000",
+        currentAmount: "69000",
+        targetAmount: "100000",
+        annualReturn: "2.8",
+        investmentDate: new Date('2024-03-01'),
+      },
+      {
+        name: "פיקדון בנק קצר טווח",
+        description: "פיקדון לזמן קצר עם תנאים טובים",
+        accountType: "short_term",
+        initialAmount: "30000",
+        currentAmount: "31800",
+        targetAmount: "35000",
+        annualReturn: "6.2",
+        investmentDate: new Date('2024-06-01'),
+      },
+    ];
+
+    demoInvestments.forEach(investment => {
+      const id = randomUUID();
+      this.investments.set(id, { ...investment, id, createdAt: new Date() });
     });
   }
 
@@ -262,6 +324,41 @@ export class MemStorage implements IStorage {
 
   async deleteGoal(id: string): Promise<boolean> {
     return this.goals.delete(id);
+  }
+
+  // Investments
+  async getInvestments(): Promise<Investment[]> {
+    return Array.from(this.investments.values()).sort((a, b) => 
+      new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    );
+  }
+
+  async getInvestment(id: string): Promise<Investment | undefined> {
+    return this.investments.get(id);
+  }
+
+  async createInvestment(insertInvestment: InsertInvestment): Promise<Investment> {
+    const id = randomUUID();
+    const investment: Investment = {
+      ...insertInvestment,
+      id,
+      createdAt: new Date(),
+    };
+    this.investments.set(id, investment);
+    return investment;
+  }
+
+  async updateInvestment(id: string, updates: Partial<InsertInvestment>): Promise<Investment | undefined> {
+    const existing = this.investments.get(id);
+    if (!existing) return undefined;
+
+    const updated = { ...existing, ...updates };
+    this.investments.set(id, updated);
+    return updated;
+  }
+
+  async deleteInvestment(id: string): Promise<boolean> {
+    return this.investments.delete(id);
   }
 }
 

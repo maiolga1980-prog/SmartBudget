@@ -42,6 +42,19 @@ export const categories = pgTable("categories", {
   color: text("color").notNull().default("#3b82f6"),
 });
 
+export const investments = pgTable("investments", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: text("name").notNull(),
+  description: text("description"),
+  accountType: text("account_type", { enum: ["short_term", "long_term"] }).notNull(),
+  initialAmount: decimal("initial_amount", { precision: 10, scale: 2 }).notNull(),
+  currentAmount: decimal("current_amount", { precision: 10, scale: 2 }).notNull(),
+  targetAmount: decimal("target_amount", { precision: 10, scale: 2 }),
+  annualReturn: decimal("annual_return", { precision: 5, scale: 2 }).notNull(), // percentage
+  investmentDate: timestamp("investment_date").notNull(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
 // Insert schemas
 export const insertTransactionSchema = createInsertSchema(transactions).omit({
   id: true,
@@ -61,6 +74,11 @@ export const insertCategorySchema = createInsertSchema(categories).omit({
   id: true,
 });
 
+export const insertInvestmentSchema = createInsertSchema(investments).omit({
+  id: true,
+  createdAt: true,
+});
+
 // Types
 export type Transaction = typeof transactions.$inferSelect;
 export type InsertTransaction = z.infer<typeof insertTransactionSchema>;
@@ -73,6 +91,9 @@ export type InsertGoal = z.infer<typeof insertGoalSchema>;
 
 export type Category = typeof categories.$inferSelect;
 export type InsertCategory = z.infer<typeof insertCategorySchema>;
+
+export type Investment = typeof investments.$inferSelect;
+export type InsertInvestment = z.infer<typeof insertInvestmentSchema>;
 
 // Keep existing users schema
 export const users = pgTable("users", {
