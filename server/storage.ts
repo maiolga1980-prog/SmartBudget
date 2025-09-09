@@ -64,16 +64,38 @@ export class MemStorage implements IStorage {
 
   private initializeDefaultCategories() {
     const defaultCategories: InsertCategory[] = [
-      { name: "Food & Drinks", type: "expense", color: "#ef4444" },
-      { name: "Transportation", type: "expense", color: "#f97316" },
-      { name: "Entertainment", type: "expense", color: "#eab308" },
-      { name: "Health", type: "expense", color: "#22c55e" },
-      { name: "Shopping", type: "expense", color: "#8b5cf6" },
-      { name: "Utilities", type: "expense", color: "#06b6d4" },
-      { name: "Salary", type: "income", color: "#10b981" },
-      { name: "Freelance", type: "income", color: "#3b82f6" },
-      { name: "Investments", type: "income", color: "#6366f1" },
-      { name: "Other Income", type: "income", color: "#84cc16" },
+      // הוצאות משפחתיות
+      { name: "מזון ומשקאות", type: "expense", color: "#ef4444" },
+      { name: "תחבורה", type: "expense", color: "#f97316" },
+      { name: "בידור ופנאי", type: "expense", color: "#eab308" },
+      { name: "בריאות ותרופות", type: "expense", color: "#22c55e" },
+      { name: "קניות ביגוד", type: "expense", color: "#8b5cf6" },
+      { name: "חשבונות (חשמל, מים, גז)", type: "expense", color: "#06b6d4" },
+      { name: "חינוך וילדים", type: "expense", color: "#f59e0b" },
+      { name: "ביטוחים", type: "expense", color: "#6b7280" },
+      { name: "משכנתא/שכירות", type: "expense", color: "#dc2626" },
+      { name: "תקשורת (טלפון, אינטרנט)", type: "expense", color: "#7c3aed" },
+      
+      // הוצאות סחירה ועסק
+      { name: "רכישת סחורה", type: "expense", color: "#be185d" },
+      { name: "הוצאות שיווק ופרסום", type: "expense", color: "#0369a1" },
+      { name: "הוצאות משרד", type: "expense", color: "#059669" },
+      { name: "הוצאות תחבורה עסקית", type: "expense", color: "#b45309" },
+      { name: "עמלות ועלויות", type: "expense", color: "#7e22ce" },
+      
+      // הכנסות משפחתיות
+      { name: "משכורת", type: "income", color: "#10b981" },
+      { name: "פרילנס/עבודה עצמאית", type: "income", color: "#3b82f6" },
+      { name: "השקעות ודיבידנדים", type: "income", color: "#6366f1" },
+      { name: "קצבאות וביטוח לאומי", type: "income", color: "#84cc16" },
+      { name: "מתנות ומענקים", type: "income", color: "#f59e0b" },
+      
+      // הכנסות מסחירה ועסק
+      { name: "מכירות מוצרים", type: "income", color: "#059669" },
+      { name: "שירותים ייעוץ", type: "income", color: "#0891b2" },
+      { name: "רווחי מסחר", type: "income", color: "#7c2d12" },
+      { name: "עמלות ומתווכות", type: "income", color: "#be123c" },
+      { name: "הכנסות אחרות", type: "income", color: "#65a30d" },
     ];
 
     defaultCategories.forEach(category => {
