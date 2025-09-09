@@ -106,7 +106,7 @@ export function DailyEngagement({
                 onClick={() => onQuickSave?.()}
                 className="flex-1 border-2 hover:border-orange-500 hover:bg-orange-50 dark:hover:bg-orange-950/30 transition-colors"
               >
-                +{amount} ₪
+                +{amount}
               </Button>
             ))}
           </div>

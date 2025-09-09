@@ -103,7 +103,7 @@ export default function Goals() {
     },
     {
       id: "3",
-      title: "חסכת 500 ש\"ח השבוע!",
+      title: "חסכת 500 השבוע!",
       description: "עברת את יעד החיסכון השבועי - כל הכבוד!",
       icon: "trophy" as const,
       type: "medium" as const,
