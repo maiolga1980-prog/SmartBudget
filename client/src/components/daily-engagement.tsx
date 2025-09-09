@@ -69,7 +69,7 @@ export function DailyEngagement({
             <div className="flex items-center gap-3">
               <CheckCircle className={`w-5 h-5 ${todayGoalChecked ? 'text-green-500' : 'text-gray-400'}`} />
               <span className="font-medium">
-                {todayGoalChecked ? "סימנת את המשימה היומית! 🎉" : "עדיין לא סימנת את המשימה היומית"}
+                {todayGoalChecked ? t('goals.daily_task_checked') : t('goals.daily_task_not_checked')}
               </span>
             </div>
             
@@ -79,7 +79,7 @@ export function DailyEngagement({
                 onClick={onDailyCheckIn}
                 className="bg-orange-500 hover:bg-orange-600 text-white"
               >
-                סמן משימה ✓
+{t('goals.mark_task')} ✓
               </Button>
             )}
           </div>
@@ -96,7 +96,7 @@ export function DailyEngagement({
         <div className="space-y-3">
           <div className="flex items-center gap-2 mb-2">
             <Heart className="w-5 h-5 text-red-500" />
-            <span className="font-semibold text-foreground">חסכון מהיר - כל שקל נחשב! 💰</span>
+            <span className="font-semibold text-foreground">{t('goals.quick_save')} 💰</span>
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
@@ -114,7 +114,7 @@ export function DailyEngagement({
           </div>
           
           <p className="text-xs text-center text-muted-foreground mt-2">
-            לחץ על סכום כדי להוסיף לחיסכון היומי שלך 📈
+{t('goals.quick_save_instruction')} 📈
           </p>
         </div>
       </CardContent>
