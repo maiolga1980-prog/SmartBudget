@@ -1,14 +1,16 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
-import { useSavingsGoals } from "@/hooks/use-financial-data";
+import { useSavingsGoals, useInvestments } from "@/hooks/use-financial-data";
 import { Skeleton } from "@/components/ui/skeleton";
-import { PiggyBank, TrendingUp, Trophy, Plus } from "lucide-react";
+import { PiggyBank, TrendingUp, Trophy, Plus, BarChart3, AlertTriangle, CheckCircle, Mail } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
+import { Badge } from "@/components/ui/badge";
 
 export default function Savings() {
   const { t } = useTranslation();
-  const { data: savingsGoals, isLoading } = useSavingsGoals();
+  const { data: savingsGoals, isLoading: loadingSavings } = useSavingsGoals();
+  const { data: investments, isLoading: loadingInvestments } = useInvestments();
 
   const formatCurrency = (amount: number | string) => {
     const numAmount = typeof amount === 'string' ? parseFloat(amount) : amount;
@@ -19,7 +21,7 @@ export default function Savings() {
     }).format(numAmount);
   };
 
-  if (isLoading) {
+  if (loadingSavings || loadingInvestments) {
     return (
       <div className="p-4 lg:p-8 fade-in" data-testid="page-savings">
         <div className="max-w-7xl mx-auto">
@@ -39,8 +41,38 @@ export default function Savings() {
   const totalTarget = savingsGoals?.reduce((sum, goal) => sum + parseFloat(goal.targetAmount), 0) || 0;
   const achievedPercentage = totalTarget > 0 ? (totalSavings / totalTarget) * 100 : 0;
 
+  // Calculate investment totals
+  const totalInvestmentValue = investments?.reduce((sum, investment) => sum + parseFloat(investment.currentAmount), 0) || 0;
+  const totalInvestmentTarget = investments?.reduce((sum, investment) => sum + parseFloat(investment.targetAmount || "0"), 0) || 0;
+  
   // Calculate average monthly savings (simplified calculation)
   const monthlySavings = totalSavings / 12; // This should be calculated based on actual monthly data
+  
+  // Performance analysis helper
+  const getPerformanceStatus = (returnRate: number) => {
+    if (returnRate < 5) return { status: 'needs_improvement', color: 'red', icon: AlertTriangle };
+    if (returnRate >= 10) return { status: 'excellent', color: 'green', icon: CheckCircle };
+    return { status: 'good', color: 'blue', icon: TrendingUp };
+  };
+
+  // mailto link for expert consultation
+  const handleContactExpert = () => {
+    const subject = encodeURIComponent("ייעוץ פיננסי - השקעות");
+    const body = encodeURIComponent(`שלום,
+
+אני זקוק לייעוץ פיננסי בנוגע להשקעות שלי.
+
+פרטי ההשקעות הנוכחיים:
+- סך השקעות: ${formatCurrency(totalInvestmentValue)}
+- יעד השקעות: ${formatCurrency(totalInvestmentTarget)}
+- מספר חשבונות: ${investments?.length || 0}
+
+אשמח לקבוע פגישה לייעוץ.
+
+תודה`);
+    
+    window.open(`mailto:support@smartbudget.com?subject=${subject}&body=${body}`, '_blank');
+  };
 
   return (
     <div className="p-4 lg:p-8 fade-in" data-testid="page-savings">
@@ -104,6 +136,114 @@ export default function Savings() {
             </CardContent>
           </Card>
         </div>
+
+        {/* Investment Tracking */}
+        <Card data-testid="card-investments">
+          <CardHeader>
+            <div className="flex items-center justify-between">
+              <CardTitle className="flex items-center gap-2">
+                <BarChart3 className="w-5 h-5" />
+                {t('savings.investment_tracking')}
+              </CardTitle>
+              <Button 
+                onClick={handleContactExpert}
+                variant="outline"
+                data-testid="button-contact-expert"
+              >
+                <Mail className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
+                {t('savings.contact_expert')}
+              </Button>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-6">
+              {!investments || investments.length === 0 ? (
+                <div className="text-center py-8">
+                  <p className="text-muted-foreground">{t('savings.need_help')}</p>
+                  <Button 
+                    onClick={handleContactExpert}
+                    className="mt-4"
+                    data-testid="button-contact-advisor"
+                  >
+                    {t('savings.contact_financial_advisor')}
+                  </Button>
+                </div>
+              ) : (
+                investments.map((investment, index) => {
+                  const currentAmount = parseFloat(investment.currentAmount);
+                  const initialAmount = parseFloat(investment.initialAmount);
+                  const targetAmount = parseFloat(investment.targetAmount || "0");
+                  const returnRate = parseFloat(investment.annualReturn);
+                  
+                  const performance = getPerformanceStatus(returnRate);
+                  const PerformanceIcon = performance.icon;
+                  
+                  const profitLoss = currentAmount - initialAmount;
+                  const profitLossPercentage = initialAmount > 0 ? (profitLoss / initialAmount) * 100 : 0;
+
+                  return (
+                    <div key={investment.id} className="border border-border rounded-lg p-4" data-testid={`item-investment-${index}`}>
+                      <div className="flex items-center justify-between mb-4">
+                        <div>
+                          <div className="flex items-center gap-2 mb-1">
+                            <h4 className="font-semibold text-foreground">{investment.name}</h4>
+                            <Badge 
+                              variant={investment.accountType === 'long_term' ? 'default' : 'secondary'}
+                              data-testid={`badge-account-type-${index}`}
+                            >
+                              {t(`savings.${investment.accountType}`)}
+                            </Badge>
+                          </div>
+                          <p className="text-sm text-muted-foreground">{investment.description}</p>
+                        </div>
+                        <div className="text-left rtl:text-right">
+                          <p className="text-lg font-bold text-foreground">
+                            {formatCurrency(currentAmount)}
+                          </p>
+                          <div className="flex items-center gap-2">
+                            <PerformanceIcon 
+                              className={`w-4 h-4 text-${performance.color}-500`}
+                            />
+                            <Badge 
+                              variant={performance.color === 'green' ? 'default' : performance.color === 'red' ? 'destructive' : 'secondary'}
+                              data-testid={`badge-performance-${index}`}
+                            >
+                              {returnRate.toFixed(1)}% {t(`savings.${performance.status}`)}
+                            </Badge>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      {/* Investment Progress */}
+                      {targetAmount > 0 && (
+                        <div className="mb-4">
+                          <div className="flex justify-between text-sm text-muted-foreground mb-2">
+                            <span>{t('savings.current_value')}</span>
+                            <span>{t('savings.target_value')}: {formatCurrency(targetAmount)}</span>
+                          </div>
+                          <Progress 
+                            value={targetAmount > 0 ? (currentAmount / targetAmount) * 100 : 0} 
+                            className="h-3" 
+                          />
+                        </div>
+                      )}
+                      
+                      <div className="flex items-center justify-between text-sm">
+                        <div className={`flex items-center gap-1 ${profitLoss >= 0 ? 'text-green-600' : 'text-red-600'}`}>
+                          <span>{profitLoss >= 0 ? '+' : ''}{formatCurrency(profitLoss)}</span>
+                          <span>({profitLossPercentage >= 0 ? '+' : ''}{profitLossPercentage.toFixed(1)}%)</span>
+                        </div>
+                        <span className="text-muted-foreground">
+                          {t('savings.annual_return')}: {returnRate.toFixed(1)}%
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Savings Goals */}
         <Card data-testid="card-savings-goals">
