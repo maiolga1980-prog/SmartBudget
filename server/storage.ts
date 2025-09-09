@@ -64,7 +64,7 @@ export class MemStorage implements IStorage {
 
   private initializeDefaultCategories() {
     const defaultCategories: InsertCategory[] = [
-      // הוצאות משפחתיות
+      // הוצאות משפחתיות בסיסיות
       { name: "מזון ומשקאות", type: "expense", color: "#ef4444" },
       { name: "תחבורה", type: "expense", color: "#f97316" },
       { name: "בידור ופנאי", type: "expense", color: "#eab308" },
@@ -76,6 +76,20 @@ export class MemStorage implements IStorage {
       { name: "משכנתא/שכירות", type: "expense", color: "#dc2626" },
       { name: "תקשורת (טלפון, אינטרנט)", type: "expense", color: "#7c3aed" },
       
+      // הוצאות חיים נוספות
+      { name: "חיות מחמד", type: "expense", color: "#fb7185" },
+      { name: "בית קפה ומסעדות", type: "expense", color: "#fbbf24" },
+      { name: "טיפוח ויופי", type: "expense", color: "#a78bfa" },
+      { name: "ספורט וכושר", type: "expense", color: "#34d399" },
+      { name: "תחביבים", type: "expense", color: "#60a5fa" },
+      { name: "מתנות לאחרים", type: "expense", color: "#f472b6" },
+      { name: "טיולים ונופש", type: "expense", color: "#38bdf8" },
+      { name: "דלק וחניה", type: "expense", color: "#fb923c" },
+      { name: "תחזוקת רכב", type: "expense", color: "#94a3b8" },
+      { name: "הלוואות והחזרים", type: "expense", color: "#ef4444" },
+      { name: "תרומות וצדקה", type: "expense", color: "#10b981" },
+      { name: "ויטמינים ותוספי תזונה", type: "expense", color: "#22c55e" },
+      
       // הוצאות סחירה ועסק
       { name: "רכישת סחורה", type: "expense", color: "#be185d" },
       { name: "הוצאות שיווק ופרסום", type: "expense", color: "#0369a1" },
@@ -83,12 +97,24 @@ export class MemStorage implements IStorage {
       { name: "הוצאות תחבורה עסקית", type: "expense", color: "#b45309" },
       { name: "עמלות ועלויות", type: "expense", color: "#7e22ce" },
       
-      // הכנסות משפחתיות
+      // הכנסות משפחתיות בסיסיות
       { name: "משכורת", type: "income", color: "#10b981" },
       { name: "פרילנס/עבודה עצמאית", type: "income", color: "#3b82f6" },
       { name: "השקעות ודיבידנדים", type: "income", color: "#6366f1" },
       { name: "קצבאות וביטוח לאומי", type: "income", color: "#84cc16" },
       { name: "מתנות ומענקים", type: "income", color: "#f59e0b" },
+      
+      // הכנסות נוספות
+      { name: "הכנסות משכירות", type: "income", color: "#059669" },
+      { name: "מכירת חפצים", type: "income", color: "#0891b2" },
+      { name: "מענק ממשלתי", type: "income", color: "#84cc16" },
+      { name: "פיצויים ביטוח", type: "income", color: "#22c55e" },
+      { name: "החזרי מס", type: "income", color: "#10b981" },
+      { name: "הכנסות פסיביות", type: "income", color: "#6366f1" },
+      { name: "שכר הרצאות/הדרכות", type: "income", color: "#8b5cf6" },
+      { name: "מכירות באינטרנט", type: "income", color: "#0ea5e9" },
+      { name: "הכנסות קריפטו", type: "income", color: "#f59e0b" },
+      { name: "הכנסות מהימורים/לוטו", type: "income", color: "#ef4444" },
       
       // הכנסות מסחירה ועסק
       { name: "מכירות מוצרים", type: "income", color: "#059669" },
