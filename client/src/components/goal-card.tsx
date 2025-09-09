@@ -1,0 +1,203 @@
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { useTranslation } from "react-i18next";
+import { useUpdateGoal } from "@/hooks/use-financial-data";
+import { Edit, Car, Plane, Laptop, Target } from "lucide-react";
+import { Progress } from "@/components/ui/progress";
+import { type Goal } from "@shared/schema";
+
+interface GoalCardProps {
+  goal: Goal;
+  index: number;
+}
+
+export function GoalCard({ goal, index }: GoalCardProps) {
+  const { t } = useTranslation();
+  const updateGoal = useUpdateGoal();
+
+  const formatCurrency = (amount: number | string) => {
+    const numAmount = typeof amount === 'string' ? parseFloat(amount) : amount;
+    return new Intl.NumberFormat('he-IL', {
+      style: 'currency',
+      currency: 'ILS',
+      minimumFractionDigits: 0,
+    }).format(numAmount);
+  };
+
+  const currentAmount = parseFloat(goal.currentAmount);
+  const targetAmount = parseFloat(goal.targetAmount);
+  const percentage = targetAmount > 0 ? (currentAmount / targetAmount) * 100 : 0;
+
+  // Calculate time remaining
+  const targetDate = goal.targetDate ? new Date(goal.targetDate) : null;
+  const monthsRemaining = targetDate 
+    ? Math.max(0, Math.ceil((targetDate.getTime() - Date.now()) / (1000 * 60 * 60 * 24 * 30)))
+    : 0;
+
+  const monthlyRequired = monthsRemaining > 0 ? (targetAmount - currentAmount) / monthsRemaining : 0;
+
+  const getPriorityConfig = (priority: string) => {
+    switch (priority) {
+      case 'high':
+        return {
+          label: t('goals.high_priority'),
+          className: 'bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300',
+          progressColor: 'bg-red-500',
+          iconBg: 'bg-red-100',
+          iconColor: 'text-red-600',
+        };
+      case 'medium':
+        return {
+          label: t('goals.medium_priority'),
+          className: 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300',
+          progressColor: 'bg-amber-500',
+          iconBg: 'bg-amber-100',
+          iconColor: 'text-amber-600',
+        };
+      case 'low':
+        return {
+          label: t('goals.low_priority'),
+          className: 'bg-green-100 text-green-800 dark:bg-green-950 dark:text-green-300',
+          progressColor: 'bg-green-500',
+          iconBg: 'bg-green-100',
+          iconColor: 'text-green-600',
+        };
+      default:
+        return {
+          label: t('goals.medium_priority'),
+          className: 'bg-gray-100 text-gray-800 dark:bg-gray-950 dark:text-gray-300',
+          progressColor: 'bg-gray-500',
+          iconBg: 'bg-gray-100',
+          iconColor: 'text-gray-600',
+        };
+    }
+  };
+
+  const getIcon = (category: string) => {
+    switch (category.toLowerCase()) {
+      case 'car':
+      case 'vehicle':
+      case 'transportation':
+        return Car;
+      case 'travel':
+      case 'vacation':
+      case 'trip':
+        return Plane;
+      case 'laptop':
+      case 'computer':
+      case 'electronics':
+        return Laptop;
+      default:
+        return Target;
+    }
+  };
+
+  const priorityConfig = getPriorityConfig(goal.priority);
+  const IconComponent = getIcon(goal.category);
+
+  const handleAddAmount = () => {
+    // For now, we'll add a fixed amount. In a real app, this would open a modal
+    const additionalAmount = 500;
+    const newAmount = currentAmount + additionalAmount;
+    
+    updateGoal.mutate({
+      id: goal.id,
+      data: { currentAmount: newAmount.toString() }
+    });
+  };
+
+  const handleEdit = () => {
+    // This would typically open an edit modal
+    console.log('Edit goal:', goal.id);
+  };
+
+  return (
+    <Card className="relative hover-elevate" data-testid={`card-goal-${index}`}>
+      <CardContent className="p-6">
+        {/* Priority Badge */}
+        <div className="absolute top-4 left-4 rtl:left-auto rtl:right-4">
+          <Badge className={priorityConfig.className}>
+            {priorityConfig.label}
+          </Badge>
+        </div>
+
+        <div className="pt-8">
+          {/* Icon and Title */}
+          <div className={`w-16 h-16 ${priorityConfig.iconBg} rounded-full flex items-center justify-center mx-auto mb-4`}>
+            <IconComponent className={`w-8 h-8 ${priorityConfig.iconColor}`} />
+          </div>
+
+          <h3 className="text-lg font-semibold text-foreground text-center mb-2">
+            {goal.name}
+          </h3>
+          
+          <p className="text-sm text-muted-foreground text-center mb-4">
+            {goal.description}
+          </p>
+
+          {/* Progress */}
+          <div className="mb-4">
+            <div className="flex justify-between text-sm mb-2">
+              <span className="text-muted-foreground">{t('goals.progress')}</span>
+              <span className="text-foreground font-medium">
+                {formatCurrency(currentAmount)} / {formatCurrency(targetAmount)}
+              </span>
+            </div>
+            <Progress 
+              value={Math.min(percentage, 100)} 
+              className="h-2"
+              data-testid={`progress-goal-${index}`}
+            />
+            <p className="text-xs text-muted-foreground mt-1">
+              {percentage.toFixed(1)}% {t('savings.completed')}
+            </p>
+          </div>
+
+          {/* Details */}
+          <div className="space-y-2 text-sm mb-4">
+            {goal.targetDate && (
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">{t('goals.target_date')}:</span>
+                <span className="text-foreground">
+                  {new Date(goal.targetDate).toLocaleDateString('he-IL', {
+                    year: 'numeric',
+                    month: 'long'
+                  })}
+                </span>
+              </div>
+            )}
+            {monthlyRequired > 0 && (
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">{t('goals.monthly_required')}:</span>
+                <span className="text-foreground font-medium">
+                  {formatCurrency(monthlyRequired)}
+                </span>
+              </div>
+            )}
+          </div>
+
+          {/* Action Buttons */}
+          <div className="flex space-x-2 rtl:space-x-reverse">
+            <Button
+              className="flex-1"
+              onClick={handleAddAmount}
+              disabled={updateGoal.isPending}
+              data-testid={`button-add-amount-${index}`}
+            >
+              {t('goals.add_amount')}
+            </Button>
+            <Button
+              variant="outline"
+              size="icon"
+              onClick={handleEdit}
+              data-testid={`button-edit-goal-${index}`}
+            >
+              <Edit className="w-4 h-4" />
+            </Button>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}

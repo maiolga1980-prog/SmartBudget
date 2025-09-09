@@ -1,0 +1,265 @@
+import type { Express } from "express";
+import { createServer, type Server } from "http";
+import { storage } from "./storage";
+import { insertTransactionSchema, insertSavingsGoalSchema, insertGoalSchema, insertCategorySchema } from "@shared/schema";
+import { z } from "zod";
+
+export async function registerRoutes(app: Express): Promise<Server> {
+  // Transactions
+  app.get("/api/transactions", async (_req, res) => {
+    try {
+      const transactions = await storage.getTransactions();
+      res.json(transactions);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch transactions" });
+    }
+  });
+
+  app.post("/api/transactions", async (req, res) => {
+    try {
+      const validatedData = insertTransactionSchema.parse(req.body);
+      const transaction = await storage.createTransaction(validatedData);
+      res.json(transaction);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid transaction data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to create transaction" });
+      }
+    }
+  });
+
+  app.put("/api/transactions/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const validatedData = insertTransactionSchema.partial().parse(req.body);
+      const transaction = await storage.updateTransaction(id, validatedData);
+      
+      if (!transaction) {
+        return res.status(404).json({ message: "Transaction not found" });
+      }
+      
+      res.json(transaction);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid transaction data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to update transaction" });
+      }
+    }
+  });
+
+  app.delete("/api/transactions/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const deleted = await storage.deleteTransaction(id);
+      
+      if (!deleted) {
+        return res.status(404).json({ message: "Transaction not found" });
+      }
+      
+      res.json({ message: "Transaction deleted successfully" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to delete transaction" });
+    }
+  });
+
+  // Categories
+  app.get("/api/categories", async (_req, res) => {
+    try {
+      const categories = await storage.getCategories();
+      res.json(categories);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch categories" });
+    }
+  });
+
+  app.post("/api/categories", async (req, res) => {
+    try {
+      const validatedData = insertCategorySchema.parse(req.body);
+      const category = await storage.createCategory(validatedData);
+      res.json(category);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid category data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to create category" });
+      }
+    }
+  });
+
+  // Savings Goals
+  app.get("/api/savings-goals", async (_req, res) => {
+    try {
+      const goals = await storage.getSavingsGoals();
+      res.json(goals);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch savings goals" });
+    }
+  });
+
+  app.post("/api/savings-goals", async (req, res) => {
+    try {
+      const validatedData = insertSavingsGoalSchema.parse(req.body);
+      const goal = await storage.createSavingsGoal(validatedData);
+      res.json(goal);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid savings goal data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to create savings goal" });
+      }
+    }
+  });
+
+  app.put("/api/savings-goals/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const validatedData = insertSavingsGoalSchema.partial().parse(req.body);
+      const goal = await storage.updateSavingsGoal(id, validatedData);
+      
+      if (!goal) {
+        return res.status(404).json({ message: "Savings goal not found" });
+      }
+      
+      res.json(goal);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid savings goal data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to update savings goal" });
+      }
+    }
+  });
+
+  app.delete("/api/savings-goals/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const deleted = await storage.deleteSavingsGoal(id);
+      
+      if (!deleted) {
+        return res.status(404).json({ message: "Savings goal not found" });
+      }
+      
+      res.json({ message: "Savings goal deleted successfully" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to delete savings goal" });
+    }
+  });
+
+  // Goals
+  app.get("/api/goals", async (_req, res) => {
+    try {
+      const goals = await storage.getGoals();
+      res.json(goals);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch goals" });
+    }
+  });
+
+  app.post("/api/goals", async (req, res) => {
+    try {
+      const validatedData = insertGoalSchema.parse(req.body);
+      const goal = await storage.createGoal(validatedData);
+      res.json(goal);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid goal data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to create goal" });
+      }
+    }
+  });
+
+  app.put("/api/goals/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const validatedData = insertGoalSchema.partial().parse(req.body);
+      const goal = await storage.updateGoal(id, validatedData);
+      
+      if (!goal) {
+        return res.status(404).json({ message: "Goal not found" });
+      }
+      
+      res.json(goal);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid goal data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to update goal" });
+      }
+    }
+  });
+
+  app.delete("/api/goals/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const deleted = await storage.deleteGoal(id);
+      
+      if (!deleted) {
+        return res.status(404).json({ message: "Goal not found" });
+      }
+      
+      res.json({ message: "Goal deleted successfully" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to delete goal" });
+    }
+  });
+
+  // Summary/Dashboard endpoint
+  app.get("/api/dashboard/summary", async (_req, res) => {
+    try {
+      const transactions = await storage.getTransactions();
+      const savingsGoals = await storage.getSavingsGoals();
+      
+      const currentMonth = new Date().getMonth();
+      const currentYear = new Date().getFullYear();
+      
+      const monthlyTransactions = transactions.filter(t => {
+        const transactionDate = new Date(t.date);
+        return transactionDate.getMonth() === currentMonth && 
+               transactionDate.getFullYear() === currentYear;
+      });
+      
+      const monthlyIncome = monthlyTransactions
+        .filter(t => t.type === "income")
+        .reduce((sum, t) => sum + parseFloat(t.amount), 0);
+      
+      const monthlyExpenses = monthlyTransactions
+        .filter(t => t.type === "expense")
+        .reduce((sum, t) => sum + parseFloat(t.amount), 0);
+      
+      const totalBalance = transactions
+        .reduce((sum, t) => {
+          return t.type === "income" 
+            ? sum + parseFloat(t.amount) 
+            : sum - parseFloat(t.amount);
+        }, 0);
+      
+      const totalSavings = savingsGoals
+        .reduce((sum, goal) => sum + parseFloat(goal.currentAmount), 0);
+      
+      // Category breakdown for expenses
+      const expensesByCategory = monthlyTransactions
+        .filter(t => t.type === "expense")
+        .reduce((acc, t) => {
+          acc[t.category] = (acc[t.category] || 0) + parseFloat(t.amount);
+          return acc;
+        }, {} as Record<string, number>);
+      
+      res.json({
+        totalBalance,
+        monthlyIncome,
+        monthlyExpenses,
+        totalSavings,
+        expensesByCategory,
+        recentTransactions: transactions.slice(0, 5),
+      });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch dashboard summary" });
+    }
+  });
+
+  const httpServer = createServer(app);
+  return httpServer;
+}
