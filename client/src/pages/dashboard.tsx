@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useTranslation } from "react-i18next";
 import { useDashboardSummary } from "@/hooks/use-financial-data";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Wallet, TrendingUp, TrendingDown, Target } from "lucide-react";
+import { Wallet, TrendingUp, TrendingDown, Target, Paperclip } from "lucide-react";
 
 export default function Dashboard() {
   const { t } = useTranslation();
@@ -173,7 +173,12 @@ export default function Dashboard() {
                           )}
                         </div>
                         <div>
-                          <p className="text-sm font-medium text-foreground">{transaction.description}</p>
+                          <div className="flex items-center space-x-2 rtl:space-x-reverse">
+                            <p className="text-sm font-medium text-foreground">{transaction.description}</p>
+                            {transaction.attachments && transaction.attachments.length > 0 && (
+                              <Paperclip className="w-3 h-3 text-muted-foreground" />
+                            )}
+                          </div>
                           <p className="text-xs text-muted-foreground">
                             {new Date(transaction.date).toLocaleDateString('he-IL')}
                           </p>

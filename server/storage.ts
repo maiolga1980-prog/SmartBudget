@@ -137,6 +137,7 @@ export class MemStorage implements IStorage {
       ...insertTransaction,
       id,
       date: insertTransaction.date || new Date(),
+      attachments: insertTransaction.attachments || null,
     };
     this.transactions.set(id, transaction);
     return transaction;

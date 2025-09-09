@@ -118,7 +118,7 @@ export function TransactionForm({ transaction, onSuccess, onCancel }: Transactio
             data-testid="input-transaction-description"
           />
           {errors.description && (
-            <p className="text-sm text-destructive mt-1">{errors.description.message}</p>
+            <p className="text-sm text-destructive mt-1">{String(errors.description.message)}</p>
           )}
         </div>
 
@@ -139,7 +139,7 @@ export function TransactionForm({ transaction, onSuccess, onCancel }: Transactio
             data-testid="input-transaction-amount"
           />
           {errors.amount && (
-            <p className="text-sm text-destructive mt-1">{errors.amount.message}</p>
+            <p className="text-sm text-destructive mt-1">{String(errors.amount.message)}</p>
           )}
         </div>
 
@@ -164,7 +164,7 @@ export function TransactionForm({ transaction, onSuccess, onCancel }: Transactio
             </SelectContent>
           </Select>
           {errors.category && (
-            <p className="text-sm text-destructive mt-1">{errors.category.message}</p>
+            <p className="text-sm text-destructive mt-1">{String(errors.category.message)}</p>
           )}
         </div>
 
