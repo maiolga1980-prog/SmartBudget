@@ -152,12 +152,16 @@ export function TransactionForm({ transaction, onSuccess, onCancel }: Transactio
             onValueChange={(value) => setValue("category", value)}
             data-testid="select-transaction-category"
           >
-            <SelectTrigger>
-              <SelectValue placeholder={t('transactions.category')} />
+            <SelectTrigger className="bg-background border-input border-2 hover:border-primary/50 focus:border-primary shadow-sm">
+              <SelectValue placeholder={t('transactions.category')} className="text-foreground font-medium" />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent className="bg-background border-border shadow-lg">
               {filteredCategories.map((category) => (
-                <SelectItem key={category.id} value={category.name}>
+                <SelectItem 
+                  key={category.id} 
+                  value={category.name}
+                  className="text-foreground hover:bg-accent hover:text-accent-foreground cursor-pointer py-3 px-4 border-b border-border/50 last:border-b-0"
+                >
                   {category.name}
                 </SelectItem>
               ))}
