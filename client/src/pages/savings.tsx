@@ -16,8 +16,6 @@ export default function Savings() {
   const formatCurrency = (amount: number | string) => {
     const numAmount = typeof amount === 'string' ? parseFloat(amount) : amount;
     return new Intl.NumberFormat('he-IL', {
-      style: 'currency',
-      currency: 'ILS',
       minimumFractionDigits: 0,
     }).format(numAmount);
   };
