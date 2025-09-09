@@ -73,7 +73,8 @@ const he = {
     "contact_expert": "פנה למומחה",
     "expert_consultation": "ייעוץ מומחה",
     "need_help": "זקוק לעזרה עם ההשקעות שלך?",
-    "contact_financial_advisor": "צור קשר עם היועץ הפיננסי שלנו"
+    "contact_financial_advisor": "צור קשר עם היועץ הפיננסי שלנו",
+    "no_savings_goals_yet": "אין יעדי חיסכון עדיין"
   },
   "goals": {
     "title": "יעדים ומשאלות",
@@ -254,7 +255,8 @@ const en = {
     "contact_expert": "Contact Expert",
     "expert_consultation": "Expert Consultation",
     "need_help": "Need help with your investments?",
-    "contact_financial_advisor": "Contact our financial advisor"
+    "contact_financial_advisor": "Contact our financial advisor",
+    "no_savings_goals_yet": "No savings goals yet"
   },
   "goals": {
     "title": "Goals & Wishlist",
@@ -435,7 +437,8 @@ const ru = {
     "contact_expert": "Связаться с экспертом",
     "expert_consultation": "Консультация эксперта",
     "need_help": "Нужна помощь с инвестициями?",
-    "contact_financial_advisor": "Свяжитесь с нашим финансовым консультантом"
+    "contact_financial_advisor": "Свяжитесь с нашим финансовым консультантом",
+    "no_savings_goals_yet": "Нет целей сбережений пока"
   },
   "goals": {
     "title": "Цели и желания",

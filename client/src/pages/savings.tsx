@@ -295,7 +295,7 @@ ${thanks}`);
             <div className="space-y-6">
               {!savingsGoals || savingsGoals.length === 0 ? (
                 <div className="text-center py-8">
-                  <p className="text-muted-foreground">No savings goals yet</p>
+                  <p className="text-muted-foreground">{t('savings.no_savings_goals_yet')}</p>
                 </div>
               ) : (
                 savingsGoals.map((goal, index) => {
