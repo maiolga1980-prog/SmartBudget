@@ -5,7 +5,14 @@ import { useTranslation } from "react-i18next";
 import { TransactionForm } from "@/components/transaction-form";
 import { useTransactions, useDeleteTransaction } from "@/hooks/use-financial-data";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Plus, Edit, Trash2, Paperclip } from "lucide-react";
+import { 
+  Plus, Edit, Trash2, Paperclip, 
+  Utensils, Car, Gamepad2, Heart, ShoppingBag, 
+  Zap, GraduationCap, Shield, Home, Smartphone,
+  Package, Megaphone, Building, Truck, Receipt,
+  DollarSign, Briefcase, TrendingUp, Gift, CreditCard,
+  Store, Users, BarChart3, Handshake, Wallet
+} from "lucide-react";
 import {
   Table,
   TableBody,
@@ -32,6 +39,7 @@ export default function IncomeExpenses() {
   const deleteTransaction = useDeleteTransaction();
   const [showForm, setShowForm] = useState(false);
   const [editingTransaction, setEditingTransaction] = useState<any>(null);
+  const [selectedView, setSelectedView] = useState<'all' | 'income' | 'expense'>('all');
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('he-IL', {
@@ -39,6 +47,37 @@ export default function IncomeExpenses() {
       currency: 'ILS',
       minimumFractionDigits: 0,
     }).format(amount);
+  };
+
+  const getCategoryIcon = (categoryName: string) => {
+    const iconMap: { [key: string]: any } = {
+      "מזון ומשקאות": Utensils,
+      "תחבורה": Car,
+      "בידור ופנאי": Gamepad2,
+      "בריאות ותרופות": Heart,
+      "קניות ביגוד": ShoppingBag,
+      "חשבונות (חשמל, מים, גז)": Zap,
+      "חינוך וילדים": GraduationCap,
+      "ביטוחים": Shield,
+      "משכנתא/שכירות": Home,
+      "תקשורת (טלפון, אינטרנט)": Smartphone,
+      "רכישת סחורה": Package,
+      "הוצאות שיווק ופרסום": Megaphone,
+      "הוצאות משרד": Building,
+      "הוצאות תחבורה עסקית": Truck,
+      "עמלות ועלויות": Receipt,
+      "משכורת": DollarSign,
+      "פרילנס/עבודה עצמאית": Briefcase,
+      "השקעות ודיבידנדים": TrendingUp,
+      "קצבאות וביטוח לאומי": Gift,
+      "מתנות ומענקים": CreditCard,
+      "מכירות מוצרים": Store,
+      "שירותים ייעוץ": Users,
+      "רווחי מסחר": BarChart3,
+      "עמלות ומתווכות": Handshake,
+      "הכנסות אחרות": Wallet
+    };
+    return iconMap[categoryName] || Wallet;
   };
 
   const handleEdit = (transaction: any) => {
@@ -53,6 +92,31 @@ export default function IncomeExpenses() {
   const handleFormClose = () => {
     setShowForm(false);
     setEditingTransaction(null);
+  };
+
+  // Group transactions by category
+  const groupTransactionsByCategory = (txns: any[]) => {
+    const grouped: { [key: string]: any[] } = {};
+    txns.forEach(txn => {
+      if (!grouped[txn.category]) {
+        grouped[txn.category] = [];
+      }
+      grouped[txn.category].push(txn);
+    });
+    return grouped;
+  };
+
+  // Filter transactions based on selected view
+  const filteredTransactions = transactions?.filter(txn => {
+    if (selectedView === 'all') return true;
+    return txn.type === selectedView;
+  }) || [];
+
+  const groupedTransactions = groupTransactionsByCategory(filteredTransactions);
+
+  // Calculate category totals
+  const getCategoryTotal = (categoryTransactions: any[]) => {
+    return categoryTransactions.reduce((sum, txn) => sum + Math.abs(parseFloat(txn.amount)), 0);
   };
 
   if (isLoading) {
@@ -107,107 +171,157 @@ export default function IncomeExpenses() {
           </Card>
         )}
 
-        {/* Transactions Table */}
-        <Card data-testid="card-transactions-table">
-          <CardHeader>
-            <CardTitle>{t('transactions.all_transactions')}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            {!transactions || transactions.length === 0 ? (
-              <div className="text-center py-8">
-                <p className="text-muted-foreground">No transactions yet</p>
-              </div>
-            ) : (
-              <div className="overflow-x-auto">
-                <Table>
-                  <TableHeader>
-                    <TableRow>
-                      <TableHead className="text-right">{t('transactions.date')}</TableHead>
-                      <TableHead className="text-right">{t('transactions.description')}</TableHead>
-                      <TableHead className="text-right">{t('transactions.category')}</TableHead>
-                      <TableHead className="text-right">{t('transactions.amount')}</TableHead>
-                      <TableHead className="text-right">קבצים</TableHead>
-                      <TableHead className="text-right">{t('transactions.actions')}</TableHead>
-                    </TableRow>
-                  </TableHeader>
-                  <TableBody>
-                    {transactions.map((transaction: any) => (
-                      <TableRow key={transaction.id} className="hover:bg-muted/50" data-testid={`row-transaction-${transaction.id}`}>
-                        <TableCell className="whitespace-nowrap text-sm text-foreground">
-                          {new Date(transaction.date).toLocaleDateString('he-IL')}
-                        </TableCell>
-                        <TableCell className="whitespace-nowrap text-sm text-foreground">
-                          {transaction.description}
-                        </TableCell>
-                        <TableCell className="whitespace-nowrap text-sm text-foreground">
-                          {transaction.category}
-                        </TableCell>
-                        <TableCell className={`whitespace-nowrap text-sm font-medium ${
-                          transaction.type === 'income' ? 'text-green-600' : 'text-red-600'
+        {/* View Selection */}
+        <div className="flex justify-center mb-6">
+          <div className="flex bg-muted rounded-lg p-1" data-testid="toggle-view-type">
+            <Button
+              variant={selectedView === 'all' ? "default" : "ghost"}
+              size="sm"
+              onClick={() => setSelectedView('all')}
+              className={`px-6 ${selectedView === 'all' ? 'bg-primary text-primary-foreground' : ''}`}
+              data-testid="button-view-all"
+            >
+              כל העסקאות
+            </Button>
+            <Button
+              variant={selectedView === 'income' ? "default" : "ghost"}
+              size="sm"
+              onClick={() => setSelectedView('income')}
+              className={`px-6 ${selectedView === 'income' ? 'bg-green-500 text-white hover:bg-green-600' : ''}`}
+              data-testid="button-view-income"
+            >
+              הכנסות
+            </Button>
+            <Button
+              variant={selectedView === 'expense' ? "default" : "ghost"}
+              size="sm"
+              onClick={() => setSelectedView('expense')}
+              className={`px-6 ${selectedView === 'expense' ? 'bg-red-500 text-white hover:bg-red-600' : ''}`}
+              data-testid="button-view-expense"
+            >
+              הוצאות
+            </Button>
+          </div>
+        </div>
+
+        {/* Transactions by Categories */}
+        {!transactions || transactions.length === 0 ? (
+          <Card data-testid="card-no-transactions">
+            <CardContent className="text-center py-12">
+              <Wallet className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+              <p className="text-lg text-muted-foreground mb-2">אין עסקאות עדיין</p>
+              <p className="text-sm text-muted-foreground">התחל בהוספת העסקה הראשונה שלך</p>
+            </CardContent>
+          </Card>
+        ) : (
+          <div className="grid gap-6">
+            {Object.entries(groupedTransactions).map(([category, categoryTransactions]) => {
+              const IconComponent = getCategoryIcon(category);
+              const totalAmount = getCategoryTotal(categoryTransactions);
+              const isIncome = categoryTransactions[0]?.type === 'income';
+              
+              return (
+                <Card key={category} className="overflow-hidden" data-testid={`card-category-${category}`}>
+                  <CardHeader className="pb-3">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center space-x-3 rtl:space-x-reverse">
+                        <div className={`p-3 rounded-lg ${
+                          isIncome 
+                            ? 'bg-green-100 dark:bg-green-900/20' 
+                            : 'bg-red-100 dark:bg-red-900/20'
                         }`}>
-                          {transaction.type === 'income' ? '+' : '-'}
-                          {formatCurrency(Math.abs(parseFloat(transaction.amount)))}
-                        </TableCell>
-                        <TableCell className="whitespace-nowrap text-sm text-center">
-                          {transaction.attachments && transaction.attachments.length > 0 ? (
-                            <div className="flex items-center justify-center">
-                              <Paperclip className="w-4 h-4 text-muted-foreground" />
-                              <span className="text-xs text-muted-foreground ml-1">
-                                {transaction.attachments.length}
-                              </span>
+                          <IconComponent className={`w-6 h-6 ${
+                            isIncome ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'
+                          }`} />
+                        </div>
+                        <div>
+                          <h3 className="text-lg font-semibold text-foreground">{category}</h3>
+                          <p className="text-sm text-muted-foreground">
+                            {categoryTransactions.length} עסקאות
+                          </p>
+                        </div>
+                      </div>
+                      <div className="text-left">
+                        <p className={`text-2xl font-bold ${
+                          isIncome ? 'text-green-600' : 'text-red-600'
+                        }`}>
+                          {isIncome ? '+' : '-'}{formatCurrency(totalAmount)}
+                        </p>
+                      </div>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="pt-0">
+                    <div className="space-y-3">
+                      {categoryTransactions.map((transaction: any) => (
+                        <div key={transaction.id} className="flex items-center justify-between p-3 bg-muted/30 rounded-lg hover:bg-muted/50 transition-colors" data-testid={`transaction-${transaction.id}`}>
+                          <div className="flex-1">
+                            <div className="flex items-center space-x-2 rtl:space-x-reverse mb-1">
+                              <p className="text-sm font-medium text-foreground">{transaction.description}</p>
+                              {transaction.attachments && transaction.attachments.length > 0 && (
+                                <Paperclip className="w-3 h-3 text-muted-foreground" />
+                              )}
                             </div>
-                          ) : (
-                            <span className="text-muted-foreground">-</span>
-                          )}
-                        </TableCell>
-                        <TableCell className="whitespace-nowrap text-sm">
-                          <div className="flex items-center space-x-2 rtl:space-x-reverse">
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              onClick={() => handleEdit(transaction)}
-                              data-testid={`button-edit-transaction-${transaction.id}`}
-                            >
-                              <Edit className="w-4 h-4" />
-                            </Button>
-                            <AlertDialog>
-                              <AlertDialogTrigger asChild>
-                                <Button
-                                  variant="ghost"
-                                  size="sm"
-                                  data-testid={`button-delete-transaction-${transaction.id}`}
-                                >
-                                  <Trash2 className="w-4 h-4 text-destructive" />
-                                </Button>
-                              </AlertDialogTrigger>
-                              <AlertDialogContent>
-                                <AlertDialogHeader>
-                                  <AlertDialogTitle>Delete Transaction</AlertDialogTitle>
-                                  <AlertDialogDescription>
-                                    Are you sure you want to delete this transaction? This action cannot be undone.
-                                  </AlertDialogDescription>
-                                </AlertDialogHeader>
-                                <AlertDialogFooter>
-                                  <AlertDialogCancel>{t('actions.cancel')}</AlertDialogCancel>
-                                  <AlertDialogAction
-                                    onClick={() => handleDelete(transaction.id)}
-                                    className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                                  >
-                                    {t('actions.delete')}
-                                  </AlertDialogAction>
-                                </AlertDialogFooter>
-                              </AlertDialogContent>
-                            </AlertDialog>
+                            <p className="text-xs text-muted-foreground">
+                              {new Date(transaction.date).toLocaleDateString('he-IL')}
+                            </p>
                           </div>
-                        </TableCell>
-                      </TableRow>
-                    ))}
-                  </TableBody>
-                </Table>
-              </div>
-            )}
-          </CardContent>
-        </Card>
+                          <div className="flex items-center space-x-2 rtl:space-x-reverse">
+                            <span className={`text-sm font-medium ${
+                              transaction.type === 'income' ? 'text-green-600' : 'text-red-600'
+                            }`}>
+                              {transaction.type === 'income' ? '+' : '-'}
+                              {formatCurrency(Math.abs(parseFloat(transaction.amount)))}
+                            </span>
+                            <div className="flex items-center space-x-1 rtl:space-x-reverse">
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => handleEdit(transaction)}
+                                className="h-8 w-8 p-0"
+                                data-testid={`button-edit-${transaction.id}`}
+                              >
+                                <Edit className="w-3 h-3" />
+                              </Button>
+                              <AlertDialog>
+                                <AlertDialogTrigger asChild>
+                                  <Button
+                                    variant="ghost"
+                                    size="sm"
+                                    className="h-8 w-8 p-0"
+                                    data-testid={`button-delete-${transaction.id}`}
+                                  >
+                                    <Trash2 className="w-3 h-3 text-destructive" />
+                                  </Button>
+                                </AlertDialogTrigger>
+                                <AlertDialogContent>
+                                  <AlertDialogHeader>
+                                    <AlertDialogTitle>מחיקת עסקה</AlertDialogTitle>
+                                    <AlertDialogDescription>
+                                      האם אתה בטוח שברצונך למחוק את העסקה הזו? פעולה זו לא ניתנת לביטול.
+                                    </AlertDialogDescription>
+                                  </AlertDialogHeader>
+                                  <AlertDialogFooter>
+                                    <AlertDialogCancel>ביטול</AlertDialogCancel>
+                                    <AlertDialogAction
+                                      onClick={() => handleDelete(transaction.id)}
+                                      className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                                    >
+                                      מחק
+                                    </AlertDialogAction>
+                                  </AlertDialogFooter>
+                                </AlertDialogContent>
+                              </AlertDialog>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              );
+            })}
+          </div>
+        )}
       </div>
     </div>
   );
