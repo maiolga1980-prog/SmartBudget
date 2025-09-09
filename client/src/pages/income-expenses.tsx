@@ -271,7 +271,7 @@ export default function IncomeExpenses() {
               className={`px-6 ${selectedView === 'all' ? 'bg-primary text-primary-foreground' : ''}`}
               data-testid="button-view-all"
             >
-              כל העסקאות
+              {t('transactions.all_transactions')}
             </Button>
             <Button
               variant={selectedView === 'income' ? "default" : "ghost"}
@@ -280,7 +280,7 @@ export default function IncomeExpenses() {
               className={`px-6 ${selectedView === 'income' ? 'bg-green-500 text-white hover:bg-green-600' : ''}`}
               data-testid="button-view-income"
             >
-              הכנסות
+              {t('transactions.income')}
             </Button>
             <Button
               variant={selectedView === 'expense' ? "default" : "ghost"}
@@ -289,7 +289,7 @@ export default function IncomeExpenses() {
               className={`px-6 ${selectedView === 'expense' ? 'bg-red-500 text-white hover:bg-red-600' : ''}`}
               data-testid="button-view-expense"
             >
-              הוצאות
+              {t('transactions.expense')}
             </Button>
           </div>
         </div>
