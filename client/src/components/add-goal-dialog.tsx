@@ -84,24 +84,30 @@ export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
           </Button>
         )}
       </DialogTrigger>
-      <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto" aria-describedby="add-goal-description">
-        <DialogHeader>
-          <DialogTitle>{t('goals.new_goal')}</DialogTitle>
+      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-gradient-to-br from-card to-card/95 border-0 shadow-2xl" aria-describedby="add-goal-description">
+        <DialogHeader className="text-center pb-6">
+          <DialogTitle className="text-2xl font-bold bg-gradient-to-r from-primary to-primary/80 bg-clip-text text-transparent">
+            {t('goals.new_goal')}
+          </DialogTitle>
         </DialogHeader>
         <div id="add-goal-description" className="sr-only">
           צור משאלה פיננסית חדשה עם תמונה ולינק אופציונלי
         </div>
 
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             <FormField
               control={form.control}
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>שם המשאלה *</FormLabel>
+                  <FormLabel className="text-base font-semibold text-foreground">שם המשאלה *</FormLabel>
                   <FormControl>
-                    <Input placeholder="לדוגמה: רכב חדש" {...field} />
+                    <Input 
+                      placeholder="לדוגמה: רכב חדש" 
+                      className="h-12 border-2 focus:border-primary transition-colors" 
+                      {...field} 
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -253,19 +259,19 @@ export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
               linkTitle={form.watch("linkTitle") || ""}
             />
 
-            <div className="flex gap-2 pt-4">
+            <div className="flex gap-3 pt-6 border-t border-border/20">
               <Button
                 type="button"
                 variant="outline"
                 onClick={() => setIsOpen(false)}
-                className="flex-1"
+                className="flex-1 h-12 border-2 hover:border-primary transition-colors"
               >
                 ביטול
               </Button>
               <Button
                 type="submit"
                 disabled={createGoal.isPending}
-                className="flex-1"
+                className="flex-1 h-12 bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary shadow-lg transition-all duration-200"
               >
                 {createGoal.isPending ? "יוצר..." : "צור משאלה"}
               </Button>

@@ -19,8 +19,6 @@ export function GoalCard({ goal, index }: GoalCardProps) {
   const formatCurrency = (amount: number | string) => {
     const numAmount = typeof amount === 'string' ? parseFloat(amount) : amount;
     return new Intl.NumberFormat('he-IL', {
-      style: 'currency',
-      currency: 'ILS',
       minimumFractionDigits: 0,
     }).format(numAmount);
   };
@@ -113,22 +111,24 @@ export function GoalCard({ goal, index }: GoalCardProps) {
   };
 
   return (
-    <Card className="relative hover-elevate" data-testid={`card-goal-${index}`}>
+    <Card className="relative hover-elevate transition-all duration-300 border-0 shadow-lg hover:shadow-xl bg-gradient-to-br from-card to-card/90" data-testid={`card-goal-${index}`}>
       <CardContent className="p-6">
         {/* Priority Badge */}
         <div className="absolute top-4 left-4 rtl:left-auto rtl:right-4">
-          <Badge className={priorityConfig.className}>
+          <Badge className={`${priorityConfig.className} border-0 shadow-sm`}>
             {priorityConfig.label}
           </Badge>
         </div>
 
         <div className="pt-8">
           {/* Icon and Title */}
-          <div className={`w-16 h-16 ${priorityConfig.iconBg} rounded-full flex items-center justify-center mx-auto mb-4`}>
-            <IconComponent className={`w-8 h-8 ${priorityConfig.iconColor}`} />
+          <div className="flex items-center justify-center mb-6">
+            <div className={`w-20 h-20 bg-gradient-to-br from-primary/10 to-primary/20 rounded-2xl flex items-center justify-center shadow-inner`}>
+              <IconComponent className="w-10 h-10 text-primary" />
+            </div>
           </div>
 
-          <h3 className="text-lg font-semibold text-foreground text-center mb-2">
+          <h3 className="text-xl font-bold text-foreground text-center mb-3 leading-tight">
             {goal.name}
           </h3>
           
