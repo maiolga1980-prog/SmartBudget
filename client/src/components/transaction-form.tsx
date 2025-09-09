@@ -11,7 +11,18 @@ import {
 } from "@/components/ui/select";
 import { useTranslation } from "react-i18next";
 import { useCreateTransaction, useUpdateTransaction, useCategories } from "@/hooks/use-financial-data";
-import { Loader2, Upload, File, X } from "lucide-react";
+import { 
+  Loader2, Upload, File, X,
+  Utensils, Car, Gamepad2, Heart, ShoppingBag, 
+  Zap, GraduationCap, Shield, Home, Smartphone,
+  Package, Megaphone, Building, Truck, Receipt,
+  DollarSign, Briefcase, TrendingUp, Gift, CreditCard,
+  Store, Users, BarChart3, Handshake, Wallet,
+  Coffee, Scissors, Dumbbell, Paintbrush, Plane, 
+  Fuel, Wrench, Pill, PawPrint, Coins, HousePlus, 
+  Calculator, Presentation, Globe, Bitcoin, 
+  Dice6, ShoppingCart, FileImage, Stethoscope
+} from "lucide-react";
 import { useForm } from "react-hook-form";
 
 interface TransactionFormProps {
@@ -46,6 +57,70 @@ export function TransactionForm({ transaction, onSuccess, onCancel }: Transactio
   const watchedType = watch("type");
 
   const filteredCategories = categories?.filter(cat => cat.type === watchedType) || [];
+
+  const getCategoryIcon = (categoryName: string) => {
+    const iconMap: { [key: string]: any } = {
+      // הוצאות בסיסיות
+      "מזון ומשקאות": Utensils,
+      "תחבורה": Car,
+      "בידור ופנאי": Gamepad2,
+      "בריאות ותרופות": Stethoscope,
+      "קניות ביגוד": ShoppingBag,
+      "חשבונות (חשמל, מים, גז)": Zap,
+      "חינוך וילדים": GraduationCap,
+      "ביטוחים": Shield,
+      "משכנתא/שכירות": Home,
+      "תקשורת (טלפון, אינטרנט)": Smartphone,
+      
+      // הוצאות חיים נוספות
+      "חיות מחמד": PawPrint,
+      "בית קפה ומסעדות": Coffee,
+      "טיפוח ויופי": Scissors,
+      "ספורט וכושר": Dumbbell,
+      "תחביבים": Paintbrush,
+      "מתנות לאחרים": Gift,
+      "טיולים ונופש": Plane,
+      "דלק וחניה": Fuel,
+      "תחזוקת רכב": Wrench,
+      "הלוואות והחזרים": CreditCard,
+      "תרומות וצדקה": Heart,
+      "ויטמינים ותוספי תזונה": Pill,
+      
+      // הוצאות עסק
+      "רכישת סחורה": Package,
+      "הוצאות שיווק ופרסום": Megaphone,
+      "הוצאות משרד": Building,
+      "הוצאות תחבורה עסקית": Truck,
+      "עמלות ועלויות": Receipt,
+      
+      // הכנסות בסיסיות
+      "משכורת": DollarSign,
+      "פרילנס/עבודה עצמאית": Briefcase,
+      "השקעות ודיבידנדים": TrendingUp,
+      "קצבאות וביטוח לאומי": Gift,
+      "מתנות ומענקים": CreditCard,
+      
+      // הכנסות נוספות
+      "הכנסות משכירות": HousePlus,
+      "מכירת חפצים": ShoppingCart,
+      "מענק ממשלתי": FileImage,
+      "פיצויים ביטוח": Shield,
+      "החזרי מס": Calculator,
+      "הכנסות פסיביות": Coins,
+      "שכר הרצאות/הדרכות": Presentation,
+      "מכירות באינטרנט": Globe,
+      "הכנסות קריפטו": Bitcoin,
+      "הכנסות מהימורים/לוטו": Dice6,
+      
+      // הכנסות עסק
+      "מכירות מוצרים": Store,
+      "שירותים ייעוץ": Users,
+      "רווחי מסחר": BarChart3,
+      "עמלות ומתווכות": Handshake,
+      "הכנסות אחרות": Wallet
+    };
+    return iconMap[categoryName] || Wallet;
+  };
 
   const onSubmit = async (data: any) => {
     try {
@@ -156,15 +231,21 @@ export function TransactionForm({ transaction, onSuccess, onCancel }: Transactio
               <SelectValue placeholder={t('transactions.category')} className="text-gray-900 dark:text-gray-100 font-medium" />
             </SelectTrigger>
             <SelectContent className="bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 shadow-xl z-50 max-h-80 overflow-y-auto">
-              {filteredCategories.map((category) => (
-                <SelectItem 
-                  key={category.id} 
-                  value={category.name}
-                  className="text-gray-900 dark:text-gray-100 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-900 dark:hover:text-blue-100 cursor-pointer py-3 px-4 border-b border-gray-100 dark:border-gray-700 last:border-b-0 font-medium"
-                >
-                  {category.name}
-                </SelectItem>
-              ))}
+              {filteredCategories.map((category) => {
+                const IconComponent = getCategoryIcon(category.name);
+                return (
+                  <SelectItem 
+                    key={category.id} 
+                    value={category.name}
+                    className="text-gray-900 dark:text-gray-100 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-900 dark:hover:text-blue-100 cursor-pointer py-3 px-4 border-b border-gray-100 dark:border-gray-700 last:border-b-0 font-medium"
+                  >
+                    <div className="flex items-center space-x-3 rtl:space-x-reverse">
+                      <IconComponent className="w-5 h-5 text-gray-600 dark:text-gray-300" />
+                      <span>{category.name}</span>
+                    </div>
+                  </SelectItem>
+                );
+              })}
             </SelectContent>
           </Select>
           {errors.category && (
