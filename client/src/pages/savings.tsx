@@ -280,7 +280,7 @@ ${meetingRequest}`);
                   return (
                     <div key={investment.id} className="border border-border rounded-lg p-4" data-testid={`item-investment-${index}`}>
                       <div className="flex items-center justify-between mb-4">
-                        <div>
+                        <div className="flex-1">
                           <div className="flex items-center gap-2 mb-1">
                             <h4 className="font-semibold text-foreground">{investment.name}</h4>
                             <Badge 
@@ -290,22 +290,31 @@ ${meetingRequest}`);
                               {t(`savings.${investment.accountType}`)}
                             </Badge>
                           </div>
-                          <p className="text-sm text-muted-foreground">{investment.description}</p>
-                        </div>
-                        <div className="text-left rtl:text-right">
-                          <p className="text-lg font-bold text-foreground">
-                            {formatCurrency(currentAmount)}
-                          </p>
-                          <div className="flex items-center gap-2">
-                            <PerformanceIcon 
-                              className={`w-4 h-4 text-${performance.color}-500`}
-                            />
-                            <Badge 
-                              variant={performance.color === 'green' ? 'default' : performance.color === 'red' ? 'destructive' : 'secondary'}
-                              data-testid={`badge-performance-${index}`}
-                            >
-                              {returnRate.toFixed(1)}% {t(`savings.${performance.status}`)}
-                            </Badge>
+                          <p className="text-sm text-muted-foreground mb-2">{investment.description}</p>
+                          
+                          {/* Current Value Display */}
+                          <div className="bg-muted/30 rounded-lg p-3 mb-2">
+                            <div className="flex items-center justify-between">
+                              <span className="text-sm font-medium text-muted-foreground">
+                                {t('savings.current_value')}
+                              </span>
+                              <span className="text-lg font-bold text-foreground">
+                                {formatCurrency(currentAmount)}
+                              </span>
+                            </div>
+                            
+                            {/* Performance indicator */}
+                            <div className="flex items-center gap-2 mt-2">
+                              <PerformanceIcon 
+                                className={`w-4 h-4 text-${performance.color}-500`}
+                              />
+                              <Badge 
+                                variant={performance.color === 'green' ? 'default' : performance.color === 'red' ? 'destructive' : 'secondary'}
+                                data-testid={`badge-performance-${index}`}
+                              >
+                                {returnRate.toFixed(1)}% {t(`savings.${performance.status}`)}
+                              </Badge>
+                            </div>
                           </div>
                         </div>
                       </div>
