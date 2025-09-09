@@ -152,15 +152,15 @@ export function TransactionForm({ transaction, onSuccess, onCancel }: Transactio
             onValueChange={(value) => setValue("category", value)}
             data-testid="select-transaction-category"
           >
-            <SelectTrigger className="bg-background border-input border-2 hover:border-primary/50 focus:border-primary shadow-sm">
-              <SelectValue placeholder={t('transactions.category')} className="text-foreground font-medium" />
+            <SelectTrigger className="bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 border-2 hover:border-blue-400 focus:border-blue-500 shadow-md text-gray-900 dark:text-gray-100 font-medium">
+              <SelectValue placeholder={t('transactions.category')} className="text-gray-900 dark:text-gray-100 font-medium" />
             </SelectTrigger>
-            <SelectContent className="bg-background border-border shadow-lg">
+            <SelectContent className="bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 shadow-xl z-50 max-h-80 overflow-y-auto">
               {filteredCategories.map((category) => (
                 <SelectItem 
                   key={category.id} 
                   value={category.name}
-                  className="text-foreground hover:bg-accent hover:text-accent-foreground cursor-pointer py-3 px-4 border-b border-border/50 last:border-b-0"
+                  className="text-gray-900 dark:text-gray-100 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-900 dark:hover:text-blue-100 cursor-pointer py-3 px-4 border-b border-gray-100 dark:border-gray-700 last:border-b-0 font-medium"
                 >
                   {category.name}
                 </SelectItem>
