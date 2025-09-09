@@ -11,7 +11,11 @@ import {
   Zap, GraduationCap, Shield, Home, Smartphone,
   Package, Megaphone, Building, Truck, Receipt,
   DollarSign, Briefcase, TrendingUp, Gift, CreditCard,
-  Store, Users, BarChart3, Handshake, Wallet
+  Store, Users, BarChart3, Handshake, Wallet,
+  Coffee, Scissors, Dumbbell, Paintbrush, Plane, 
+  Fuel, Wrench, Pill, PawPrint, Coins, HousePlus, 
+  Calculator, PresentationChart, Globe, Bitcoin, 
+  Dice6, ShoppingCart, FileImage, Stethoscope
 } from "lucide-react";
 import {
   Table,
@@ -51,26 +55,59 @@ export default function IncomeExpenses() {
 
   const getCategoryIcon = (categoryName: string) => {
     const iconMap: { [key: string]: any } = {
+      // הוצאות בסיסיות
       "מזון ומשקאות": Utensils,
       "תחבורה": Car,
       "בידור ופנאי": Gamepad2,
-      "בריאות ותרופות": Heart,
+      "בריאות ותרופות": Stethoscope,
       "קניות ביגוד": ShoppingBag,
       "חשבונות (חשמל, מים, גז)": Zap,
       "חינוך וילדים": GraduationCap,
       "ביטוחים": Shield,
       "משכנתא/שכירות": Home,
       "תקשורת (טלפון, אינטרנט)": Smartphone,
+      
+      // הוצאות חיים נוספות
+      "חיות מחמד": PawPrint,
+      "בית קפה ומסעדות": Coffee,
+      "טיפוח ויופי": Scissors,
+      "ספורט וכושר": Dumbbell,
+      "תחביבים": Paintbrush,
+      "מתנות לאחרים": Gift,
+      "טיולים ונופש": Plane,
+      "דלק וחניה": Fuel,
+      "תחזוקת רכב": Wrench,
+      "הלוואות והחזרים": CreditCard,
+      "תרומות וצדקה": Heart,
+      "ויטמינים ותוספי תזונה": Pill,
+      
+      // הוצאות עסק
       "רכישת סחורה": Package,
       "הוצאות שיווק ופרסום": Megaphone,
       "הוצאות משרד": Building,
       "הוצאות תחבורה עסקית": Truck,
       "עמלות ועלויות": Receipt,
+      
+      // הכנסות בסיסיות
       "משכורת": DollarSign,
       "פרילנס/עבודה עצמאית": Briefcase,
       "השקעות ודיבידנדים": TrendingUp,
       "קצבאות וביטוח לאומי": Gift,
       "מתנות ומענקים": CreditCard,
+      
+      // הכנסות נוספות
+      "הכנסות משכירות": HousePlus,
+      "מכירת חפצים": ShoppingCart,
+      "מענק ממשלתי": FileImage,
+      "פיצויים ביטוח": Shield,
+      "החזרי מס": Calculator,
+      "הכנסות פסיביות": Coins,
+      "שכר הרצאות/הדרכות": PresentationChart,
+      "מכירות באינטרנט": Globe,
+      "הכנסות קריפטו": Bitcoin,
+      "הכנסות מהימורים/לוטו": Dice6,
+      
+      // הכנסות עסק
       "מכירות מוצרים": Store,
       "שירותים ייעוץ": Users,
       "רווחי מסחר": BarChart3,
