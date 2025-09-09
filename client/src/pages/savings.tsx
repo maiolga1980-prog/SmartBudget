@@ -109,6 +109,53 @@ ${thanks}`);
     window.open(`mailto:support@smartbudget.com?subject=${subject}&body=${body}`, '_blank');
   };
 
+  // WhatsApp contact function
+  const handleContactWhatsApp = () => {
+    const currentLang = i18n.language;
+    
+    const greeting = currentLang === 'he' ? 'שלום!' : 
+                    currentLang === 'ru' ? 'Здравствуйте!' : 'Hello!';
+    
+    const needHelp = currentLang === 'he' ? 'אני זקוק לייעוץ פיננסי בנוגע להשקעות שלי.' :
+                    currentLang === 'ru' ? 'Мне нужна финансовая консультация по моим инвестициям.' :
+                    'I need financial consultation regarding my investments.';
+    
+    const currentDetails = currentLang === 'he' ? '📊 פרטי ההשקעות שלי:' :
+                          currentLang === 'ru' ? '📊 Мои инвестиционные данные:' :
+                          '📊 My investment details:';
+    
+    const totalInvestments = currentLang === 'he' ? '💰 סך השקעות:' :
+                            currentLang === 'ru' ? '💰 Общая сумма инвестиций:' :
+                            '💰 Total investments:';
+    
+    const targetInvestments = currentLang === 'he' ? '🎯 יעד השקעות:' :
+                             currentLang === 'ru' ? '🎯 Цель инвестиций:' :
+                             '🎯 Investment target:';
+    
+    const numberOfAccounts = currentLang === 'he' ? '📈 מספר חשבונות:' :
+                            currentLang === 'ru' ? '📈 Количество счетов:' :
+                            '📈 Number of accounts:';
+    
+    const meetingRequest = currentLang === 'he' ? 'אשמח לקבוע פגישה לייעוץ מקצועי 📅' :
+                          currentLang === 'ru' ? 'Буду рад назначить встречу для профессиональной консультации 📅' :
+                          'I would like to schedule a professional consultation meeting 📅';
+
+    const whatsappMessage = encodeURIComponent(`${greeting}
+
+${needHelp}
+
+${currentDetails}
+${totalInvestments} ${formatCurrency(totalInvestmentValue)}
+${targetInvestments} ${formatCurrency(totalInvestmentTarget)}
+${numberOfAccounts} ${investments?.length || 0}
+
+${meetingRequest}`);
+    
+    // WhatsApp business number - replace with actual number
+    const phoneNumber = "972501234567"; // Replace with actual WhatsApp business number
+    window.open(`https://wa.me/${phoneNumber}?text=${whatsappMessage}`, '_blank');
+  };
+
   return (
     <div className="p-4 lg:p-8 fade-in" data-testid="page-savings">
       <div className="max-w-7xl mx-auto">
@@ -180,28 +227,42 @@ ${thanks}`);
                 <BarChart3 className="w-5 h-5" />
                 {t('savings.investment_tracking')}
               </CardTitle>
-              <Button 
-                onClick={handleContactExpert}
-                variant="outline"
-                data-testid="button-contact-expert"
-              >
-                <Mail className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
-                {t('savings.contact_expert')}
-              </Button>
             </div>
           </CardHeader>
           <CardContent>
             <div className="space-y-6">
               {!investments || investments.length === 0 ? (
                 <div className="text-center py-8">
-                  <p className="text-muted-foreground">{t('savings.need_help')}</p>
-                  <Button 
-                    onClick={handleContactExpert}
-                    className="mt-4"
-                    data-testid="button-contact-advisor"
-                  >
-                    {t('savings.contact_financial_advisor')}
-                  </Button>
+                  <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg p-6 border border-blue-200 dark:border-blue-800">
+                    <div className="flex items-center justify-center mb-4">
+                      <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
+                        <BarChart3 className="w-8 h-8 text-blue-600 dark:text-blue-400" />
+                      </div>
+                    </div>
+                    <h3 className="text-lg font-semibold text-foreground mb-2">
+                      {t('savings.expert_consultation')}
+                    </h3>
+                    <p className="text-muted-foreground mb-6">{t('savings.need_help')}</p>
+                    <div className="flex flex-col sm:flex-row gap-3 justify-center">
+                      <Button 
+                        onClick={handleContactExpert}
+                        className="flex items-center gap-2"
+                        data-testid="button-contact-email"
+                      >
+                        <Mail className="w-4 h-4" />
+                        {t('savings.contact_via_email')}
+                      </Button>
+                      <Button 
+                        onClick={handleContactWhatsApp}
+                        variant="outline"
+                        className="flex items-center gap-2"
+                        data-testid="button-contact-whatsapp"
+                      >
+                        <span className="w-4 h-4">📱</span>
+                        {t('savings.contact_via_whatsapp')}
+                      </Button>
+                    </div>
+                  </div>
                 </div>
               ) : (
                 investments.map((investment, index) => {
@@ -275,6 +336,42 @@ ${thanks}`);
                     </div>
                   );
                 })
+              )}
+              
+              {/* Expert Consultation Section - Always visible when there are investments */}
+              {investments && investments.length > 0 && (
+                <div className="mt-8 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg p-6 border border-blue-200 dark:border-blue-800">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h3 className="text-lg font-semibold text-foreground mb-2 flex items-center gap-2">
+                        <Mail className="w-5 h-5 text-blue-600" />
+                        {t('savings.expert_consultation')}
+                      </h3>
+                      <p className="text-muted-foreground">{t('savings.get_professional_advice')}</p>
+                    </div>
+                    <div className="flex flex-col sm:flex-row gap-2">
+                      <Button 
+                        onClick={handleContactExpert}
+                        size="sm"
+                        className="flex items-center gap-2"
+                        data-testid="button-contact-email-investments"
+                      >
+                        <Mail className="w-4 h-4" />
+                        {t('savings.email')}
+                      </Button>
+                      <Button 
+                        onClick={handleContactWhatsApp}
+                        variant="outline"
+                        size="sm"
+                        className="flex items-center gap-2"
+                        data-testid="button-contact-whatsapp-investments"
+                      >
+                        <span className="w-4 h-4">📱</span>
+                        {t('savings.whatsapp')}
+                      </Button>
+                    </div>
+                  </div>
+                </div>
               )}
             </div>
           </CardContent>
