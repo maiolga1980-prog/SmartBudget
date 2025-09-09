@@ -2,6 +2,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Calendar, Clock, Flame, Heart, CheckCircle } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 interface DailyEngagementProps {
   streakDays: number;
@@ -18,6 +19,7 @@ export function DailyEngagement({
   onDailyCheckIn, 
   onQuickSave 
 }: DailyEngagementProps) {
+  const { t } = useTranslation();
   
   const motivationalMessages = [
     "💫 כל יום שאתה חוזר מקרב אותך למשאלות!",
@@ -37,7 +39,7 @@ export function DailyEngagement({
         <div className="flex items-center gap-2 mb-4">
           <Flame className="w-6 h-6 text-orange-500" />
           <h3 className="text-xl font-bold text-foreground">
-            המוטיבציה היומית שלך 🔥
+            {t('goals.daily_motivation_title')} 🔥
           </h3>
         </div>
 
@@ -51,12 +53,12 @@ export function DailyEngagement({
               </span>
             </div>
             <Badge className="bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300">
-              רצף פעילות
+              {t('goals.activity_streak')}
             </Badge>
           </div>
           
           <div className="text-right">
-            <div className="text-xs text-muted-foreground">ביקור אחרון</div>
+            <div className="text-xs text-muted-foreground">{t('goals.last_visit')}</div>
             <div className="text-sm font-medium text-foreground">{lastVisit}</div>
           </div>
         </div>

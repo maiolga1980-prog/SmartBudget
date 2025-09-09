@@ -2,6 +2,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Sparkles, Star, Gift, Trophy } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 interface Achievement {
   id: string;
@@ -18,6 +19,7 @@ interface AchievementCelebrationProps {
 }
 
 export function AchievementCelebration({ achievements, onCelebrate }: AchievementCelebrationProps) {
+  const { t } = useTranslation();
   const getIcon = (iconType: Achievement["icon"]) => {
     switch (iconType) {
       case "sparkles":
@@ -65,7 +67,7 @@ export function AchievementCelebration({ achievements, onCelebrate }: Achievemen
       <div className="flex items-center gap-2 mb-4">
         <Trophy className="w-6 h-6 text-yellow-500" />
         <h3 className="text-xl font-bold text-foreground">
-          הישגים אחרונים 🎉
+          {t('goals.recent_achievements')} 🎉
         </h3>
       </div>
       
@@ -82,7 +84,7 @@ export function AchievementCelebration({ achievements, onCelebrate }: Achievemen
               {achievement.isNew && (
                 <div className="absolute top-2 right-2">
                   <Badge className="bg-red-500 text-white animate-pulse">
-                    חדש!
+                    {t('goals.new_achievement')}
                   </Badge>
                 </div>
               )}
@@ -99,8 +101,8 @@ export function AchievementCelebration({ achievements, onCelebrate }: Achievemen
                         {achievement.title}
                       </h4>
                       <Badge className={`${typeConfig.badge} text-xs`}>
-                        {achievement.type === "small" ? "הישג קטן" : 
-                         achievement.type === "medium" ? "הישג בינוני" : "הישג גדול"}
+                        {achievement.type === "small" ? t('goals.small_achievement') : 
+                         achievement.type === "medium" ? t('goals.medium_achievement') : t('goals.big_achievement')}
                       </Badge>
                     </div>
                     <p className="text-xs text-muted-foreground leading-relaxed">
@@ -114,7 +116,7 @@ export function AchievementCelebration({ achievements, onCelebrate }: Achievemen
                         className="mt-2 h-6 px-2 text-xs"
                         onClick={() => onCelebrate(achievement.id)}
                       >
-                        🎉 חגוג!
+                        🎉 {t('goals.celebrate_button')}
                       </Button>
                     )}
                   </div>

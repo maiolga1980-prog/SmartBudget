@@ -123,10 +123,10 @@ export default function Goals() {
           <div className="flex items-center justify-between mb-6">
             <div className="flex-1">
               <h1 className="text-4xl font-bold bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent mb-3">
-                לוח המשאלות שלי 🌟
+                {t('goals.vision_board_title')} 🌟
               </h1>
               <p className="text-lg text-muted-foreground mb-4">
-                המקום שבו החלומות הופכים למציאות
+                {t('goals.vision_board_subtitle')}
               </p>
               <div className="bg-white/50 dark:bg-black/20 rounded-lg p-4 border border-primary/10">
                 <p className="text-base font-medium text-foreground">
@@ -140,17 +140,17 @@ export default function Goals() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
             <div className="bg-green-50 dark:bg-green-950/30 rounded-xl p-4 text-center border border-green-200 dark:border-green-800">
               <div className="text-2xl font-bold text-green-600 dark:text-green-400">{completedGoals}</div>
-              <div className="text-sm text-green-600 dark:text-green-400">משאלות שהושגו 🎉</div>
+              <div className="text-sm text-green-600 dark:text-green-400">{t('goals.goals_achieved')} 🎉</div>
             </div>
             <div className="bg-blue-50 dark:bg-blue-950/30 rounded-xl p-4 text-center border border-blue-200 dark:border-blue-800">
               <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">{goals?.length || 0}</div>
-              <div className="text-sm text-blue-600 dark:text-blue-400">משאלות פעילות 🎯</div>
+              <div className="text-sm text-blue-600 dark:text-blue-400">{t('goals.active_goals')} 🎯</div>
             </div>
             <div className="bg-purple-50 dark:bg-purple-950/30 rounded-xl p-4 text-center border border-purple-200 dark:border-purple-800">
               <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">
                 {new Intl.NumberFormat('he-IL', { minimumFractionDigits: 0 }).format(totalSaved)}
               </div>
-              <div className="text-sm text-purple-600 dark:text-purple-400">סה"כ נחסך 💰</div>
+              <div className="text-sm text-purple-600 dark:text-purple-400">{t('goals.total_saved')} 💰</div>
             </div>
           </div>
 
@@ -161,7 +161,7 @@ export default function Goals() {
               trigger={
                 <Button variant="outline" size="lg" className="border-2 hover:border-primary transition-colors" data-testid="button-choose-popular-goal">
                   <Plus className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
-                  בחר משאלה פופולרית
+                  {t('goals.choose_popular_goal_button')}
                 </Button>
               }
             />
@@ -172,7 +172,7 @@ export default function Goals() {
         {/* Vision Board Grid - Enhanced Layout */}
         <div className="mb-6">
           <h2 className="text-2xl font-bold text-foreground mb-4 text-center">
-            לוח החזון שלי - משאלות בדרך להגשמה ✨
+            {t('goals.vision_board_title')} ✨
           </h2>
         </div>
 
