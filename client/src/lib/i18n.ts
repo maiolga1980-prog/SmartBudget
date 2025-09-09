@@ -6,9 +6,12 @@ const he = {
   "tabs": {
     "dashboard": "דשבורד",
     "income_expenses": "הכנסות והוצאות",
+    "income": "הכנסות",
     "savings": "חסכונות",
     "goals_wishlist": "יעדים ומשאלות",
-    "calculator": "מחשבון חיסכון"
+    "goals": "יעדים",
+    "calculator": "מחשבון חיסכון",
+    "calc": "מחשבון"
   },
   "dashboard": {
     "title": "דשבורד כללי",
@@ -34,7 +37,13 @@ const he = {
     "save_transaction": "שמור עסקה",
     "all_transactions": "כל העסקאות",
     "date": "תאריך",
-    "actions": "פעולות"
+    "actions": "פעולות",
+    "no_transactions": "אין עסקאות עדיין",
+    "start_first_transaction": "התחל בהוספת העסקה הראשונה שלך",
+    "receipts_attachments": "חשבוניות וקבצים מצורפים",
+    "drag_files_or_click": "גרור קבצים לכאן או לחץ לבחירה",
+    "choose_files": "בחר קבצים",
+    "selected_files": "קבצים שנבחרו"
   },
   "savings": {
     "title": "חסכונות",
@@ -162,9 +171,12 @@ const en = {
   "tabs": {
     "dashboard": "Dashboard",
     "income_expenses": "Income & Expenses",
+    "income": "Income",
     "savings": "Savings",
     "goals_wishlist": "Goals & Wishlist",
-    "calculator": "Savings Calculator"
+    "goals": "Goals",
+    "calculator": "Savings Calculator",
+    "calc": "Calculator"
   },
   "dashboard": {
     "title": "General Dashboard",
@@ -190,7 +202,13 @@ const en = {
     "save_transaction": "Save Transaction",
     "all_transactions": "All Transactions",
     "date": "Date",
-    "actions": "Actions"
+    "actions": "Actions",
+    "no_transactions": "No transactions yet",
+    "start_first_transaction": "Start by adding your first transaction",
+    "receipts_attachments": "Receipts and Attachments",
+    "drag_files_or_click": "Drag files here or click to select",
+    "choose_files": "Choose Files",
+    "selected_files": "Selected Files"
   },
   "savings": {
     "title": "Savings",
@@ -318,9 +336,12 @@ const ru = {
   "tabs": {
     "dashboard": "Панель",
     "income_expenses": "Доходы и расходы",
+    "income": "Доходы",
     "savings": "Сбережения",
     "goals_wishlist": "Цели и желания",
-    "calculator": "Калькулятор сбережений"
+    "goals": "Цели",
+    "calculator": "Калькулятор сбережений",
+    "calc": "Калькулятор"
   },
   "dashboard": {
     "title": "Общая панель",
@@ -346,7 +367,13 @@ const ru = {
     "save_transaction": "Сохранить транзакцию",
     "all_transactions": "Все транзакции",
     "date": "Дата",
-    "actions": "Действия"
+    "actions": "Действия",
+    "no_transactions": "Транзакций пока нет",
+    "start_first_transaction": "Начните с добавления первой транзакции",
+    "receipts_attachments": "Чеки и приложения",
+    "drag_files_or_click": "Перетащите файлы сюда или нажмите для выбора",
+    "choose_files": "Выбрать файлы",
+    "selected_files": "Выбранные файлы"
   },
   "savings": {
     "title": "Сбережения",
