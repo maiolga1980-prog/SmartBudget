@@ -14,7 +14,7 @@ import {
   Store, Users, BarChart3, Handshake, Wallet,
   Coffee, Scissors, Dumbbell, Paintbrush, Plane, 
   Fuel, Wrench, Pill, PawPrint, Coins, HousePlus, 
-  Calculator, PresentationChart, Globe, Bitcoin, 
+  Calculator, Presentation, Globe, Bitcoin, 
   Dice6, ShoppingCart, FileImage, Stethoscope
 } from "lucide-react";
 import {
@@ -102,7 +102,7 @@ export default function IncomeExpenses() {
       "פיצויים ביטוח": Shield,
       "החזרי מס": Calculator,
       "הכנסות פסיביות": Coins,
-      "שכר הרצאות/הדרכות": PresentationChart,
+      "שכר הרצאות/הדרכות": Presentation,
       "מכירות באינטרנט": Globe,
       "הכנסות קריפטו": Bitcoin,
       "הכנסות מהימורים/לוטו": Dice6,
