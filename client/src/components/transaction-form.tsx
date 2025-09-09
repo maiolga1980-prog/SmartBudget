@@ -348,13 +348,13 @@ export function TransactionForm({ transaction, onSuccess, onCancel }: Transactio
       {/* File Upload Section */}
       <div className="space-y-4">
         <Label className="block text-sm font-medium text-foreground">
-          חשבוניות וקבצים מצורפים
+          {t('transactions.receipts_attachments')}
         </Label>
         
         <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-6 text-center hover:border-muted-foreground/50 transition-colors">
           <Upload className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
           <div className="text-sm text-muted-foreground mb-4">
-            גרור קבצים לכאן או לחץ לבחירה
+            {t('transactions.drag_files_or_click')}
           </div>
           <input
             type="file"
@@ -372,14 +372,14 @@ export function TransactionForm({ transaction, onSuccess, onCancel }: Transactio
             data-testid="button-choose-files"
           >
             <Upload className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
-            בחר קבצים
+            {t('transactions.choose_files')}
           </Button>
         </div>
 
         {/* Display uploaded files */}
         {attachments.length > 0 && (
           <div className="space-y-2">
-            <Label className="text-sm font-medium">קבצים שנבחרו:</Label>
+            <Label className="text-sm font-medium">{t('transactions.selected_files')}:</Label>
             <div className="grid gap-2">
               {attachments.map((file, index) => (
                 <div key={index} className="flex items-center justify-between p-3 bg-muted rounded-lg">

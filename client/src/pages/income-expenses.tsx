@@ -299,8 +299,8 @@ export default function IncomeExpenses() {
           <Card data-testid="card-no-transactions">
             <CardContent className="text-center py-12">
               <Wallet className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-              <p className="text-lg text-muted-foreground mb-2">אין עסקאות עדיין</p>
-              <p className="text-sm text-muted-foreground">התחל בהוספת העסקה הראשונה שלך</p>
+              <p className="text-lg text-muted-foreground mb-2">{t('transactions.no_transactions')}</p>
+              <p className="text-sm text-muted-foreground">{t('transactions.start_first_transaction')}</p>
             </CardContent>
           </Card>
         ) : (

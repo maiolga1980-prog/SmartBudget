@@ -22,7 +22,7 @@ export function MobileTabs() {
     },
     {
       title: t('tabs.income_expenses'),
-      shortTitle: "הכנסות",
+      shortTitle: t('tabs.income'),
       url: "/income-expenses",
       icon: ArrowUpDown,
     },
@@ -34,13 +34,13 @@ export function MobileTabs() {
     },
     {
       title: t('tabs.goals_wishlist'),
-      shortTitle: "יעדים",
+      shortTitle: t('tabs.goals'),
       url: "/goals",
       icon: Target,
     },
     {
       title: t('tabs.calculator'),
-      shortTitle: "מחשבון",
+      shortTitle: t('tabs.calc'),
       url: "/calculator",
       icon: Calculator,
     },
