@@ -1,0 +1,278 @@
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { ObjectUploader } from "@/components/ObjectUploader";
+import { useCreateGoal } from "@/hooks/use-financial-data";
+import { insertGoalSchema } from "@shared/schema";
+import { Plus, Calendar as CalendarIcon } from "lucide-react";
+import { format } from "date-fns";
+import { cn } from "@/lib/utils";
+
+const goalFormSchema = insertGoalSchema.extend({
+  targetDate: z.date().optional(),
+});
+
+type GoalFormData = z.infer<typeof goalFormSchema>;
+
+interface AddGoalDialogProps {
+  trigger?: React.ReactNode;
+}
+
+export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
+  const { t } = useTranslation();
+  const [isOpen, setIsOpen] = useState(false);
+  const createGoal = useCreateGoal();
+
+  const form = useForm<GoalFormData>({
+    resolver: zodResolver(goalFormSchema),
+    defaultValues: {
+      name: "",
+      description: "",
+      targetAmount: "0",
+      currentAmount: "0",
+      priority: "medium",
+      category: "general",
+      imageUrl: null,
+      linkUrl: null,
+      linkTitle: null,
+    },
+  });
+
+  const onSubmit = async (data: GoalFormData) => {
+    try {
+      const submitData = {
+        ...data,
+        targetAmount: data.targetAmount.toString(),
+        currentAmount: data.currentAmount.toString(),
+        targetDate: data.targetDate || undefined,
+      };
+
+      await createGoal.mutateAsync(submitData);
+      form.reset();
+      setIsOpen(false);
+    } catch (error) {
+      console.error("Error creating goal:", error);
+    }
+  };
+
+  const handleImageUrlChange = (imageUrl: string | null) => {
+    form.setValue("imageUrl", imageUrl);
+  };
+
+  const handleLinkChange = (linkUrl: string, linkTitle: string) => {
+    form.setValue("linkUrl", linkUrl || null);
+    form.setValue("linkTitle", linkTitle || null);
+  };
+
+  return (
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      <DialogTrigger asChild>
+        {trigger || (
+          <Button data-testid="button-add-goal">
+            <Plus className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
+            {t('goals.new_goal')}
+          </Button>
+        )}
+      </DialogTrigger>
+      <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto" aria-describedby="add-goal-description">
+        <DialogHeader>
+          <DialogTitle>{t('goals.new_goal')}</DialogTitle>
+        </DialogHeader>
+        <div id="add-goal-description" className="sr-only">
+          צור משאלה פיננסית חדשה עם תמונה ולינק אופציונלי
+        </div>
+
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+            <FormField
+              control={form.control}
+              name="name"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>שם המשאלה *</FormLabel>
+                  <FormControl>
+                    <Input placeholder="לדוגמה: רכב חדש" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="description"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>תיאור</FormLabel>
+                  <FormControl>
+                    <Textarea 
+                      placeholder="תאר את המשאלה שלך..." 
+                      {...field} 
+                      value={field.value || ""}
+                    />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <div className="grid grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="targetAmount"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>סכום יעד *</FormLabel>
+                    <FormControl>
+                      <Input 
+                        type="number" 
+                        placeholder="150000" 
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="currentAmount"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>סכום נוכחי</FormLabel>
+                    <FormControl>
+                      <Input 
+                        type="number" 
+                        placeholder="0" 
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="priority"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>עדיפות</FormLabel>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                        <SelectTrigger>
+                          <SelectValue placeholder="בחר עדיפות" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="high">{t('goals.high_priority')}</SelectItem>
+                        <SelectItem value="medium">{t('goals.medium_priority')}</SelectItem>
+                        <SelectItem value="low">{t('goals.low_priority')}</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="category"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>קטגוריה</FormLabel>
+                    <FormControl>
+                      <Input placeholder="כללי" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+
+            <FormField
+              control={form.control}
+              name="targetDate"
+              render={({ field }) => (
+                <FormItem className="flex flex-col">
+                  <FormLabel>תאריך יעד</FormLabel>
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <FormControl>
+                        <Button
+                          variant="outline"
+                          className={cn(
+                            "w-full pl-3 text-left font-normal",
+                            !field.value && "text-muted-foreground"
+                          )}
+                        >
+                          {field.value ? (
+                            format(field.value, "PPP")
+                          ) : (
+                            <span>בחר תאריך</span>
+                          )}
+                          <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                        </Button>
+                      </FormControl>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                      <Calendar
+                        mode="single"
+                        selected={field.value}
+                        onSelect={field.onChange}
+                        disabled={(date) =>
+                          date < new Date()
+                        }
+                        initialFocus
+                      />
+                    </PopoverContent>
+                  </Popover>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <ObjectUploader
+              onImageUrlChange={handleImageUrlChange}
+              onLinkChange={handleLinkChange}
+              imageUrl={form.watch("imageUrl") || ""}
+              linkUrl={form.watch("linkUrl") || ""}
+              linkTitle={form.watch("linkTitle") || ""}
+            />
+
+            <div className="flex gap-2 pt-4">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => setIsOpen(false)}
+                className="flex-1"
+              >
+                ביטול
+              </Button>
+              <Button
+                type="submit"
+                disabled={createGoal.isPending}
+                className="flex-1"
+              >
+                {createGoal.isPending ? "יוצר..." : "צור משאלה"}
+              </Button>
+            </div>
+          </form>
+        </Form>
+      </DialogContent>
+    </Dialog>
+  );
+}
