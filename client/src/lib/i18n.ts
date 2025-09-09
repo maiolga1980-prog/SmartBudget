@@ -94,7 +94,12 @@ const he = {
     "add_amount": "הוסף סכום",
     "new_car": "רכב חדש",
     "vacation": "חופשה באירופה",
-    "laptop": "מחשב נייד חדש"
+    "laptop": "מחשב נייד חדש",
+    "choose_popular_goal": "בחר מתוך משאלות פופולריות",
+    "popular_goals": "משאלות פופולריות",
+    "visit_link": "לקישור",
+    "no_goals_yet": "אין משאלות עדיין",
+    "start_with_popular_goal": "התחל עם אחת מהמשאלות הפופולריות שלנו"
   },
   "calculator": {
     "title": "מחשבון חיסכון",
@@ -281,7 +286,12 @@ const en = {
     "add_amount": "Add Amount",
     "new_car": "New Car",
     "vacation": "Europe Vacation",
-    "laptop": "New Laptop"
+    "laptop": "New Laptop",
+    "choose_popular_goal": "Choose from Popular Goals",
+    "popular_goals": "Popular Goals",
+    "visit_link": "Visit Link",
+    "no_goals_yet": "No goals yet",
+    "start_with_popular_goal": "Start with one of our popular goals"
   },
   "calculator": {
     "title": "Savings Calculator",
@@ -468,7 +478,12 @@ const ru = {
     "add_amount": "Добавить сумму",
     "new_car": "Новая машина",
     "vacation": "Отпуск в Европе",
-    "laptop": "Новый ноутбук"
+    "laptop": "Новый ноутбук",
+    "choose_popular_goal": "Выбрать из популярных целей",
+    "popular_goals": "Популярные цели",
+    "visit_link": "Перейти по ссылке",
+    "no_goals_yet": "Целей пока нет",
+    "start_with_popular_goal": "Начните с одной из наших популярных целей"
   },
   "calculator": {
     "title": "Калькулятор сбережений",

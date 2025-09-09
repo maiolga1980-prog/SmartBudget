@@ -2,15 +2,36 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "react-i18next";
-import { useGoals } from "@/hooks/use-financial-data";
+import { useGoals, useCreateGoal } from "@/hooks/use-financial-data";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Plus, Edit } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { GoalCard } from "@/components/goal-card";
+import { GoalSelector } from "@/components/goal-selector";
+import { popularGoals, type PopularGoal } from "@/data/popular-goals";
 
 export default function Goals() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { data: goals, isLoading } = useGoals();
+  const createGoal = useCreateGoal();
+
+  const handleSelectPopularGoal = (popularGoal: PopularGoal) => {
+    const currentLang = i18n.language as 'he' | 'en' | 'ru';
+    
+    const goalData = {
+      name: popularGoal.name[currentLang],
+      description: popularGoal.description[currentLang],
+      targetAmount: popularGoal.suggestedAmount.toString(),
+      currentAmount: "0",
+      priority: popularGoal.priority,
+      category: popularGoal.category,
+      imageUrl: popularGoal.imageUrl,
+      linkUrl: popularGoal.linkUrl,
+      linkTitle: popularGoal.linkTitle?.[currentLang],
+    };
+
+    createGoal.mutate(goalData);
+  };
 
   if (isLoading) {
     return (
@@ -50,17 +71,47 @@ export default function Goals() {
               {t('goals.subtitle')}
             </p>
           </div>
-          <Button data-testid="button-add-goal">
-            <Plus className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
-            {t('goals.new_goal')}
-          </Button>
+          <div className="flex gap-2">
+            <GoalSelector 
+              onSelectGoal={handleSelectPopularGoal}
+              trigger={
+                <Button variant="outline" data-testid="button-choose-popular-goal">
+                  <Plus className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
+                  {t('goals.choose_popular_goal')}
+                </Button>
+              }
+            />
+            <Button data-testid="button-add-goal">
+              <Plus className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
+              {t('goals.new_goal')}
+            </Button>
+          </div>
         </div>
 
         {/* Goals Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {sortedGoals.length === 0 ? (
-            <div className="col-span-full text-center py-8">
-              <p className="text-muted-foreground">No goals yet</p>
+            <div className="col-span-full text-center py-12">
+              <div className="bg-muted/20 rounded-lg p-8 max-w-md mx-auto">
+                <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Plus className="w-8 h-8 text-muted-foreground" />
+                </div>
+                <h3 className="text-lg font-semibold text-foreground mb-2">
+                  {t('goals.no_goals_yet')}
+                </h3>
+                <p className="text-muted-foreground mb-6">
+                  {t('goals.start_with_popular_goal')}
+                </p>
+                <GoalSelector 
+                  onSelectGoal={handleSelectPopularGoal}
+                  trigger={
+                    <Button className="w-full">
+                      <Plus className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
+                      {t('goals.choose_popular_goal')}
+                    </Button>
+                  }
+                />
+              </div>
             </div>
           ) : (
             sortedGoals.map((goal, index) => (

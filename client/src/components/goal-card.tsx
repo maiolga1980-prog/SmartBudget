@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "react-i18next";
 import { useUpdateGoal } from "@/hooks/use-financial-data";
-import { Edit, Car, Plane, Laptop, Target } from "lucide-react";
+import { Edit, Car, Plane, Laptop, Target, ExternalLink } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { type Goal } from "@shared/schema";
 
@@ -135,6 +135,39 @@ export function GoalCard({ goal, index }: GoalCardProps) {
           <p className="text-sm text-muted-foreground text-center mb-4">
             {goal.description}
           </p>
+
+          {/* Image Display */}
+          {goal.imageUrl && (
+            <div className="mb-4">
+              <img 
+                src={goal.imageUrl} 
+                alt={goal.name}
+                className="w-full h-32 object-cover rounded-lg"
+                onError={(e) => {
+                  const target = e.target as HTMLImageElement;
+                  target.style.display = 'none';
+                }}
+              />
+            </div>
+          )}
+
+          {/* Link Display */}
+          {goal.linkUrl && (
+            <div className="mb-4">
+              <Button
+                variant="outline"
+                size="sm"
+                className="w-full"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  window.open(goal.linkUrl, '_blank');
+                }}
+              >
+                <ExternalLink className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
+                {goal.linkTitle || t('goals.visit_link')}
+              </Button>
+            </div>
+          )}
 
           {/* Progress */}
           <div className="mb-4">
