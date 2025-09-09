@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { TransactionForm } from "@/components/transaction-form";
 import { useTransactions, useDeleteTransaction } from "@/hooks/use-financial-data";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Plus, Edit, Trash2 } from "lucide-react";
+import { Plus, Edit, Trash2, Paperclip } from "lucide-react";
 import {
   Table,
   TableBody,
@@ -126,6 +126,7 @@ export default function IncomeExpenses() {
                       <TableHead className="text-right">{t('transactions.description')}</TableHead>
                       <TableHead className="text-right">{t('transactions.category')}</TableHead>
                       <TableHead className="text-right">{t('transactions.amount')}</TableHead>
+                      <TableHead className="text-right">קבצים</TableHead>
                       <TableHead className="text-right">{t('transactions.actions')}</TableHead>
                     </TableRow>
                   </TableHeader>
@@ -146,6 +147,18 @@ export default function IncomeExpenses() {
                         }`}>
                           {transaction.type === 'income' ? '+' : '-'}
                           {formatCurrency(Math.abs(parseFloat(transaction.amount)))}
+                        </TableCell>
+                        <TableCell className="whitespace-nowrap text-sm text-center">
+                          {transaction.attachments && transaction.attachments.length > 0 ? (
+                            <div className="flex items-center justify-center">
+                              <Paperclip className="w-4 h-4 text-muted-foreground" />
+                              <span className="text-xs text-muted-foreground ml-1">
+                                {transaction.attachments.length}
+                              </span>
+                            </div>
+                          ) : (
+                            <span className="text-muted-foreground">-</span>
+                          )}
                         </TableCell>
                         <TableCell className="whitespace-nowrap text-sm">
                           <div className="flex items-center space-x-2 rtl:space-x-reverse">
