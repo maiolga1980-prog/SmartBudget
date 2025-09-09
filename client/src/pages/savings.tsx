@@ -106,7 +106,7 @@ ${meetingRequest}
 
 ${thanks}`);
     
-    window.open(`mailto:support@smartbudget.com?subject=${subject}&body=${body}`, '_blank');
+    window.open(`mailto:finolga10@gmail.com?subject=${subject}&body=${body}`, '_blank');
   };
 
   // WhatsApp contact function
@@ -151,8 +151,8 @@ ${numberOfAccounts} ${investments?.length || 0}
 
 ${meetingRequest}`);
     
-    // WhatsApp business number - replace with actual number
-    const phoneNumber = "972501234567"; // Replace with actual WhatsApp business number
+    // WhatsApp business number
+    const phoneNumber = "972528028352";
     window.open(`https://wa.me/${phoneNumber}?text=${whatsappMessage}`, '_blank');
   };
 
