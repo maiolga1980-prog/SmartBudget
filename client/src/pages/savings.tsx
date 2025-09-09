@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
+import i18n from "@/lib/i18n";
 import { useSavingsGoals, useInvestments } from "@/hooks/use-financial-data";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PiggyBank, TrendingUp, Trophy, Plus, BarChart3, AlertTriangle, CheckCircle, Mail } from "lucide-react";
@@ -57,19 +58,53 @@ export default function Savings() {
 
   // mailto link for expert consultation
   const handleContactExpert = () => {
-    const subject = encodeURIComponent("ייעוץ פיננסי - השקעות");
-    const body = encodeURIComponent(`שלום,
+    const subject = encodeURIComponent(t('savings.expert_consultation') + " - " + t('savings.investments'));
+    
+    // Get current language to determine greeting
+    const currentLang = i18n.language;
+    const greeting = currentLang === 'he' ? 'שלום,' : 
+                    currentLang === 'ru' ? 'Здравствуйте,' : 'Hello,';
+    
+    const needHelp = currentLang === 'he' ? 'אני זקוק לייעוץ פיננסי בנוגע להשקעות שלי.' :
+                    currentLang === 'ru' ? 'Мне нужна финансовая консультация по моим инвестициям.' :
+                    'I need financial consultation regarding my investments.';
+    
+    const currentDetails = currentLang === 'he' ? 'פרטי ההשקעות הנוכחיים:' :
+                          currentLang === 'ru' ? 'Текущие детали инвестиций:' :
+                          'Current investment details:';
+    
+    const totalInvestments = currentLang === 'he' ? 'סך השקעות:' :
+                            currentLang === 'ru' ? 'Общая сумма инвестиций:' :
+                            'Total investments:';
+    
+    const targetInvestments = currentLang === 'he' ? 'יעד השקעות:' :
+                             currentLang === 'ru' ? 'Цель инвестиций:' :
+                             'Investment target:';
+    
+    const numberOfAccounts = currentLang === 'he' ? 'מספר חשבונות:' :
+                            currentLang === 'ru' ? 'Количество счетов:' :
+                            'Number of accounts:';
+    
+    const meetingRequest = currentLang === 'he' ? 'אשמח לקבוע פגישה לייעוץ.' :
+                          currentLang === 'ru' ? 'Буду рад назначить встречу для консультации.' :
+                          'I would like to schedule a consultation meeting.';
+    
+    const thanks = currentLang === 'he' ? 'תודה' :
+                  currentLang === 'ru' ? 'Спасибо' :
+                  'Thank you';
 
-אני זקוק לייעוץ פיננסי בנוגע להשקעות שלי.
+    const body = encodeURIComponent(`${greeting}
 
-פרטי ההשקעות הנוכחיים:
-- סך השקעות: ${formatCurrency(totalInvestmentValue)}
-- יעד השקעות: ${formatCurrency(totalInvestmentTarget)}
-- מספר חשבונות: ${investments?.length || 0}
+${needHelp}
 
-אשמח לקבוע פגישה לייעוץ.
+${currentDetails}
+- ${totalInvestments} ${formatCurrency(totalInvestmentValue)}
+- ${targetInvestments} ${formatCurrency(totalInvestmentTarget)}
+- ${numberOfAccounts} ${investments?.length || 0}
 
-תודה`);
+${meetingRequest}
+
+${thanks}`);
     
     window.open(`mailto:support@smartbudget.com?subject=${subject}&body=${body}`, '_blank');
   };
