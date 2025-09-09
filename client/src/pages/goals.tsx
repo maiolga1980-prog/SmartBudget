@@ -8,6 +8,7 @@ import { Plus, Edit } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { GoalCard } from "@/components/goal-card";
 import { GoalSelector } from "@/components/goal-selector";
+import { AddGoalDialog } from "@/components/add-goal-dialog";
 import { popularGoals, type PopularGoal } from "@/data/popular-goals";
 
 export default function Goals() {
@@ -81,10 +82,7 @@ export default function Goals() {
                 </Button>
               }
             />
-            <Button data-testid="button-add-goal">
-              <Plus className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
-              {t('goals.new_goal')}
-            </Button>
+            <AddGoalDialog />
           </div>
         </div>
 
