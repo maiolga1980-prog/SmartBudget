@@ -32,6 +32,9 @@ export const goals = pgTable("goals", {
   priority: text("priority", { enum: ["high", "medium", "low"] }).notNull().default("medium"),
   targetDate: timestamp("target_date"),
   category: text("category").notNull(),
+  imageUrl: text("image_url"),
+  linkUrl: text("link_url"),
+  linkTitle: text("link_title"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
