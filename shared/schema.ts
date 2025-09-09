@@ -10,6 +10,7 @@ export const transactions = pgTable("transactions", {
   category: text("category").notNull(),
   type: text("type", { enum: ["income", "expense"] }).notNull(),
   date: timestamp("date").notNull().defaultNow(),
+  attachments: text("attachments").array(),
 });
 
 export const savingsGoals = pgTable("savings_goals", {

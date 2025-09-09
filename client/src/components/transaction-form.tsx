@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/select";
 import { useTranslation } from "react-i18next";
 import { useCreateTransaction, useUpdateTransaction, useCategories } from "@/hooks/use-financial-data";
-import { Loader2 } from "lucide-react";
+import { Loader2, Upload, File, X } from "lucide-react";
 import { useForm } from "react-hook-form";
 
 interface TransactionFormProps {
