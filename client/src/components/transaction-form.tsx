@@ -26,6 +26,7 @@ export function TransactionForm({ transaction, onSuccess, onCancel }: Transactio
   const createTransaction = useCreateTransaction();
   const updateTransaction = useUpdateTransaction();
   const [selectedType, setSelectedType] = useState(transaction?.type || "expense");
+  const [attachments, setAttachments] = useState<File[]>([]);
 
   const {
     register,
@@ -48,10 +49,24 @@ export function TransactionForm({ transaction, onSuccess, onCancel }: Transactio
 
   const onSubmit = async (data: any) => {
     try {
+      // Convert files to base64 strings for storage
+      const attachmentData = await Promise.all(
+        attachments.map(async (file) => {
+          const base64 = await fileToBase64(file);
+          return {
+            name: file.name,
+            type: file.type,
+            size: file.size,
+            data: base64,
+          };
+        })
+      );
+
       const formattedData = {
         ...data,
         amount: parseFloat(data.amount),
         date: new Date(),
+        attachments: attachmentData.map(att => JSON.stringify(att)),
       };
 
       if (transaction) {
@@ -63,6 +78,24 @@ export function TransactionForm({ transaction, onSuccess, onCancel }: Transactio
     } catch (error) {
       // Error handling is done in the mutation hooks
     }
+  };
+
+  const fileToBase64 = (file: File): Promise<string> => {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.readAsDataURL(file);
+      reader.onload = () => resolve(reader.result as string);
+      reader.onerror = error => reject(error);
+    });
+  };
+
+  const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(event.target.files || []);
+    setAttachments(prev => [...prev, ...files]);
+  };
+
+  const removeAttachment = (index: number) => {
+    setAttachments(prev => prev.filter((_, i) => i !== index));
   };
 
   const handleTypeChange = (type: string) => {
@@ -170,6 +203,69 @@ export function TransactionForm({ transaction, onSuccess, onCancel }: Transactio
             </Button>
           </div>
         </div>
+      </div>
+
+      {/* File Upload Section */}
+      <div className="space-y-4">
+        <Label className="block text-sm font-medium text-foreground">
+          חשבוניות וקבצים מצורפים
+        </Label>
+        
+        <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-6 text-center hover:border-muted-foreground/50 transition-colors">
+          <Upload className="mx-auto h-12 w-12 text-muted-foreground mb-4" />
+          <div className="text-sm text-muted-foreground mb-4">
+            גרור קבצים לכאן או לחץ לבחירה
+          </div>
+          <input
+            type="file"
+            multiple
+            accept="image/*,.pdf,.doc,.docx,.txt"
+            onChange={handleFileUpload}
+            className="hidden"
+            id="file-upload"
+            data-testid="input-file-upload"
+          />
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => document.getElementById('file-upload')?.click()}
+            data-testid="button-choose-files"
+          >
+            <Upload className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
+            בחר קבצים
+          </Button>
+        </div>
+
+        {/* Display uploaded files */}
+        {attachments.length > 0 && (
+          <div className="space-y-2">
+            <Label className="text-sm font-medium">קבצים שנבחרו:</Label>
+            <div className="grid gap-2">
+              {attachments.map((file, index) => (
+                <div key={index} className="flex items-center justify-between p-3 bg-muted rounded-lg">
+                  <div className="flex items-center space-x-3 rtl:space-x-reverse">
+                    <File className="h-4 w-4 text-muted-foreground" />
+                    <div>
+                      <div className="text-sm font-medium">{file.name}</div>
+                      <div className="text-xs text-muted-foreground">
+                        {(file.size / 1024 / 1024).toFixed(2)} MB
+                      </div>
+                    </div>
+                  </div>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => removeAttachment(index)}
+                    data-testid={`button-remove-file-${index}`}
+                  >
+                    <X className="h-4 w-4" />
+                  </Button>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="flex items-center space-x-4 rtl:space-x-reverse">
