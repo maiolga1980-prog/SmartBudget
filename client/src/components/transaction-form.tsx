@@ -58,6 +58,59 @@ export function TransactionForm({ transaction, onSuccess, onCancel }: Transactio
 
   const filteredCategories = categories?.filter(cat => cat.type === watchedType) || [];
 
+  const getCategoryTranslationKey = (categoryName: string) => {
+    const nameToKeyMap: { [key: string]: string } = {
+      "מזון ומשקאות": "food_drinks",
+      "תחבורה": "transportation",
+      "בידור ופנאי": "entertainment",
+      "בריאות ותרופות": "health",
+      "קניות ביגוד": "shopping",
+      "חשבונות (חשמל, מים, גז)": "utilities",
+      "חינוך וילדים": "education",
+      "ביטוחים": "insurance",
+      "משכנתא/שכירות": "mortgage_rent",
+      "תקשורת (טלפון, אינטרנט)": "communication",
+      "חיות מחמד": "pets",
+      "בית קפה ומסעדות": "cafe_restaurants",
+      "טיפוח ויופי": "beauty_care",
+      "ספורט וכושר": "sports_fitness",
+      "תחביבים": "hobbies",
+      "מתנות לאחרים": "gifts_others",
+      "טיולים ונופש": "travel_vacation",
+      "דלק וחניה": "fuel_parking",
+      "תחזוקת רכב": "car_maintenance",
+      "הלוואות והחזרים": "loans_repayments",
+      "תרומות וצדקה": "donations_charity",
+      "ויטמינים ותוספי תזונה": "vitamins_supplements",
+      "רכישת סחורה": "business_inventory",
+      "הוצאות שיווק ופרסום": "marketing",
+      "הוצאות משרד": "office_expenses",
+      "הוצאות תחבורה עסקית": "business_transport",
+      "עמלות ועלויות": "fees_costs",
+      "משכורת": "salary",
+      "פרילנס/עבודה עצמאית": "freelance",
+      "השקעות ודיבידנדים": "investments",
+      "קצבאות וביטוח לאומי": "benefits",
+      "מתנות ומענקים": "gifts",
+      "הכנסות משכירות": "rental_income",
+      "מכירת חפצים": "selling_items",
+      "מענק ממשלתי": "government_grant",
+      "פיצויים ביטוח": "insurance_compensation",
+      "החזרי מס": "tax_refunds",
+      "הכנסות פסיביות": "passive_income",
+      "שכר הרצאות/הדרכות": "lecture_income",
+      "מכירות באינטרנט": "online_sales",
+      "הכנסות קריפטו": "crypto_income",
+      "הכנסות מהימורים/לוטו": "gambling_lottery",
+      "מכירות מוצרים": "product_sales",
+      "שירותים ייעוץ": "consulting",
+      "רווחי מסחר": "trading_profits",
+      "עמלות ומתווכות": "commissions",
+      "הכנסות אחרות": "other_income"
+    };
+    return nameToKeyMap[categoryName] || categoryName;
+  };
+
   const getCategoryIcon = (categoryName: string) => {
     const iconMap: { [key: string]: any } = {
       // הוצאות בסיסיות
@@ -233,6 +286,8 @@ export function TransactionForm({ transaction, onSuccess, onCancel }: Transactio
             <SelectContent className="bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 shadow-xl z-50 max-h-80 overflow-y-auto">
               {filteredCategories.map((category) => {
                 const IconComponent = getCategoryIcon(category.name);
+                const translationKey = getCategoryTranslationKey(category.name);
+                const displayName = t(`categories.${translationKey}`);
                 return (
                   <SelectItem 
                     key={category.id} 
@@ -241,7 +296,7 @@ export function TransactionForm({ transaction, onSuccess, onCancel }: Transactio
                   >
                     <div className="flex items-center space-x-3 rtl:space-x-reverse">
                       <IconComponent className="w-5 h-5 text-gray-600 dark:text-gray-300" />
-                      <span>{category.name}</span>
+                      <span>{displayName}</span>
                     </div>
                   </SelectItem>
                 );
