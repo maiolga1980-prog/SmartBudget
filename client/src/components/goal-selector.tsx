@@ -85,10 +85,13 @@ export function GoalSelector({ onSelectGoal, trigger }: GoalSelectorProps) {
           </Button>
         )}
       </DialogTrigger>
-      <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
+      <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto" aria-describedby="goal-selector-description">
         <DialogHeader>
           <DialogTitle>{t('goals.popular_goals')}</DialogTitle>
         </DialogHeader>
+        <div id="goal-selector-description" className="sr-only">
+          {t('goals.choose_from_popular_goals_description')}
+        </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
           {popularGoals.map((goal) => {

@@ -99,7 +99,8 @@ const he = {
     "popular_goals": "משאלות פופולריות",
     "visit_link": "לקישור",
     "no_goals_yet": "אין משאלות עדיין",
-    "start_with_popular_goal": "התחל עם אחת מהמשאלות הפופולריות שלנו"
+    "start_with_popular_goal": "התחל עם אחת מהמשאלות הפופולריות שלנו",
+    "choose_from_popular_goals_description": "בחר ממגוון המשאלות הפופולריות שלנו לתכנון פיננסי חכם"
   },
   "calculator": {
     "title": "מחשבון חיסכון",
@@ -291,7 +292,8 @@ const en = {
     "popular_goals": "Popular Goals",
     "visit_link": "Visit Link",
     "no_goals_yet": "No goals yet",
-    "start_with_popular_goal": "Start with one of our popular goals"
+    "start_with_popular_goal": "Start with one of our popular goals",
+    "choose_from_popular_goals_description": "Choose from our variety of popular goals for smart financial planning"
   },
   "calculator": {
     "title": "Savings Calculator",
@@ -483,7 +485,8 @@ const ru = {
     "popular_goals": "Популярные цели",
     "visit_link": "Перейти по ссылке",
     "no_goals_yet": "Целей пока нет",
-    "start_with_popular_goal": "Начните с одной из наших популярных целей"
+    "start_with_popular_goal": "Начните с одной из наших популярных целей",
+    "choose_from_popular_goals_description": "Выберите из нашего разнообразия популярных целей для умного финансового планирования"
   },
   "calculator": {
     "title": "Калькулятор сбережений",
