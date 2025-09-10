@@ -61,11 +61,6 @@ export function GoalSelector({ onSelectGoal, trigger }: GoalSelectorProps) {
     }
   };
 
-  const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('he-IL', {
-      minimumFractionDigits: 0,
-    }).format(amount);
-  };
 
   const handleSelectGoal = (goal: PopularGoal) => {
     onSelectGoal(goal);
@@ -202,11 +197,6 @@ export function GoalSelector({ onSelectGoal, trigger }: GoalSelectorProps) {
                     </div>
                     
                     <div>
-                      {/* Suggested Amount */}
-                      <div className="text-lg font-bold text-primary mb-2 group-hover:scale-105 transition-transform">
-                        {formatCurrency(goal.suggestedAmount)}
-                      </div>
-                      
                       {/* Link Preview */}
                       {goal.linkUrl && goal.linkTitle && (
                         <div className="flex items-center justify-center gap-1 text-xs text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/30 rounded-full px-2 py-1 mt-2 mx-auto max-w-fit">
