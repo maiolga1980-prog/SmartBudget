@@ -145,8 +145,8 @@ export class MemStorage implements IStorage {
   private initializeDemoInvestments() {
     const demoInvestments: InsertInvestment[] = [
       {
-        name: "חשבון חיסכון בנק",
-        description: "חשבון חיסכון קצר טווח עם תשואה נמוכה",
+        name: "Bank Savings Account",
+        description: "Short term savings account with low returns",
         accountType: "short_term",
         initialAmount: "50000",
         currentAmount: "52000",
@@ -155,8 +155,8 @@ export class MemStorage implements IStorage {
         investmentDate: new Date('2024-01-01'),
       },
       {
-        name: "קרן הון ארוכת טווח",
-        description: "השקעה בקרן הון לטווח ארוך",
+        name: "Long Term Equity Fund",
+        description: "Long term equity fund investment",
         accountType: "long_term",
         initialAmount: "100000",
         currentAmount: "118500",
@@ -165,8 +165,8 @@ export class MemStorage implements IStorage {
         investmentDate: new Date('2023-06-01'),
       },
       {
-        name: "תיק מניות אגרסיבי",
-        description: "תיק מניות עם תשואה גבוהה",
+        name: "Aggressive Stock Portfolio",
+        description: "High return stock portfolio with selected growth stocks",
         accountType: "long_term",
         initialAmount: "75000",
         currentAmount: "69000",
@@ -175,8 +175,8 @@ export class MemStorage implements IStorage {
         investmentDate: new Date('2024-03-01'),
       },
       {
-        name: "פיקדון בנק קצר טווח",
-        description: "פיקדון לזמן קצר עם תנאים טובים",
+        name: "Short Term Bank Deposit",
+        description: "Short term deposit with favorable terms",
         accountType: "short_term",
         initialAmount: "30000",
         currentAmount: "31800",
