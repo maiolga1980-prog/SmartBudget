@@ -113,7 +113,7 @@ export function GoalSelector({ onSelectGoal, trigger }: GoalSelectorProps) {
           </Button>
         )}
       </DialogTrigger>
-      <DialogContent className="max-w-5xl max-h-[85vh] overflow-y-auto bg-background/95 backdrop-blur-md border border-border shadow-2xl" aria-describedby="goal-selector-description">
+      <DialogContent className="max-w-5xl max-h-[85vh] overflow-y-auto bg-white dark:bg-gray-900 backdrop-blur-md border border-border shadow-2xl" aria-describedby="goal-selector-description">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-2xl">
             <Sparkles className="w-6 h-6 text-primary" />
@@ -125,7 +125,7 @@ export function GoalSelector({ onSelectGoal, trigger }: GoalSelectorProps) {
         </div>
         
         {/* Category Filter */}
-        <div className="flex flex-wrap gap-2 mb-6 p-4 bg-muted/60 rounded-lg border border-border/20 backdrop-blur-sm">
+        <div className="flex flex-wrap gap-2 mb-6 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
           <Button
             variant={selectedCategory === null ? "default" : "outline"}
             size="sm"
@@ -163,12 +163,12 @@ export function GoalSelector({ onSelectGoal, trigger }: GoalSelectorProps) {
             return (
               <Card 
                 key={goal.id} 
-                className="group hover-elevate cursor-pointer transition-all duration-500 border-2 border-border/30 hover:border-primary/40 shadow-lg hover:shadow-2xl bg-card/95 backdrop-blur-sm overflow-hidden relative"
+                className="group hover-elevate cursor-pointer transition-all duration-500 border-2 border-gray-200 dark:border-gray-700 hover:border-primary/60 shadow-lg hover:shadow-2xl bg-white dark:bg-gray-800 overflow-hidden relative"
                 onClick={() => handleSelectGoal(goal)}
                 data-testid={`goal-option-${goal.id}`}
               >
                 {/* Decorative background pattern */}
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/8 via-transparent to-accent/8 opacity-80 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/10 opacity-50 group-hover:opacity-70 transition-opacity duration-500" />
                 
                 <CardContent className="p-5 h-full flex flex-col relative z-10">
                   {/* Priority Badge & Link */}
@@ -185,25 +185,25 @@ export function GoalSelector({ onSelectGoal, trigger }: GoalSelectorProps) {
 
                   {/* Large Icon */}
                   <div className="flex items-center justify-center mb-4">
-                    <div className="w-16 h-16 bg-gradient-to-br from-primary/20 to-primary/30 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300 border border-primary/20 backdrop-blur-sm">
-                      <IconComponent className="w-8 h-8 text-primary group-hover:text-primary/90 transition-colors drop-shadow-sm" />
+                    <div className="w-16 h-16 bg-gradient-to-br from-primary/15 to-primary/25 rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300 border-2 border-primary/30">
+                      <IconComponent className="w-8 h-8 text-primary group-hover:text-primary transition-colors" />
                     </div>
                   </div>
 
                   {/* Content */}
                   <div className="text-center flex-1 flex flex-col justify-between">
                     <div className="mb-3">
-                      <h3 className="font-bold text-base text-foreground mb-2 leading-tight group-hover:text-primary transition-colors drop-shadow-sm">
+                      <h3 className="font-bold text-base text-gray-900 dark:text-white mb-2 leading-tight group-hover:text-primary transition-colors">
                         {goal.name[currentLang]}
                       </h3>
-                      <p className="text-xs text-muted-foreground/90 mb-3 line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-gray-600 dark:text-gray-300 mb-3 line-clamp-2 leading-relaxed">
                         {goal.description[currentLang]}
                       </p>
                     </div>
                     
                     <div>
                       {/* Suggested Amount */}
-                      <div className="text-lg font-bold text-primary mb-2 group-hover:scale-105 transition-transform drop-shadow-sm">
+                      <div className="text-lg font-bold text-primary mb-2 group-hover:scale-105 transition-transform">
                         {formatCurrency(goal.suggestedAmount)}
                       </div>
                       
