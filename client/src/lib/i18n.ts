@@ -172,7 +172,8 @@ const he = {
     "delete": "מחק",
     "save": "שמור",
     "cancel": "בטל",
-    "add": "הוסף"
+    "add": "הוסף",
+    "all": "הכל"
   },
   "categories": {
     "food_drinks": "מזון ומשקאות",
@@ -403,7 +404,8 @@ const en = {
     "delete": "Delete",
     "save": "Save",
     "cancel": "Cancel",
-    "add": "Add"
+    "add": "Add",
+    "all": "All"
   },
   "categories": {
     "food_drinks": "Food & Drinks",
@@ -634,7 +636,8 @@ const ru = {
     "delete": "Удалить",
     "save": "Сохранить",
     "cancel": "Отмена",
-    "add": "Добавить"
+    "add": "Добавить",
+    "all": "Все"
   },
   "categories": {
     "food_drinks": "Еда и напитки",
