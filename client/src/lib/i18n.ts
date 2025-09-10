@@ -230,7 +230,31 @@ const he = {
     "transaction_saved": "העסקה נשמרה בהצלחה",
     "goal_created": "היעד נוצר בהצלחה",
     "required_field": "שדה חובה"
-  }
+  },
+  // Authentication
+  "auth_welcome": "נהל את הכספים שלך בחכמה",
+  "auth_login": "התחברות",
+  "auth_register": "הרשמה",
+  "auth_login_desc": "הזן את פרטי ההתחברות שלך",
+  "auth_register_desc": "צור חשבון חדש כדי להתחיל",
+  "auth_username": "שם משתמש",
+  "auth_password": "סיסמה",
+  "auth_confirm_password": "אישור סיסמה",
+  "auth_username_placeholder": "הזן שם משתמש",
+  "auth_password_placeholder": "הזן סיסמה",
+  "auth_confirm_password_placeholder": "אשר את הסיסמה",
+  "auth_logging_in": "מתחבר...",
+  "auth_registering": "יוצר חשבון...",
+  "auth_hero_title": "קח שליטה על העתיד הפיננסי שלך",
+  "auth_hero_description": "ניהול תקציב חכם עם תמיכה מרובת שפות, מעקב אחר יעדים ותובנות פיננסיות חכמות.",
+  "auth_feature_budget": "מעקב תקציב",
+  "auth_feature_budget_desc": "עקוב אחר הכנסות והוצאות עם קטגוריות חכמות",
+  "auth_feature_goals": "ניהול יעדים",
+  "auth_feature_goals_desc": "קבע והשג את היעדים הפיננסיים שלך עם מעקב ויזואלי",
+  "auth_feature_analytics": "ניתוח חכם",
+  "auth_feature_analytics_desc": "קבל תובנות על דפוסי ההוצאות והמגמות שלך",
+  "auth_feature_multilang": "רב-לשוני",
+  "auth_feature_multilang_desc": "תמיכה בעברית, אנגלית ורוסית"
 };
 
 const en = {
@@ -462,7 +486,31 @@ const en = {
     "transaction_saved": "Transaction saved successfully",
     "goal_created": "Goal created successfully",
     "required_field": "Required field"
-  }
+  },
+  // Authentication
+  "auth_welcome": "Manage your finances smartly",
+  "auth_login": "Login",
+  "auth_register": "Register",
+  "auth_login_desc": "Enter your credentials to access your account",
+  "auth_register_desc": "Create a new account to get started",
+  "auth_username": "Username",
+  "auth_password": "Password",
+  "auth_confirm_password": "Confirm Password",
+  "auth_username_placeholder": "Enter username",
+  "auth_password_placeholder": "Enter password",
+  "auth_confirm_password_placeholder": "Confirm your password",
+  "auth_logging_in": "Logging in...",
+  "auth_registering": "Creating account...",
+  "auth_hero_title": "Take Control of Your Financial Future",
+  "auth_hero_description": "Smart budget management with multi-language support, goal tracking, and intelligent financial insights.",
+  "auth_feature_budget": "Budget Tracking",
+  "auth_feature_budget_desc": "Track income and expenses with smart categorization",
+  "auth_feature_goals": "Goal Management",
+  "auth_feature_goals_desc": "Set and achieve your financial goals with visual progress",
+  "auth_feature_analytics": "Smart Analytics",
+  "auth_feature_analytics_desc": "Get insights into your spending patterns and trends",
+  "auth_feature_multilang": "Multi-Language",
+  "auth_feature_multilang_desc": "Support for Hebrew, English, and Russian languages"
 };
 
 const ru = {
@@ -694,7 +742,31 @@ const ru = {
     "transaction_saved": "Транзакция сохранена успешно",
     "goal_created": "Цель создана успешно",
     "required_field": "Обязательное поле"
-  }
+  },
+  // Authentication
+  "auth_welcome": "Управляйте финансами разумно",
+  "auth_login": "Вход",
+  "auth_register": "Регистрация",
+  "auth_login_desc": "Введите ваши данные для доступа к аккаунту",
+  "auth_register_desc": "Создайте новый аккаунт, чтобы начать",
+  "auth_username": "Имя пользователя",
+  "auth_password": "Пароль",
+  "auth_confirm_password": "Подтверждение пароля",
+  "auth_username_placeholder": "Введите имя пользователя",
+  "auth_password_placeholder": "Введите пароль",
+  "auth_confirm_password_placeholder": "Подтвердите пароль",
+  "auth_logging_in": "Входим...",
+  "auth_registering": "Создаем аккаунт...",
+  "auth_hero_title": "Возьмите под контроль ваше финансовое будущее",
+  "auth_hero_description": "Умное управление бюджетом с поддержкой нескольких языков, отслеживанием целей и интеллектуальными финансовыми аналитиками.",
+  "auth_feature_budget": "Отслеживание бюджета",
+  "auth_feature_budget_desc": "Отслеживайте доходы и расходы с умной категоризацией",
+  "auth_feature_goals": "Управление целями",
+  "auth_feature_goals_desc": "Устанавливайте и достигайте финансовых целей с визуальным прогрессом",
+  "auth_feature_analytics": "Умная аналитика",
+  "auth_feature_analytics_desc": "Получайте инсайты о ваших тратах и трендах",
+  "auth_feature_multilang": "Многоязычность",
+  "auth_feature_multilang_desc": "Поддержка иврита, английского и русского языков"
 };
 
 const fallbackLng = "he";

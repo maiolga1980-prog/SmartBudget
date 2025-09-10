@@ -84,7 +84,7 @@ function App() {
           </div>
         </SidebarProvider>
         <Toaster />
-      </TooltipProvider>
+        </TooltipProvider>
       </AuthProvider>
     </QueryClientProvider>
   );
