@@ -12,9 +12,11 @@ export function LanguageSwitcher() {
   ];
 
   const changeLanguage = (lng: string, dir: string) => {
+    console.log(`Changing language to: ${lng}, dir: ${dir}`);
     i18n.changeLanguage(lng);
     document.documentElement.setAttribute("dir", dir);
     document.documentElement.setAttribute("lang", lng);
+    console.log(`Language changed. Current language: ${i18n.language}`);
   };
 
   useEffect(() => {

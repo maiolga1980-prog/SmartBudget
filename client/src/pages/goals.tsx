@@ -74,11 +74,11 @@ export default function Goals() {
   }, 0) || 0;
 
   const dailyMotivation = [
-    "🌟 כל יום חדש הוא הזדמנות להתקרב למשאלותיך!",
-    "💪 צעד קטן היום = הישג גדול מחר!",
-    "🎯 המשאלות שלך מחכות לך - בוא נגשים אותן יחד!",
-    "✨ כל שקל שתחסוך מקרב אותך לחלום!",
-    "🚀 היעדים שלך הם לא רק חלומות - הם התוכנית שלך להצלחה!"
+    t('goals.daily_motivation_1'),
+    t('goals.daily_motivation_2'),
+    t('goals.daily_motivation_3'),
+    t('goals.daily_motivation_4'),
+    t('goals.daily_motivation_5')
   ];
 
   const randomMotivation = dailyMotivation[Math.floor(Math.random() * dailyMotivation.length)];
@@ -87,24 +87,24 @@ export default function Goals() {
   const recentAchievements = [
     {
       id: "1",
-      title: "פגישה עם חברה הושלמה!",
-      description: "יצאת לפגישה חברתית והשקעת בקשרים האישיים שלך",
+      title: t('goals.achievement_company_meeting'),
+      description: t('goals.achievement_company_meeting_desc'),
       icon: "star" as const,
       type: "small" as const,
       isNew: true
     },
     {
       id: "2", 
-      title: "קנית נעליים חדשות",
-      description: "השקעת בבגדים איכותיים שישרתו אותך לזמן רב",
+      title: t('goals.achievement_new_shoes'),
+      description: t('goals.achievement_new_shoes_desc'),
       icon: "gift" as const,
       type: "small" as const,
       isNew: true
     },
     {
       id: "3",
-      title: "חסכת 500 השבוע!",
-      description: "עברת את יעד החיסכון השבועי - כל הכבוד!",
+      title: t('goals.achievement_weekly_savings'),
+      description: t('goals.achievement_weekly_savings_desc'),
       icon: "trophy" as const,
       type: "medium" as const,
       isNew: false
@@ -113,7 +113,7 @@ export default function Goals() {
 
   const streakDays = 7; // This would come from user data
   const todayGoalChecked = false; // This would come from user data
-  const lastVisit = "היום בבוקר"; // This would be calculated from user data
+  const lastVisit = t('goals.morning_today'); // This would be calculated from user data
 
   return (
     <div className="p-4 lg:p-8 fade-in" data-testid="page-goals">

@@ -49,7 +49,7 @@ function App() {
             <AppSidebar />
             <div className="flex flex-col flex-1 overflow-hidden">
               {/* Header */}
-              <header className="bg-card border-b border-border shadow-sm" data-testid="header-main">
+              <header className="bg-card border-b border-border shadow-sm relative z-50" data-testid="header-main">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                   <div className="flex items-center justify-between h-16">
                     {/* Logo and Title */}
@@ -64,7 +64,9 @@ function App() {
                     </div>
 
                     {/* Language Switcher */}
-                    <LanguageSwitcher />
+                    <div className="relative z-10">
+                      <LanguageSwitcher />
+                    </div>
                   </div>
                 </div>
               </header>
