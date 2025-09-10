@@ -22,11 +22,11 @@ export function DailyEngagement({
   const { t } = useTranslation();
   
   const motivationalMessages = [
-    "💫 כל יום שאתה חוזר מקרב אותך למשאלות!",
-    "🔥 הרצף היומי שלך מרשים - תמשיך כך!",
-    "⭐ אתה בדרך הנכונה להגשמת החלומות!",
-    "🚀 המשך לבנות את העתיד שלך צעד אחר צעד!",
-    "💎 עקביות היא המפתח להצלחה - אתה עושה נהדר!"
+    t('goals.streak_motivation_1'),
+    t('goals.streak_motivation_2'),
+    t('goals.streak_motivation_3'),
+    t('goals.streak_motivation_4'),
+    t('goals.streak_motivation_5')
   ];
 
   const randomMessage = motivationalMessages[Math.floor(Math.random() * motivationalMessages.length)];
@@ -49,7 +49,7 @@ export function DailyEngagement({
             <div className="flex items-center gap-2">
               <Calendar className="w-5 h-5 text-orange-600 dark:text-orange-400" />
               <span className="font-bold text-lg text-orange-600 dark:text-orange-400">
-                {streakDays} ימים
+                {streakDays} {t('goals.days')}
               </span>
             </div>
             <Badge className="bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300">

@@ -132,7 +132,13 @@ const he = {
     "daily_motivation_2": "צעד קטן היום = הישג גדול מחר!",
     "daily_motivation_3": "המשאלות שלך מחכות לך - בוא נגשים אותן יחד!",
     "daily_motivation_4": "כל סכום שתחסוך מקרב אותך לחלום!",
-    "daily_motivation_5": "היעדים שלך הם לא רק חלומות - הם התוכנית שלך להצלחה!"
+    "daily_motivation_5": "היעדים שלך הם לא רק חלומות - הם התוכנית שלך להצלחה!",
+    "streak_motivation_1": "כל יום שאתה חוזר מקרב אותך למשאלות!",
+    "streak_motivation_2": "הרצף היומי שלך מרשים - תמשיך כך!",
+    "streak_motivation_3": "אתה בדרך הנכונה להגשמת החלומות!",
+    "streak_motivation_4": "המשך לבנות את העתיד שלך צעד אחר צעד!",
+    "streak_motivation_5": "עקביות היא המפתח להצלחה - אתה עושה נהדר!",
+    "days": "ימים"
   },
   "calculator": {
     "title": "מחשבון חיסכון",
@@ -357,7 +363,13 @@ const en = {
     "daily_motivation_2": "A small step today = big achievement tomorrow!",
     "daily_motivation_3": "Your dreams are waiting for you - let's make them happen together!",
     "daily_motivation_4": "Every amount you save brings you closer to your dream!",
-    "daily_motivation_5": "Your goals are not just dreams - they are your plan for success!"
+    "daily_motivation_5": "Your goals are not just dreams - they are your plan for success!",
+    "streak_motivation_1": "Every day you return brings you closer to your dreams!",
+    "streak_motivation_2": "Your daily streak is impressive - keep it up!",
+    "streak_motivation_3": "You're on the right path to achieving your dreams!",
+    "streak_motivation_4": "Keep building your future step by step!",
+    "streak_motivation_5": "Consistency is the key to success - you're doing great!",
+    "days": "days"
   },
   "calculator": {
     "title": "Savings Calculator",
@@ -582,7 +594,13 @@ const ru = {
     "daily_motivation_2": "Маленький шаг сегодня = большое достижение завтра!",
     "daily_motivation_3": "Ваши мечты ждут вас - давайте воплотим их вместе!",
     "daily_motivation_4": "Каждая накопленная сумма приближает вас к мечте!",
-    "daily_motivation_5": "Ваши цели не просто мечты - это ваш план успеха!"
+    "daily_motivation_5": "Ваши цели не просто мечты - это ваш план успеха!",
+    "streak_motivation_1": "Каждый день возвращения приближает вас к мечтам!",
+    "streak_motivation_2": "Ваша ежедневная активность впечатляет - продолжайте!",
+    "streak_motivation_3": "Вы на правильном пути к достижению мечт!",
+    "streak_motivation_4": "Продолжайте строить свое будущее шаг за шагом!",
+    "streak_motivation_5": "Последовательность - ключ к успеху - у вас отлично получается!",
+    "days": "дней"
   },
   "calculator": {
     "title": "Калькулятор сбережений",
