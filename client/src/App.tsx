@@ -10,6 +10,7 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { Wallet } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import "@/lib/i18n";
+import { AuthProvider } from "@/hooks/use-auth";
 
 // Pages
 import Dashboard from "@/pages/dashboard";
@@ -43,7 +44,8 @@ function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
+      <AuthProvider>
+        <TooltipProvider>
         <SidebarProvider style={sidebarStyle as React.CSSProperties}>
           <div className="flex h-screen w-full bg-background">
             <AppSidebar />
@@ -83,6 +85,7 @@ function App() {
         </SidebarProvider>
         <Toaster />
       </TooltipProvider>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }
