@@ -29,11 +29,6 @@ export default function AuthPage() {
   const { user, loginMutation, registerMutation } = useAuth();
   const [activeTab, setActiveTab] = useState("login");
 
-  // Redirect if already logged in
-  if (user) {
-    return <Redirect to="/" />;
-  }
-
   const loginForm = useForm<LoginFormData>({
     resolver: zodResolver(insertUserSchema),
     defaultValues: {
@@ -50,6 +45,11 @@ export default function AuthPage() {
       confirmPassword: "",
     },
   });
+
+  // Redirect if already logged in (after all hooks are defined)
+  if (user) {
+    return <Redirect to="/" />;
+  }
 
   const onLogin = (data: LoginFormData) => {
     loginMutation.mutate(data);
