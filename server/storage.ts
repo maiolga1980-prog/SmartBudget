@@ -13,8 +13,12 @@ import {
   type InsertInvestment,
 } from "@shared/schema";
 import { randomUUID } from "crypto";
+import session from "express-session";
+import createMemoryStore from "memorystore";
 
 export interface IStorage {
+  sessionStore: session.Store;
+  
   // Users
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
@@ -53,7 +57,10 @@ export interface IStorage {
   deleteInvestment(id: string): Promise<boolean>;
 }
 
+const MemoryStore = createMemoryStore(session);
+
 export class MemStorage implements IStorage {
+  public sessionStore: session.Store;
   private users: Map<string, User>;
   private transactions: Map<string, Transaction>;
   private savingsGoals: Map<string, SavingsGoal>;
@@ -62,6 +69,9 @@ export class MemStorage implements IStorage {
   private investments: Map<string, Investment>;
 
   constructor() {
+    this.sessionStore = new MemoryStore({
+      checkPeriod: 86400000, // prune expired entries every 24h
+    });
     this.users = new Map();
     this.transactions = new Map();
     this.savingsGoals = new Map();
@@ -138,7 +148,11 @@ export class MemStorage implements IStorage {
 
     defaultCategories.forEach(category => {
       const id = randomUUID();
-      this.categories.set(id, { ...category, id });
+      this.categories.set(id, { 
+        ...category, 
+        id,
+        color: category.color || "#3b82f6"
+      });
     });
   }
 
@@ -188,7 +202,13 @@ export class MemStorage implements IStorage {
 
     demoInvestments.forEach(investment => {
       const id = randomUUID();
-      this.investments.set(id, { ...investment, id, createdAt: new Date() });
+      this.investments.set(id, { 
+        ...investment, 
+        id, 
+        createdAt: new Date(),
+        description: investment.description || null,
+        targetAmount: investment.targetAmount || null
+      });
     });
   }
 
@@ -251,7 +271,11 @@ export class MemStorage implements IStorage {
 
   async createCategory(insertCategory: InsertCategory): Promise<Category> {
     const id = randomUUID();
-    const category: Category = { ...insertCategory, id };
+    const category: Category = { 
+      ...insertCategory, 
+      id,
+      color: insertCategory.color || "#3b82f6"
+    };
     this.categories.set(id, category);
     return category;
   }
@@ -273,6 +297,9 @@ export class MemStorage implements IStorage {
       ...insertGoal,
       id,
       createdAt: new Date(),
+      description: insertGoal.description || null,
+      currentAmount: insertGoal.currentAmount || "0",
+      targetDate: insertGoal.targetDate || null,
     };
     this.savingsGoals.set(id, goal);
     return goal;
@@ -308,6 +335,13 @@ export class MemStorage implements IStorage {
       ...insertGoal,
       id,
       createdAt: new Date(),
+      description: insertGoal.description || null,
+      currentAmount: insertGoal.currentAmount || "0",
+      priority: insertGoal.priority || "medium",
+      targetDate: insertGoal.targetDate || null,
+      imageUrl: insertGoal.imageUrl || null,
+      linkUrl: insertGoal.linkUrl || null,
+      linkTitle: insertGoal.linkTitle || null,
     };
     this.goals.set(id, goal);
     return goal;
@@ -343,6 +377,8 @@ export class MemStorage implements IStorage {
       ...insertInvestment,
       id,
       createdAt: new Date(),
+      description: insertInvestment.description || null,
+      targetAmount: insertInvestment.targetAmount || null,
     };
     this.investments.set(id, investment);
     return investment;

@@ -15,6 +15,14 @@ import { Redirect } from "wouter";
 import { useTranslation } from "react-i18next";
 
 type LoginFormData = z.infer<typeof insertUserSchema>;
+type RegisterFormData = LoginFormData & { confirmPassword: string };
+
+const registerSchema = insertUserSchema.extend({
+  confirmPassword: z.string(),
+}).refine((data) => data.password === data.confirmPassword, {
+  message: "Passwords don't match",
+  path: ["confirmPassword"],
+});
 
 export default function AuthPage() {
   const { t } = useTranslation();
@@ -34,13 +42,8 @@ export default function AuthPage() {
     },
   });
 
-  const registerForm = useForm<LoginFormData>({
-    resolver: zodResolver(insertUserSchema.extend({
-      confirmPassword: z.string(),
-    }).refine((data) => data.password === data.confirmPassword, {
-      message: "Passwords don't match",
-      path: ["confirmPassword"],
-    })),
+  const registerForm = useForm<RegisterFormData>({
+    resolver: zodResolver(registerSchema),
     defaultValues: {
       username: "",
       password: "",

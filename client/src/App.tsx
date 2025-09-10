@@ -18,17 +18,20 @@ import IncomeExpenses from "@/pages/income-expenses";
 import Savings from "@/pages/savings";
 import Goals from "@/pages/goals";
 import Calculator from "@/pages/calculator";
+import AuthPage from "@/pages/auth-page";
 import NotFound from "@/pages/not-found";
+import { ProtectedRoute } from "@/lib/protected-route";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={() => <Redirect to="/dashboard" />} />
-      <Route path="/dashboard" component={Dashboard} />
-      <Route path="/income-expenses" component={IncomeExpenses} />
-      <Route path="/savings" component={Savings} />
-      <Route path="/goals" component={Goals} />
-      <Route path="/calculator" component={Calculator} />
+      <ProtectedRoute path="/dashboard" component={Dashboard} />
+      <ProtectedRoute path="/income-expenses" component={IncomeExpenses} />
+      <ProtectedRoute path="/savings" component={Savings} />
+      <ProtectedRoute path="/goals" component={Goals} />
+      <ProtectedRoute path="/calculator" component={Calculator} />
+      <Route path="/auth" component={AuthPage} />
       <Route component={NotFound} />
     </Switch>
   );
