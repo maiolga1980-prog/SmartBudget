@@ -112,3 +112,10 @@ export const insertUserSchema = createInsertSchema(users).pick({
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
+
+// Public user type without password for API responses
+export const publicUserSchema = createInsertSchema(users).pick({
+  id: true,
+  username: true,
+});
+export type PublicUser = z.infer<typeof publicUserSchema>;

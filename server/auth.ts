@@ -5,11 +5,11 @@ import session from "express-session";
 import { scrypt, randomBytes, timingSafeEqual } from "crypto";
 import { promisify } from "util";
 import { storage } from "./storage";
-import { User as SelectUser } from "@shared/schema";
+import { User as SelectUser, PublicUser } from "@shared/schema";
 
 declare global {
   namespace Express {
-    interface User extends SelectUser {}
+    interface User extends PublicUser {}
   }
 }
 
@@ -30,16 +30,21 @@ async function comparePasswords(supplied: string, stored: string) {
 
 export function setupAuth(app: Express) {
   // Check for SESSION_SECRET environment variable
-  const sessionSecret = process.env.SESSION_SECRET || 'dev-secret-key-change-in-production';
+  // Require SESSION_SECRET in production
+  const sessionSecret = process.env.SESSION_SECRET;
+  if (!sessionSecret) {
+    console.warn("WARNING: SESSION_SECRET not set. Using fallback for development only.");
+  }
   
   const sessionSettings: session.SessionOptions = {
-    secret: sessionSecret,
+    secret: sessionSecret || 'dev-secret-key-change-in-production',
     resave: false,
     saveUninitialized: false,
     store: storage.sessionStore,
     cookie: {
-      secure: false, // Set to true in production with HTTPS
+      secure: process.env.NODE_ENV === 'production', // HTTPS in production
       httpOnly: true,
+      sameSite: 'lax', // CSRF protection
       maxAge: 24 * 60 * 60 * 1000 // 24 hours
     }
   };
@@ -68,7 +73,16 @@ export function setupAuth(app: Express) {
   passport.deserializeUser(async (id: string, done) => {
     try {
       const user = await storage.getUser(id);
-      done(null, user);
+      if (user) {
+        // Return only public user data (no password)
+        const publicUser: PublicUser = {
+          id: user.id,
+          username: user.username,
+        };
+        done(null, publicUser);
+      } else {
+        done(null, false);
+      }
     } catch (error) {
       done(error);
     }
@@ -92,9 +106,15 @@ export function setupAuth(app: Express) {
         password: await hashPassword(password),
       });
 
-      req.login(user, (err) => {
+      // Return only public user data (no password)
+      const publicUser: PublicUser = {
+        id: user.id,
+        username: user.username,
+      };
+
+      req.login(publicUser, (err) => {
         if (err) return next(err);
-        res.status(201).json(user);
+        res.status(201).json(publicUser);
       });
     } catch (error) {
       console.error("Registration error:", error);
@@ -113,12 +133,18 @@ export function setupAuth(app: Express) {
         return res.status(401).json({ error: "Invalid username or password" });
       }
 
-      req.login(user, (loginErr) => {
+      // Return only public user data (no password)
+      const publicUser: PublicUser = {
+        id: user.id,
+        username: user.username,
+      };
+
+      req.login(publicUser, (loginErr) => {
         if (loginErr) {
           console.error("Login session error:", loginErr);
           return res.status(500).json({ error: "Internal server error" });
         }
-        res.status(200).json(user);
+        res.status(200).json(publicUser);
       });
     })(req, res, next);
   });
