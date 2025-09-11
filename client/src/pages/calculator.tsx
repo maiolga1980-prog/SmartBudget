@@ -441,7 +441,7 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
                               {t('calculator.year', { number: year.year })}
                             </p>
                             <p className="text-xs text-muted-foreground">
-                              {t('calculator.investment', { amount: year.invested.toFixed(0) })}
+                              {t('calculator.investment', { amount: formatCurrency(year.invested) })}
                             </p>
                           </div>
                           <div className="text-left rtl:text-right">
