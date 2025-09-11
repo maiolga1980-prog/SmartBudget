@@ -29,14 +29,15 @@ interface TransactionFormProps {
   transaction?: any;
   onSuccess: () => void;
   onCancel: () => void;
+  initialType?: 'income' | 'expense' | null;
 }
 
-export function TransactionForm({ transaction, onSuccess, onCancel }: TransactionFormProps) {
+export function TransactionForm({ transaction, onSuccess, onCancel, initialType }: TransactionFormProps) {
   const { t } = useTranslation();
   const { data: categories } = useCategories();
   const createTransaction = useCreateTransaction();
   const updateTransaction = useUpdateTransaction();
-  const [selectedType, setSelectedType] = useState(transaction?.type || "expense");
+  const [selectedType, setSelectedType] = useState(transaction?.type || initialType || "");
   const [attachments, setAttachments] = useState<File[]>([]);
 
   const {
@@ -50,9 +51,13 @@ export function TransactionForm({ transaction, onSuccess, onCancel }: Transactio
       description: transaction?.description || "",
       amount: transaction?.amount || "",
       category: transaction?.category || "",
-      type: transaction?.type || "expense",
+      type: transaction?.type || initialType || "",
     },
   });
+
+  // Register the type field for validation
+  register("type", { required: t('messages.required_field') });
+
 
   const watchedType = watch("type");
 
@@ -227,7 +232,7 @@ export function TransactionForm({ transaction, onSuccess, onCancel }: Transactio
 
   const handleTypeChange = (type: string) => {
     setSelectedType(type);
-    setValue("type", type);
+    setValue("type", type, { shouldValidate: true, shouldDirty: true });
     setValue("category", ""); // Reset category when type changes
   };
 
@@ -309,8 +314,13 @@ export function TransactionForm({ transaction, onSuccess, onCancel }: Transactio
 
         <div>
           <Label className="block text-sm font-medium text-foreground mb-2">
-            {t('transactions.type')}
+            {t('transactions.type')} {!watchedType && "*"}
           </Label>
+          {!watchedType && (
+            <p className="text-sm text-muted-foreground mb-2">
+              {t('transactions.select_transaction_type')}
+            </p>
+          )}
           <div className="flex bg-muted rounded-lg p-1" data-testid="toggle-transaction-type">
             <Button
               type="button"
@@ -341,6 +351,9 @@ export function TransactionForm({ transaction, onSuccess, onCancel }: Transactio
               {t('transactions.expense')}
             </Button>
           </div>
+          {errors.type && (
+            <p className="text-sm text-destructive mt-1">{String(errors.type.message)}</p>
+          )}
         </div>
       </div>
 

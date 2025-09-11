@@ -18,6 +18,12 @@ import {
   Dice6, ShoppingCart, FileImage, Stethoscope, ArrowUpRight, ArrowDownRight
 } from "lucide-react";
 import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
   Table,
   TableBody,
   TableCell,
@@ -44,6 +50,7 @@ export default function IncomeExpenses() {
   const [showForm, setShowForm] = useState(false);
   const [editingTransaction, setEditingTransaction] = useState<any>(null);
   const [selectedView, setSelectedView] = useState<'all' | 'income' | 'expense'>('all');
+  const [preselectedType, setPreselectedType] = useState<'income' | 'expense' | null>(null);
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('he-IL', {
@@ -211,6 +218,7 @@ export default function IncomeExpenses() {
   const handleFormClose = () => {
     setShowForm(false);
     setEditingTransaction(null);
+    setPreselectedType(null);
   };
 
   // Group transactions by category
@@ -359,6 +367,7 @@ export default function IncomeExpenses() {
                 transaction={editingTransaction}
                 onSuccess={handleFormClose}
                 onCancel={handleFormClose}
+                initialType={preselectedType}
               />
             </CardContent>
           </Card>
@@ -409,8 +418,8 @@ export default function IncomeExpenses() {
               <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
                 <Button 
                   onClick={() => {
+                    setPreselectedType('income');
                     setShowForm(true);
-                    // Pre-select income type in form if needed
                   }}
                   className="flex-1 h-12 bg-green-500 hover:bg-green-600 text-white font-medium px-6 py-3 text-base border-2 border-green-500 hover:border-green-600 transition-all duration-200 shadow-lg hover:shadow-xl"
                   data-testid="button-quick-add-income"
@@ -420,8 +429,8 @@ export default function IncomeExpenses() {
                 </Button>
                 <Button 
                   onClick={() => {
+                    setPreselectedType('expense');
                     setShowForm(true);
-                    // Pre-select expense type in form if needed
                   }}
                   className="flex-1 h-12 bg-red-500 hover:bg-red-600 text-white font-medium px-6 py-3 text-base border-2 border-red-500 hover:border-red-600 transition-all duration-200 shadow-lg hover:shadow-xl"
                   data-testid="button-quick-add-expense"
@@ -609,6 +618,56 @@ export default function IncomeExpenses() {
             </div>
           </CardContent>
         </Card>
+        
+        {/* Floating Action Button for Quick Add */}
+        <div className="fixed bottom-6 left-6 rtl:left-auto rtl:right-6 z-50">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                size="icon"
+                className="h-14 w-14 rounded-full bg-primary hover:bg-primary/90 text-white shadow-lg hover:shadow-xl transition-all duration-200 border-0"
+                data-testid="button-floating-add"
+              >
+                <Plus className="w-6 h-6" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="w-48" data-testid="menu-quick-add">
+              <DropdownMenuItem
+                onClick={() => {
+                  setPreselectedType('income');
+                  setShowForm(true);
+                }}
+                className="flex items-center gap-3 py-3 text-green-600 hover:text-green-700 focus:text-green-700 dark:text-green-400 dark:hover:text-green-300"
+                data-testid="menu-add-income"
+              >
+                <ArrowUpRight className="w-4 h-4" />
+                {t('transactions.add_income')}
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => {
+                  setPreselectedType('expense');
+                  setShowForm(true);
+                }}
+                className="flex items-center gap-3 py-3 text-red-600 hover:text-red-700 focus:text-red-700 dark:text-red-400 dark:hover:text-red-300"
+                data-testid="menu-add-expense"
+              >
+                <ArrowDownRight className="w-4 h-4" />
+                {t('transactions.add_expense')}
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                onClick={() => {
+                  setPreselectedType(null);
+                  setShowForm(true);
+                }}
+                className="flex items-center gap-3 py-3"
+                data-testid="menu-add-general"
+              >
+                <Plus className="w-4 h-4" />
+                {t('transactions.add_transaction')}
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
       </div>
     </div>
   );
