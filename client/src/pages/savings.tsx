@@ -460,7 +460,6 @@ ${meetingRequest}`);
                   </Card>
                 </div>
               ) : (
-                // Existing user investment data display
                 investments.map((investment, index) => {
                   const currentAmount = parseFloat(investment.currentAmount);
                   const initialAmount = parseFloat(investment.initialAmount);

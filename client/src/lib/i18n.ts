@@ -44,7 +44,17 @@ const he = {
     "receipts_attachments": "חשבוניות וקבצים מצורפים",
     "drag_files_or_click": "גרור קבצים לכאן או לחץ לבחירה",
     "choose_files": "בחר קבצים",
-    "selected_files": "קבצים שנבחרו"
+    "selected_files": "קבצים שנבחרו",
+    "overview": "סקירה כללית",
+    "total_income": "סה\"כ הכנסות",
+    "total_expenses": "סה\"כ הוצאות", 
+    "net_balance": "יתרה נקייה",
+    "this_month": "החודש",
+    "financial_overview": "מבט כללי על המצב הכלכלי שלך",
+    "need_help_managing": "זקוקה לעזרה בניהול התקציב?",
+    "expert_help_text": "קבלי ייעוץ מקצועי לניהול כספים חכם והגדלת החיסכון",
+    "contact_financial_expert": "פני למומחית כלכלית",
+    "professional_advice": "ייעוץ מקצועי לניהול התקציב המשפחתי"
   },
   "savings": {
     "title": "חסכונות",
@@ -346,7 +356,17 @@ const en = {
     "receipts_attachments": "Receipts and Attachments",
     "drag_files_or_click": "Drag files here or click to select",
     "choose_files": "Choose Files",
-    "selected_files": "Selected Files"
+    "selected_files": "Selected Files",
+    "overview": "Overview",
+    "total_income": "Total Income",
+    "total_expenses": "Total Expenses",
+    "net_balance": "Net Balance",
+    "this_month": "This Month",
+    "financial_overview": "Overview of your financial situation",
+    "need_help_managing": "Need help managing your budget?",
+    "expert_help_text": "Get professional advice for smart money management and increased savings",
+    "contact_financial_expert": "Contact Financial Expert",
+    "professional_advice": "Professional advice for family budget management"
   },
   "savings": {
     "title": "Savings",
@@ -646,7 +666,17 @@ const ru = {
     "receipts_attachments": "Чеки и приложения",
     "drag_files_or_click": "Перетащите файлы сюда или нажмите для выбора",
     "choose_files": "Выбрать файлы",
-    "selected_files": "Выбранные файлы"
+    "selected_files": "Выбранные файлы",
+    "overview": "Обзор",
+    "total_income": "Общий доход",
+    "total_expenses": "Общие расходы",
+    "net_balance": "Чистый баланс",
+    "this_month": "В этом месяце",
+    "financial_overview": "Обзор вашего финансового положения",
+    "need_help_managing": "Нужна помощь в управлении бюджетом?",
+    "expert_help_text": "Получите профессиональную консультацию по умному управлению деньгами и увеличению сбережений",
+    "contact_financial_expert": "Связаться с финансовой экспертом",
+    "professional_advice": "Профессиональная консультация по управлению семейным бюджетом"
   },
   "savings": {
     "title": "Сбережения",

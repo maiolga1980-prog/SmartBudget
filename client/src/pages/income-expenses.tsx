@@ -6,7 +6,7 @@ import { TransactionForm } from "@/components/transaction-form";
 import { useTransactions, useDeleteTransaction } from "@/hooks/use-financial-data";
 import { Skeleton } from "@/components/ui/skeleton";
 import { 
-  Plus, Edit, Trash2, Paperclip, 
+  Plus, Edit, Trash2, Paperclip, MessageCircle, Mail,
   Utensils, Car, Gamepad2, Heart, ShoppingBag, 
   Zap, GraduationCap, Shield, Home, Smartphone,
   Package, Megaphone, Building, Truck, Receipt,
@@ -15,7 +15,7 @@ import {
   Coffee, Scissors, Dumbbell, Paintbrush, Plane, 
   Fuel, Wrench, Pill, PawPrint, Coins, HousePlus, 
   Calculator, Presentation, Globe, Bitcoin, 
-  Dice6, ShoppingCart, FileImage, Stethoscope
+  Dice6, ShoppingCart, FileImage, Stethoscope, ArrowUpRight, ArrowDownRight
 } from "lucide-react";
 import {
   Table,
@@ -47,11 +47,40 @@ export default function IncomeExpenses() {
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('he-IL', {
-      style: 'currency',
-      currency: 'ILS',
       minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
     }).format(amount);
   };
+
+  // Contact expert handlers
+  const handleContactExpert = () => {
+    window.open('mailto:finolga10@gmail.com', '_blank');
+  };
+
+  const handleContactWhatsApp = () => {
+    window.open('https://wa.me/972528028352', '_blank');
+  };
+
+  // Calculate financial overview
+  const calculateOverview = () => {
+    if (!transactions) return { totalIncome: 0, totalExpenses: 0, netBalance: 0 };
+    
+    const totalIncome = transactions
+      .filter(t => t.type === 'income')
+      .reduce((sum, t) => sum + parseFloat(t.amount), 0);
+    
+    const totalExpenses = transactions
+      .filter(t => t.type === 'expense')
+      .reduce((sum, t) => sum + parseFloat(t.amount), 0);
+    
+    return {
+      totalIncome,
+      totalExpenses,
+      netBalance: totalIncome - totalExpenses
+    };
+  };
+
+  const overview = calculateOverview();
 
   const getCategoryTranslationKey = (categoryName: string) => {
     const nameToKeyMap: { [key: string]: string } = {
@@ -225,22 +254,96 @@ export default function IncomeExpenses() {
   return (
     <div className="p-4 lg:p-8 fade-in" data-testid="page-income-expenses">
       <div className="max-w-7xl mx-auto">
+        {/* Header */}
         <div className="flex items-center justify-between mb-8">
           <div>
-            <h2 className="text-2xl font-bold text-foreground mb-2" data-testid="text-transactions-title">
+            <h1 className="text-3xl font-bold text-foreground mb-2" data-testid="text-transactions-title">
               {t('transactions.title')}
-            </h2>
-            <p className="text-muted-foreground" data-testid="text-transactions-subtitle">
+            </h1>
+            <p className="text-muted-foreground text-lg" data-testid="text-transactions-subtitle">
               {t('transactions.subtitle')}
             </p>
           </div>
           <Button 
             onClick={() => setShowForm(true)}
+            className="bg-primary hover:bg-primary/90 text-white font-medium px-6 py-3 text-base"
             data-testid="button-add-transaction"
           >
-            <Plus className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
+            <Plus className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
             {t('transactions.add_transaction')}
           </Button>
+        </div>
+
+        {/* Financial Overview Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+          <Card className="border-2 border-green-200 dark:border-green-800 bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20" data-testid="card-total-income">
+            <CardHeader className="pb-3">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium text-green-700 dark:text-green-300">
+                    {t('transactions.total_income')}
+                  </p>
+                  <p className="text-2xl font-bold text-green-800 dark:text-green-200">
+                    {formatCurrency(overview.totalIncome)}
+                  </p>
+                </div>
+                <div className="p-3 bg-green-200 dark:bg-green-800 rounded-lg">
+                  <ArrowUpRight className="w-6 h-6 text-green-700 dark:text-green-300" />
+                </div>
+              </div>
+            </CardHeader>
+          </Card>
+
+          <Card className="border-2 border-red-200 dark:border-red-800 bg-gradient-to-br from-red-50 to-red-100 dark:from-red-900/20 dark:to-red-800/20" data-testid="card-total-expenses">
+            <CardHeader className="pb-3">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium text-red-700 dark:text-red-300">
+                    {t('transactions.total_expenses')}
+                  </p>
+                  <p className="text-2xl font-bold text-red-800 dark:text-red-200">
+                    {formatCurrency(overview.totalExpenses)}
+                  </p>
+                </div>
+                <div className="p-3 bg-red-200 dark:bg-red-800 rounded-lg">
+                  <ArrowDownRight className="w-6 h-6 text-red-700 dark:text-red-300" />
+                </div>
+              </div>
+            </CardHeader>
+          </Card>
+
+          <Card className={`border-2 ${overview.netBalance >= 0 
+            ? 'border-blue-200 dark:border-blue-800 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20' 
+            : 'border-orange-200 dark:border-orange-800 bg-gradient-to-br from-orange-50 to-orange-100 dark:from-orange-900/20 dark:to-orange-800/20'
+          }`} data-testid="card-net-balance">
+            <CardHeader className="pb-3">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className={`text-sm font-medium ${overview.netBalance >= 0 
+                    ? 'text-blue-700 dark:text-blue-300' 
+                    : 'text-orange-700 dark:text-orange-300'
+                  }`}>
+                    {t('transactions.net_balance')}
+                  </p>
+                  <p className={`text-2xl font-bold ${overview.netBalance >= 0 
+                    ? 'text-blue-800 dark:text-blue-200' 
+                    : 'text-orange-800 dark:text-orange-200'
+                  }`}>
+                    {overview.netBalance >= 0 ? '+' : ''}{formatCurrency(overview.netBalance)}
+                  </p>
+                </div>
+                <div className={`p-3 ${overview.netBalance >= 0 
+                  ? 'bg-blue-200 dark:bg-blue-800' 
+                  : 'bg-orange-200 dark:bg-orange-800'
+                } rounded-lg`}>
+                  <Wallet className={`w-6 h-6 ${overview.netBalance >= 0 
+                    ? 'text-blue-700 dark:text-blue-300' 
+                    : 'text-orange-700 dark:text-orange-300'
+                  }`} />
+                </div>
+              </div>
+            </CardHeader>
+          </Card>
         </div>
 
         {/* Add Transaction Form */}
@@ -414,6 +517,59 @@ export default function IncomeExpenses() {
             })}
           </div>
         )}
+
+        {/* Expert Consultation Section */}
+        <Card className="mt-8 bg-gradient-to-r from-orange-50 to-yellow-50 dark:from-orange-900/20 dark:to-yellow-900/20 border-2 border-orange-200 dark:border-orange-800" data-testid="card-expert-consultation">
+          <CardContent className="p-6">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+              <div className="flex-1 text-center md:text-right">
+                <h3 className="text-xl font-bold text-orange-800 dark:text-orange-200 mb-2">
+                  {t('transactions.need_help_managing')}
+                </h3>
+                <p className="text-orange-700 dark:text-orange-300 mb-4">
+                  {t('transactions.expert_help_text')}
+                </p>
+                <p className="text-sm text-orange-600 dark:text-orange-400 font-medium">
+                  {t('transactions.professional_advice')}
+                </p>
+              </div>
+              
+              <div className="flex flex-col sm:flex-row gap-3">
+                <Button 
+                  onClick={() => window.location.href = '/about-expert'}
+                  className="bg-orange-600 hover:bg-orange-700 text-white font-medium px-6 py-3"
+                  data-testid="button-expert-consultation"
+                >
+                  <MessageCircle className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
+                  {t('transactions.contact_financial_expert')}
+                </Button>
+                
+                <div className="flex gap-2">
+                  <Button 
+                    onClick={handleContactExpert}
+                    variant="outline"
+                    size="sm"
+                    className="border-orange-300 text-orange-700 hover:bg-orange-100 dark:border-orange-700 dark:text-orange-300"
+                    data-testid="button-contact-email"
+                  >
+                    <Mail className="w-4 h-4 mr-1 rtl:mr-0 rtl:ml-1" />
+                    {t('savings.email')}
+                  </Button>
+                  <Button 
+                    onClick={handleContactWhatsApp}
+                    variant="outline"
+                    size="sm"
+                    className="border-orange-300 text-orange-700 hover:bg-orange-100 dark:border-orange-700 dark:text-orange-300"
+                    data-testid="button-contact-whatsapp"
+                  >
+                    <span className="w-4 h-4 mr-1 rtl:mr-0 rtl:ml-1">📱</span>
+                    {t('savings.whatsapp')}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
       </div>
     </div>
   );
