@@ -162,7 +162,11 @@ const he = {
     "investment": "השקעה: ₪{amount}",
     "additional_tools": "כלים נוספים",
     "save_calculation": "שמור חישוב",
-    "export_pdf": "ייצא PDF"
+    "export_pdf": "ייצא PDF",
+    "want_to_reach": "רוצה להגיע לשם? פנה למומחה!",
+    "get_help": "קבל סיוע אישי מיועצי ההשקעות המובילים שלנו",
+    "cost_info": "עלות: $150 | מייל: finolga10@gmail.com | וואטסאפ: 0528028352",
+    "talk_expert": "דבר עם מומחה - $150"
   },
   "actions": {
     "change_language": "שנה שפה",
@@ -418,7 +422,11 @@ const en = {
     "investment": "Investment: ₪{amount}",
     "additional_tools": "Additional Tools",
     "save_calculation": "Save Calculation",
-    "export_pdf": "Export PDF"
+    "export_pdf": "Export PDF",
+    "want_to_reach": "Want to get there? Contact an expert!",
+    "get_help": "Get personal assistance from our leading investment advisors",
+    "cost_info": "Cost: $150 | Email: finolga10@gmail.com | WhatsApp: 0528028352",
+    "talk_expert": "Talk to Expert - $150"
   },
   "actions": {
     "change_language": "Change Language",
@@ -674,7 +682,11 @@ const ru = {
     "investment": "Инвестиция: ₪{amount}",
     "additional_tools": "Дополнительные инструменты",
     "save_calculation": "Сохранить расчет",
-    "export_pdf": "Экспорт PDF"
+    "export_pdf": "Экспорт PDF",
+    "want_to_reach": "Хотите достичь этого? Обратитесь к эксперту!",
+    "get_help": "Получите персональную помощь от наших ведущих инвестиционных консультантов",
+    "cost_info": "Стоимость: $150 | Email: finolga10@gmail.com | WhatsApp: 0528028352",
+    "talk_expert": "Поговорить с экспертом - $150"
   },
   "actions": {
     "change_language": "Сменить язык",

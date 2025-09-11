@@ -341,20 +341,27 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
                     </div>
                     <div className="flex-1">
                       <h3 className="font-semibold text-green-800 dark:text-green-200 mb-1">
-                        רוצה להגיע לשם? פנה למומחה!
+                        {t('calculator.want_to_reach')}
                       </h3>
                       <p className="text-sm text-green-700 dark:text-green-300">
-                        קבל ייעוץ אישי מיועצי ההשקעות המובילים שלנו
+                        {t('calculator.get_help')}
                       </p>
+                      <div className="text-xs text-green-600 dark:text-green-400 font-medium mt-2">
+                        {t('calculator.cost_info')}
+                      </div>
                     </div>
                   </div>
                   <Button 
                     className="w-full bg-green-600 hover:bg-green-700 text-white font-medium"
                     data-testid="button-contact-expert"
-                    onClick={() => alert('פונים אליך בקרוב! המומחים שלנו יצרו איתך קשר תוך 24 שעות.')}
+                    onClick={() => {
+                      const message = `שלום! אני מעוניין/ת לקבל סיוע השקעות אישי. ראיתי את המחשבון שלכם והייתי רוצה לדבר על האפשרויות שלי. עלות: $150`;
+                      const phoneUrl = `https://wa.me/972528028352?text=${encodeURIComponent(message)}`;
+                      window.open(phoneUrl, '_blank');
+                    }}
                   >
                     <Sparkles className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
-                    דבר עם מומחה עכשיו - חינם!
+                    {t('calculator.talk_expert')}
                   </Button>
                 </div>
               </div>
