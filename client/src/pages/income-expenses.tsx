@@ -401,9 +401,48 @@ export default function IncomeExpenses() {
         {!transactions || transactions.length === 0 ? (
           <Card data-testid="card-no-transactions">
             <CardContent className="text-center py-12">
-              <Wallet className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-              <p className="text-lg text-muted-foreground mb-2">{t('transactions.no_transactions')}</p>
-              <p className="text-sm text-muted-foreground">{t('transactions.start_first_transaction')}</p>
+              <Wallet className="w-16 h-16 text-muted-foreground mx-auto mb-6" />
+              <p className="text-lg text-muted-foreground mb-3">{t('transactions.no_transactions')}</p>
+              <p className="text-sm text-muted-foreground mb-8">{t('transactions.start_first_transaction')}</p>
+              
+              {/* Quick Action Buttons */}
+              <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+                <Button 
+                  onClick={() => {
+                    setShowForm(true);
+                    // Pre-select income type in form if needed
+                  }}
+                  className="flex-1 h-12 bg-green-500 hover:bg-green-600 text-white font-medium px-6 py-3 text-base border-2 border-green-500 hover:border-green-600 transition-all duration-200 shadow-lg hover:shadow-xl"
+                  data-testid="button-quick-add-income"
+                >
+                  <ArrowUpRight className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
+                  {t('transactions.add_income')}
+                </Button>
+                <Button 
+                  onClick={() => {
+                    setShowForm(true);
+                    // Pre-select expense type in form if needed
+                  }}
+                  className="flex-1 h-12 bg-red-500 hover:bg-red-600 text-white font-medium px-6 py-3 text-base border-2 border-red-500 hover:border-red-600 transition-all duration-200 shadow-lg hover:shadow-xl"
+                  data-testid="button-quick-add-expense"
+                >
+                  <ArrowDownRight className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
+                  {t('transactions.add_expense')}
+                </Button>
+              </div>
+              
+              {/* Alternative General Button */}
+              <div className="mt-6">
+                <Button 
+                  onClick={() => setShowForm(true)}
+                  variant="outline"
+                  className="h-11 px-8 text-base border-2 hover:border-primary transition-colors"
+                  data-testid="button-add-general-transaction"
+                >
+                  <Plus className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
+                  {t('transactions.add_transaction')}
+                </Button>
+              </div>
             </CardContent>
           </Card>
         ) : (
