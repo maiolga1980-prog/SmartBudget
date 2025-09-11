@@ -326,12 +326,37 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
 
                 <Button 
                   onClick={calculateCompoundInterest} 
-                  className="w-full"
+                  className="w-full bg-gradient-to-r from-primary to-blue-600 hover:from-primary/90 hover:to-blue-700 text-white font-medium py-3 text-lg shadow-lg hover:shadow-xl transition-all duration-200"
                   data-testid="button-calculate"
                 >
-                  <CalculatorIcon className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
-                  {t('calculator.calculate_now')}
+                  <CalculatorIcon className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
+                  חשב עכשיו!
                 </Button>
+                
+                {/* Call to Action - Expert Button */}
+                <div className="mt-6 p-4 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-950/50 dark:to-emerald-950/50 border border-green-200 dark:border-green-800 rounded-lg">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="flex-shrink-0">
+                      <Users className="w-8 h-8 text-green-600 dark:text-green-400" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="font-semibold text-green-800 dark:text-green-200 mb-1">
+                        רוצה להגיע לשם? פנה למומחה!
+                      </h3>
+                      <p className="text-sm text-green-700 dark:text-green-300">
+                        קבל ייעוץ אישי מיועצי ההשקעות המובילים שלנו
+                      </p>
+                    </div>
+                  </div>
+                  <Button 
+                    className="w-full bg-green-600 hover:bg-green-700 text-white font-medium"
+                    data-testid="button-contact-expert"
+                    onClick={() => alert('פונים אליך בקרוב! המומחים שלנו יצרו איתך קשר תוך 24 שעות.')}
+                  >
+                    <Sparkles className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
+                    דבר עם מומחה עכשיו - חינם!
+                  </Button>
+                </div>
               </div>
             </CardContent>
           </Card>
