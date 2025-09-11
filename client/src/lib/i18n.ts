@@ -11,6 +11,7 @@ const he = {
     "goals_wishlist": "יעדים ומשאלות",
     "goals": "יעדים",
     "calculator": "מחשבון חיסכון",
+    "investments": "מעקב השקעות",
     "calc": "מחשבון"
   },
   "dashboard": {
@@ -186,6 +187,27 @@ const he = {
     "email_button": "שלחי מייל - finolga10@gmail.com",
     "back_calculator": "חזרה למחשבון"
   },
+  "investments": {
+    "title": "מעקב השקעות",
+    "subtitle": "נהל ועקוב אחרי כל ההשקעות שלך במקום אחד",
+    "total_value": "סך הכול השקעות",
+    "average_return": "תשואה ממוצעת",
+    "active_investments": "השקעות פעילות", 
+    "underperforming": "דורשות שיפור",
+    "current_value": "ערך נוכחי",
+    "target_value": "יעד",
+    "annual_return": "תשואה שנתית",
+    "progress_to_target": "התקדמות ליעד",
+    "needs_improvement": "דורש שיפור",
+    "good": "טוב",
+    "excellent": "מעולה",
+    "expert_help_title": "רוצה להגדיל את הרווחים שלך?",
+    "expert_help_subtitle": "קבל ייעוץ מקצועי להשקעות חכמות והגדלת התשואות",
+    "underperforming_investments": "השקעות מתחת ל-5%",
+    "improvement_potential": "פוטנציאל לשיפור",
+    "get_expert_help": "קבל עזרה מהמומחה",
+    "expert_specialization": "התמחות בהגדלת רווחים והשגת יעדים פיננסיים"
+  },
   "actions": {
     "change_language": "שנה שפה",
     "contact_expert": "פנה למומחה",
@@ -289,6 +311,7 @@ const en = {
     "goals_wishlist": "Goals & Wishlist",
     "goals": "Goals",
     "calculator": "Savings Calculator",
+    "investments": "Investment Tracking",
     "calc": "Calculator"
   },
   "dashboard": {
@@ -464,6 +487,27 @@ const en = {
     "email_button": "Send Email - finolga10@gmail.com",
     "back_calculator": "Back to Calculator"
   },
+  "investments": {
+    "title": "Investment Tracking",
+    "subtitle": "Manage and track all your investments in one place",
+    "total_value": "Total Investments",
+    "average_return": "Average Return",
+    "active_investments": "Active Investments", 
+    "underperforming": "Need Improvement",
+    "current_value": "Current Value",
+    "target_value": "Target",
+    "annual_return": "Annual Return",
+    "progress_to_target": "Progress to Target",
+    "needs_improvement": "Needs Improvement",
+    "good": "Good",
+    "excellent": "Excellent",
+    "expert_help_title": "Want to Increase Your Returns?",
+    "expert_help_subtitle": "Get professional advice for smart investments and higher returns",
+    "underperforming_investments": "Investments Under 5%",
+    "improvement_potential": "Improvement Potential",
+    "get_expert_help": "Get Expert Help",
+    "expert_specialization": "Specializing in increasing returns and achieving financial goals"
+  },
   "actions": {
     "change_language": "Change Language",
     "contact_expert": "Contact Expert",
@@ -567,6 +611,7 @@ const ru = {
     "goals_wishlist": "Цели и желания",
     "goals": "Цели",
     "calculator": "Калькулятор сбережений",
+    "investments": "Отслеживание Инвестиций",
     "calc": "Калькулятор"
   },
   "dashboard": {
@@ -741,6 +786,27 @@ const ru = {
     "whatsapp_button": "Отправить сообщение WhatsApp - 0528028352",
     "email_button": "Отправить Email - finolga10@gmail.com",
     "back_calculator": "Назад к Калькулятору"
+  },
+  "investments": {
+    "title": "Отслеживание Инвестиций",
+    "subtitle": "Управляйте и отслеживайте все свои инвестиции в одном месте",
+    "total_value": "Общая Стоимость Инвестиций",
+    "average_return": "Средняя Доходность",
+    "active_investments": "Активные Инвестиции", 
+    "underperforming": "Нуждаются в Улучшении",
+    "current_value": "Текущая Стоимость",
+    "target_value": "Цель",
+    "annual_return": "Годовая Доходность",
+    "progress_to_target": "Прогресс к Цели",
+    "needs_improvement": "Нуждается в Улучшении",
+    "good": "Хорошо",
+    "excellent": "Отлично",
+    "expert_help_title": "Хотите Увеличить Свою Доходность?",
+    "expert_help_subtitle": "Получите профессиональные советы для умных инвестиций и более высокой доходности",
+    "underperforming_investments": "Инвестиции Ниже 5%",
+    "improvement_potential": "Потенциал Улучшения",
+    "get_expert_help": "Получить Помощь Эксперта",
+    "expert_specialization": "Специализируюсь на увеличении доходности и достижении финансовых целей"
   },
   "actions": {
     "change_language": "Сменить язык",
