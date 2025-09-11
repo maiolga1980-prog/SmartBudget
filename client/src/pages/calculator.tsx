@@ -11,7 +11,20 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useTranslation } from "react-i18next";
-import { Calculator as CalculatorIcon, Save, Download } from "lucide-react";
+import { 
+  Calculator as CalculatorIcon, 
+  Save, 
+  Download, 
+  TrendingUp, 
+  Target, 
+  Users, 
+  Star, 
+  Zap,
+  DollarSign,
+  PiggyBank,
+  Crown,
+  Sparkles
+} from "lucide-react";
 
 interface CalculationResult {
   totalAmount: number;
@@ -178,28 +191,48 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
 
   return (
     <div className="p-4 lg:p-8 fade-in" data-testid="page-calculator">
-      <div className="max-w-4xl mx-auto">
-        <div className="mb-8">
-          <h2 className="text-2xl font-bold text-foreground mb-2" data-testid="text-calculator-title">
-            {t('calculator.title')}
-          </h2>
-          <div className="bg-gradient-to-r from-primary/10 to-blue-500/10 rounded-lg p-4 mb-4">
-            <p className="text-lg font-semibold text-primary text-center" data-testid="text-marketing-slogan">
-              כמה תגיע למיליון הראשון שלך? תתחיל עכשיו!
-            </p>
+      <div className="max-w-6xl mx-auto">
+        {/* Hero Section */}
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-yellow-400 to-orange-500 text-black px-4 py-2 rounded-full text-sm font-medium mb-4">
+            <Crown className="w-4 h-4" />
+            מחשבון החופש הכלכלי שלך
           </div>
-          <p className="text-muted-foreground" data-testid="text-calculator-subtitle">
-            {t('calculator.subtitle')}
+          <h1 className="text-4xl lg:text-5xl font-bold text-foreground mb-4" data-testid="text-calculator-title">
+            כמה תגיע למיליון הראשון שלך?
+          </h1>
+          <p className="text-xl text-muted-foreground mb-6 max-w-2xl mx-auto">
+            גלה את כוח הריבית המורכבת וראה איך ההשקעה שלך יכולה לגדול לאורך זמן
           </p>
+          <div className="flex items-center justify-center gap-4 text-sm text-muted-foreground mb-8">
+            <div className="flex items-center gap-1">
+              <Star className="w-4 h-4 text-yellow-500" />
+              חישוב מדויק
+            </div>
+            <div className="flex items-center gap-1">
+              <Zap className="w-4 h-4 text-blue-500" />
+              תוצאות מיידיות
+            </div>
+            <div className="flex items-center gap-1">
+              <Target className="w-4 h-4 text-green-500" />
+              תכנון חכם
+            </div>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Calculator Form */}
-          <Card data-testid="card-calculator-form">
-            <CardHeader>
-              <CardTitle>{t('calculator.investment_calculation')}</CardTitle>
+          <Card className="border-2 shadow-xl bg-gradient-to-br from-card to-card/80" data-testid="card-calculator-form">
+            <CardHeader className="bg-gradient-to-r from-primary/10 via-blue-500/10 to-purple-500/10">
+              <CardTitle className="flex items-center gap-2 text-2xl">
+                <PiggyBank className="w-6 h-6 text-primary" />
+                מחשבון השקעות חכם
+              </CardTitle>
+              <p className="text-sm text-muted-foreground">
+                הכנס את הנתונים שלך וראה את העתיד הכלכלי שלך
+              </p>
             </CardHeader>
-            <CardContent>
+            <CardContent className="p-6">
               <div className="space-y-6">
                 <div>
                   <Label htmlFor="initial-investment" className="block text-sm font-medium text-foreground mb-2">
@@ -304,40 +337,59 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
           </Card>
 
           {/* Results */}
-          <Card data-testid="card-calculation-results">
-            <CardHeader>
-              <CardTitle>{t('calculator.calculation_results')}</CardTitle>
+          <Card className="border-2 shadow-xl bg-gradient-to-br from-card to-card/80" data-testid="card-calculation-results">
+            <CardHeader className="bg-gradient-to-r from-green-50 via-blue-50 to-purple-50 dark:from-green-950/30 dark:via-blue-950/30 dark:to-purple-950/30">
+              <CardTitle className="flex items-center gap-2 text-2xl">
+                <TrendingUp className="w-6 h-6 text-green-600" />
+                התוצאות שלך
+              </CardTitle>
+              <p className="text-sm text-muted-foreground">
+                ראה איך ההשקעה שלך תגדל לאורך זמן
+              </p>
             </CardHeader>
-            <CardContent>
+            <CardContent className="p-6">
               {result && (
                 <div className="space-y-6">
                   {/* Summary Cards */}
                   <div className="space-y-4">
-                    <div className="bg-primary/10 rounded-lg p-4">
+                    <div className="bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-xl p-6 shadow-lg">
                       <div className="text-center">
-                        <p className="text-sm text-muted-foreground mb-1">
-                          {t('calculator.total_end_period')}
-                        </p>
-                        <p className="text-2xl font-bold text-primary" data-testid="text-total-amount">
+                        <div className="flex items-center justify-center gap-2 mb-2">
+                          <DollarSign className="w-6 h-6" />
+                          <p className="text-sm font-medium opacity-90">
+                            סך הכל בסוף התקופה
+                          </p>
+                        </div>
+                        <p className="text-3xl font-bold mb-2" data-testid="text-total-amount">
                           {formatCurrency(result.totalAmount)}
                         </p>
+                        <div className="inline-flex items-center gap-1 bg-white/20 px-3 py-1 rounded-full text-xs">
+                          <Sparkles className="w-3 h-3" />
+                          זה המיליון שלך!
+                        </div>
                       </div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">
-                      <div className="bg-green-50 dark:bg-green-950 rounded-lg p-4 text-center">
-                        <p className="text-xs text-muted-foreground mb-1">
-                          {t('calculator.total_investment')}
-                        </p>
-                        <p className="text-lg font-bold text-green-600" data-testid="text-total-investment">
+                      <div className="bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-blue-950/50 dark:to-indigo-950/50 border border-blue-200 dark:border-blue-800 rounded-xl p-4 text-center">
+                        <div className="flex items-center justify-center gap-1 mb-2">
+                          <PiggyBank className="w-4 h-4 text-blue-600" />
+                          <p className="text-xs text-blue-700 dark:text-blue-300 font-medium">
+                            סך ההשקעה
+                          </p>
+                        </div>
+                        <p className="text-xl font-bold text-blue-600" data-testid="text-total-investment">
                           {formatCurrency(result.totalInvestment)}
                         </p>
                       </div>
-                      <div className="bg-blue-50 dark:bg-blue-950 rounded-lg p-4 text-center">
-                        <p className="text-xs text-muted-foreground mb-1">
-                          {t('calculator.interest_profit')}
-                        </p>
-                        <p className="text-lg font-bold text-blue-600" data-testid="text-interest-profit">
+                      <div className="bg-gradient-to-br from-purple-50 to-violet-100 dark:from-purple-950/50 dark:to-violet-950/50 border border-purple-200 dark:border-purple-800 rounded-xl p-4 text-center">
+                        <div className="flex items-center justify-center gap-1 mb-2">
+                          <TrendingUp className="w-4 h-4 text-purple-600" />
+                          <p className="text-xs text-purple-700 dark:text-purple-300 font-medium">
+                            רווח מריבית
+                          </p>
+                        </div>
+                        <p className="text-xl font-bold text-purple-600" data-testid="text-interest-profit">
                           {formatCurrency(result.totalInterest)}
                         </p>
                       </div>
