@@ -213,6 +213,25 @@ const he = {
     "email_button": "שלחי מייל - finolga10@gmail.com",
     "back_calculator": "חזרה למחשבון"
   },
+  "goal_form": {
+    "new_goal": "משאלה חדשה",
+    "goal_name": "שם המשאלה",
+    "goal_name_placeholder": "לדוגמה: רכב חדש",
+    "description": "תיאור",
+    "description_placeholder": "תאר את המשאלה שלך...",
+    "target_amount": "סכום יעד",
+    "current_amount": "סכום נוכחי",
+    "priority": "עדיפות",
+    "select_priority": "בחר עדיפות",
+    "category": "קטגוריה",
+    "category_placeholder": "כללי",
+    "target_date": "תאריך יעד",
+    "select_date": "בחר תאריך",
+    "cancel": "ביטול",
+    "creating": "יוצר...",
+    "create_goal": "צור משאלה",
+    "form_description": "צור משאלה פיננסית חדשה עם תמונה ולינק אופציונלי"
+  },
   "investments": {
     "title": "מעקב השקעות",
     "subtitle": "נהל ועקוב אחרי כל ההשקעות שלך במקום אחד",
@@ -537,6 +556,25 @@ const en = {
     "email_button": "Send Email - finolga10@gmail.com",
     "back_calculator": "Back to Calculator"
   },
+  "goal_form": {
+    "new_goal": "New Goal",
+    "goal_name": "Goal Name",
+    "goal_name_placeholder": "e.g., New Car",
+    "description": "Description",
+    "description_placeholder": "Describe your goal...",
+    "target_amount": "Target Amount",
+    "current_amount": "Current Amount",
+    "priority": "Priority",
+    "select_priority": "Select Priority",
+    "category": "Category",
+    "category_placeholder": "General",
+    "target_date": "Target Date",
+    "select_date": "Select Date",
+    "cancel": "Cancel",
+    "creating": "Creating...",
+    "create_goal": "Create Goal",
+    "form_description": "Create a new financial goal with optional image and link"
+  },
   "investments": {
     "title": "Investment Tracking",
     "subtitle": "Manage and track all your investments in one place",
@@ -860,6 +898,25 @@ const ru = {
     "whatsapp_button": "Отправить сообщение WhatsApp - 0528028352",
     "email_button": "Отправить Email - finolga10@gmail.com",
     "back_calculator": "Назад к Калькулятору"
+  },
+  "goal_form": {
+    "new_goal": "Новая цель",
+    "goal_name": "Название цели",
+    "goal_name_placeholder": "например: Новая машина",
+    "description": "Описание",
+    "description_placeholder": "Опишите вашу цель...",
+    "target_amount": "Целевая сумма",
+    "current_amount": "Текущая сумма",
+    "priority": "Приоритет",
+    "select_priority": "Выберите приоритет",
+    "category": "Категория",
+    "category_placeholder": "Общая",
+    "target_date": "Целевая дата",
+    "select_date": "Выберите дату",
+    "cancel": "Отмена",
+    "creating": "Создаю...",
+    "create_goal": "Создать цель",
+    "form_description": "Создайте новую финансовую цель с дополнительным изображением и ссылкой"
   },
   "investments": {
     "title": "Отслеживание Инвестиций",
