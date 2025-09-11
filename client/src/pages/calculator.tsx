@@ -42,52 +42,65 @@ export default function Calculator() {
   };
 
   const calculateCompoundInterest = () => {
-    const principal = initialInvestment;
-    const monthlyContribution = monthlyInvestment;
-    const rate = annualReturn / 100;
-    const years = periodYears;
-    const frequency = compoundFrequency;
+    // Input validation and normalization
+    const principal = Math.max(0, initialInvestment || 0);
+    const monthlyContribution = Math.max(0, monthlyInvestment || 0);
+    const annualRate = Math.min(Math.max(0, annualReturn || 0), 100) / 100; // Clamp between 0-100%
+    const years = Math.max(1, periodYears || 1);
 
-    const monthlyRate = rate / frequency;
-    const totalPeriods = years * frequency;
-    const contributionPeriods = frequency; // contributions per year
+    // Monthly calculations (always use monthly compounding for accuracy)
+    const monthlyRate = annualRate / 12;
+    const totalMonths = years * 12;
 
+    // Handle edge case where rate is 0
+    let totalAmount: number;
+    if (monthlyRate === 0) {
+      totalAmount = principal + (monthlyContribution * totalMonths);
+    } else {
+      // Future Value formula for compound interest with regular payments
+      // FV = PV(1+r)^n + PMT * (((1+r)^n - 1) / r)
+      const futureValuePrincipal = principal * Math.pow(1 + monthlyRate, totalMonths);
+      const futureValueContributions = monthlyContribution * ((Math.pow(1 + monthlyRate, totalMonths) - 1) / monthlyRate);
+      totalAmount = futureValuePrincipal + futureValueContributions;
+    }
+
+    const totalInvested = principal + (monthlyContribution * totalMonths);
+    const totalInterest = totalAmount - totalInvested;
+
+    // Generate yearly breakdown
     let yearlyBreakdown: CalculationResult['yearlyBreakdown'] = [];
     let currentAmount = principal;
-    let totalInvested = principal;
+    let currentInvested = principal;
 
     for (let year = 1; year <= years; year++) {
       const yearStartAmount = currentAmount;
-      const yearStartInvested = totalInvested;
+      const yearStartInvested = currentInvested;
 
-      // Calculate compound growth for this year with monthly contributions
-      for (let period = 1; period <= frequency; period++) {
-        // Add compound interest
-        currentAmount = currentAmount * (1 + monthlyRate);
+      // Calculate month by month for this year
+      for (let month = 1; month <= 12; month++) {
+        // Add monthly contribution first
+        currentAmount += monthlyContribution;
+        currentInvested += monthlyContribution;
         
-        // Add monthly contribution (assuming monthly contributions)
-        if (frequency === 12 || (frequency < 12 && period % (12 / frequency) === 0)) {
-          const contributionThisPeriod = frequency === 12 ? monthlyContribution : monthlyContribution * (12 / frequency);
-          currentAmount += contributionThisPeriod;
-          totalInvested += contributionThisPeriod;
-        }
+        // Apply monthly compound interest
+        currentAmount = currentAmount * (1 + monthlyRate);
       }
 
-      const yearEndInvested = totalInvested;
-      const yearGrowth = currentAmount - yearStartAmount - (yearEndInvested - yearStartInvested);
+      const yearlyInvestment = currentInvested - yearStartInvested;
+      const yearlyGrowth = currentAmount - yearStartAmount - yearlyInvestment;
 
       yearlyBreakdown.push({
         year,
-        invested: yearEndInvested - yearStartInvested,
+        invested: yearlyInvestment,
         total: currentAmount,
-        growth: yearGrowth,
+        growth: yearlyGrowth,
       });
     }
 
     const calculationResult: CalculationResult = {
-      totalAmount: currentAmount,
+      totalAmount: Math.round(totalAmount * 100) / 100, // Round to 2 decimal places
       totalInvestment: totalInvested,
-      totalInterest: currentAmount - totalInvested,
+      totalInterest: Math.round(totalInterest * 100) / 100,
       yearlyBreakdown,
     };
 
