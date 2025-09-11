@@ -168,6 +168,24 @@ const he = {
     "cost_info": "ייעוץ אישי • מאות אנשים הגיעו לחופש כלכלי",
     "talk_expert": "למד עלי ובואו נתחיל!"
   },
+  "expert": {
+    "page_title": "היום אני כאן להוביל אותך לחופש כלכלי בזול וביעילות",
+    "page_subtitle": "צור קשר ותתקרב למיליון הראשון שלך",
+    "story_title": "הסיפור שלי - למה אני כאן בשבילך",
+    "story_intro": "אני מתאמנת פיננסית כיום ועזרתי למאות אנשים להגיע לחופש כלכלי. אבל הדרך שלי לא הייתה קלה...",
+    "story_struggle": "גם אני הייתי עם רדט פיננסי והלוואות. לא ידעתי איך לנהל כספים, לא הבנתי מהלכים שצריך לעשות, והרגשתי לבד עם כל הבעיות הכלכליות.",
+    "story_insight": "לו מישהו היה מסביר לי על כך קודם - היום המצב היה שונה!",
+    "story_transformation": "אחרי שנים של מאבק, למידה והתפתחות, הצלחתי לא רק לשפר את המצב שלי, אלא גם לעזור למאות אנשים אחרים לעשות את אותו הדבר.",
+    "story_mission": "היום אני כאן להעביר לך את כל הידע והניסיון שצברתי - כדי שלא תעבור את אותם קשיים שעברתי.",
+    "achievements_title": "הישגים ותוצאות",
+    "people_helped": "אנשים שעזרתי להם",
+    "commitment": "מחויבות להצלחתך",
+    "contact_title": "בואי נתחיל את המסע שלך לחופש כלכלי",
+    "contact_subtitle": "מוכנה לעזור לך להגשים את החלומות הכלכליים שלך",
+    "whatsapp_button": "שלחי הודעה בוואטסאפ - 0528028352",
+    "email_button": "שלחי מייל - finolga10@gmail.com",
+    "back_calculator": "חזרה למחשבון"
+  },
   "actions": {
     "change_language": "שנה שפה",
     "contact_expert": "פנה למומחה",
@@ -428,6 +446,24 @@ const en = {
     "cost_info": "Personal consultation • Hundreds achieved financial freedom",
     "talk_expert": "Learn about me and let's start!"
   },
+  "expert": {
+    "page_title": "Today I'm here to lead you to financial freedom efficiently and affordably",
+    "page_subtitle": "Contact me and get closer to your first million",
+    "story_title": "My Story - Why I'm Here for You",
+    "story_intro": "I'm a financial coach today and have helped hundreds of people achieve financial freedom. But my path wasn't easy...",
+    "story_struggle": "I also had financial debt and loans. I didn't know how to manage money, didn't understand the moves I needed to make, and felt alone with all the financial problems.",
+    "story_insight": "If someone had explained this to me earlier - today the situation would be different!",
+    "story_transformation": "After years of struggle, learning and development, I managed not only to improve my situation, but also to help hundreds of other people do the same.",
+    "story_mission": "Today I'm here to pass on all the knowledge and experience I've gained - so you don't go through the same difficulties I went through.",
+    "achievements_title": "Achievements and Results",
+    "people_helped": "People I've Helped",
+    "commitment": "Commitment to Your Success",
+    "contact_title": "Let's Start Your Journey to Financial Freedom",
+    "contact_subtitle": "Ready to help you achieve your financial dreams",
+    "whatsapp_button": "Send WhatsApp Message - 0528028352",
+    "email_button": "Send Email - finolga10@gmail.com",
+    "back_calculator": "Back to Calculator"
+  },
   "actions": {
     "change_language": "Change Language",
     "contact_expert": "Contact Expert",
@@ -687,6 +723,24 @@ const ru = {
     "get_help": "Получите персональную помощь от наших ведущих инвестиционных консультантов",
     "cost_info": "Персональная консультация • Сотни достигли финансовой свободы",
     "talk_expert": "Узнать обо мне и давайте начнем!"
+  },
+  "expert": {
+    "page_title": "Сегодня я здесь, чтобы привести вас к финансовой свободе дешево и эффективно",
+    "page_subtitle": "Свяжитесь со мной и приблизьтесь к своему первому миллиону",
+    "story_title": "Моя История - Почему Я Здесь Для Вас",
+    "story_intro": "Сегодня я финансовый тренер и помог сотням людей достичь финансовой свободы. Но мой путь не был легким...",
+    "story_struggle": "У меня тоже были финансовые долги и кредиты. Я не знал, как управлять деньгами, не понимал, какие шаги нужно предпринимать, и чувствовал себя один со всеми финансовыми проблемами.",
+    "story_insight": "Если бы кто-то объяснил мне это раньше - сегодня ситуация была бы другой!",
+    "story_transformation": "После лет борьбы, обучения и развития я смог не только улучшить свою ситуацию, но и помочь сотням других людей сделать то же самое.",
+    "story_mission": "Сегодня я здесь, чтобы передать все знания и опыт, которые я приобрел - чтобы вы не прошли через те же трудности, через которые прошел я.",
+    "achievements_title": "Достижения и Результаты",
+    "people_helped": "Людей, Которым Я Помог",
+    "commitment": "Обязательство Вашему Успеху",
+    "contact_title": "Давайте Начнем Ваш Путь к Финансовой Свободе",
+    "contact_subtitle": "Готов помочь вам достичь ваших финансовых мечт",
+    "whatsapp_button": "Отправить сообщение WhatsApp - 0528028352",
+    "email_button": "Отправить Email - finolga10@gmail.com",
+    "back_calculator": "Назад к Калькулятору"
   },
   "actions": {
     "change_language": "Сменить язык",
