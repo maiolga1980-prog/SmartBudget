@@ -429,6 +429,30 @@ ${meetingRequest}`);
                         {t('investments.get_expert_help')}
                       </Button>
                       
+                      {/* Additional expert consultation options */}
+                      <div className="flex flex-col sm:flex-row gap-2 mt-4">
+                        <Button 
+                          onClick={handleContactExpert}
+                          variant="outline"
+                          size="sm"
+                          className="flex items-center gap-2"
+                          data-testid="button-contact-email-consultation"
+                        >
+                          <Mail className="w-4 h-4" />
+                          {t('savings.email')}
+                        </Button>
+                        <Button 
+                          onClick={handleContactWhatsApp}
+                          variant="outline"
+                          size="sm"
+                          className="flex items-center gap-2"
+                          data-testid="button-contact-whatsapp-consultation"
+                        >
+                          <span className="w-4 h-4">📱</span>
+                          {t('savings.whatsapp')}
+                        </Button>
+                      </div>
+                      
                       <p className="text-xs text-orange-600 dark:text-orange-400 font-medium mt-3">
                         {t('investments.expert_specialization')}
                       </p>
