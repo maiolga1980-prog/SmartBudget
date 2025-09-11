@@ -249,7 +249,7 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
                       className="text-lg pr-8"
                       data-testid="input-annual-return"
                     />
-                    <span className="absolute left-3 rtl:left-auto rtl:right-3 top-1/2 transform -translate-y-1/2 text-muted-foreground">
+                    <span className="absolute right-3 rtl:right-auto rtl:left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground">
                       %
                     </span>
                   </div>
