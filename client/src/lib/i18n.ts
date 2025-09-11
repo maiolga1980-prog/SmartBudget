@@ -165,8 +165,8 @@ const he = {
     "export_pdf": "ייצא PDF",
     "want_to_reach": "רוצה להגיע לשם? פנה למומחה!",
     "get_help": "קבל סיוע אישי מיועצי ההשקעות המובילים שלנו",
-    "cost_info": "עלות: $150 | מייל: finolga10@gmail.com | וואטסאפ: 0528028352",
-    "talk_expert": "דבר עם מומחה - $150"
+    "cost_info": "ייעוץ אישי • מאות אנשים הגיעו לחופש כלכלי",
+    "talk_expert": "למד עלי ובואו נתחיל!"
   },
   "actions": {
     "change_language": "שנה שפה",
@@ -425,8 +425,8 @@ const en = {
     "export_pdf": "Export PDF",
     "want_to_reach": "Want to get there? Contact an expert!",
     "get_help": "Get personal assistance from our leading investment advisors",
-    "cost_info": "Cost: $150 | Email: finolga10@gmail.com | WhatsApp: 0528028352",
-    "talk_expert": "Talk to Expert - $150"
+    "cost_info": "Personal consultation • Hundreds achieved financial freedom",
+    "talk_expert": "Learn about me and let's start!"
   },
   "actions": {
     "change_language": "Change Language",
@@ -685,8 +685,8 @@ const ru = {
     "export_pdf": "Экспорт PDF",
     "want_to_reach": "Хотите достичь этого? Обратитесь к эксперту!",
     "get_help": "Получите персональную помощь от наших ведущих инвестиционных консультантов",
-    "cost_info": "Стоимость: $150 | Email: finolga10@gmail.com | WhatsApp: 0528028352",
-    "talk_expert": "Поговорить с экспертом - $150"
+    "cost_info": "Персональная консультация • Сотни достигли финансовой свободы",
+    "talk_expert": "Узнать обо мне и давайте начнем!"
   },
   "actions": {
     "change_language": "Сменить язык",

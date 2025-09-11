@@ -11,6 +11,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useTranslation } from "react-i18next";
+import { Link } from "wouter";
 import { 
   Calculator as CalculatorIcon, 
   Save, 
@@ -347,22 +348,19 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
                         {t('calculator.get_help')}
                       </p>
                       <div className="text-xs text-green-600 dark:text-green-400 font-medium mt-2">
-                        {t('calculator.cost_info')}
+                        ייעוץ אישי • מאות אנשים הגיעו לחופש כלכלי
                       </div>
                     </div>
                   </div>
-                  <Button 
-                    className="w-full bg-green-600 hover:bg-green-700 text-white font-medium"
-                    data-testid="button-contact-expert"
-                    onClick={() => {
-                      const message = `שלום! אני מעוניין/ת לקבל סיוע השקעות אישי. ראיתי את המחשבון שלכם והייתי רוצה לדבר על האפשרויות שלי. עלות: $150`;
-                      const phoneUrl = `https://wa.me/972528028352?text=${encodeURIComponent(message)}`;
-                      window.open(phoneUrl, '_blank');
-                    }}
-                  >
-                    <Sparkles className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
-                    {t('calculator.talk_expert')}
-                  </Button>
+                  <Link to="/about-expert">
+                    <Button 
+                      className="w-full bg-green-600 hover:bg-green-700 text-white font-medium"
+                      data-testid="button-contact-expert"
+                    >
+                      <Sparkles className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
+                      למד עלי ובואו נתחיל!
+                    </Button>
+                  </Link>
                 </div>
               </div>
             </CardContent>
