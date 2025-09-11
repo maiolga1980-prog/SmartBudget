@@ -192,7 +192,7 @@ export function TransactionForm({ transaction, onSuccess, onCancel }: Transactio
 
       const formattedData = {
         ...data,
-        amount: parseFloat(data.amount),
+        amount: data.amount.toString(),
         date: new Date(),
         attachments: attachmentData.map(att => JSON.stringify(att)),
       };
