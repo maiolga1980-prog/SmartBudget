@@ -36,9 +36,8 @@ export default function Calculator() {
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('he-IL', {
-      style: 'currency',
-      currency: 'ILS',
       minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
     }).format(amount);
   };
 
@@ -171,6 +170,11 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
           <h2 className="text-2xl font-bold text-foreground mb-2" data-testid="text-calculator-title">
             {t('calculator.title')}
           </h2>
+          <div className="bg-gradient-to-r from-primary/10 to-blue-500/10 rounded-lg p-4 mb-4">
+            <p className="text-lg font-semibold text-primary text-center" data-testid="text-marketing-slogan">
+              כמה תגיע למיליון הראשון שלך? תתחיל עכשיו!
+            </p>
+          </div>
           <p className="text-muted-foreground" data-testid="text-calculator-subtitle">
             {t('calculator.subtitle')}
           </p>

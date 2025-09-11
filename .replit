@@ -43,8 +43,16 @@ localPort = 37753
 externalPort = 3001
 
 [[ports]]
+localPort = 39577
+externalPort = 3003
+
+[[ports]]
+localPort = 42087
+externalPort = 3002
+
+[[ports]]
 localPort = 46085
 externalPort = 3000
 
 [agent]
-integrations = ["javascript_object_storage:1.0.0", "javascript_auth_all_persistance:1.0.0"]
+integrations = ["javascript_object_storage:1.0.0", "javascript_auth_all_persistance:1.0.0", "javascript_stripe:1.0.0"]
