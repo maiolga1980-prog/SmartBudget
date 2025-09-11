@@ -87,11 +87,11 @@ export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-gradient-to-br from-card to-card/95 border-0 shadow-2xl" aria-describedby="add-goal-description">
         <DialogHeader className="text-center pb-6">
           <DialogTitle className="text-2xl font-bold bg-gradient-to-r from-primary to-primary/80 bg-clip-text text-transparent">
-            {t('goals.new_goal')}
+            {t('goal_form.new_goal')}
           </DialogTitle>
         </DialogHeader>
         <div id="add-goal-description" className="sr-only">
-          צור משאלה פיננסית חדשה עם תמונה ולינק אופציונלי
+          {t('goal_form.form_description')}
         </div>
 
         <Form {...form}>
@@ -101,10 +101,10 @@ export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
               name="name"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-base font-semibold text-foreground">שם המשאלה *</FormLabel>
+                  <FormLabel className="text-base font-semibold text-foreground">{t('goal_form.goal_name')} *</FormLabel>
                   <FormControl>
                     <Input 
-                      placeholder="לדוגמה: רכב חדש" 
+                      placeholder={t('goal_form.goal_name_placeholder')} 
                       className="h-12 border-2 focus:border-primary transition-colors" 
                       {...field} 
                     />
@@ -119,10 +119,10 @@ export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
               name="description"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>תיאור</FormLabel>
+                  <FormLabel>{t('goal_form.description')}</FormLabel>
                   <FormControl>
                     <Textarea 
-                      placeholder="תאר את המשאלה שלך..." 
+                      placeholder={t('goal_form.description_placeholder')} 
                       {...field} 
                       value={field.value || ""}
                     />
@@ -138,7 +138,7 @@ export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
                 name="targetAmount"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>סכום יעד *</FormLabel>
+                    <FormLabel>{t('goal_form.target_amount')} *</FormLabel>
                     <FormControl>
                       <Input 
                         type="number" 
@@ -156,7 +156,7 @@ export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
                 name="currentAmount"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>סכום נוכחי</FormLabel>
+                    <FormLabel>{t('goal_form.current_amount')}</FormLabel>
                     <FormControl>
                       <Input 
                         type="number" 
@@ -176,11 +176,11 @@ export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
                 name="priority"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>עדיפות</FormLabel>
+                    <FormLabel>{t('goal_form.priority')}</FormLabel>
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger>
-                          <SelectValue placeholder="בחר עדיפות" />
+                          <SelectValue placeholder={t('goal_form.select_priority')} />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -199,9 +199,9 @@ export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
                 name="category"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>קטגוריה</FormLabel>
+                    <FormLabel>{t('goal_form.category')}</FormLabel>
                     <FormControl>
-                      <Input placeholder="כללי" {...field} />
+                      <Input placeholder={t('goal_form.category_placeholder')} {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -214,7 +214,7 @@ export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
               name="targetDate"
               render={({ field }) => (
                 <FormItem className="flex flex-col">
-                  <FormLabel>תאריך יעד</FormLabel>
+                  <FormLabel>{t('goal_form.target_date')}</FormLabel>
                   <Popover>
                     <PopoverTrigger asChild>
                       <FormControl>
@@ -228,7 +228,7 @@ export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
                           {field.value ? (
                             format(field.value, "PPP")
                           ) : (
-                            <span>בחר תאריך</span>
+                            <span>{t('goal_form.select_date')}</span>
                           )}
                           <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                         </Button>
@@ -266,14 +266,14 @@ export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
                 onClick={() => setIsOpen(false)}
                 className="flex-1 h-12 border-2 hover:border-primary transition-colors"
               >
-                ביטול
+                {t('goal_form.cancel')}
               </Button>
               <Button
                 type="submit"
                 disabled={createGoal.isPending}
                 className="flex-1 h-12 bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary shadow-lg transition-all duration-200"
               >
-                {createGoal.isPending ? "יוצר..." : "צור משאלה"}
+                {createGoal.isPending ? t('goal_form.creating') : t('goal_form.create_goal')}
               </Button>
             </div>
           </form>
