@@ -541,6 +541,72 @@ ${meetingRequest}`);
                   );
                 })
               )}
+              
+              {/* Expert Consultation CTA for existing users */}
+              {investments && investments.length > 0 && (
+                <Card className="border-2 shadow-xl bg-gradient-to-br from-orange-50 to-red-50 dark:from-orange-950/20 dark:to-red-950/20" data-testid="card-expert-consultation-existing">
+                  <CardHeader className="text-center">
+                    <CardTitle className="flex items-center justify-center gap-2 text-xl md:text-2xl text-orange-800 dark:text-orange-200">
+                      <TrendingUp className="w-6 h-6" />
+                      {t('investments.expert_help_title')}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="text-center p-6 md:p-8">
+                    <p className="text-base md:text-lg text-orange-700 dark:text-orange-300 mb-6">
+                      {t('investments.expert_help_subtitle')}
+                    </p>
+                    
+                    <div className="bg-white dark:bg-card rounded-lg p-4 mb-6 border">
+                      <div className="flex items-center justify-center space-x-4 rtl:space-x-reverse text-sm">
+                        <div className="flex items-center space-x-2 rtl:space-x-reverse">
+                          <div className="w-3 h-3 bg-red-500 rounded-full"></div>
+                          <span>{t('investments.underperforming_investments')}: {investments.filter(inv => parseFloat(inv.annualReturn) < 5).length}</span>
+                        </div>
+                        <div className="flex items-center space-x-2 rtl:space-x-reverse">
+                          <DollarSign className="w-4 h-4 text-green-600" />
+                          <span>{t('investments.improvement_potential')}</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <Button 
+                      className="w-full sm:w-auto bg-orange-600 hover:bg-orange-700 text-white font-medium py-4 px-8 text-base md:text-lg"
+                      onClick={() => window.location.href = '/about-expert'}
+                      data-testid="button-investment-expert-existing"
+                    >
+                      <MessageCircle className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
+                      {t('investments.get_expert_help')}
+                    </Button>
+                    
+                    <div className="flex flex-col sm:flex-row gap-2 mt-4">
+                      <Button 
+                        onClick={handleContactExpert}
+                        variant="outline"
+                        size="sm"
+                        className="flex items-center gap-2"
+                        data-testid="button-contact-email-consultation-existing"
+                      >
+                        <Mail className="w-4 h-4" />
+                        {t('savings.email')}
+                      </Button>
+                      <Button 
+                        onClick={handleContactWhatsApp}
+                        variant="outline"
+                        size="sm"
+                        className="flex items-center gap-2"
+                        data-testid="button-contact-whatsapp-consultation-existing"
+                      >
+                        <span className="w-4 h-4">📱</span>
+                        {t('savings.whatsapp')}
+                      </Button>
+                    </div>
+                    
+                    <p className="text-xs text-orange-600 dark:text-orange-400 font-medium mt-3">
+                      {t('investments.expert_specialization')}
+                    </p>
+                  </CardContent>
+                </Card>
+              )}
             </div>
           </CardContent>
         </Card>
