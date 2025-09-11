@@ -15,7 +15,6 @@ import {
   PiggyBank,
   Target,
   Calculator,
-  TrendingUp,
 } from "lucide-react";
 
 export function AppSidebar() {
@@ -47,11 +46,6 @@ export function AppSidebar() {
       title: t('tabs.calculator'),
       url: "/calculator",
       icon: Calculator,
-    },
-    {
-      title: t('tabs.investments'),
-      url: "/investments",
-      icon: TrendingUp,
     },
   ];
 

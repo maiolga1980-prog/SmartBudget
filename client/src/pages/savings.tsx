@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import i18n from "@/lib/i18n";
 import { useSavingsGoals, useInvestments } from "@/hooks/use-financial-data";
 import { Skeleton } from "@/components/ui/skeleton";
-import { PiggyBank, TrendingUp, Trophy, Plus, BarChart3, AlertTriangle, CheckCircle, Mail } from "lucide-react";
+import { PiggyBank, TrendingUp, TrendingDown, Trophy, Plus, BarChart3, AlertTriangle, CheckCircle, Mail, MessageCircle, DollarSign } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 
@@ -217,7 +217,7 @@ ${meetingRequest}`);
           </Card>
         </div>
 
-        {/* Investment Tracking */}
+        {/* Investment Tracking with Enhanced Features */}
         <Card data-testid="card-investments">
           <CardHeader>
             <div className="flex items-center justify-between">
@@ -230,39 +230,213 @@ ${meetingRequest}`);
           <CardContent>
             <div className="space-y-6">
               {!investments || investments.length === 0 ? (
-                <div className="text-center py-8">
-                  <div className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg p-6 border border-blue-200 dark:border-blue-800">
-                    <div className="flex items-center justify-center mb-4">
-                      <div className="w-16 h-16 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
-                        <BarChart3 className="w-8 h-8 text-blue-600 dark:text-blue-400" />
+                // Demo investment data with enhanced styling and color coding
+                <div className="space-y-4">
+                  {[
+                    {
+                      id: '1',
+                      name: 'Bank Savings Account',
+                      type: 'Short Term',
+                      currentValue: 52000,
+                      targetValue: 60000,
+                      annualReturn: 4.0,
+                      description: 'Short term savings account with low returns',
+                      timeFrame: 'short'
+                    },
+                    {
+                      id: '2', 
+                      name: 'Long Term Equity Fund',
+                      type: 'Long Term',
+                      currentValue: 148500,
+                      targetValue: 150000,
+                      annualReturn: 12.5,
+                      description: 'Long term equity fund investment',
+                      timeFrame: 'long'
+                    },
+                    {
+                      id: '3',
+                      name: 'Aggressive Stock Portfolio',
+                      type: 'Long Term', 
+                      currentValue: 85000,
+                      targetValue: 100000,
+                      annualReturn: 8.2,
+                      description: 'High return stock portfolio with selected growth stocks',
+                      timeFrame: 'long'
+                    },
+                    {
+                      id: '4',
+                      name: 'Conservative Bonds',
+                      type: 'Medium Term',
+                      currentValue: 25000,
+                      targetValue: 30000,
+                      annualReturn: 3.5,
+                      description: 'Safe government and corporate bonds',
+                      timeFrame: 'short'
+                    },
+                    {
+                      id: '5',
+                      name: 'Tech Growth Fund',
+                      type: 'Long Term',
+                      currentValue: 67000,
+                      targetValue: 80000,
+                      annualReturn: 15.8,
+                      description: 'Technology sector focused growth fund',
+                      timeFrame: 'long'
+                    }
+                  ].map((investment, index) => {
+                    const getReturnStatusColor = (returnRate: number) => {
+                      if (returnRate < 5) {
+                        return 'text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/30 border-red-200 dark:border-red-800';
+                      }
+                      return 'text-green-600 dark:text-green-400 bg-green-50 dark:bg-green-950/30 border-green-200 dark:border-green-800';
+                    };
+
+                    const getReturnIcon = (returnRate: number) => {
+                      return returnRate < 5 ? 
+                        <TrendingDown className="w-4 h-4" /> : 
+                        <TrendingUp className="w-4 h-4" />;
+                    };
+
+                    const getStatusBadge = (returnRate: number) => {
+                      if (returnRate < 5) {
+                        return (
+                          <Badge className="bg-red-100 text-red-800 dark:bg-red-950/30 dark:text-red-300">
+                            <AlertTriangle className="w-3 h-3 mr-1 rtl:mr-0 rtl:ml-1" />
+                            {t('investments.needs_improvement')}
+                          </Badge>
+                        );
+                      } else if (returnRate >= 5 && returnRate < 10) {
+                        return (
+                          <Badge className="bg-yellow-100 text-yellow-800 dark:bg-yellow-950/30 dark:text-yellow-300">
+                            <CheckCircle className="w-3 h-3 mr-1 rtl:mr-0 rtl:ml-1" />
+                            {t('investments.good')}
+                          </Badge>
+                        );
+                      } else {
+                        return (
+                          <Badge className="bg-green-100 text-green-800 dark:bg-green-950/30 dark:text-green-300">
+                            <CheckCircle className="w-3 h-3 mr-1 rtl:mr-0 rtl:ml-1" />
+                            {t('investments.excellent')}
+                          </Badge>
+                        );
+                      }
+                    };
+
+                    const calculateProgress = (current: number, target: number) => {
+                      return Math.min((current / target) * 100, 100);
+                    };
+
+                    return (
+                      <Card key={investment.id} className="border-2 shadow-sm">
+                        <CardHeader className="pb-3">
+                          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between space-y-2 sm:space-y-0">
+                            <div className="flex-1">
+                              <div className="flex items-center justify-between mb-2">
+                                <CardTitle className="text-lg font-semibold">
+                                  {investment.name}
+                                </CardTitle>
+                                {getStatusBadge(investment.annualReturn)}
+                              </div>
+                              <p className="text-sm text-muted-foreground">
+                                {investment.description}
+                              </p>
+                            </div>
+                            <div className="text-right sm:ml-4">
+                              <div className="text-sm text-muted-foreground">{investment.type}</div>
+                            </div>
+                          </div>
+                        </CardHeader>
+                        
+                        <CardContent className="pt-0">
+                          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                            <div className="text-center p-4 bg-muted/50 rounded-lg">
+                              <div className="text-sm text-muted-foreground mb-1">{t('investments.current_value')}</div>
+                              <div className="text-xl font-bold text-foreground">
+                                ₪{formatCurrency(investment.currentValue)}
+                              </div>
+                            </div>
+                            
+                            <div className="text-center p-4 bg-muted/50 rounded-lg">
+                              <div className="text-sm text-muted-foreground mb-1">{t('investments.target_value')}</div>
+                              <div className="text-xl font-bold text-foreground">
+                                ₪{formatCurrency(investment.targetValue)}
+                              </div>
+                            </div>
+                            
+                            <div className={`text-center p-4 rounded-lg border ${getReturnStatusColor(investment.annualReturn)}`}>
+                              <div className="text-sm text-muted-foreground mb-1">{t('investments.annual_return')}</div>
+                              <div className="flex items-center justify-center space-x-2 rtl:space-x-reverse">
+                                {getReturnIcon(investment.annualReturn)}
+                                <span className="text-xl font-bold">
+                                  {investment.annualReturn.toFixed(1)}%
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Progress Bar */}
+                          <div className="mb-4">
+                            <div className="flex justify-between text-sm text-muted-foreground mb-2">
+                              <span>{t('investments.progress_to_target')}</span>
+                              <span>{calculateProgress(investment.currentValue, investment.targetValue).toFixed(1)}%</span>
+                            </div>
+                            <div className="w-full bg-muted rounded-full h-2">
+                              <div 
+                                className="bg-primary rounded-full h-2 transition-all duration-300" 
+                                style={{ 
+                                  width: `${Math.min(calculateProgress(investment.currentValue, investment.targetValue), 100)}%` 
+                                }}
+                              ></div>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    );
+                  })}
+                  
+                  {/* Expert Consultation CTA */}
+                  <Card className="border-2 shadow-xl bg-gradient-to-br from-orange-50 to-red-50 dark:from-orange-950/20 dark:to-red-950/20">
+                    <CardHeader className="text-center">
+                      <CardTitle className="flex items-center justify-center gap-2 text-xl md:text-2xl text-orange-800 dark:text-orange-200">
+                        <TrendingUp className="w-6 h-6" />
+                        {t('investments.expert_help_title')}
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="text-center p-6 md:p-8">
+                      <p className="text-base md:text-lg text-orange-700 dark:text-orange-300 mb-6">
+                        {t('investments.expert_help_subtitle')}
+                      </p>
+                      
+                      <div className="bg-white dark:bg-card rounded-lg p-4 mb-6 border">
+                        <div className="flex items-center justify-center space-x-4 rtl:space-x-reverse text-sm">
+                          <div className="flex items-center space-x-2 rtl:space-x-reverse">
+                            <div className="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <span>{t('investments.underperforming_investments')}: 2</span>
+                          </div>
+                          <div className="flex items-center space-x-2 rtl:space-x-reverse">
+                            <DollarSign className="w-4 h-4 text-green-600" />
+                            <span>{t('investments.improvement_potential')}</span>
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                    <h3 className="text-lg font-semibold text-foreground mb-2">
-                      {t('savings.expert_consultation')}
-                    </h3>
-                    <p className="text-muted-foreground mb-6">{t('savings.need_help')}</p>
-                    <div className="flex flex-col sm:flex-row gap-3 justify-center">
+
                       <Button 
-                        onClick={handleContactExpert}
-                        className="flex items-center gap-2"
-                        data-testid="button-contact-email"
+                        className="w-full sm:w-auto bg-orange-600 hover:bg-orange-700 text-white font-medium py-4 px-8 text-base md:text-lg"
+                        onClick={() => window.location.href = '/about-expert'}
+                        data-testid="button-investment-expert"
                       >
-                        <Mail className="w-4 h-4" />
-                        {t('savings.contact_via_email')}
+                        <MessageCircle className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
+                        {t('investments.get_expert_help')}
                       </Button>
-                      <Button 
-                        onClick={handleContactWhatsApp}
-                        variant="outline"
-                        className="flex items-center gap-2"
-                        data-testid="button-contact-whatsapp"
-                      >
-                        <span className="w-4 h-4">📱</span>
-                        {t('savings.contact_via_whatsapp')}
-                      </Button>
-                    </div>
-                  </div>
+                      
+                      <p className="text-xs text-orange-600 dark:text-orange-400 font-medium mt-3">
+                        {t('investments.expert_specialization')}
+                      </p>
+                    </CardContent>
+                  </Card>
                 </div>
               ) : (
+                // Existing user investment data display
                 investments.map((investment, index) => {
                   const currentAmount = parseFloat(investment.currentAmount);
                   const initialAmount = parseFloat(investment.initialAmount);
@@ -290,8 +464,8 @@ ${meetingRequest}`);
                           </div>
                           <p className="text-sm text-muted-foreground mb-2">{investment.description}</p>
                           
-                          {/* Current Value Display */}
-                          <div className="bg-muted/30 rounded-lg p-3 mb-2">
+                          {/* Current Value Display with Color Coding */}
+                          <div className={`rounded-lg p-3 mb-2 border ${returnRate < 5 ? 'bg-red-50 dark:bg-red-950/30 border-red-200 dark:border-red-800' : 'bg-green-50 dark:bg-green-950/30 border-green-200 dark:border-green-800'}`}>
                             <div className="flex items-center justify-between">
                               <span className="text-sm font-medium text-muted-foreground">
                                 {t('savings.current_value')}
@@ -301,13 +475,13 @@ ${meetingRequest}`);
                               </span>
                             </div>
                             
-                            {/* Performance indicator */}
+                            {/* Performance indicator with color coding */}
                             <div className="flex items-center gap-2 mt-2">
                               <PerformanceIcon 
-                                className={`w-4 h-4 text-${performance.color}-500`}
+                                className={`w-4 h-4 ${returnRate < 5 ? 'text-red-600' : 'text-green-600'}`}
                               />
                               <Badge 
-                                variant={performance.color === 'green' ? 'default' : performance.color === 'red' ? 'destructive' : 'secondary'}
+                                variant={returnRate < 5 ? 'destructive' : 'default'}
                                 data-testid={`badge-performance-${index}`}
                               >
                                 {returnRate.toFixed(1)}% {t(`savings.${performance.status}`)}
@@ -343,42 +517,6 @@ ${meetingRequest}`);
                     </div>
                   );
                 })
-              )}
-              
-              {/* Expert Consultation Section - Always visible when there are investments */}
-              {investments && investments.length > 0 && (
-                <div className="mt-8 bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-lg p-6 border border-blue-200 dark:border-blue-800">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h3 className="text-lg font-semibold text-foreground mb-2 flex items-center gap-2">
-                        <Mail className="w-5 h-5 text-blue-600" />
-                        {t('savings.expert_consultation')}
-                      </h3>
-                      <p className="text-muted-foreground">{t('savings.get_professional_advice')}</p>
-                    </div>
-                    <div className="flex flex-col sm:flex-row gap-2">
-                      <Button 
-                        onClick={handleContactExpert}
-                        size="sm"
-                        className="flex items-center gap-2"
-                        data-testid="button-contact-email-investments"
-                      >
-                        <Mail className="w-4 h-4" />
-                        {t('savings.email')}
-                      </Button>
-                      <Button 
-                        onClick={handleContactWhatsApp}
-                        variant="outline"
-                        size="sm"
-                        className="flex items-center gap-2"
-                        data-testid="button-contact-whatsapp-investments"
-                      >
-                        <span className="w-4 h-4">📱</span>
-                        {t('savings.whatsapp')}
-                      </Button>
-                    </div>
-                  </div>
-                </div>
               )}
             </div>
           </CardContent>

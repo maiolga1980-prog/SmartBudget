@@ -18,7 +18,6 @@ import IncomeExpenses from "@/pages/income-expenses";
 import Savings from "@/pages/savings";
 import Goals from "@/pages/goals";
 import Calculator from "@/pages/calculator";
-import Investments from "@/pages/investments";
 import AboutExpert from "@/pages/about-expert";
 import AuthPage from "@/pages/auth-page";
 import NotFound from "@/pages/not-found";
@@ -33,7 +32,6 @@ function Router() {
       <ProtectedRoute path="/savings" component={Savings} />
       <ProtectedRoute path="/goals" component={Goals} />
       <ProtectedRoute path="/calculator" component={Calculator} />
-      <ProtectedRoute path="/investments" component={Investments} />
       <ProtectedRoute path="/about-expert" component={AboutExpert} />
       <Route path="/auth" component={AuthPage} />
       <Route component={NotFound} />
