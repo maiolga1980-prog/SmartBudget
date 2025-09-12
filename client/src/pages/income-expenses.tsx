@@ -277,10 +277,10 @@ export default function IncomeExpenses() {
               setPreselectedType(null);
               setShowForm(true);
             }}
-            className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-white font-medium px-6 py-3 text-base shadow-lg hover:shadow-xl transition-all duration-200 border-2 border-primary hover:border-primary/90"
+            className="w-full sm:w-auto bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-bold px-8 py-4 text-lg rounded-xl shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300 border-4 border-orange-300 hover:border-orange-400 animate-pulse"
             data-testid="button-add-transaction-header"
           >
-            <Plus className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
+            <Plus className="w-6 h-6 mr-3 rtl:mr-0 rtl:ml-3" />
             {t('transactions.add_transaction')}
           </Button>
         </div>
