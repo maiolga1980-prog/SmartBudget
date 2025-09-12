@@ -273,7 +273,10 @@ export default function IncomeExpenses() {
             </p>
           </div>
           <Button 
-            onClick={() => setShowForm(true)}
+            onClick={() => {
+              setPreselectedType(null);
+              setShowForm(true);
+            }}
             className="bg-primary hover:bg-primary/90 text-white font-medium px-6 py-3 text-base"
             data-testid="button-add-transaction"
           >
@@ -443,7 +446,10 @@ export default function IncomeExpenses() {
               {/* Alternative General Button */}
               <div className="mt-6">
                 <Button 
-                  onClick={() => setShowForm(true)}
+                  onClick={() => {
+                    setPreselectedType(null);
+                    setShowForm(true);
+                  }}
                   variant="outline"
                   className="h-11 px-8 text-base border-2 hover:border-primary transition-colors"
                   data-testid="button-add-general-transaction"
