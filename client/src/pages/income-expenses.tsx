@@ -263,7 +263,7 @@ export default function IncomeExpenses() {
     <div className="p-4 lg:p-8 fade-in" data-testid="page-income-expenses">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
           <div>
             <h1 className="text-3xl font-bold text-foreground mb-2" data-testid="text-transactions-title">
               {t('transactions.title')}
@@ -277,8 +277,8 @@ export default function IncomeExpenses() {
               setPreselectedType(null);
               setShowForm(true);
             }}
-            className="bg-primary hover:bg-primary/90 text-white font-medium px-6 py-3 text-base"
-            data-testid="button-add-transaction"
+            className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-white font-medium px-6 py-3 text-base shadow-lg hover:shadow-xl transition-all duration-200 border-2 border-primary hover:border-primary/90"
+            data-testid="button-add-transaction-header"
           >
             <Plus className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
             {t('transactions.add_transaction')}
