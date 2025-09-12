@@ -241,52 +241,52 @@ ${meetingRequest}`);
                   {[
                     {
                       id: '1',
-                      name: 'Bank Savings Account',
-                      type: 'Short Term',
+                      name: t('savings.bank_savings_account'),
+                      type: t('savings.short_term'),
                       currentValue: 52000,
                       targetValue: 60000,
                       annualReturn: 4.0,
-                      description: 'Short term savings account with low returns',
+                      description: t('savings.short_term_savings_desc'),
                       timeFrame: 'short'
                     },
                     {
                       id: '2', 
-                      name: 'Long Term Equity Fund',
-                      type: 'Long Term',
+                      name: t('savings.long_term_equity_fund'),
+                      type: t('savings.long_term'),
                       currentValue: 148500,
                       targetValue: 150000,
                       annualReturn: 12.5,
-                      description: 'Long term equity fund investment',
+                      description: t('savings.long_term_equity_desc'),
                       timeFrame: 'long'
                     },
                     {
                       id: '3',
-                      name: 'Aggressive Stock Portfolio',
-                      type: 'Long Term', 
+                      name: t('savings.aggressive_stock_portfolio'),
+                      type: t('savings.long_term'), 
                       currentValue: 85000,
                       targetValue: 100000,
                       annualReturn: 8.2,
-                      description: 'High return stock portfolio with selected growth stocks',
+                      description: t('savings.aggressive_stock_desc'),
                       timeFrame: 'long'
                     },
                     {
                       id: '4',
-                      name: 'Conservative Bonds',
-                      type: 'Medium Term',
+                      name: t('savings.conservative_bonds'),
+                      type: t('savings.medium_term'),
                       currentValue: 25000,
                       targetValue: 30000,
                       annualReturn: 3.5,
-                      description: 'Safe government and corporate bonds',
+                      description: t('savings.conservative_bonds_desc'),
                       timeFrame: 'short'
                     },
                     {
                       id: '5',
-                      name: 'Tech Growth Fund',
-                      type: 'Long Term',
+                      name: t('savings.tech_growth_fund'),
+                      type: t('savings.long_term'),
                       currentValue: 67000,
                       targetValue: 80000,
                       annualReturn: 15.8,
-                      description: 'Technology sector focused growth fund',
+                      description: t('savings.tech_growth_desc'),
                       timeFrame: 'long'
                     }
                   ].map((investment, index) => {
