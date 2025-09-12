@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -37,7 +37,6 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
   const { data: categories } = useCategories();
   const createTransaction = useCreateTransaction();
   const updateTransaction = useUpdateTransaction();
-  const [selectedType, setSelectedType] = useState(transaction?.type || initialType || "");
   const [attachments, setAttachments] = useState<File[]>([]);
 
   const {
@@ -56,7 +55,9 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
   });
 
   // Register the type field for validation
-  register("type", { required: t('messages.required_field') });
+  useEffect(() => {
+    register("type", { required: t('messages.required_field') });
+  }, [register, t]);
 
 
   const watchedType = watch("type");
@@ -231,7 +232,6 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
   };
 
   const handleTypeChange = (type: string) => {
-    setSelectedType(type);
     setValue("type", type, { shouldValidate: true, shouldDirty: true });
     setValue("category", ""); // Reset category when type changes
   };
