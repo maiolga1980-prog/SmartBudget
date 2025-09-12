@@ -1149,7 +1149,7 @@ i18next
       en: { translation: en },
       ru: { translation: ru },
     },
-    lng: detectBrowserLanguage(),
+    lng: "he",
     fallbackLng,
     interpolation: { escapeValue: false },
   });
