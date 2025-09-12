@@ -81,7 +81,7 @@ export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
           <Button 
             size="lg"
             data-testid="button-add-goal"
-            className="h-14 px-8 bg-gradient-to-r from-orange-500 via-red-500 to-pink-500 hover:from-orange-600 hover:via-red-600 hover:to-pink-600 text-white font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300 border-2 border-white/20 animate-pulse"
+            className="h-14 px-8 bg-gradient-to-r from-orange-500 via-red-500 to-pink-500 hover:from-orange-600 hover:via-red-600 hover:to-pink-600 text-white font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300 border-2 border-white/20"
           >
             <Plus className="w-6 h-6 mr-3 rtl:mr-0 rtl:ml-3" />
             <span className="text-lg">{t('goals.new_goal')}</span>
