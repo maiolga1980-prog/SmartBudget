@@ -28,6 +28,7 @@ const he = {
   "transactions": {
     "title": "הכנסות והוצאות",
     "subtitle": "ניהול ומעקב אחר התנועות הפיננסיות שלך",
+    "feature_name": "טרנזקציות",
     "add_transaction": "הוסף עסקה",
     "add_income": "הוסף הכנסה",
     "add_expense": "הוסף הוצאה",
@@ -64,6 +65,7 @@ const he = {
   "savings": {
     "title": "חסכונות",
     "subtitle": "עקוב אחר החסכונות שלך ויעדי החיסכון",
+    "feature_name": "יעדי חיסכון",
     "total_savings": "סך החסכונות",
     "monthly_savings": "חיסכון חודשי",
     "goal_achieved": "יעד הושג",
@@ -123,6 +125,7 @@ const he = {
   "goals": {
     "title": "יעדים ומשאלות",
     "subtitle": "תכנון ומעקב אחר המטרות הפיננסיות שלך",
+    "feature_name": "יעדים פיננסיים",
     "new_goal": "משאלה חדשה",
     "high_priority": "עדיפות גבוהה",
     "medium_priority": "עדיפות בינונית",
@@ -410,6 +413,12 @@ const he = {
     "monthly": "חודש",
     "yearly": "שנה",
     "most_popular": "הפופולרי ביותר",
+    "first_month_free": "חודש ראשון חינם",
+    "best_deal": "המבצע הכי טוב",
+    "first_month_coupon_desc": "החודש הראשון עלינו - שלם רק מהחודש השני",
+    "yearly_coupon_desc": "חסכון מיוחד למנוי שנתי",
+    "save_first_month": "חסיכות 13.9₪",
+    "save_30_percent": "חסיכות 40₪ (30%)",
     "save_money": "חוסכת כסף!",
     "get_started": "התחילי עכשיו",
     "feature_budget_tracking": "מעקב תקציב מתקדם",
@@ -437,6 +446,28 @@ const he = {
     "expert_description": "ייעוץ מקצועי מיועצת פיננסית מנוסה",
     "multilingual_title": "רב-לשוני",
     "multilingual_description": "תמיכה מלאה בעברית, אנגלית ורוסית"
+  },
+  
+  "premium_gate": {
+    "upgrade_required": "נדרש שדרוג מנוי",
+    "limit_reached": "הגעת למגבלת התכנית החינמית ב{{feature}} ({{current}}/{{limit}})",
+    "current_plan": "התכנית הנוכחית",
+    "free_plan_description": "תכנית חינמית עם מגבלות בסיסיות",
+    "free": "חינמי",
+    "monthly_plan": "מנוי חודשי",
+    "yearly_plan": "מנוי שנתי",
+    "first_month_free": "חודש ראשון חינם!",
+    "best_value": "החיסכון הטוב ביותר",
+    "unlimited_entries": "רשומות ללא הגבלה",
+    "expert_support": "תמיכת מומחית",
+    "advanced_analytics": "אנליטיקס מתקדם",
+    "all_monthly_features": "כל התכונות החודשיות",
+    "priority_support": "תמיכה עדיפות",
+    "save_50_percent": "חסכי 50%",
+    "per_month": "לחודש",
+    "per_year": "לשנה",
+    "upgrade_now": "שדרגי עכשיו",
+    "continue_later": "המשיכי מאוחר יותר"
   }
 };
 
@@ -467,6 +498,7 @@ const en = {
   "transactions": {
     "title": "Income & Expenses",
     "subtitle": "Manage and track your financial movements",
+    "feature_name": "Transactions",
     "add_transaction": "Add Transaction",
     "add_income": "Add Income",
     "add_expense": "Add Expense",
@@ -503,6 +535,7 @@ const en = {
   "savings": {
     "title": "Savings",
     "subtitle": "Track your savings and savings goals",
+    "feature_name": "Savings Goals",
     "total_savings": "Total Savings",
     "monthly_savings": "Monthly Savings",
     "goal_achieved": "Goal Achieved",
@@ -540,6 +573,7 @@ const en = {
   "goals": {
     "title": "Goals & Wishlist",
     "subtitle": "Plan and track your financial goals",
+    "feature_name": "Financial Goals",
     "new_goal": "New Goal",
     "high_priority": "High Priority",
     "medium_priority": "Medium Priority",
@@ -825,6 +859,12 @@ const en = {
     "monthly": "month",
     "yearly": "year",
     "most_popular": "Most Popular",
+    "first_month_free": "First Month Free",
+    "best_deal": "Best Deal",
+    "first_month_coupon_desc": "First month on us - pay only from second month",
+    "yearly_coupon_desc": "Special discount for yearly subscription",
+    "save_first_month": "Save ₪13.9",
+    "save_30_percent": "Save ₪40 (30%)",
     "save_money": "Save money!",
     "get_started": "Get Started",
     "feature_budget_tracking": "Advanced Budget Tracking",
@@ -852,6 +892,28 @@ const en = {
     "expert_description": "Professional advice from experienced financial consultant",
     "multilingual_title": "Multi-lingual",
     "multilingual_description": "Full support for Hebrew, English, and Russian"
+  },
+  
+  "premium_gate": {
+    "upgrade_required": "Premium Upgrade Required",
+    "limit_reached": "You've reached the free plan limit for {{feature}} ({{current}}/{{limit}})",
+    "current_plan": "Current Plan",
+    "free_plan_description": "Free plan with basic limitations",
+    "free": "Free",
+    "monthly_plan": "Monthly Subscription",
+    "yearly_plan": "Yearly Subscription",
+    "first_month_free": "First month free!",
+    "best_value": "Best Value",
+    "unlimited_entries": "Unlimited entries",
+    "expert_support": "Expert support",
+    "advanced_analytics": "Advanced analytics",
+    "all_monthly_features": "All monthly features",
+    "priority_support": "Priority support",
+    "save_50_percent": "Save 50%",
+    "per_month": "per month",
+    "per_year": "per year",
+    "upgrade_now": "Upgrade Now",
+    "continue_later": "Continue Later"
   }
 };
 
@@ -882,6 +944,7 @@ const ru = {
   "transactions": {
     "title": "Доходы и расходы",
     "subtitle": "Управление и отслеживание ваших финансовых движений",
+    "feature_name": "Транзакции",
     "add_transaction": "Добавить транзакцию",
     "add_income": "Добавить доход",
     "add_expense": "Добавить расход",
@@ -918,6 +981,7 @@ const ru = {
   "savings": {
     "title": "Сбережения",
     "subtitle": "Отслеживайте свои сбережения и цели сбережений",
+    "feature_name": "Цели сбережений",
     "total_savings": "Общие сбережения",
     "monthly_savings": "Ежемесячные сбережения",
     "goal_achieved": "Цель достигнута",
@@ -955,6 +1019,7 @@ const ru = {
   "goals": {
     "title": "Цели и желания",
     "subtitle": "Планируйте и отслеживайте свои финансовые цели",
+    "feature_name": "Финансовые цели",
     "new_goal": "Новая цель",
     "high_priority": "Высокий приоритет",
     "medium_priority": "Средний приоритет",
@@ -1240,6 +1305,12 @@ const ru = {
     "monthly": "месяц",
     "yearly": "год",
     "most_popular": "Самый популярный",
+    "first_month_free": "Первый месяц бесплатно",
+    "best_deal": "Лучшая сделка",
+    "first_month_coupon_desc": "Первый месяц за наш счет - платите со второго месяца",
+    "yearly_coupon_desc": "Специальная скидка на годовую подписку",
+    "save_first_month": "Экономьте ₪13.9",
+    "save_30_percent": "Экономьте ₪40 (30%)",
     "save_money": "Экономьте деньги!",
     "get_started": "Начать",
     "feature_budget_tracking": "Продвинутое отслеживание бюджета",
@@ -1267,6 +1338,28 @@ const ru = {
     "expert_description": "Профессиональные консультации от опытного финансового консультанта",
     "multilingual_title": "Многоязычность",
     "multilingual_description": "Полная поддержка иврита, английского и русского языков"
+  },
+  
+  "premium_gate": {
+    "upgrade_required": "Требуется обновление до премиум",
+    "limit_reached": "Вы достигли лимита бесплатного плана для {{feature}} ({{current}}/{{limit}})",
+    "current_plan": "Текущий план",
+    "free_plan_description": "Бесплатный план с основными ограничениями",
+    "free": "Бесплатно",
+    "monthly_plan": "Месячная подписка",
+    "yearly_plan": "Годовая подписка",
+    "first_month_free": "Первый месяц бесплатно!",
+    "best_value": "Лучшая цена",
+    "unlimited_entries": "Неограниченные записи",
+    "expert_support": "Поддержка эксперта",
+    "advanced_analytics": "Продвинутая аналитика",
+    "all_monthly_features": "Все месячные функции",
+    "priority_support": "Приоритетная поддержка",
+    "save_50_percent": "Сэкономьте 50%",
+    "per_month": "в месяц",
+    "per_year": "в год",
+    "upgrade_now": "Обновить сейчас",
+    "continue_later": "Продолжить позже"
   }
 };
 

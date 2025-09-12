@@ -25,9 +25,16 @@ interface SubscriptionPlan {
   name: string;
   description: string;
   price: number;
+  originalPrice?: number;
   interval: 'monthly' | 'yearly';
   features: string[];
   popular?: boolean;
+  badge?: string;
+  coupon?: {
+    code: string;
+    description: string;
+    savings: string;
+  };
 }
 
 const SubscribeForm = ({ selectedPlan }: { selectedPlan: SubscriptionPlan }) => {
@@ -128,8 +135,15 @@ export default function Subscription() {
       id: "monthly",
       name: t('subscription.monthly_plan'),
       description: t('subscription.monthly_description'),
-      price: 13.9,
+      price: 0,
+      originalPrice: 13.9,
       interval: "monthly",
+      badge: t('subscription.first_month_free'),
+      coupon: {
+        code: 'FIRSTMONTH',
+        description: t('subscription.first_month_coupon_desc'),
+        savings: t('subscription.save_first_month')
+      },
       features: [
         t('subscription.feature_budget_tracking'),
         t('subscription.feature_investment_tracking'),
@@ -143,9 +157,16 @@ export default function Subscription() {
       id: "yearly",
       name: t('subscription.yearly_plan'),
       description: t('subscription.yearly_description'),
-      price: 139,
+      price: 99,
+      originalPrice: 139,
       interval: "yearly",
       popular: true,
+      badge: t('subscription.best_deal'),
+      coupon: {
+        code: 'YEARLYSPECIAL',
+        description: t('subscription.yearly_coupon_desc'),
+        savings: t('subscription.save_30_percent')
+      },
       features: [
         t('subscription.feature_budget_tracking'),
         t('subscription.feature_investment_tracking'),
@@ -247,19 +268,39 @@ export default function Subscription() {
       <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
         {plans.map((plan) => (
           <Card key={plan.id} className={`relative ${plan.popular ? 'border-primary shadow-lg' : ''}`}>
-            {plan.popular && (
+            {(plan.popular || plan.badge) && (
               <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-primary">
-                {t('subscription.most_popular')}
+                {plan.badge || t('subscription.most_popular')}
               </Badge>
             )}
             <CardHeader className="text-center">
               <CardTitle className="text-2xl">{plan.name}</CardTitle>
               <CardDescription>{plan.description}</CardDescription>
               <div className="mt-4">
-                <span className="text-4xl font-bold">${plan.price}</span>
-                <span className="text-muted-foreground ml-1">
+                <div className="flex items-center justify-center gap-2">
+                  <span className="text-4xl font-bold">₪{plan.price}</span>
+                  {plan.originalPrice && plan.originalPrice > plan.price && (
+                    <span className="text-lg text-muted-foreground line-through">₪{plan.originalPrice}</span>
+                  )}
+                </div>
+                <span className="text-muted-foreground">
                   /{t(`subscription.${plan.interval}`)}
                 </span>
+                
+                {/* Coupon display */}
+                {plan.coupon && (
+                  <div className="mt-4 p-3 bg-green-50 dark:bg-green-950/30 rounded-lg border border-green-200 dark:border-green-800">
+                    <div className="text-sm font-semibold text-green-700 dark:text-green-400 mb-1">
+                      {plan.coupon.code}
+                    </div>
+                    <div className="text-xs text-green-600 dark:text-green-400 mb-1">
+                      {plan.coupon.description}
+                    </div>
+                    <div className="text-sm font-bold text-green-700 dark:text-green-400">
+                      {plan.coupon.savings}
+                    </div>
+                  </div>
+                )}
               </div>
               {plan.interval === 'yearly' && (
                 <p className="text-sm text-green-600 font-medium">

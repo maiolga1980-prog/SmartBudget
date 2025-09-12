@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { useGoals, useCreateGoal } from "@/hooks/use-financial-data";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Plus, Edit } from "lucide-react";
+import { PremiumGate, usePremiumLimits } from "@/components/premium-gate";
 import { Progress } from "@/components/ui/progress";
 import { GoalCard } from "@/components/goal-card";
 import { GoalSelector } from "@/components/goal-selector";
@@ -17,6 +18,7 @@ export default function Goals() {
   const { t, i18n } = useTranslation();
   const { data: goals, isLoading } = useGoals();
   const createGoal = useCreateGoal();
+  const { checkLimit } = usePremiumLimits();
 
   const handleSelectPopularGoal = (popularGoal: PopularGoal) => {
     const currentLang = i18n.language as 'he' | 'en' | 'ru';
@@ -165,7 +167,14 @@ export default function Goals() {
                 </Button>
               }
             />
-            <AddGoalDialog />
+            <PremiumGate
+              isBlocked={checkLimit('goals', goals?.length || 0).isBlocked}
+              currentCount={goals?.length || 0}
+              limit={checkLimit('goals', 0).limit || 5}
+              featureName={t('goals.feature_name')}
+            >
+              <AddGoalDialog />
+            </PremiumGate>
           </div>
         </div>
 

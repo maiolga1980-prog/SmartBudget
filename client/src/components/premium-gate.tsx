@@ -1,0 +1,238 @@
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { 
+  Dialog, 
+  DialogContent, 
+  DialogDescription, 
+  DialogHeader, 
+  DialogTitle 
+} from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
+import { Crown, Check, CreditCard, X } from "lucide-react";
+import { Link } from "wouter";
+
+interface PremiumGateProps {
+  isBlocked: boolean;
+  currentCount: number;
+  limit: number;
+  featureName: string;
+  onClose?: () => void;
+  children?: React.ReactNode;
+}
+
+export function PremiumGate({ 
+  isBlocked, 
+  currentCount, 
+  limit, 
+  featureName, 
+  onClose,
+  children 
+}: PremiumGateProps) {
+  const { t } = useTranslation();
+  const [showUpgradeModal, setShowUpgradeModal] = useState(isBlocked);
+
+  const closeModal = () => {
+    setShowUpgradeModal(false);
+    onClose?.();
+  };
+
+  if (!isBlocked) {
+    return <>{children}</>;
+  }
+
+  return (
+    <>
+      {children}
+      <Dialog open={showUpgradeModal} onOpenChange={closeModal}>
+        <DialogContent className="max-w-2xl" data-testid="modal-premium-upgrade">
+          <DialogHeader>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Crown className="w-6 h-6 text-yellow-500" />
+                <DialogTitle className="text-2xl">
+                  {t('premium_gate.upgrade_required')}
+                </DialogTitle>
+              </div>
+              <Button 
+                variant="ghost" 
+                size="icon"
+                onClick={closeModal}
+                data-testid="button-close-premium-modal"
+              >
+                <X className="w-4 h-4" />
+              </Button>
+            </div>
+            <DialogDescription className="text-lg">
+              {t('premium_gate.limit_reached', { 
+                feature: featureName, 
+                current: currentCount, 
+                limit 
+              })}
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="space-y-6">
+            {/* Current Plan Status */}
+            <Card className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900">
+              <CardContent className="p-4">
+                <div className="flex justify-between items-center">
+                  <div>
+                    <h3 className="font-semibold">{t('premium_gate.current_plan')}</h3>
+                    <p className="text-sm text-muted-foreground">
+                      {t('premium_gate.free_plan_description')}
+                    </p>
+                  </div>
+                  <Badge variant="secondary">{t('premium_gate.free')}</Badge>
+                </div>
+                <div className="mt-3">
+                  <div className="flex justify-between text-sm mb-1">
+                    <span>{featureName}</span>
+                    <span>{currentCount}/{limit}</span>
+                  </div>
+                  <div className="w-full bg-gray-200 rounded-full h-2 dark:bg-gray-700">
+                    <div 
+                      className="bg-red-500 h-2 rounded-full" 
+                      style={{ width: `${Math.min((currentCount / limit) * 100, 100)}%` }}
+                    />
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Premium Benefits */}
+            <div className="grid md:grid-cols-2 gap-4">
+              <Card className="bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 border-blue-200">
+                <CardContent className="p-4">
+                  <div className="flex items-center gap-2 mb-3">
+                    <CreditCard className="w-5 h-5 text-blue-600" />
+                    <h4 className="font-semibold text-blue-800 dark:text-blue-300">
+                      {t('premium_gate.monthly_plan')}
+                    </h4>
+                    <Badge className="bg-green-100 text-green-800 border-green-300">
+                      {t('premium_gate.first_month_free')}
+                    </Badge>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <Check className="w-4 h-4 text-green-600" />
+                      <span className="text-sm">{t('premium_gate.unlimited_entries')}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="w-4 h-4 text-green-600" />
+                      <span className="text-sm">{t('premium_gate.expert_support')}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="w-4 h-4 text-green-600" />
+                      <span className="text-sm">{t('premium_gate.advanced_analytics')}</span>
+                    </div>
+                  </div>
+                  <div className="mt-3 pt-3 border-t">
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-2xl font-bold text-blue-800 dark:text-blue-300">
+                        ₪13.9
+                      </span>
+                      <span className="text-sm text-muted-foreground line-through">
+                        ₪27.8
+                      </span>
+                      <span className="text-xs">{t('premium_gate.per_month')}</span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 border-purple-200">
+                <CardContent className="p-4 relative">
+                  <Badge className="absolute top-2 right-2 bg-purple-100 text-purple-800 border-purple-300">
+                    {t('premium_gate.best_value')}
+                  </Badge>
+                  <div className="flex items-center gap-2 mb-3">
+                    <Crown className="w-5 h-5 text-purple-600" />
+                    <h4 className="font-semibold text-purple-800 dark:text-purple-300">
+                      {t('premium_gate.yearly_plan')}
+                    </h4>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <Check className="w-4 h-4 text-green-600" />
+                      <span className="text-sm">{t('premium_gate.all_monthly_features')}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="w-4 h-4 text-green-600" />
+                      <span className="text-sm">{t('premium_gate.priority_support')}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Check className="w-4 h-4 text-green-600" />
+                      <span className="text-sm">{t('premium_gate.save_50_percent')}</span>
+                    </div>
+                  </div>
+                  <div className="mt-3 pt-3 border-t">
+                    <div className="flex items-baseline gap-2">
+                      <span className="text-2xl font-bold text-purple-800 dark:text-purple-300">
+                        ₪139
+                      </span>
+                      <span className="text-sm text-muted-foreground line-through">
+                        ₪278
+                      </span>
+                      <span className="text-xs">{t('premium_gate.per_year')}</span>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-3">
+              <Link href="/subscription" className="flex-1">
+                <Button 
+                  className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700" 
+                  size="lg"
+                  data-testid="button-upgrade-premium"
+                >
+                  <Crown className="w-4 h-4 mr-2" />
+                  {t('premium_gate.upgrade_now')}
+                </Button>
+              </Link>
+              <Button 
+                variant="outline" 
+                size="lg" 
+                onClick={closeModal}
+                data-testid="button-continue-later"
+              >
+                {t('premium_gate.continue_later')}
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
+
+// Hook to check premium limits
+export function usePremiumLimits() {
+  // For now, return mock premium status
+  // In real app, this would check user subscription from server
+  const isPremium = false;
+  
+  const limits = {
+    transactions: 10,
+    savingsGoals: 3,
+    investments: 2,
+    goals: 5,
+  };
+
+  const checkLimit = (feature: keyof typeof limits, currentCount: number) => {
+    if (isPremium) return { canAdd: true, isBlocked: false };
+    
+    return {
+      canAdd: currentCount < limits[feature],
+      isBlocked: currentCount >= limits[feature],
+      currentCount,
+      limit: limits[feature]
+    };
+  };
+
+  return { isPremium, limits, checkLimit };
+}

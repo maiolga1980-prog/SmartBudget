@@ -8,11 +8,13 @@ import { PiggyBank, TrendingUp, TrendingDown, Trophy, Plus, BarChart3, AlertTria
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { AddSavingsDialog } from "@/components/add-savings-dialog";
+import { PremiumGate, usePremiumLimits } from "@/components/premium-gate";
 
 export default function Savings() {
   const { t } = useTranslation();
   const { data: savingsGoals, isLoading: loadingSavings } = useSavingsGoals();
   const { data: investments, isLoading: loadingInvestments } = useInvestments();
+  const { checkLimit } = usePremiumLimits();
 
   const formatCurrency = (amount: number | string) => {
     const numAmount = typeof amount === 'string' ? parseFloat(amount) : amount;
@@ -168,7 +170,14 @@ ${meetingRequest}`);
                 {t('savings.subtitle')}
               </p>
             </div>
-            <AddSavingsDialog />
+            <PremiumGate
+              isBlocked={checkLimit('savingsGoals', savingsGoals?.length || 0).isBlocked}
+              currentCount={savingsGoals?.length || 0}
+              limit={checkLimit('savingsGoals', 0).limit || 3}
+              featureName={t('savings.feature_name')}
+            >
+              <AddSavingsDialog />
+            </PremiumGate>
           </div>
         </div>
 
