@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { PiggyBank, TrendingUp, TrendingDown, Trophy, Plus, BarChart3, AlertTriangle, CheckCircle, Mail, MessageCircle, DollarSign } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
+import { AddSavingsDialog } from "@/components/add-savings-dialog";
 
 export default function Savings() {
   const { t } = useTranslation();
@@ -158,12 +159,17 @@ ${meetingRequest}`);
     <div className="p-4 lg:p-8 fade-in" data-testid="page-savings">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
-          <h2 className="text-2xl font-bold text-foreground mb-2" data-testid="text-savings-title">
-            {t('savings.title')}
-          </h2>
-          <p className="text-muted-foreground" data-testid="text-savings-subtitle">
-            {t('savings.subtitle')}
-          </p>
+          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+            <div>
+              <h2 className="text-2xl font-bold text-foreground mb-2" data-testid="text-savings-title">
+                {t('savings.title')}
+              </h2>
+              <p className="text-muted-foreground" data-testid="text-savings-subtitle">
+                {t('savings.subtitle')}
+              </p>
+            </div>
+            <AddSavingsDialog />
+          </div>
         </div>
 
         {/* Savings Overview */}

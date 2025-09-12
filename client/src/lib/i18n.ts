@@ -90,6 +90,18 @@ const he = {
     "need_help": "Need help with your investments?",
     "contact_financial_advisor": "Contact our financial advisor",
     "no_savings_goals_yet": "אין יעדי חיסכון עדיין",
+    "add_new_savings": "הוסף חיסכון חדש",
+    "choose_savings_type": "בחר סוג חיסכון",
+    "savings_name": "שם החיסכון",
+    "description": "תיאור",
+    "current_amount": "סכום נוכחי",
+    "target_amount": "סכום יעד",
+    "interest_rate": "שיעור ריבית",
+    "change_type": "שנה סוג",
+    "back": "חזרה",
+    "create_savings": "צור חיסכון",
+    "savings_created_success": "חיסכון נוצר בהצלחה!",
+    "savings_created_error": "שגיאה ביצירת החיסכון",
     "contact_via_email": "Contact via Email",
     "contact_via_whatsapp": "Contact via WhatsApp",
     "get_professional_advice": "Get professional advice for your investments",
@@ -239,6 +251,20 @@ const he = {
     "creating": "יוצר...",
     "create_goal": "צור משאלה",
     "form_description": "צור משאלה פיננסית חדשה עם תמונה ולינק אופציונלי"
+  },
+  "savings_types": {
+    "emergency_fund": "קרן חירום",
+    "emergency_fund_desc": "קרן למצבי חירום והוצאות בלתי צפויות",
+    "vacation": "חופשה",
+    "vacation_desc": "חיסכון לחופשה ונסיעות",
+    "house_purchase": "רכישת דירה",
+    "house_purchase_desc": "חיסכון לרכישת דירה או נכס",
+    "investment": "השקעה",
+    "investment_desc": "השקעה לטווח ארוך וצמיחה פיננסית",
+    "education": "חינוך",
+    "education_desc": "חיסכון ללימודים וקורסים",
+    "retirement": "פנסיה",
+    "retirement_desc": "חיסכון לפנסיה וגיל הזהב"
   },
   "object_uploader": {
     "upload_error": "שגיאה בהעלאת התמונה",
@@ -601,6 +627,20 @@ const en = {
     "create_goal": "Create Goal",
     "form_description": "Create a new financial goal with optional image and link"
   },
+  "savings_types": {
+    "emergency_fund": "Emergency Fund",
+    "emergency_fund_desc": "Fund for emergency situations and unexpected expenses",
+    "vacation": "Vacation",
+    "vacation_desc": "Savings for vacation and travel",
+    "house_purchase": "House Purchase",
+    "house_purchase_desc": "Savings for buying a house or property",
+    "investment": "Investment",
+    "investment_desc": "Long-term investment and financial growth",
+    "education": "Education",
+    "education_desc": "Savings for studies and courses",
+    "retirement": "Retirement",
+    "retirement_desc": "Savings for retirement and golden years"
+  },
   "object_uploader": {
     "upload_error": "Error uploading image",
     "goal_image": "Goal Image",
@@ -961,6 +1001,20 @@ const ru = {
     "creating": "Создаю...",
     "create_goal": "Создать цель",
     "form_description": "Создайте новую финансовую цель с дополнительным изображением и ссылкой"
+  },
+  "savings_types": {
+    "emergency_fund": "Фонд экстренной помощи",
+    "emergency_fund_desc": "Фонд для экстренных ситуаций и неожиданных расходов",
+    "vacation": "Отпуск",
+    "vacation_desc": "Сбережения для отпуска и путешествий",
+    "house_purchase": "Покупка дома",
+    "house_purchase_desc": "Сбережения для покупки дома или недвижимости",
+    "investment": "Инвестиция",
+    "investment_desc": "Долгосрочные инвестиции и финансовый рост",
+    "education": "Образование",
+    "education_desc": "Сбережения на обучение и курсы",
+    "retirement": "Пенсия",
+    "retirement_desc": "Сбережения на пенсию и золотые годы"
   },
   "object_uploader": {
     "upload_error": "Ошибка загрузки изображения",
