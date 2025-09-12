@@ -279,13 +279,25 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
           <Label htmlFor="category" className="block text-sm font-medium text-foreground mb-2">
             {t('transactions.category')}
           </Label>
+          {!watchedType && (
+            <p className="text-sm text-muted-foreground mb-2">
+              {t('transactions.select_type_first')}
+            </p>
+          )}
           <Select
             value={watch("category")}
             onValueChange={(value) => setValue("category", value)}
+            disabled={!watchedType}
             data-testid="select-transaction-category"
           >
-            <SelectTrigger className="bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 border-2 hover:border-blue-400 focus:border-blue-500 shadow-md text-gray-900 dark:text-gray-100 font-medium">
-              <SelectValue placeholder={t('transactions.category')} className="text-gray-900 dark:text-gray-100 font-medium" />
+            <SelectTrigger className={`border-2 shadow-md font-medium ${!watchedType 
+              ? 'bg-gray-100 dark:bg-gray-700 border-gray-200 dark:border-gray-600 text-gray-400 dark:text-gray-500 cursor-not-allowed'
+              : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 hover:border-blue-400 focus:border-blue-500 text-gray-900 dark:text-gray-100'
+            }`}>
+              <SelectValue 
+                placeholder={!watchedType ? t('transactions.select_type_first') : t('transactions.category')} 
+                className="font-medium" 
+              />
             </SelectTrigger>
             <SelectContent className="bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 shadow-xl z-50 max-h-80 overflow-y-auto">
               {filteredCategories.map((category) => {
