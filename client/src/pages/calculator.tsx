@@ -26,6 +26,7 @@ import {
   Crown,
   Sparkles
 } from "lucide-react";
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 
 interface CalculationResult {
   totalAmount: number;
@@ -434,34 +435,60 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
                     </div>
                   </div>
 
-                  {/* Breakdown */}
+                  {/* Investment Growth Chart */}
                   <div className="space-y-4">
-                    <h4 className="font-medium text-foreground">{t('calculator.yearly_breakdown')}</h4>
-                    <div className="space-y-3 max-h-64 overflow-y-auto">
-                      {result.yearlyBreakdown.map((year) => (
-                        <div 
-                          key={year.year} 
-                          className="flex justify-between items-center p-3 bg-muted rounded-lg"
-                          data-testid={`item-year-breakdown-${year.year}`}
+                    <h4 className="font-medium text-foreground">{t('calculator.growth_chart')}</h4>
+                    <div className="h-64 w-full">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <LineChart
+                          data={result.yearlyBreakdown}
+                          margin={{
+                            top: 5,
+                            right: 30,
+                            left: 20,
+                            bottom: 5,
+                          }}
                         >
-                          <div>
-                            <p className="text-sm font-medium text-foreground">
-                              {t('calculator.year', { number: year.year })}
-                            </p>
-                            <p className="text-xs text-muted-foreground">
-                              {t('calculator.investment', { amount: formatCurrency(year.invested) })}
-                            </p>
-                          </div>
-                          <div className="text-left rtl:text-right">
-                            <p className="text-sm font-medium text-foreground">
-                              {formatCurrency(year.total)}
-                            </p>
-                            <p className="text-xs text-green-600">
-                              +{formatCurrency(year.growth)}
-                            </p>
-                          </div>
-                        </div>
-                      ))}
+                          <CartesianGrid strokeDasharray="3 3" className="opacity-30" />
+                          <XAxis 
+                            dataKey="year" 
+                            tick={{ fontSize: 12 }}
+                            tickFormatter={(value) => `${t('calculator.year_short')} ${value}`}
+                          />
+                          <YAxis 
+                            tick={{ fontSize: 12 }}
+                            tickFormatter={(value) => formatCurrency(value)}
+                          />
+                          <Tooltip
+                            formatter={(value: any, name: string) => [
+                              formatCurrency(value),
+                              name === 'total' ? t('calculator.total_value') : t('calculator.invested_amount')
+                            ]}
+                            labelFormatter={(label) => `${t('calculator.year')} ${label}`}
+                            contentStyle={{
+                              backgroundColor: 'var(--background)',
+                              border: '1px solid var(--border)',
+                              borderRadius: '8px'
+                            }}
+                          />
+                          <Line 
+                            type="monotone" 
+                            dataKey="invested" 
+                            stroke="#8B5CF6" 
+                            strokeWidth={2}
+                            dot={{ fill: '#8B5CF6', strokeWidth: 2, r: 4 }}
+                            name="invested"
+                          />
+                          <Line 
+                            type="monotone" 
+                            dataKey="total" 
+                            stroke="#10B981" 
+                            strokeWidth={3}
+                            dot={{ fill: '#10B981', strokeWidth: 2, r: 5 }}
+                            name="total"
+                          />
+                        </LineChart>
+                      </ResponsiveContainer>
                     </div>
                   </div>
 
