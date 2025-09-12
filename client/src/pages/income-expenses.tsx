@@ -376,6 +376,21 @@ export default function IncomeExpenses() {
           </Card>
         )}
 
+        {/* Add Transaction Button - Always Visible */}
+        <div className="flex justify-center mb-6">
+          <Button 
+            onClick={() => {
+              setPreselectedType(null);
+              setShowForm(true);
+            }}
+            className="bg-primary hover:bg-primary/90 text-white font-medium px-6 py-3 text-base shadow-lg hover:shadow-xl transition-all duration-200"
+            data-testid="button-add-transaction-always"
+          >
+            <Plus className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
+            {t('transactions.add_transaction')}
+          </Button>
+        </div>
+
         {/* View Selection */}
         <div className="flex justify-center mb-6">
           <div className="flex bg-muted rounded-lg p-1" data-testid="toggle-view-type">
