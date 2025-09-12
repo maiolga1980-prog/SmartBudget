@@ -40,7 +40,7 @@ interface CalculationResult {
 }
 
 export default function Calculator() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [initialInvestment, setInitialInvestment] = useState(10000);
   const [monthlyInvestment, setMonthlyInvestment] = useState(1000);
   const [annualReturn, setAnnualReturn] = useState(7);
@@ -49,7 +49,15 @@ export default function Calculator() {
   const [result, setResult] = useState<CalculationResult | null>(null);
 
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('he-IL', {
+    // Dynamic locale based on current language
+    const localeMap: { [key: string]: string } = {
+      'he': 'he-IL',
+      'en': 'en-US',
+      'ru': 'ru-RU'
+    };
+    const currentLocale = localeMap[i18n.language] || 'he-IL';
+    
+    return new Intl.NumberFormat(currentLocale, {
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
     }).format(amount);
