@@ -52,8 +52,8 @@ export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
     try {
       const submitData = {
         ...data,
-        targetAmount: data.targetAmount.toString(),
-        currentAmount: data.currentAmount.toString(),
+        targetAmount: data.targetAmount?.toString() || "0",
+        currentAmount: data.currentAmount?.toString() || "0",
         targetDate: data.targetDate || undefined,
       };
 
@@ -79,11 +79,12 @@ export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
       <DialogTrigger asChild>
         {trigger || (
           <Button 
+            size="lg"
             data-testid="button-add-goal"
-            className="h-12 px-6 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-200 border-0"
+            className="h-14 px-8 bg-gradient-to-r from-orange-500 via-red-500 to-pink-500 hover:from-orange-600 hover:via-red-600 hover:to-pink-600 text-white font-bold shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300 border-2 border-white/20 animate-pulse"
           >
-            <Plus className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
-            {t('goals.new_goal')}
+            <Plus className="w-6 h-6 mr-3 rtl:mr-0 rtl:ml-3" />
+            <span className="text-lg">{t('goals.new_goal')}</span>
           </Button>
         )}
       </DialogTrigger>

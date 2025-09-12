@@ -155,7 +155,7 @@ export default function Goals() {
           </div>
 
           {/* Action Buttons */}
-          <div className="flex gap-3 justify-center">
+          <div className="flex gap-6 justify-center items-center flex-wrap">
             <GoalSelector 
               onSelectGoal={handleSelectPopularGoal}
               trigger={
