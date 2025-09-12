@@ -236,6 +236,16 @@ const he = {
     "create_goal": "צור משאלה",
     "form_description": "צור משאלה פיננסית חדשה עם תמונה ולינק אופציונלי"
   },
+  "object_uploader": {
+    "upload_error": "שגיאה בהעלאת התמונה",
+    "goal_image": "תמונה למשאלה",
+    "uploading": "מעלה...",
+    "upload": "העלה",
+    "goal_image_alt": "תמונת המשאלה",
+    "relevant_link": "קישור רלוונטי",
+    "url_placeholder": "כתובת אתר (למשל: https://www.example.com)",
+    "title_placeholder": "כותרת הקישור (אופציונלי)"
+  },
   "investments": {
     "title": "מעקב השקעות",
     "subtitle": "נהל ועקוב אחרי כל ההשקעות שלך במקום אחד",
@@ -583,6 +593,16 @@ const en = {
     "create_goal": "Create Goal",
     "form_description": "Create a new financial goal with optional image and link"
   },
+  "object_uploader": {
+    "upload_error": "Error uploading image",
+    "goal_image": "Goal Image",
+    "uploading": "Uploading...",
+    "upload": "Upload",
+    "goal_image_alt": "Goal image",
+    "relevant_link": "Relevant Link",
+    "url_placeholder": "Website URL (e.g.: https://www.example.com)",
+    "title_placeholder": "Link title (optional)"
+  },
   "investments": {
     "title": "Investment Tracking",
     "subtitle": "Manage and track all your investments in one place",
@@ -929,6 +949,16 @@ const ru = {
     "creating": "Создаю...",
     "create_goal": "Создать цель",
     "form_description": "Создайте новую финансовую цель с дополнительным изображением и ссылкой"
+  },
+  "object_uploader": {
+    "upload_error": "Ошибка загрузки изображения",
+    "goal_image": "Изображение цели",
+    "uploading": "Загружаю...",
+    "upload": "Загрузить",
+    "goal_image_alt": "Изображение цели",
+    "relevant_link": "Соответствующая ссылка",
+    "url_placeholder": "Адрес сайта (например: https://www.example.com)",
+    "title_placeholder": "Название ссылки (опционально)"
   },
   "investments": {
     "title": "Отслеживание Инвестиций",
