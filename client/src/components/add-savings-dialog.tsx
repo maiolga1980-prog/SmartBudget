@@ -34,46 +34,39 @@ export function AddSavingsDialog({ trigger }: AddSavingsDialogProps) {
 
   const savingsTypes = [
     {
-      id: "emergency_fund",
-      name: t('savings_types.emergency_fund'),
-      icon: PiggyBank,
-      color: "bg-red-50 border-red-200 text-red-700",
-      description: t('savings_types.emergency_fund_desc')
-    },
-    {
-      id: "vacation",
-      name: t('savings_types.vacation'),
+      id: "portfolio",
+      name: t('savings_types.portfolio'),
       icon: TrendingUp,
-      color: "bg-blue-50 border-blue-200 text-blue-700",
-      description: t('savings_types.vacation_desc')
-    },
-    {
-      id: "house_purchase",
-      name: t('savings_types.house_purchase'),
-      icon: Home,
       color: "bg-green-50 border-green-200 text-green-700",
-      description: t('savings_types.house_purchase_desc')
+      description: t('savings_types.portfolio_desc')
     },
     {
-      id: "investment",
-      name: t('savings_types.investment'),
+      id: "bank_savings",
+      name: t('savings_types.bank_savings'),
+      icon: PiggyBank,
+      color: "bg-blue-50 border-blue-200 text-blue-700",
+      description: t('savings_types.bank_savings_desc')
+    },
+    {
+      id: "managed_portfolio",
+      name: t('savings_types.managed_portfolio'),
       icon: Building2,
       color: "bg-purple-50 border-purple-200 text-purple-700",
-      description: t('savings_types.investment_desc')
+      description: t('savings_types.managed_portfolio_desc')
     },
     {
-      id: "education",
-      name: t('savings_types.education'),
-      icon: Coins,
-      color: "bg-orange-50 border-orange-200 text-orange-700",
-      description: t('savings_types.education_desc')
-    },
-    {
-      id: "retirement",
-      name: t('savings_types.retirement'),
+      id: "pension",
+      name: t('savings_types.pension'),
       icon: CreditCard,
       color: "bg-gray-50 border-gray-200 text-gray-700",
-      description: t('savings_types.retirement_desc')
+      description: t('savings_types.pension_desc')
+    },
+    {
+      id: "short_term",
+      name: t('savings_types.short_term'),
+      icon: Coins,
+      color: "bg-orange-50 border-orange-200 text-orange-700",
+      description: t('savings_types.short_term_desc')
     }
   ];
 

@@ -253,18 +253,16 @@ const he = {
     "form_description": "צור משאלה פיננסית חדשה עם תמונה ולינק אופציונלי"
   },
   "savings_types": {
-    "emergency_fund": "קרן חירום",
-    "emergency_fund_desc": "קרן למצבי חירום והוצאות בלתי צפויות",
-    "vacation": "חופשה",
-    "vacation_desc": "חיסכון לחופשה ונסיעות",
-    "house_purchase": "רכישת דירה",
-    "house_purchase_desc": "חיסכון לרכישת דירה או נכס",
-    "investment": "השקעה",
-    "investment_desc": "השקעה לטווח ארוך וצמיחה פיננסית",
-    "education": "חינוך",
-    "education_desc": "חיסכון ללימודים וקורסים",
-    "retirement": "פנסיה",
-    "retirement_desc": "חיסכון לפנסיה וגיל הזהב"
+    "portfolio": "תיק ניירות ערך",
+    "portfolio_desc": "השקעה בתיק ניירות ערך מגוון",
+    "bank_savings": "חיסכון בבנק",
+    "bank_savings_desc": "פיקדון חיסכון בבנק עם ריבית קבועה",
+    "managed_portfolio": "תיק מנוהל",
+    "managed_portfolio_desc": "תיק השקעות מנוהל על ידי מנהל השקעות מקצועי",
+    "pension": "חיסכון לפנסיה",
+    "pension_desc": "חיסכון לטווח ארוך לצורכי פנסיה",
+    "short_term": "חיסכון קצר טווח",
+    "short_term_desc": "חיסכון לטווח קצר עם נזילות גבוהה"
   },
   "object_uploader": {
     "upload_error": "שגיאה בהעלאת התמונה",
@@ -628,18 +626,16 @@ const en = {
     "form_description": "Create a new financial goal with optional image and link"
   },
   "savings_types": {
-    "emergency_fund": "Emergency Fund",
-    "emergency_fund_desc": "Fund for emergency situations and unexpected expenses",
-    "vacation": "Vacation",
-    "vacation_desc": "Savings for vacation and travel",
-    "house_purchase": "House Purchase",
-    "house_purchase_desc": "Savings for buying a house or property",
-    "investment": "Investment",
-    "investment_desc": "Long-term investment and financial growth",
-    "education": "Education",
-    "education_desc": "Savings for studies and courses",
-    "retirement": "Retirement",
-    "retirement_desc": "Savings for retirement and golden years"
+    "portfolio": "Securities Portfolio",
+    "portfolio_desc": "Investment in a diversified securities portfolio",
+    "bank_savings": "Bank Savings",
+    "bank_savings_desc": "Bank deposit with fixed interest rate",
+    "managed_portfolio": "Managed Portfolio",
+    "managed_portfolio_desc": "Investment portfolio managed by professional investment manager",
+    "pension": "Pension Savings",
+    "pension_desc": "Long-term savings for retirement needs",
+    "short_term": "Short-term Savings",
+    "short_term_desc": "Short-term savings with high liquidity"
   },
   "object_uploader": {
     "upload_error": "Error uploading image",
@@ -1003,18 +999,16 @@ const ru = {
     "form_description": "Создайте новую финансовую цель с дополнительным изображением и ссылкой"
   },
   "savings_types": {
-    "emergency_fund": "Фонд экстренной помощи",
-    "emergency_fund_desc": "Фонд для экстренных ситуаций и неожиданных расходов",
-    "vacation": "Отпуск",
-    "vacation_desc": "Сбережения для отпуска и путешествий",
-    "house_purchase": "Покупка дома",
-    "house_purchase_desc": "Сбережения для покупки дома или недвижимости",
-    "investment": "Инвестиция",
-    "investment_desc": "Долгосрочные инвестиции и финансовый рост",
-    "education": "Образование",
-    "education_desc": "Сбережения на обучение и курсы",
-    "retirement": "Пенсия",
-    "retirement_desc": "Сбережения на пенсию и золотые годы"
+    "portfolio": "Портфель ценных бумаг",
+    "portfolio_desc": "Инвестиции в диверсифицированный портфель ценных бумаг",
+    "bank_savings": "Банковские сбережения",
+    "bank_savings_desc": "Банковский вклад с фиксированной процентной ставкой",
+    "managed_portfolio": "Управляемый портфель",
+    "managed_portfolio_desc": "Инвестиционный портфель, управляемый профессиональным управляющим",
+    "pension": "Пенсионные сбережения",
+    "pension_desc": "Долгосрочные сбережения на пенсионные потребности",
+    "short_term": "Краткосрочные сбережения",
+    "short_term_desc": "Краткосрочные сбережения с высокой ликвидностью"
   },
   "object_uploader": {
     "upload_error": "Ошибка загрузки изображения",
