@@ -15,6 +15,7 @@ import {
   PiggyBank,
   Target,
   Calculator,
+  CreditCard,
 } from "lucide-react";
 
 export function AppSidebar() {
@@ -46,6 +47,11 @@ export function AppSidebar() {
       title: t('tabs.calculator'),
       url: "/calculator",
       icon: Calculator,
+    },
+    {
+      title: t('tabs.subscription'),
+      url: "/subscription",
+      icon: CreditCard,
     },
   ];
 

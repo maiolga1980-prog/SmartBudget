@@ -8,6 +8,18 @@ import {
   ObjectNotFoundError,
 } from "./objectStorage";
 import { setupAuth } from "./auth";
+import Stripe from "stripe";
+
+// Initialize Stripe with proper environment variable handling
+const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
+
+if (!stripeSecretKey) {
+  console.error('STRIPE_SECRET_KEY not configured. Subscription functionality disabled.');
+}
+
+const stripe = stripeSecretKey ? new Stripe(stripeSecretKey, {
+  apiVersion: "2024-06-20", // Use a valid Stripe API version
+}) : null;
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Setup authentication first
@@ -366,6 +378,83 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error normalizing image path:", error);
       res.status(500).json({ error: "Internal server error" });
+    }
+  });
+
+  // Stripe subscription routes - temporarily disabled until proper implementation
+  app.post("/api/create-subscription", async (req, res) => {
+    // Authentication check
+    if (!req.isAuthenticated()) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    if (!stripe) {
+      return res.status(503).json({ message: "Payment service unavailable" });
+    }
+
+    try {
+      // Input validation
+      const { planId, interval } = req.body;
+      
+      if (!planId || !interval || !['monthly', 'yearly'].includes(interval)) {
+        return res.status(400).json({ message: "Invalid subscription plan" });
+      }
+
+      // For now, return a demo response until proper Stripe Products/Prices are configured
+      res.json({ 
+        message: "Subscription system under development",
+        planId,
+        interval,
+        // clientSecret: "demo_secret_placeholder"
+      });
+    } catch (error: any) {
+      res
+        .status(500)
+        .json({ message: "Error creating subscription: " + error.message });
+    }
+  });
+
+  // Get subscription status
+  app.get("/api/subscription/status", async (req, res) => {
+    if (!req.isAuthenticated()) {
+      return res.sendStatus(401);
+    }
+
+    try {
+      const user = req.user as any;
+      res.json({ 
+        subscriptionStatus: user.subscriptionStatus || "inactive",
+        stripeCustomerId: user.stripeCustomerId,
+        stripeSubscriptionId: user.stripeSubscriptionId
+      });
+    } catch (error: any) {
+      res
+        .status(500)
+        .json({ message: "Error fetching subscription status: " + error.message });
+    }
+  });
+
+  // Update subscription status (webhook simulation for demo)
+  app.post("/api/subscription/update-status", async (req, res) => {
+    if (!req.isAuthenticated()) {
+      return res.sendStatus(401);
+    }
+
+    try {
+      const { status } = req.body;
+      const user = req.user as any;
+      
+      await storage.updateUserStripeInfo(user.id, {
+        stripeCustomerId: user.stripeCustomerId || `cus_demo_${user.id}`,
+        stripeSubscriptionId: user.stripeSubscriptionId || `sub_demo_${user.id}`,
+        subscriptionStatus: status
+      });
+      
+      res.json({ success: true });
+    } catch (error: any) {
+      res
+        .status(500)
+        .json({ message: "Error updating subscription: " + error.message });
     }
   });
 

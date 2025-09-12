@@ -103,11 +103,18 @@ export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   username: text("username").notNull().unique(),
   password: text("password").notNull(),
+  email: text("email"),
+  stripeCustomerId: text("stripe_customer_id"),
+  stripeSubscriptionId: text("stripe_subscription_id"),
+  subscriptionStatus: text("subscription_status", { 
+    enum: ["active", "inactive", "canceled", "past_due"] 
+  }).default("inactive"),
 });
 
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
+  email: true,
 });
 
 export type InsertUser = z.infer<typeof insertUserSchema>;
@@ -117,5 +124,7 @@ export type User = typeof users.$inferSelect;
 export const publicUserSchema = createInsertSchema(users).pick({
   id: true,
   username: true,
+  email: true,
+  subscriptionStatus: true,
 });
 export type PublicUser = z.infer<typeof publicUserSchema>;

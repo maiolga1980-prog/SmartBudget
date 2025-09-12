@@ -23,6 +23,8 @@ export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  updateStripeCustomerId(userId: string, stripeCustomerId: string): Promise<User | undefined>;
+  updateUserStripeInfo(userId: string, stripeInfo: { stripeCustomerId: string; stripeSubscriptionId: string; subscriptionStatus?: string }): Promise<User | undefined>;
 
   // Transactions
   getTransactions(): Promise<Transaction[]>;
@@ -223,9 +225,39 @@ export class MemStorage implements IStorage {
 
   async createUser(insertUser: InsertUser): Promise<User> {
     const id = randomUUID();
-    const user: User = { ...insertUser, id };
+    const user: User = { 
+      ...insertUser, 
+      id,
+      email: insertUser.email || null,
+      stripeCustomerId: null,
+      stripeSubscriptionId: null,
+      subscriptionStatus: "inactive"
+    };
     this.users.set(id, user);
     return user;
+  }
+
+  async updateStripeCustomerId(userId: string, stripeCustomerId: string): Promise<User | undefined> {
+    const existing = this.users.get(userId);
+    if (!existing) return undefined;
+
+    const updated = { ...existing, stripeCustomerId };
+    this.users.set(userId, updated);
+    return updated;
+  }
+
+  async updateUserStripeInfo(userId: string, stripeInfo: { stripeCustomerId: string; stripeSubscriptionId: string; subscriptionStatus?: string }): Promise<User | undefined> {
+    const existing = this.users.get(userId);
+    if (!existing) return undefined;
+
+    const updated = { 
+      ...existing, 
+      stripeCustomerId: stripeInfo.stripeCustomerId,
+      stripeSubscriptionId: stripeInfo.stripeSubscriptionId,
+      subscriptionStatus: stripeInfo.subscriptionStatus as any || existing.subscriptionStatus
+    };
+    this.users.set(userId, updated);
+    return updated;
   }
 
   // Transactions

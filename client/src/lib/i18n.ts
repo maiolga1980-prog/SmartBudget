@@ -12,7 +12,8 @@ const he = {
     "goals": "יעדים",
     "calculator": "מחשבון חיסכון",
     "investments": "מעקב השקעות",
-    "calc": "מחשבון"
+    "calc": "מחשבון",
+    "subscription": "מנוי"
   },
   "dashboard": {
     "title": "דשבורד כללי",
@@ -396,7 +397,47 @@ const he = {
   "auth_feature_analytics": "ניתוח חכם",
   "auth_feature_analytics_desc": "קבל תובנות על דפוסי ההוצאות והמגמות שלך",
   "auth_feature_multilang": "רב-לשוני",
-  "auth_feature_multilang_desc": "תמיכה בעברית, אנגלית ורוסית"
+  "auth_feature_multilang_desc": "תמיכה בעברית, אנגלית ורוסית",
+  
+  "subscription": {
+    "choose_your_plan": "בחרי את התכנית שלך",
+    "unlock_full_potential": "פתחי את מלוא הפוטנציאל של SmartBudget",
+    "cancel_anytime": "ניתן לבטל בכל עת",
+    "monthly_plan": "תכנית חודשית",
+    "yearly_plan": "תכנית שנתית",
+    "monthly_description": "גישה מלאה לכל הכלים הפיננסיים",
+    "yearly_description": "החיסכון הטוב ביותר - גישה מלאה לשנה",
+    "monthly": "חודש",
+    "yearly": "שנה",
+    "most_popular": "הפופולרי ביותר",
+    "save_money": "חוסכת כסף!",
+    "get_started": "התחילי עכשיו",
+    "feature_budget_tracking": "מעקב תקציב מתקדם",
+    "feature_investment_tracking": "מעקב השקעות",
+    "feature_goals_management": "ניהול יעדים חכם",
+    "feature_expert_consultation": "יעוץ מומחית אישי",
+    "feature_multi_language": "תמיכה רב-לשונית",
+    "feature_real_time_analytics": "אנליטיקס בזמן אמת",
+    "feature_priority_support": "תמיכה עדיפות",
+    "feature_advanced_reports": "דוחות מתקדמים",
+    "complete_subscription": "השלימי את המנוי",
+    "secure_payment_description": "תשלום מאובטח דרך Stripe",
+    "back_to_plans": "חזרה לתכניות",
+    "subscribe_now": "הירשמי עכשיו",
+    "processing": "מעבד...",
+    "payment_successful": "התשלום בוצע בהצלחה",
+    "payment_failed": "התשלום נכשל",
+    "welcome_message": "ברוכה הבאה ל-SmartBudget Premium!",
+    "error_title": "שגיאה",
+    "error_message": "אירעה שגיאה במערכת התשלום",
+    "why_choose_smartbudget": "למה לבחור ב-SmartBudget?",
+    "secure_title": "מאובטח",
+    "secure_description": "כל הנתונים מוצפנים ומאובטחים ברמה הגבוהה ביותר",
+    "expert_title": "מומחיות",
+    "expert_description": "ייעוץ מקצועי מיועצת פיננסית מנוסה",
+    "multilingual_title": "רב-לשוני",
+    "multilingual_description": "תמיכה מלאה בעברית, אנגלית ורוסית"
+  }
 };
 
 const en = {
@@ -410,7 +451,8 @@ const en = {
     "goals": "Goals",
     "calculator": "Savings Calculator",
     "investments": "Investment Tracking",
-    "calc": "Calculator"
+    "calc": "Calculator",
+    "subscription": "Subscription"
   },
   "dashboard": {
     "title": "General Dashboard",
@@ -770,7 +812,47 @@ const en = {
   "auth_feature_analytics": "Smart Analytics",
   "auth_feature_analytics_desc": "Get insights into your spending patterns and trends",
   "auth_feature_multilang": "Multi-Language",
-  "auth_feature_multilang_desc": "Support for Hebrew, English, and Russian languages"
+  "auth_feature_multilang_desc": "Support for Hebrew, English, and Russian languages",
+  
+  "subscription": {
+    "choose_your_plan": "Choose Your Plan",
+    "unlock_full_potential": "Unlock SmartBudget's Full Potential",
+    "cancel_anytime": "Cancel anytime",
+    "monthly_plan": "Monthly Plan",
+    "yearly_plan": "Yearly Plan",
+    "monthly_description": "Full access to all financial tools",
+    "yearly_description": "Best value - full access for a year",
+    "monthly": "month",
+    "yearly": "year",
+    "most_popular": "Most Popular",
+    "save_money": "Save money!",
+    "get_started": "Get Started",
+    "feature_budget_tracking": "Advanced Budget Tracking",
+    "feature_investment_tracking": "Investment Tracking",
+    "feature_goals_management": "Smart Goals Management",
+    "feature_expert_consultation": "Personal Expert Consultation",
+    "feature_multi_language": "Multi-language Support",
+    "feature_real_time_analytics": "Real-time Analytics",
+    "feature_priority_support": "Priority Support",
+    "feature_advanced_reports": "Advanced Reports",
+    "complete_subscription": "Complete Subscription",
+    "secure_payment_description": "Secure payment via Stripe",
+    "back_to_plans": "Back to Plans",
+    "subscribe_now": "Subscribe Now",
+    "processing": "Processing...",
+    "payment_successful": "Payment Successful",
+    "payment_failed": "Payment Failed",
+    "welcome_message": "Welcome to SmartBudget Premium!",
+    "error_title": "Error",
+    "error_message": "A payment system error occurred",
+    "why_choose_smartbudget": "Why Choose SmartBudget?",
+    "secure_title": "Secure",
+    "secure_description": "All data encrypted and secured at the highest level",
+    "expert_title": "Expertise",
+    "expert_description": "Professional advice from experienced financial consultant",
+    "multilingual_title": "Multi-lingual",
+    "multilingual_description": "Full support for Hebrew, English, and Russian"
+  }
 };
 
 const ru = {
@@ -784,7 +866,8 @@ const ru = {
     "goals": "Цели",
     "calculator": "Калькулятор сбережений",
     "investments": "Отслеживание Инвестиций",
-    "calc": "Калькулятор"
+    "calc": "Калькулятор",
+    "subscription": "Подписка"
   },
   "dashboard": {
     "title": "Общая панель",
@@ -1144,7 +1227,47 @@ const ru = {
   "auth_feature_analytics": "Умная аналитика",
   "auth_feature_analytics_desc": "Получайте инсайты о ваших тратах и трендах",
   "auth_feature_multilang": "Многоязычность",
-  "auth_feature_multilang_desc": "Поддержка иврита, английского и русского языков"
+  "auth_feature_multilang_desc": "Поддержка иврита, английского и русского языков",
+  
+  "subscription": {
+    "choose_your_plan": "Выберите свой план",
+    "unlock_full_potential": "Раскройте весь потенциал SmartBudget",
+    "cancel_anytime": "Отмена в любое время",
+    "monthly_plan": "Месячный план",
+    "yearly_plan": "Годовой план",
+    "monthly_description": "Полный доступ ко всем финансовым инструментам",
+    "yearly_description": "Лучшая цена - полный доступ на год",
+    "monthly": "месяц",
+    "yearly": "год",
+    "most_popular": "Самый популярный",
+    "save_money": "Экономьте деньги!",
+    "get_started": "Начать",
+    "feature_budget_tracking": "Продвинутое отслеживание бюджета",
+    "feature_investment_tracking": "Отслеживание инвестиций",
+    "feature_goals_management": "Умное управление целями",
+    "feature_expert_consultation": "Личная консультация эксперта",
+    "feature_multi_language": "Многоязычная поддержка",
+    "feature_real_time_analytics": "Аналитика в реальном времени",
+    "feature_priority_support": "Приоритетная поддержка",
+    "feature_advanced_reports": "Продвинутые отчеты",
+    "complete_subscription": "Завершить подписку",
+    "secure_payment_description": "Безопасный платеж через Stripe",
+    "back_to_plans": "Назад к планам",
+    "subscribe_now": "Подписаться сейчас",
+    "processing": "Обработка...",
+    "payment_successful": "Платеж успешен",
+    "payment_failed": "Платеж не удался",
+    "welcome_message": "Добро пожаловать в SmartBudget Premium!",
+    "error_title": "Ошибка",
+    "error_message": "Произошла ошибка в системе платежей",
+    "why_choose_smartbudget": "Почему выбрать SmartBudget?",
+    "secure_title": "Безопасно",
+    "secure_description": "Все данные зашифрованы и защищены на высшем уровне",
+    "expert_title": "Экспертиза",
+    "expert_description": "Профессиональные консультации от опытного финансового консультанта",
+    "multilingual_title": "Многоязычность",
+    "multilingual_description": "Полная поддержка иврита, английского и русского языков"
+  }
 };
 
 const fallbackLng = "he";
