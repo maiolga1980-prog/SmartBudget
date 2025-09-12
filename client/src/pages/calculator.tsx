@@ -438,10 +438,10 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
                         >
                           <div>
                             <p className="text-sm font-medium text-foreground">
-                              שנה {year.year}
+                              {t('calculator.year', { number: year.year })}
                             </p>
                             <p className="text-xs text-muted-foreground">
-                              השקעה: {formatCurrency(year.invested)}
+                              {t('calculator.investment', { amount: formatCurrency(year.invested) })}
                             </p>
                           </div>
                           <div className="text-left rtl:text-right">
