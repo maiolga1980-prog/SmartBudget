@@ -12,16 +12,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Card, CardContent } from "@/components/ui/card";
 import { Plus, PiggyBank, TrendingUp, Building2, Coins, CreditCard, Home } from "lucide-react";
 
-const savingsFormSchema = z.object({
-  name: z.string().min(1, "נדרש שם לחיסכון"),
-  description: z.string().optional(),
-  type: z.string().min(1, "בחר סוג חיסכון"),
-  currentAmount: z.string().min(0),
-  targetAmount: z.string().min(1, "נדרש סכום יעד"),
-  interestRate: z.string().optional(),
-});
-
-type SavingsFormData = z.infer<typeof savingsFormSchema>;
+type SavingsFormData = {
+  name: string;
+  description?: string;
+  type: string;
+  currentAmount: string;
+  targetAmount: string;
+  interestRate?: string;
+};
 
 interface AddSavingsDialogProps {
   trigger?: React.ReactNode;
@@ -29,6 +27,16 @@ interface AddSavingsDialogProps {
 
 export function AddSavingsDialog({ trigger }: AddSavingsDialogProps) {
   const { t } = useTranslation();
+  
+  // Create schema with translated validation messages
+  const savingsFormSchema = z.object({
+    name: z.string().min(1, t('validation.name_required')),
+    description: z.string().optional(),
+    type: z.string().min(1, t('validation.type_required')),
+    currentAmount: z.string().min(0),
+    targetAmount: z.string().min(1, t('validation.target_amount_required')),
+    interestRate: z.string().optional(),
+  });
   const [isOpen, setIsOpen] = useState(false);
   const [selectedType, setSelectedType] = useState<string>("");
 

@@ -468,6 +468,11 @@ const he = {
     "per_year": "לשנה",
     "upgrade_now": "שדרגי עכשיו",
     "continue_later": "המשיכי מאוחר יותר"
+  },
+  "validation": {
+    "name_required": "נדרש שם לחיסכון",
+    "type_required": "בחר סוג חיסכון",
+    "target_amount_required": "נדרש סכום יעד"
   }
 };
 
@@ -914,6 +919,11 @@ const en = {
     "per_year": "per year",
     "upgrade_now": "Upgrade Now",
     "continue_later": "Continue Later"
+  },
+  "validation": {
+    "name_required": "Savings name is required",
+    "type_required": "Please select a savings type",
+    "target_amount_required": "Target amount is required"
   }
 };
 
@@ -1360,6 +1370,11 @@ const ru = {
     "per_year": "в год",
     "upgrade_now": "Обновить сейчас",
     "continue_later": "Продолжить позже"
+  },
+  "validation": {
+    "name_required": "Требуется название сбережения",
+    "type_required": "Выберите тип сбережения",
+    "target_amount_required": "Требуется целевая сумма"
   }
 };
 
