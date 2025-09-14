@@ -574,7 +574,17 @@ const en = {
     "get_professional_advice": "Get professional advice for your investments",
     "email": "Email",
     "whatsapp": "WhatsApp",
-    "description": "Description"
+    "description": "Description",
+    "choose_savings_type": "Choose savings type",
+    "savings_name": "Savings Name",
+    "current_amount": "Current Amount",
+    "target_amount": "Target Amount",
+    "interest_rate": "Interest Rate",
+    "change_type": "Change Type",
+    "back": "Back",
+    "create_savings": "Create Savings",
+    "savings_created_success": "Savings created successfully!",
+    "savings_created_error": "Error creating savings"
   },
   "goals": {
     "title": "Goals & Wishlist",
