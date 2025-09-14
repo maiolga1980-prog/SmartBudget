@@ -119,7 +119,8 @@ const he = {
     "contact_via_whatsapp": "צור קשר בווצאפ",
     "get_professional_advice": "קבל ייעוץ מקצועי להשקעות שלך",
     "email": "מייל",
-    "whatsapp": "ווצאפ"
+    "whatsapp": "ווצאפ",
+    "description": "תיאור"
   },
   "goals": {
     "title": "יעדים ומשאלות",
@@ -572,7 +573,8 @@ const en = {
     "contact_via_whatsapp": "Contact via WhatsApp",
     "get_professional_advice": "Get professional advice for your investments",
     "email": "Email",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "description": "Description"
   },
   "goals": {
     "title": "Goals & Wishlist",
@@ -1033,7 +1035,8 @@ const ru = {
     "contact_via_whatsapp": "Связаться через WhatsApp",
     "get_professional_advice": "Получите профессиональную консультацию по инвестициям",
     "email": "Email",
-    "whatsapp": "WhatsApp"
+    "whatsapp": "WhatsApp",
+    "description": "Описание"
   },
   "goals": {
     "title": "Цели и желания",
