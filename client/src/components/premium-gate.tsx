@@ -131,10 +131,10 @@ export function PremiumGate({
                   <div className="mt-3 pt-3 border-t">
                     <div className="flex items-baseline gap-2">
                       <span className="text-2xl font-bold text-blue-800 dark:text-blue-300">
-                        ₪13.9
+                        $13.9
                       </span>
                       <span className="text-sm text-muted-foreground line-through">
-                        ₪27.8
+                        $27.8
                       </span>
                       <span className="text-xs">{t('premium_gate.per_month')}</span>
                     </div>
@@ -170,10 +170,10 @@ export function PremiumGate({
                   <div className="mt-3 pt-3 border-t">
                     <div className="flex items-baseline gap-2">
                       <span className="text-2xl font-bold text-purple-800 dark:text-purple-300">
-                        ₪139
+                        $139
                       </span>
                       <span className="text-sm text-muted-foreground line-through">
-                        ₪278
+                        $278
                       </span>
                       <span className="text-xs">{t('premium_gate.per_year')}</span>
                     </div>

@@ -367,14 +367,14 @@ ${meetingRequest}`);
                             <div className="text-center p-4 bg-muted/50 rounded-lg">
                               <div className="text-sm text-muted-foreground mb-1">{t('investments.current_value')}</div>
                               <div className="text-xl font-bold text-foreground">
-                                ₪{formatCurrency(investment.currentValue)}
+                                ${formatCurrency(investment.currentValue)}
                               </div>
                             </div>
                             
                             <div className="text-center p-4 bg-muted/50 rounded-lg">
                               <div className="text-sm text-muted-foreground mb-1">{t('investments.target_value')}</div>
                               <div className="text-xl font-bold text-foreground">
-                                ₪{formatCurrency(investment.targetValue)}
+                                ${formatCurrency(investment.targetValue)}
                               </div>
                             </div>
                             

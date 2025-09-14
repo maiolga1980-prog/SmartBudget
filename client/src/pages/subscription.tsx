@@ -278,9 +278,9 @@ export default function Subscription() {
               <CardDescription>{plan.description}</CardDescription>
               <div className="mt-4">
                 <div className="flex items-center justify-center gap-2">
-                  <span className="text-4xl font-bold">₪{plan.price}</span>
+                  <span className="text-4xl font-bold">${plan.price}</span>
                   {plan.originalPrice && plan.originalPrice > plan.price && (
-                    <span className="text-lg text-muted-foreground line-through">₪{plan.originalPrice}</span>
+                    <span className="text-lg text-muted-foreground line-through">${plan.originalPrice}</span>
                   )}
                 </div>
                 <span className="text-muted-foreground">
