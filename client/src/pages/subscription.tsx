@@ -135,14 +135,14 @@ export default function Subscription() {
       id: "monthly",
       name: t('subscription.monthly_plan'),
       description: t('subscription.monthly_description'),
-      price: 0.5,
+      price: 0,  // Display as free for first month
       originalPrice: 13.9,
       interval: "monthly",
       badge: t('subscription.first_month_free'),
       coupon: {
-        code: 'FIRSTMONTH',
-        description: t('subscription.first_month_coupon_desc'),
-        savings: t('subscription.save_first_month')
+        code: 'FREEMONTH',
+        description: t('subscription.free_month_coupon_desc'),
+        savings: t('subscription.save_full_month')
       },
       features: [
         t('subscription.feature_budget_tracking'),
@@ -195,8 +195,8 @@ export default function Subscription() {
     try {
       const response = await apiRequest("POST", "/api/create-subscription", { 
         planId: plan.id,
-        interval: plan.interval
-        // Remove priceAmount - server should control pricing
+        interval: plan.interval,
+        couponCode: plan.coupon?.code // Send coupon code if available
       });
       const data = await response.json();
       

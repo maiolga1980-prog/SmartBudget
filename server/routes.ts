@@ -399,21 +399,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
     try {
       // Input validation
-      const { planId, interval } = req.body;
+      const { planId, interval, couponCode } = req.body;
       
       if (!planId || !interval || !['monthly', 'yearly'].includes(interval)) {
         return res.status(400).json({ message: "Invalid subscription plan" });
       }
 
-      // Create a Stripe Payment Intent for subscription
-      const prices = {
-        monthly: { amount: 50, originalAmount: 1390 }, // $0.50 first month (Stripe minimum), then $13.90
-        yearly: { amount: 9900, originalAmount: 13900 }  // $99 discounted from $139
+      // Define base prices
+      const basePrices = {
+        monthly: { amount: 1390, originalAmount: 1390 }, // $13.90 monthly
+        yearly: { amount: 9900, originalAmount: 13900 }  // $99 yearly
       };
       
-      const selectedPrice = prices[interval as keyof typeof prices];
+      let selectedPrice = basePrices[interval as keyof typeof basePrices];
       if (!selectedPrice) {
         return res.status(400).json({ message: "Invalid subscription interval" });
+      }
+
+      // Apply coupon logic
+      if (couponCode === 'FREEMONTH' && interval === 'monthly') {
+        // Free first month - charge minimum but mark as promotional
+        selectedPrice = { 
+          amount: 50, // Stripe minimum (50 cents)
+          originalAmount: 1390
+        };
       }
 
       // Create payment intent with Stripe
