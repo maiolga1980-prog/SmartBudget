@@ -405,12 +405,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Invalid subscription plan" });
       }
 
-      // For now, return a demo response until proper Stripe Products/Prices are configured
+      // Create a Stripe Payment Intent for subscription
+      const prices = {
+        monthly: { amount: 0, originalAmount: 1390 }, // $0 first month, then $13.90
+        yearly: { amount: 9900, originalAmount: 13900 }  // $99 discounted from $139
+      };
+      
+      const selectedPrice = prices[interval as keyof typeof prices];
+      if (!selectedPrice) {
+        return res.status(400).json({ message: "Invalid subscription interval" });
+      }
+
+      // Create payment intent with Stripe
+      const paymentIntent = await stripe.paymentIntents.create({
+        amount: selectedPrice.amount, // Amount in cents
+        currency: 'usd',
+        metadata: {
+          planId,
+          interval,
+          originalAmount: selectedPrice.originalAmount
+        },
+        automatic_payment_methods: {
+          enabled: true,
+        },
+      });
+
       res.json({ 
-        message: "Subscription system under development",
+        clientSecret: paymentIntent.client_secret,
+        amount: selectedPrice.amount,
         planId,
-        interval,
-        // clientSecret: "demo_secret_placeholder"
+        interval
       });
     } catch (error: any) {
       res
