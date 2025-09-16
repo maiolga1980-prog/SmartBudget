@@ -407,7 +407,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // Create a Stripe Payment Intent for subscription
       const prices = {
-        monthly: { amount: 0, originalAmount: 1390 }, // $0 first month, then $13.90
+        monthly: { amount: 50, originalAmount: 1390 }, // $0.50 first month (Stripe minimum), then $13.90
         yearly: { amount: 9900, originalAmount: 13900 }  // $99 discounted from $139
       };
       

@@ -135,7 +135,7 @@ export default function Subscription() {
       id: "monthly",
       name: t('subscription.monthly_plan'),
       description: t('subscription.monthly_description'),
-      price: 0,
+      price: 0.5,
       originalPrice: 13.9,
       interval: "monthly",
       badge: t('subscription.first_month_free'),

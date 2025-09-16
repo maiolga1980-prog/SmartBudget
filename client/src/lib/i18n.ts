@@ -417,7 +417,7 @@ const he = {
     "best_deal": "המבצע הכי טוב",
     "first_month_coupon_desc": "החודש הראשון עלינו - שלם רק מהחודש השני",
     "yearly_coupon_desc": "חסכון מיוחד למנוי שנתי",
-    "save_first_month": "חסוך $13.9",
+    "save_first_month": "חסוך $13.4",
     "save_30_percent": "חסוך $40 (30%)",
     "save_money": "חוסך/ת כסף!",
     "get_started": "התחל/י עכשיו",
