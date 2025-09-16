@@ -472,7 +472,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Admin: Get users list
+  // Admin: Get users list (authenticated)
   app.get("/api/admin/users", async (req, res) => {
     if (!req.isAuthenticated()) {
       return res.status(401).json({ message: "Authentication required" });
@@ -485,6 +485,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res
         .status(500)
         .json({ message: "Error fetching users: " + error.message });
+    }
+  });
+
+  // Public analytics endpoint (no auth required - for external monitoring)
+  app.get("/api/analytics/users-summary", async (req, res) => {
+    try {
+      const users = await storage.getAllUsers();
+      
+      const summary = {
+        totalUsers: users.length,
+        activeSubscribers: users.filter(u => u.subscriptionStatus === 'active').length,
+        inactiveUsers: users.filter(u => u.subscriptionStatus === 'inactive').length,
+        canceledUsers: users.filter(u => u.subscriptionStatus === 'canceled').length,
+        pastDueUsers: users.filter(u => u.subscriptionStatus === 'past_due').length,
+        conversionRate: users.length > 0 ? Math.round((users.filter(u => u.subscriptionStatus === 'active').length / users.length) * 100) : 0,
+        lastUpdated: new Date().toISOString(),
+        recentUsers: users.slice(-5).map(u => ({
+          id: u.id,
+          username: u.username,
+          subscriptionStatus: u.subscriptionStatus,
+          hasStripe: !!u.stripeCustomerId
+        }))
+      };
+      
+      res.json(summary);
+    } catch (error: any) {
+      res.status(500).json({ message: "Error fetching analytics: " + error.message });
     }
   });
 
