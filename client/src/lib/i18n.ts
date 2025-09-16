@@ -13,7 +13,8 @@ const he = {
     "calculator": "מחשבון חיסכון",
     "investments": "מעקב השקעות",
     "calc": "מחשבון",
-    "subscription": "מנוי"
+    "subscription": "מנוי",
+    "admin": "ניהול משתמשים"
   },
   "dashboard": {
     "title": "דשבורד כללי",
@@ -488,7 +489,8 @@ const en = {
     "calculator": "Savings Calculator",
     "investments": "Investment Tracking",
     "calc": "Calculator",
-    "subscription": "Subscription"
+    "subscription": "Subscription",
+    "admin": "Admin Panel"
   },
   "dashboard": {
     "title": "General Dashboard",
@@ -950,7 +952,8 @@ const ru = {
     "calculator": "Калькулятор сбережений",
     "investments": "Отслеживание Инвестиций",
     "calc": "Калькулятор",
-    "subscription": "Подписка"
+    "subscription": "Подписка",
+    "admin": "Панель администратора"
   },
   "dashboard": {
     "title": "Общая панель",

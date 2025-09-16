@@ -472,6 +472,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Admin: Get users list
+  app.get("/api/admin/users", async (req, res) => {
+    if (!req.isAuthenticated()) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    try {
+      const users = await storage.getAllUsers();
+      res.json(users);
+    } catch (error: any) {
+      res
+        .status(500)
+        .json({ message: "Error fetching users: " + error.message });
+    }
+  });
+
   // Update subscription status (webhook simulation for demo)
   app.post("/api/subscription/update-status", async (req, res) => {
     if (!req.isAuthenticated()) {

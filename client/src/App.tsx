@@ -20,6 +20,7 @@ import Goals from "@/pages/goals";
 import Calculator from "@/pages/calculator";
 import AboutExpert from "@/pages/about-expert";
 import Subscription from "@/pages/subscription";
+import Admin from "@/pages/admin";
 import AuthPage from "@/pages/auth-page";
 import NotFound from "@/pages/not-found";
 import { ProtectedRoute } from "@/lib/protected-route";
@@ -34,6 +35,7 @@ function Router() {
       <ProtectedRoute path="/goals" component={Goals} />
       <ProtectedRoute path="/calculator" component={Calculator} />
       <ProtectedRoute path="/subscription" component={Subscription} />
+      <ProtectedRoute path="/admin" component={Admin} />
       <ProtectedRoute path="/about-expert" component={AboutExpert} />
       <Route path="/auth" component={AuthPage} />
       <Route component={NotFound} />
