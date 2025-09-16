@@ -9,6 +9,11 @@ import {
 } from "./objectStorage";
 import { setupAuth } from "./auth";
 import Stripe from "stripe";
+import dotenv from "dotenv";
+
+// Load environment variables from .env file
+dotenv.config();
+console.log('✅ Environment variables loaded from .env');
 
 // Initialize Stripe with proper environment variable handling
 const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
@@ -18,7 +23,7 @@ if (!stripeSecretKey) {
 }
 
 const stripe = stripeSecretKey ? new Stripe(stripeSecretKey, {
-  apiVersion: "2024-06-20", // Use a valid Stripe API version
+  apiVersion: "2025-08-27.basil", // Use a valid Stripe API version
 }) : null;
 
 export async function registerRoutes(app: Express): Promise<Server> {
