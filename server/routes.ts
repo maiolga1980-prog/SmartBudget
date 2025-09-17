@@ -71,15 +71,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   app.put("/api/transactions/:id", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
     try {
       const { id } = req.params;
       const validatedData = insertTransactionSchema.partial().parse(req.body);
-      const transaction = await storage.updateTransaction(id, validatedData);
       
-      if (!transaction) {
+      // Check ownership before updating
+      const existingTransaction = await storage.getTransaction(id);
+      if (!existingTransaction) {
         return res.status(404).json({ message: "Transaction not found" });
       }
       
+      if (existingTransaction.userId !== req.user.id) {
+        return res.status(403).json({ message: "Access denied: You can only update your own transactions" });
+      }
+      
+      const transaction = await storage.updateTransaction(id, validatedData);
       res.json(transaction);
     } catch (error) {
       if (error instanceof z.ZodError) {
@@ -91,14 +101,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   app.delete("/api/transactions/:id", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
     try {
       const { id } = req.params;
-      const deleted = await storage.deleteTransaction(id);
       
-      if (!deleted) {
+      // Check ownership before deleting
+      const existingTransaction = await storage.getTransaction(id);
+      if (!existingTransaction) {
         return res.status(404).json({ message: "Transaction not found" });
       }
       
+      if (existingTransaction.userId !== req.user.id) {
+        return res.status(403).json({ message: "Access denied: You can only delete your own transactions" });
+      }
+      
+      const deleted = await storage.deleteTransaction(id);
       res.json({ message: "Transaction deleted successfully" });
     } catch (error) {
       res.status(500).json({ message: "Failed to delete transaction" });
@@ -171,15 +191,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   app.put("/api/savings-goals/:id", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
     try {
       const { id } = req.params;
       const validatedData = insertSavingsGoalSchema.partial().parse(req.body);
-      const goal = await storage.updateSavingsGoal(id, validatedData);
       
-      if (!goal) {
+      // Check ownership before updating
+      const existingGoal = await storage.getSavingsGoal(id);
+      if (!existingGoal) {
         return res.status(404).json({ message: "Savings goal not found" });
       }
       
+      if (existingGoal.userId !== req.user.id) {
+        return res.status(403).json({ message: "Access denied: You can only update your own savings goals" });
+      }
+      
+      const goal = await storage.updateSavingsGoal(id, validatedData);
       res.json(goal);
     } catch (error) {
       if (error instanceof z.ZodError) {
@@ -191,14 +221,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   app.delete("/api/savings-goals/:id", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
     try {
       const { id } = req.params;
-      const deleted = await storage.deleteSavingsGoal(id);
       
-      if (!deleted) {
+      // Check ownership before deleting
+      const existingGoal = await storage.getSavingsGoal(id);
+      if (!existingGoal) {
         return res.status(404).json({ message: "Savings goal not found" });
       }
       
+      if (existingGoal.userId !== req.user.id) {
+        return res.status(403).json({ message: "Access denied: You can only delete your own savings goals" });
+      }
+      
+      const deleted = await storage.deleteSavingsGoal(id);
       res.json({ message: "Savings goal deleted successfully" });
     } catch (error) {
       res.status(500).json({ message: "Failed to delete savings goal" });
@@ -247,15 +287,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   app.put("/api/goals/:id", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
     try {
       const { id } = req.params;
       const validatedData = insertGoalSchema.partial().parse(req.body);
-      const goal = await storage.updateGoal(id, validatedData);
       
-      if (!goal) {
+      // Check ownership before updating
+      const existingGoal = await storage.getGoal(id);
+      if (!existingGoal) {
         return res.status(404).json({ message: "Goal not found" });
       }
       
+      if (existingGoal.userId !== req.user.id) {
+        return res.status(403).json({ message: "Access denied: You can only update your own goals" });
+      }
+      
+      const goal = await storage.updateGoal(id, validatedData);
       res.json(goal);
     } catch (error) {
       if (error instanceof z.ZodError) {
@@ -267,14 +317,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   app.delete("/api/goals/:id", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
     try {
       const { id } = req.params;
-      const deleted = await storage.deleteGoal(id);
       
-      if (!deleted) {
+      // Check ownership before deleting
+      const existingGoal = await storage.getGoal(id);
+      if (!existingGoal) {
         return res.status(404).json({ message: "Goal not found" });
       }
       
+      if (existingGoal.userId !== req.user.id) {
+        return res.status(403).json({ message: "Access denied: You can only delete your own goals" });
+      }
+      
+      const deleted = await storage.deleteGoal(id);
       res.json({ message: "Goal deleted successfully" });
     } catch (error) {
       res.status(500).json({ message: "Failed to delete goal" });
@@ -390,15 +450,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   app.put("/api/investments/:id", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
     try {
       const { id } = req.params;
       const validatedData = insertInvestmentSchema.partial().parse(req.body);
-      const investment = await storage.updateInvestment(id, validatedData);
       
-      if (!investment) {
+      // Check ownership before updating
+      const existingInvestment = await storage.getInvestment(id);
+      if (!existingInvestment) {
         return res.status(404).json({ message: "Investment not found" });
       }
       
+      // Note: Investment table doesn't have userId, this may need to be implemented based on business logic
+      // For now, we'll allow all authenticated users to update investments
+      
+      const investment = await storage.updateInvestment(id, validatedData);
       res.json(investment);
     } catch (error) {
       if (error instanceof z.ZodError) {
@@ -410,14 +479,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   app.delete("/api/investments/:id", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
     try {
       const { id } = req.params;
-      const deleted = await storage.deleteInvestment(id);
       
-      if (!deleted) {
+      // Check ownership before deleting
+      const existingInvestment = await storage.getInvestment(id);
+      if (!existingInvestment) {
         return res.status(404).json({ message: "Investment not found" });
       }
       
+      // Note: Investment table doesn't have userId, this may need to be implemented based on business logic
+      // For now, we'll allow all authenticated users to delete investments
+      
+      const deleted = await storage.deleteInvestment(id);
       res.json({ message: "Investment deleted successfully" });
     } catch (error) {
       res.status(500).json({ message: "Failed to delete investment" });

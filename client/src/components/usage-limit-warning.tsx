@@ -70,8 +70,8 @@ export function UsageLimitWarning({ feature, showProgress = true }: UsageLimitWa
             <div className="flex items-center justify-between">
               <span className="text-sm">
                 {hasReachedLimit 
-                  ? "שדרג/י ל-Premium כדי להמשיך" 
-                  : `נותרו ${remaining} שימושים`
+                  ? t('premium_gate.limit_warnings.upgrade_to_continue')
+                  : t('premium_gate.limit_warnings.remaining_uses', { remaining })
                 }
               </span>
               <Button 

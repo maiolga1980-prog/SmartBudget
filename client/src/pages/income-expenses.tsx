@@ -5,7 +5,8 @@ import { useTranslation } from "react-i18next";
 import { TransactionForm } from "@/components/transaction-form";
 import { useTransactions, useDeleteTransaction } from "@/hooks/use-financial-data";
 import { Skeleton } from "@/components/ui/skeleton";
-import { PremiumGate, usePremiumLimits } from "@/components/premium-gate";
+// PremiumGate removed - now using UsageLimitWarning and useCanCreateFeature
+import { UsageLimitWarning, useCanCreateFeature } from "@/components/usage-limit-warning";
 import { 
   Plus, Edit, Trash2, Paperclip, MessageCircle, Mail,
   Utensils, Car, Gamepad2, Heart, ShoppingBag, 
@@ -48,7 +49,7 @@ export default function IncomeExpenses() {
   const { t } = useTranslation();
   const { data: transactions, isLoading } = useTransactions();
   const deleteTransaction = useDeleteTransaction();
-  const { checkLimit } = usePremiumLimits();
+  const { canCreate, shouldShowUpgrade } = useCanCreateFeature('transactions');
   const [showForm, setShowForm] = useState(false);
   const [editingTransaction, setEditingTransaction] = useState<any>(null);
   const [selectedView, setSelectedView] = useState<'all' | 'income' | 'expense'>('all');
@@ -224,11 +225,8 @@ export default function IncomeExpenses() {
   };
 
   const handleAddTransaction = (type?: 'income' | 'expense') => {
-    const transactionCount = transactions?.length || 0;
-    const limitCheck = checkLimit('transactions', transactionCount);
-    
-    if (limitCheck.isBlocked) {
-      // Don't proceed with form, let PremiumGate handle it
+    if (!canCreate) {
+      // Show upgrade prompt, user reached limit
       return;
     }
     
@@ -287,22 +285,19 @@ export default function IncomeExpenses() {
               {t('transactions.subtitle')}
             </p>
           </div>
-          <PremiumGate
-            isBlocked={checkLimit('transactions', transactions?.length || 0).isBlocked}
-            currentCount={transactions?.length || 0}
-            limit={checkLimit('transactions', 0).limit || 10}
-            featureName={t('transactions.feature_name')}
+          <Button 
+            onClick={() => handleAddTransaction()}
+            disabled={!canCreate}
+            className="w-full sm:w-auto bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-bold px-8 py-4 text-lg rounded-xl shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300 border-4 border-orange-300 hover:border-orange-400 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+            data-testid="button-add-transaction-header"
           >
-            <Button 
-              onClick={() => handleAddTransaction()}
-              className="w-full sm:w-auto bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-bold px-8 py-4 text-lg rounded-xl shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300 border-4 border-orange-300 hover:border-orange-400"
-              data-testid="button-add-transaction-header"
-            >
-              <Plus className="w-6 h-6 mr-3 rtl:mr-0 rtl:ml-3" />
-              {t('transactions.add_transaction')}
-            </Button>
-          </PremiumGate>
+            <Plus className="w-6 h-6 mr-3 rtl:mr-0 rtl:ml-3" />
+            {t('transactions.add_transaction')}
+          </Button>
         </div>
+
+        {/* Usage Limit Warning */}
+        <UsageLimitWarning feature="transactions" />
 
         {/* Financial Overview Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">

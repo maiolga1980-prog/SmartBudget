@@ -488,7 +488,9 @@ const he = {
     },
     "limit_warnings": {
       "close_to_limit": "את/ה קרוב/ה למגבלה! נותרו רק {{remaining}} שימושים ב{{feature}}",
-      "reached_limit": "הגעת למגבלת השימוש ב{{feature}}. שדרג/י למנוי Premium להמשך"
+      "reached_limit": "הגעת למגבלת השימוש ב{{feature}}. שדרג/י למנוי Premium להמשך",
+      "upgrade_to_continue": "שדרג/י ל-Premium כדי להמשיך",
+      "remaining_uses": "נותרו {{remaining}} שימושים"
     }
   },
   "validation": {
@@ -972,7 +974,9 @@ const en = {
     },
     "limit_warnings": {
       "close_to_limit": "You're close to the limit! Only {{remaining}} {{feature}} uses left",
-      "reached_limit": "You've reached the {{feature}} usage limit. Upgrade to Premium to continue"
+      "reached_limit": "You've reached the {{feature}} usage limit. Upgrade to Premium to continue",
+      "upgrade_to_continue": "Upgrade to Premium to continue",
+      "remaining_uses": "{{remaining}} uses left"
     }
   },
   "validation": {
@@ -1456,7 +1460,9 @@ const ru = {
     },
     "limit_warnings": {
       "close_to_limit": "Вы близки к лимиту! Осталось только {{remaining}} использований {{feature}}",
-      "reached_limit": "Вы достигли лимита использования {{feature}}. Обновитесь до Premium для продолжения"
+      "reached_limit": "Вы достигли лимита использования {{feature}}. Обновитесь до Premium для продолжения",
+      "upgrade_to_continue": "Обновитесь до Premium для продолжения",
+      "remaining_uses": "Осталось {{remaining}} использований"
     }
   },
   "validation": {
