@@ -98,7 +98,7 @@ export type InsertCategory = z.infer<typeof insertCategorySchema>;
 export type Investment = typeof investments.$inferSelect;
 export type InsertInvestment = z.infer<typeof insertInvestmentSchema>;
 
-// Keep existing users schema
+// Keep existing users schema with usage tracking
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   username: text("username").notNull().unique(),
@@ -109,6 +109,11 @@ export const users = pgTable("users", {
   subscriptionStatus: text("subscription_status", { 
     enum: ["active", "inactive", "canceled", "past_due"] 
   }).default("inactive"),
+  // Usage tracking for freemium limits
+  transactionCount: integer("transaction_count").default(0),
+  savingsGoalCount: integer("savings_goal_count").default(0),
+  goalCount: integer("goal_count").default(0), 
+  calculatorUsageCount: integer("calculator_usage_count").default(0),
 });
 
 export const insertUserSchema = createInsertSchema(users).pick({

@@ -22,7 +22,7 @@ import { randomUUID } from "crypto";
 import session from "express-session";
 import createMemoryStore from "memorystore";
 import { db } from "./db";
-import { eq, desc } from "drizzle-orm";
+import { eq, desc, sql } from "drizzle-orm";
 
 export interface IStorage {
   sessionStore: session.Store;
@@ -34,6 +34,13 @@ export interface IStorage {
   createUser(user: InsertUser): Promise<User>;
   updateStripeCustomerId(userId: string, stripeCustomerId: string): Promise<User | undefined>;
   updateUserStripeInfo(userId: string, stripeInfo: { stripeCustomerId: string; stripeSubscriptionId: string; subscriptionStatus?: string }): Promise<User | undefined>;
+  
+  // Usage limits
+  checkTransactionLimit(userId: string): Promise<boolean>;
+  checkSavingsGoalLimit(userId: string): Promise<boolean>;
+  checkGoalLimit(userId: string): Promise<boolean>;
+  checkCalculatorLimit(userId: string): Promise<boolean>;
+  incrementCalculatorUsage(userId: string): Promise<void>;
 
   // Transactions
   getTransactions(): Promise<Transaction[]>;
@@ -141,7 +148,13 @@ export class DatabaseStorage implements IStorage {
     return transaction || undefined;
   }
 
-  async createTransaction(insertTransaction: InsertTransaction): Promise<Transaction> {
+  async createTransaction(insertTransaction: InsertTransaction & { userId: string }): Promise<Transaction> {
+    // Check limits for non-premium users
+    const canCreate = await this.checkTransactionLimit(insertTransaction.userId);
+    if (!canCreate) {
+      throw new Error('LIMIT_REACHED');
+    }
+
     const [transaction] = await db
       .insert(transactions)
       .values({
@@ -150,6 +163,15 @@ export class DatabaseStorage implements IStorage {
         attachments: insertTransaction.attachments || null,
       })
       .returning();
+    
+    // Increment counter
+    await db
+      .update(users)
+      .set({ 
+        transactionCount: sql`${users.transactionCount} + 1`
+      })
+      .where(eq(users.id, insertTransaction.userId));
+    
     return transaction;
   }
 
@@ -201,7 +223,13 @@ export class DatabaseStorage implements IStorage {
     return goal || undefined;
   }
 
-  async createSavingsGoal(insertGoal: InsertSavingsGoal): Promise<SavingsGoal> {
+  async createSavingsGoal(insertGoal: InsertSavingsGoal & { userId: string }): Promise<SavingsGoal> {
+    // Check limits for non-premium users
+    const canCreate = await this.checkSavingsGoalLimit(insertGoal.userId);
+    if (!canCreate) {
+      throw new Error('LIMIT_REACHED');
+    }
+
     const [goal] = await db
       .insert(savingsGoals)
       .values({
@@ -211,6 +239,15 @@ export class DatabaseStorage implements IStorage {
         targetDate: insertGoal.targetDate || null,
       })
       .returning();
+    
+    // Increment counter
+    await db
+      .update(users)
+      .set({ 
+        savingsGoalCount: sql`${users.savingsGoalCount} + 1`
+      })
+      .where(eq(users.id, insertGoal.userId));
+    
     return goal;
   }
 
@@ -238,7 +275,13 @@ export class DatabaseStorage implements IStorage {
     return goal || undefined;
   }
 
-  async createGoal(insertGoal: InsertGoal): Promise<Goal> {
+  async createGoal(insertGoal: InsertGoal & { userId: string }): Promise<Goal> {
+    // Check limits for non-premium users
+    const canCreate = await this.checkGoalLimit(insertGoal.userId);
+    if (!canCreate) {
+      throw new Error('LIMIT_REACHED');
+    }
+
     const [goal] = await db
       .insert(goals)
       .values({
@@ -252,6 +295,15 @@ export class DatabaseStorage implements IStorage {
         linkTitle: insertGoal.linkTitle || null,
       })
       .returning();
+    
+    // Increment counter
+    await db
+      .update(users)
+      .set({ 
+        goalCount: sql`${users.goalCount} + 1`
+      })
+      .where(eq(users.id, insertGoal.userId));
+    
     return goal;
   }
 
@@ -365,6 +417,60 @@ export class DatabaseStorage implements IStorage {
     ];
 
     await db.insert(investments).values(demoInvestments);
+  }
+
+  // Usage limit checks
+  async checkTransactionLimit(userId: string): Promise<boolean> {
+    const [user] = await db.select().from(users).where(eq(users.id, userId));
+    if (!user) return false;
+    
+    // Premium users have no limits
+    if (user.subscriptionStatus === 'active') return true;
+    
+    // Free users limited to 15 transactions
+    return (user.transactionCount || 0) < 15;
+  }
+
+  async checkSavingsGoalLimit(userId: string): Promise<boolean> {
+    const [user] = await db.select().from(users).where(eq(users.id, userId));
+    if (!user) return false;
+    
+    // Premium users have no limits
+    if (user.subscriptionStatus === 'active') return true;
+    
+    // Free users limited to 10 savings goals
+    return (user.savingsGoalCount || 0) < 10;
+  }
+
+  async checkGoalLimit(userId: string): Promise<boolean> {
+    const [user] = await db.select().from(users).where(eq(users.id, userId));
+    if (!user) return false;
+    
+    // Premium users have no limits
+    if (user.subscriptionStatus === 'active') return true;
+    
+    // Free users limited to 10 goals
+    return (user.goalCount || 0) < 10;
+  }
+
+  async checkCalculatorLimit(userId: string): Promise<boolean> {
+    const [user] = await db.select().from(users).where(eq(users.id, userId));
+    if (!user) return false;
+    
+    // Premium users have no limits
+    if (user.subscriptionStatus === 'active') return true;
+    
+    // Free users limited to 5 calculator uses
+    return (user.calculatorUsageCount || 0) < 5;
+  }
+
+  async incrementCalculatorUsage(userId: string): Promise<void> {
+    await db
+      .update(users)
+      .set({ 
+        calculatorUsageCount: sql`${users.calculatorUsageCount} + 1`
+      })
+      .where(eq(users.id, userId));
   }
 }
 
@@ -542,7 +648,11 @@ export class MemStorage implements IStorage {
       email: insertUser.email || null,
       stripeCustomerId: null,
       stripeSubscriptionId: null,
-      subscriptionStatus: "inactive"
+      subscriptionStatus: "inactive",
+      transactionCount: 0,
+      savingsGoalCount: 0,
+      goalCount: 0,
+      calculatorUsageCount: 0,
     };
     this.users.set(id, user);
     return user;
@@ -738,6 +848,27 @@ export class MemStorage implements IStorage {
 
   async deleteInvestment(id: string): Promise<boolean> {
     return this.investments.delete(id);
+  }
+
+  // Usage limit checks (Memory storage - always return true for development)
+  async checkTransactionLimit(userId: string): Promise<boolean> {
+    return true; // No limits in memory storage
+  }
+
+  async checkSavingsGoalLimit(userId: string): Promise<boolean> {
+    return true; // No limits in memory storage
+  }
+
+  async checkGoalLimit(userId: string): Promise<boolean> {
+    return true; // No limits in memory storage
+  }
+
+  async checkCalculatorLimit(userId: string): Promise<boolean> {
+    return true; // No limits in memory storage
+  }
+
+  async incrementCalculatorUsage(userId: string): Promise<void> {
+    // No-op in memory storage
   }
 }
 
