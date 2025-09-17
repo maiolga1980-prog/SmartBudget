@@ -11,10 +11,18 @@ import {
   type InsertCategory,
   type Investment,
   type InsertInvestment,
+  users,
+  transactions,
+  savingsGoals,
+  goals,
+  categories,
+  investments,
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 import session from "express-session";
 import createMemoryStore from "memorystore";
+import { db } from "./db";
+import { eq, desc } from "drizzle-orm";
 
 export interface IStorage {
   sessionStore: session.Store;
@@ -61,6 +69,304 @@ export interface IStorage {
 }
 
 const MemoryStore = createMemoryStore(session);
+
+// Database storage implementation
+export class DatabaseStorage implements IStorage {
+  public sessionStore: session.Store;
+
+  constructor() {
+    this.sessionStore = new MemoryStore({
+      checkPeriod: 86400000, // prune expired entries every 24h
+    });
+  }
+
+  // Users
+  async getUser(id: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user || undefined;
+  }
+
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.username, username));
+    return user || undefined;
+  }
+
+  async getAllUsers(): Promise<User[]> {
+    return db.select().from(users);
+  }
+
+  async createUser(insertUser: InsertUser): Promise<User> {
+    const [user] = await db
+      .insert(users)
+      .values({
+        ...insertUser,
+        email: insertUser.email || null,
+        stripeCustomerId: null,
+        stripeSubscriptionId: null,
+        subscriptionStatus: "inactive"
+      })
+      .returning();
+    return user;
+  }
+
+  async updateStripeCustomerId(userId: string, stripeCustomerId: string): Promise<User | undefined> {
+    const [user] = await db
+      .update(users)
+      .set({ stripeCustomerId })
+      .where(eq(users.id, userId))
+      .returning();
+    return user || undefined;
+  }
+
+  async updateUserStripeInfo(userId: string, stripeInfo: { stripeCustomerId: string; stripeSubscriptionId: string; subscriptionStatus?: string }): Promise<User | undefined> {
+    const [user] = await db
+      .update(users)
+      .set({
+        stripeCustomerId: stripeInfo.stripeCustomerId,
+        stripeSubscriptionId: stripeInfo.stripeSubscriptionId,
+        subscriptionStatus: stripeInfo.subscriptionStatus as any || undefined
+      })
+      .where(eq(users.id, userId))
+      .returning();
+    return user || undefined;
+  }
+
+  // Transactions
+  async getTransactions(): Promise<Transaction[]> {
+    return db.select().from(transactions).orderBy(desc(transactions.date));
+  }
+
+  async getTransaction(id: string): Promise<Transaction | undefined> {
+    const [transaction] = await db.select().from(transactions).where(eq(transactions.id, id));
+    return transaction || undefined;
+  }
+
+  async createTransaction(insertTransaction: InsertTransaction): Promise<Transaction> {
+    const [transaction] = await db
+      .insert(transactions)
+      .values({
+        ...insertTransaction,
+        date: insertTransaction.date || new Date(),
+        attachments: insertTransaction.attachments || null,
+      })
+      .returning();
+    return transaction;
+  }
+
+  async updateTransaction(id: string, updates: Partial<InsertTransaction>): Promise<Transaction | undefined> {
+    const [transaction] = await db
+      .update(transactions)
+      .set(updates)
+      .where(eq(transactions.id, id))
+      .returning();
+    return transaction || undefined;
+  }
+
+  async deleteTransaction(id: string): Promise<boolean> {
+    const result = await db.delete(transactions).where(eq(transactions.id, id));
+    return (result.rowCount ?? 0) > 0;
+  }
+
+  // Categories
+  async getCategories(): Promise<Category[]> {
+    const existingCategories = await db.select().from(categories);
+    
+    // If no categories exist, initialize with defaults
+    if (existingCategories.length === 0) {
+      await this.initializeDefaultCategories();
+      return db.select().from(categories);
+    }
+    
+    return existingCategories;
+  }
+
+  async createCategory(insertCategory: InsertCategory): Promise<Category> {
+    const [category] = await db
+      .insert(categories)
+      .values({
+        ...insertCategory,
+        color: insertCategory.color || "#3b82f6"
+      })
+      .returning();
+    return category;
+  }
+
+  // Savings Goals
+  async getSavingsGoals(): Promise<SavingsGoal[]> {
+    return db.select().from(savingsGoals).orderBy(desc(savingsGoals.createdAt));
+  }
+
+  async getSavingsGoal(id: string): Promise<SavingsGoal | undefined> {
+    const [goal] = await db.select().from(savingsGoals).where(eq(savingsGoals.id, id));
+    return goal || undefined;
+  }
+
+  async createSavingsGoal(insertGoal: InsertSavingsGoal): Promise<SavingsGoal> {
+    const [goal] = await db
+      .insert(savingsGoals)
+      .values({
+        ...insertGoal,
+        description: insertGoal.description || null,
+        currentAmount: insertGoal.currentAmount || "0",
+        targetDate: insertGoal.targetDate || null,
+      })
+      .returning();
+    return goal;
+  }
+
+  async updateSavingsGoal(id: string, updates: Partial<InsertSavingsGoal>): Promise<SavingsGoal | undefined> {
+    const [goal] = await db
+      .update(savingsGoals)
+      .set(updates)
+      .where(eq(savingsGoals.id, id))
+      .returning();
+    return goal || undefined;
+  }
+
+  async deleteSavingsGoal(id: string): Promise<boolean> {
+    const result = await db.delete(savingsGoals).where(eq(savingsGoals.id, id));
+    return (result.rowCount ?? 0) > 0;
+  }
+
+  // Goals
+  async getGoals(): Promise<Goal[]> {
+    return db.select().from(goals).orderBy(desc(goals.createdAt));
+  }
+
+  async getGoal(id: string): Promise<Goal | undefined> {
+    const [goal] = await db.select().from(goals).where(eq(goals.id, id));
+    return goal || undefined;
+  }
+
+  async createGoal(insertGoal: InsertGoal): Promise<Goal> {
+    const [goal] = await db
+      .insert(goals)
+      .values({
+        ...insertGoal,
+        description: insertGoal.description || null,
+        currentAmount: insertGoal.currentAmount || "0",
+        priority: insertGoal.priority || "medium",
+        targetDate: insertGoal.targetDate || null,
+        imageUrl: insertGoal.imageUrl || null,
+        linkUrl: insertGoal.linkUrl || null,
+        linkTitle: insertGoal.linkTitle || null,
+      })
+      .returning();
+    return goal;
+  }
+
+  async updateGoal(id: string, updates: Partial<InsertGoal>): Promise<Goal | undefined> {
+    const [goal] = await db
+      .update(goals)
+      .set(updates)
+      .where(eq(goals.id, id))
+      .returning();
+    return goal || undefined;
+  }
+
+  async deleteGoal(id: string): Promise<boolean> {
+    const result = await db.delete(goals).where(eq(goals.id, id));
+    return (result.rowCount ?? 0) > 0;
+  }
+
+  // Investments
+  async getInvestments(): Promise<Investment[]> {
+    const existingInvestments = await db.select().from(investments).orderBy(desc(investments.createdAt));
+    
+    // If no investments exist, initialize with demo data
+    if (existingInvestments.length === 0) {
+      await this.initializeDemoInvestments();
+      return db.select().from(investments).orderBy(desc(investments.createdAt));
+    }
+    
+    return existingInvestments;
+  }
+
+  async getInvestment(id: string): Promise<Investment | undefined> {
+    const [investment] = await db.select().from(investments).where(eq(investments.id, id));
+    return investment || undefined;
+  }
+
+  async createInvestment(insertInvestment: InsertInvestment): Promise<Investment> {
+    const [investment] = await db
+      .insert(investments)
+      .values({
+        ...insertInvestment,
+        description: insertInvestment.description || null,
+        targetAmount: insertInvestment.targetAmount || null,
+      })
+      .returning();
+    return investment;
+  }
+
+  async updateInvestment(id: string, updates: Partial<InsertInvestment>): Promise<Investment | undefined> {
+    const [investment] = await db
+      .update(investments)
+      .set(updates)
+      .where(eq(investments.id, id))
+      .returning();
+    return investment || undefined;
+  }
+
+  async deleteInvestment(id: string): Promise<boolean> {
+    const result = await db.delete(investments).where(eq(investments.id, id));
+    return (result.rowCount ?? 0) > 0;
+  }
+
+  // Initialize default categories for new database
+  private async initializeDefaultCategories() {
+    const defaultCategories = [
+      // הוצאות משפחתיות בסיסיות
+      { name: "מזון ומשקאות", type: "expense" as const, color: "#ef4444" },
+      { name: "תחבורה", type: "expense" as const, color: "#f97316" },
+      { name: "בידור ופנאי", type: "expense" as const, color: "#eab308" },
+      { name: "בריאות ותרופות", type: "expense" as const, color: "#22c55e" },
+      { name: "קניות ביגוד", type: "expense" as const, color: "#8b5cf6" },
+      { name: "חשבונות (חשמל, מים, גז)", type: "expense" as const, color: "#06b6d4" },
+      { name: "חינוך וילדים", type: "expense" as const, color: "#f59e0b" },
+      { name: "ביטוחים", type: "expense" as const, color: "#6b7280" },
+      { name: "משכנתא/שכירות", type: "expense" as const, color: "#dc2626" },
+      { name: "תקשורת (טלפון, אינטרנט)", type: "expense" as const, color: "#7c3aed" },
+      
+      // הכנסות
+      { name: "משכורת", type: "income" as const, color: "#10b981" },
+      { name: "פרילנס/עבודה עצמאית", type: "income" as const, color: "#3b82f6" },
+      { name: "השקעות ודיבידנדים", type: "income" as const, color: "#6366f1" },
+      { name: "קצבאות וביטוח לאומי", type: "income" as const, color: "#84cc16" },
+      { name: "מתנות ומענקים", type: "income" as const, color: "#f59e0b" },
+    ];
+
+    await db.insert(categories).values(defaultCategories);
+  }
+
+  // Initialize demo investments for new database
+  private async initializeDemoInvestments() {
+    const demoInvestments = [
+      {
+        name: "קרן חיסכון בנק",
+        description: "חיסכון לטווח קצר עם תשואה נמוכה",
+        accountType: "short_term" as const,
+        initialAmount: "50000",
+        currentAmount: "52000",
+        targetAmount: "60000",
+        annualReturn: "4.0",
+        investmentDate: new Date('2024-01-01'),
+      },
+      {
+        name: "קרן מניות לטווח ארוך",
+        description: "השקעה בקרן מניות לטווח ארוך",
+        accountType: "long_term" as const,
+        initialAmount: "100000",
+        currentAmount: "118500",
+        targetAmount: "150000",
+        annualReturn: "12.5",
+        investmentDate: new Date('2023-06-01'),
+      },
+    ];
+
+    await db.insert(investments).values(demoInvestments);
+  }
+}
 
 export class MemStorage implements IStorage {
   public sessionStore: session.Store;
@@ -435,4 +741,8 @@ export class MemStorage implements IStorage {
   }
 }
 
-export const storage = new MemStorage();
+// Switch to Database storage for persistent data
+export const storage = new DatabaseStorage();
+
+// Keep MemStorage for fallback if needed
+export const memStorage = new MemStorage();
