@@ -16,7 +16,6 @@ import {
   Target,
   Calculator,
   CreditCard,
-  Users,
 } from "lucide-react";
 
 export function AppSidebar() {
@@ -53,11 +52,6 @@ export function AppSidebar() {
       title: t('tabs.subscription'),
       url: "/subscription",
       icon: CreditCard,
-    },
-    {
-      title: t('tabs.admin'),
-      url: "/admin",
-      icon: Users,
     },
   ];
 
