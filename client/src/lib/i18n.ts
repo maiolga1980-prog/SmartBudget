@@ -468,7 +468,28 @@ const he = {
     "per_month": "לחודש",
     "per_year": "לשנה",
     "upgrade_now": "שדרגי עכשיו",
-    "continue_later": "המשיכי מאוחר יותר"
+    "continue_later": "המשיכי מאוחר יותר",
+    "features": {
+      "transactions": "הכנסות והוצאות",
+      "savings_goals": "יעדי חיסכון", 
+      "goals": "יעדים ומטרות",
+      "calculator": "מחשבון חיסכון"
+    },
+    "limits": {
+      "transactions": "עד 15 עסקאות חינם",
+      "savings_goals": "עד 10 יעדי חיסכון חינם",
+      "goals": "עד 10 יעדים חינם", 
+      "calculator": "עד 5 שימושים חינם במחשבון"
+    },
+    "usage_counter": {
+      "used": "בשימוש: {{current}} מתוך {{limit}}",
+      "unlimited": "ללא הגבלה",
+      "remaining": "נותרו: {{remaining}}"
+    },
+    "limit_warnings": {
+      "close_to_limit": "את/ה קרוב/ה למגבלה! נותרו רק {{remaining}} שימושים ב{{feature}}",
+      "reached_limit": "הגעת למגבלת השימוש ב{{feature}}. שדרג/י למנוי Premium להמשך"
+    }
   },
   "validation": {
     "name_required": "נדרש שם לחיסכון",
@@ -931,7 +952,28 @@ const en = {
     "per_month": "per month",
     "per_year": "per year",
     "upgrade_now": "Upgrade Now",
-    "continue_later": "Continue Later"
+    "continue_later": "Continue Later",
+    "features": {
+      "transactions": "Income & Expenses",
+      "savings_goals": "Savings Goals", 
+      "goals": "Goals & Targets",
+      "calculator": "Savings Calculator"
+    },
+    "limits": {
+      "transactions": "Up to 15 transactions free",
+      "savings_goals": "Up to 10 savings goals free",
+      "goals": "Up to 10 goals free", 
+      "calculator": "Up to 5 calculator uses free"
+    },
+    "usage_counter": {
+      "used": "Used: {{current}} of {{limit}}",
+      "unlimited": "Unlimited",
+      "remaining": "Remaining: {{remaining}}"
+    },
+    "limit_warnings": {
+      "close_to_limit": "You're close to the limit! Only {{remaining}} {{feature}} uses left",
+      "reached_limit": "You've reached the {{feature}} usage limit. Upgrade to Premium to continue"
+    }
   },
   "validation": {
     "name_required": "Savings name is required",
@@ -1394,7 +1436,28 @@ const ru = {
     "per_month": "в месяц",
     "per_year": "в год",
     "upgrade_now": "Обновить сейчас",
-    "continue_later": "Продолжить позже"
+    "continue_later": "Продолжить позже",
+    "features": {
+      "transactions": "Доходы и расходы",
+      "savings_goals": "Цели сбережений", 
+      "goals": "Цели и задачи",
+      "calculator": "Калькулятор сбережений"
+    },
+    "limits": {
+      "transactions": "До 15 транзакций бесплатно",
+      "savings_goals": "До 10 целей сбережений бесплатно",
+      "goals": "До 10 целей бесплатно", 
+      "calculator": "До 5 использований калькулятора бесплатно"
+    },
+    "usage_counter": {
+      "used": "Использовано: {{current}} из {{limit}}",
+      "unlimited": "Без ограничений",
+      "remaining": "Осталось: {{remaining}}"
+    },
+    "limit_warnings": {
+      "close_to_limit": "Вы близки к лимиту! Осталось только {{remaining}} использований {{feature}}",
+      "reached_limit": "Вы достигли лимита использования {{feature}}. Обновитесь до Premium для продолжения"
+    }
   },
   "validation": {
     "name_required": "Требуется название сбережения",

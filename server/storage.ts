@@ -43,9 +43,9 @@ export interface IStorage {
   incrementCalculatorUsage(userId: string): Promise<void>;
 
   // Transactions
-  getTransactions(): Promise<Transaction[]>;
+  getTransactions(userId: string): Promise<Transaction[]>;
   getTransaction(id: string): Promise<Transaction | undefined>;
-  createTransaction(transaction: InsertTransaction): Promise<Transaction>;
+  createTransaction(transaction: InsertTransaction & { userId: string }): Promise<Transaction>;
   updateTransaction(id: string, transaction: Partial<InsertTransaction>): Promise<Transaction | undefined>;
   deleteTransaction(id: string): Promise<boolean>;
 
@@ -54,16 +54,16 @@ export interface IStorage {
   createCategory(category: InsertCategory): Promise<Category>;
 
   // Savings Goals
-  getSavingsGoals(): Promise<SavingsGoal[]>;
+  getSavingsGoals(userId: string): Promise<SavingsGoal[]>;
   getSavingsGoal(id: string): Promise<SavingsGoal | undefined>;
-  createSavingsGoal(goal: InsertSavingsGoal): Promise<SavingsGoal>;
+  createSavingsGoal(goal: InsertSavingsGoal & { userId: string }): Promise<SavingsGoal>;
   updateSavingsGoal(id: string, goal: Partial<InsertSavingsGoal>): Promise<SavingsGoal | undefined>;
   deleteSavingsGoal(id: string): Promise<boolean>;
 
   // Goals
-  getGoals(): Promise<Goal[]>;
+  getGoals(userId: string): Promise<Goal[]>;
   getGoal(id: string): Promise<Goal | undefined>;
-  createGoal(goal: InsertGoal): Promise<Goal>;
+  createGoal(goal: InsertGoal & { userId: string }): Promise<Goal>;
   updateGoal(id: string, goal: Partial<InsertGoal>): Promise<Goal | undefined>;
   deleteGoal(id: string): Promise<boolean>;
 
@@ -139,8 +139,8 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Transactions
-  async getTransactions(): Promise<Transaction[]> {
-    return db.select().from(transactions).orderBy(desc(transactions.date));
+  async getTransactions(userId: string): Promise<Transaction[]> {
+    return db.select().from(transactions).where(eq(transactions.userId, userId)).orderBy(desc(transactions.date));
   }
 
   async getTransaction(id: string): Promise<Transaction | undefined> {
@@ -214,8 +214,8 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Savings Goals
-  async getSavingsGoals(): Promise<SavingsGoal[]> {
-    return db.select().from(savingsGoals).orderBy(desc(savingsGoals.createdAt));
+  async getSavingsGoals(userId: string): Promise<SavingsGoal[]> {
+    return db.select().from(savingsGoals).where(eq(savingsGoals.userId, userId)).orderBy(desc(savingsGoals.createdAt));
   }
 
   async getSavingsGoal(id: string): Promise<SavingsGoal | undefined> {
@@ -266,8 +266,8 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Goals
-  async getGoals(): Promise<Goal[]> {
-    return db.select().from(goals).orderBy(desc(goals.createdAt));
+  async getGoals(userId: string): Promise<Goal[]> {
+    return db.select().from(goals).where(eq(goals.userId, userId)).orderBy(desc(goals.createdAt));
   }
 
   async getGoal(id: string): Promise<Goal | undefined> {

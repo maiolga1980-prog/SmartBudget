@@ -5,6 +5,7 @@ import { z } from "zod";
 
 export const transactions = pgTable("transactions", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(),
   description: text("description").notNull(),
   amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
   category: text("category").notNull(),
@@ -15,6 +16,7 @@ export const transactions = pgTable("transactions", {
 
 export const savingsGoals = pgTable("savings_goals", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(),
   name: text("name").notNull(),
   description: text("description"),
   targetAmount: decimal("target_amount", { precision: 10, scale: 2 }).notNull(),
@@ -25,6 +27,7 @@ export const savingsGoals = pgTable("savings_goals", {
 
 export const goals = pgTable("goals", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(),
   name: text("name").notNull(),
   description: text("description"),
   targetAmount: decimal("target_amount", { precision: 10, scale: 2 }).notNull(),

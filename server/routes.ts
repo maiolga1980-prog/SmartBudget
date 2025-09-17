@@ -30,9 +30,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Setup authentication first
   setupAuth(app);
   // Transactions
-  app.get("/api/transactions", async (_req, res) => {
+  app.get("/api/transactions", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
     try {
-      const transactions = await storage.getTransactions();
+      const transactions = await storage.getTransactions(req.user.id);
       res.json(transactions);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch transactions" });
@@ -40,13 +44,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   app.post("/api/transactions", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
     try {
       const validatedData = insertTransactionSchema.parse(req.body);
-      const transaction = await storage.createTransaction(validatedData);
+      const transaction = await storage.createTransaction({
+        ...validatedData,
+        userId: req.user.id
+      });
       res.json(transaction);
     } catch (error) {
       if (error instanceof z.ZodError) {
         res.status(400).json({ message: "Invalid transaction data", errors: error.errors });
+      } else if ((error as Error).message === 'LIMIT_REACHED') {
+        res.status(403).json({ 
+          message: "Usage limit reached", 
+          code: "LIMIT_REACHED",
+          upgrade: true 
+        });
       } else {
         res.status(500).json({ message: "Failed to create transaction" });
       }
@@ -113,9 +130,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Savings Goals
-  app.get("/api/savings-goals", async (_req, res) => {
+  app.get("/api/savings-goals", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
     try {
-      const goals = await storage.getSavingsGoals();
+      const goals = await storage.getSavingsGoals(req.user.id);
       res.json(goals);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch savings goals" });
@@ -123,13 +144,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   app.post("/api/savings-goals", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
     try {
       const validatedData = insertSavingsGoalSchema.parse(req.body);
-      const goal = await storage.createSavingsGoal(validatedData);
+      const goal = await storage.createSavingsGoal({
+        ...validatedData,
+        userId: req.user.id
+      });
       res.json(goal);
     } catch (error) {
       if (error instanceof z.ZodError) {
         res.status(400).json({ message: "Invalid savings goal data", errors: error.errors });
+      } else if ((error as Error).message === 'LIMIT_REACHED') {
+        res.status(403).json({ 
+          message: "Usage limit reached", 
+          code: "LIMIT_REACHED",
+          upgrade: true 
+        });
       } else {
         res.status(500).json({ message: "Failed to create savings goal" });
       }
@@ -172,9 +206,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Goals
-  app.get("/api/goals", async (_req, res) => {
+  app.get("/api/goals", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
     try {
-      const goals = await storage.getGoals();
+      const goals = await storage.getGoals(req.user.id);
       res.json(goals);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch goals" });
@@ -182,13 +220,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   app.post("/api/goals", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
     try {
       const validatedData = insertGoalSchema.parse(req.body);
-      const goal = await storage.createGoal(validatedData);
+      const goal = await storage.createGoal({
+        ...validatedData,
+        userId: req.user.id
+      });
       res.json(goal);
     } catch (error) {
       if (error instanceof z.ZodError) {
         res.status(400).json({ message: "Invalid goal data", errors: error.errors });
+      } else if ((error as Error).message === 'LIMIT_REACHED') {
+        res.status(403).json({ 
+          message: "Usage limit reached", 
+          code: "LIMIT_REACHED",
+          upgrade: true 
+        });
       } else {
         res.status(500).json({ message: "Failed to create goal" });
       }
@@ -230,11 +281,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Summary/Dashboard endpoint
-  app.get("/api/dashboard/summary", async (_req, res) => {
+  // Calculator endpoint
+  app.post("/api/calculator/track-usage", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
     try {
-      const transactions = await storage.getTransactions();
-      const savingsGoals = await storage.getSavingsGoals();
+      // Check if user can use calculator
+      const canUse = await storage.checkCalculatorLimit(req.user.id);
+      if (!canUse) {
+        return res.status(403).json({ 
+          message: "Usage limit reached", 
+          code: "LIMIT_REACHED",
+          upgrade: true 
+        });
+      }
+
+      // Increment calculator usage
+      await storage.incrementCalculatorUsage(req.user.id);
+      
+      res.json({ success: true, message: "Calculator usage tracked" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to track calculator usage" });
+    }
+  });
+
+  // Summary/Dashboard endpoint
+  app.get("/api/dashboard/summary", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    try {
+      const transactions = await storage.getTransactions(req.user.id);
+      const savingsGoals = await storage.getSavingsGoals(req.user.id);
       
       const currentMonth = new Date().getMonth();
       const currentYear = new Date().getFullYear();
@@ -512,6 +593,69 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(summary);
     } catch (error: any) {
       res.status(500).json({ message: "Error fetching analytics: " + error.message });
+    }
+  });
+
+  // Usage limits endpoint for authenticated users
+  app.get("/api/usage-limits", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    try {
+      const user = await storage.getUser(req.user.id);
+      if (!user) {
+        return res.status(404).json({ message: "User not found" });
+      }
+
+      const isPremium = user.subscriptionStatus === 'active';
+      
+      res.json({
+        isPremium,
+        usage: {
+          transactions: user.transactionCount || 0,
+          savingsGoals: user.savingsGoalCount || 0,
+          goals: user.goalCount || 0,
+          calculator: user.calculatorUsageCount || 0,
+        },
+        limits: {
+          transactions: isPremium ? -1 : 15, // -1 = unlimited
+          savingsGoals: isPremium ? -1 : 10,
+          goals: isPremium ? -1 : 10,
+          calculator: isPremium ? -1 : 5,
+        },
+        canCreate: {
+          transactions: await storage.checkTransactionLimit(req.user.id),
+          savingsGoals: await storage.checkSavingsGoalLimit(req.user.id),
+          goals: await storage.checkGoalLimit(req.user.id),
+          calculator: await storage.checkCalculatorLimit(req.user.id),
+        }
+      });
+    } catch (error: any) {
+      res.status(500).json({ message: "Error fetching usage limits: " + error.message });
+    }
+  });
+
+  // Calculator usage tracking
+  app.post("/api/calculator/track-usage", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    try {
+      const canUse = await storage.checkCalculatorLimit(req.user.id);
+      if (!canUse) {
+        return res.status(403).json({ 
+          message: "Calculator usage limit reached", 
+          code: "LIMIT_REACHED",
+          upgrade: true 
+        });
+      }
+
+      await storage.incrementCalculatorUsage(req.user.id);
+      res.json({ success: true });
+    } catch (error: any) {
+      res.status(500).json({ message: "Error tracking calculator usage: " + error.message });
     }
   });
 
