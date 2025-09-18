@@ -31,6 +31,7 @@ export function AppSidebar() {
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   
   const isPremium = limits?.isPremium || false;
+  
 
   const items = [
     {
