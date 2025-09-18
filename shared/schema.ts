@@ -64,6 +64,7 @@ export const investments = pgTable("investments", {
 // Insert schemas
 export const insertTransactionSchema = createInsertSchema(transactions).omit({
   id: true,
+  userId: true,
 });
 
 export const insertSavingsGoalSchema = createInsertSchema(savingsGoals).omit({
