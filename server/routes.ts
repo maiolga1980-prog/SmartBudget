@@ -27,10 +27,9 @@ const stripe = stripeSecretKey ? new Stripe(stripeSecretKey, {
 }) : null;
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // NUCLEAR SOLUTION: Completely disable HEAD requests
+  // Block all HEAD requests to prevent server flooding
   app.use((req, res, next) => {
     if (req.method === 'HEAD') {
-      // Return 404 for all HEAD requests to stop the spam
       return res.status(404).end();
     }
     next();
