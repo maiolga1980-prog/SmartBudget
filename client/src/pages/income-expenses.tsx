@@ -7,6 +7,7 @@ import { useTransactions, useDeleteTransaction } from "@/hooks/use-financial-dat
 import { Skeleton } from "@/components/ui/skeleton";
 // PremiumGate removed - now using UsageLimitWarning and useCanCreateFeature
 import { UsageLimitWarning, useCanCreateFeature } from "@/components/usage-limit-warning";
+import { useExpertContact } from "@/hooks/use-expert-contact";
 import { 
   Plus, Edit, Trash2, Paperclip, MessageCircle, Mail,
   Utensils, Car, Gamepad2, Heart, ShoppingBag, 
@@ -50,6 +51,7 @@ export default function IncomeExpenses() {
   const { data: transactions, isLoading } = useTransactions();
   const deleteTransaction = useDeleteTransaction();
   const { canCreate, shouldShowUpgrade } = useCanCreateFeature('transactions');
+  const { contactViaEmail, contactViaWhatsApp } = useExpertContact();
   const [showForm, setShowForm] = useState(false);
   const [editingTransaction, setEditingTransaction] = useState<any>(null);
   const [selectedView, setSelectedView] = useState<'all' | 'income' | 'expense'>('all');
@@ -62,13 +64,13 @@ export default function IncomeExpenses() {
     }).format(amount);
   };
 
-  // Contact expert handlers
+  // Contact expert handlers - now with complete financial data
   const handleContactExpert = () => {
-    window.open('mailto:finolga10@gmail.com', '_blank');
+    contactViaEmail();
   };
 
   const handleContactWhatsApp = () => {
-    window.open('https://wa.me/972528028352', '_blank');
+    contactViaWhatsApp();
   };
 
   // Calculate financial overview

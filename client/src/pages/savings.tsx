@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 import i18n from "@/lib/i18n";
 import { useSavingsGoals, useInvestments } from "@/hooks/use-financial-data";
+import { useExpertContact } from "@/hooks/use-expert-contact";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PiggyBank, TrendingUp, TrendingDown, Trophy, Plus, BarChart3, AlertTriangle, CheckCircle, Mail, MessageCircle, DollarSign } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
@@ -15,6 +16,7 @@ export default function Savings() {
   const { data: savingsGoals, isLoading: loadingSavings } = useSavingsGoals();
   const { data: investments, isLoading: loadingInvestments } = useInvestments();
   const { checkLimit } = usePremiumLimits();
+  const { contactViaEmail, contactViaWhatsApp } = useExpertContact();
 
   const formatCurrency = (amount: number | string) => {
     const numAmount = typeof amount === 'string' ? parseFloat(amount) : amount;
@@ -58,103 +60,15 @@ export default function Savings() {
   };
 
   // mailto link for expert consultation
+  // Contact expert via email - now includes complete financial profile
   const handleContactExpert = () => {
-    const subject = encodeURIComponent(t('savings.expert_consultation') + " - " + t('savings.investments'));
-    
-    // Get current language to determine greeting
-    const currentLang = i18n.language;
-    const greeting = currentLang === 'he' ? 'שלום,' : 
-                    currentLang === 'ru' ? 'Здравствуйте,' : 'Hello,';
-    
-    const needHelp = currentLang === 'he' ? 'אני זקוק לייעוץ פיננסי בנוגע להשקעות שלי.' :
-                    currentLang === 'ru' ? 'Мне нужна финансовая консультация по моим инвестициям.' :
-                    'I need financial consultation regarding my investments.';
-    
-    const currentDetails = currentLang === 'he' ? 'פרטי ההשקעות הנוכחיים:' :
-                          currentLang === 'ru' ? 'Текущие детали инвестиций:' :
-                          'Current investment details:';
-    
-    const totalInvestments = currentLang === 'he' ? 'סך השקעות:' :
-                            currentLang === 'ru' ? 'Общая сумма инвестиций:' :
-                            'Total investments:';
-    
-    const targetInvestments = currentLang === 'he' ? 'יעד השקעות:' :
-                             currentLang === 'ru' ? 'Цель инвестиций:' :
-                             'Investment target:';
-    
-    const numberOfAccounts = currentLang === 'he' ? 'מספר חשבונות:' :
-                            currentLang === 'ru' ? 'Количество счетов:' :
-                            'Number of accounts:';
-    
-    const meetingRequest = currentLang === 'he' ? 'אשמח לקבוע פגישה לייעוץ.' :
-                          currentLang === 'ru' ? 'Буду рад назначить встречу для консультации.' :
-                          'I would like to schedule a consultation meeting.';
-    
-    const thanks = currentLang === 'he' ? 'תודה' :
-                  currentLang === 'ru' ? 'Спасибо' :
-                  'Thank you';
-
-    const body = encodeURIComponent(`${greeting}
-
-${needHelp}
-
-${currentDetails}
-- ${totalInvestments} ${formatCurrency(totalInvestmentValue)}
-- ${targetInvestments} ${formatCurrency(totalInvestmentTarget)}
-- ${numberOfAccounts} ${investments?.length || 0}
-
-${meetingRequest}
-
-${thanks}`);
-    
-    window.open(`mailto:finolga10@gmail.com?subject=${subject}&body=${body}`, '_blank');
+    contactViaEmail();
   };
 
   // WhatsApp contact function
+  // Contact expert via WhatsApp - now includes complete financial profile
   const handleContactWhatsApp = () => {
-    const currentLang = i18n.language;
-    
-    const greeting = currentLang === 'he' ? 'שלום!' : 
-                    currentLang === 'ru' ? 'Здравствуйте!' : 'Hello!';
-    
-    const needHelp = currentLang === 'he' ? 'אני זקוק לייעוץ פיננסי בנוגע להשקעות שלי.' :
-                    currentLang === 'ru' ? 'Мне нужна финансовая консультация по моим инвестициям.' :
-                    'I need financial consultation regarding my investments.';
-    
-    const currentDetails = currentLang === 'he' ? '📊 פרטי ההשקעות שלי:' :
-                          currentLang === 'ru' ? '📊 Мои инвестиционные данные:' :
-                          '📊 My investment details:';
-    
-    const totalInvestments = currentLang === 'he' ? '💰 סך השקעות:' :
-                            currentLang === 'ru' ? '💰 Общая сумма инвестиций:' :
-                            '💰 Total investments:';
-    
-    const targetInvestments = currentLang === 'he' ? '🎯 יעד השקעות:' :
-                             currentLang === 'ru' ? '🎯 Цель инвестиций:' :
-                             '🎯 Investment target:';
-    
-    const numberOfAccounts = currentLang === 'he' ? '📈 מספר חשבונות:' :
-                            currentLang === 'ru' ? '📈 Количество счетов:' :
-                            '📈 Number of accounts:';
-    
-    const meetingRequest = currentLang === 'he' ? 'אשמח לקבוע פגישה לייעוץ מקצועי 📅' :
-                          currentLang === 'ru' ? 'Буду рад назначить встречу для профессиональной консультации 📅' :
-                          'I would like to schedule a professional consultation meeting 📅';
-
-    const whatsappMessage = encodeURIComponent(`${greeting}
-
-${needHelp}
-
-${currentDetails}
-${totalInvestments} ${formatCurrency(totalInvestmentValue)}
-${targetInvestments} ${formatCurrency(totalInvestmentTarget)}
-${numberOfAccounts} ${investments?.length || 0}
-
-${meetingRequest}`);
-    
-    // WhatsApp business number
-    const phoneNumber = "972528028352";
-    window.open(`https://wa.me/${phoneNumber}?text=${whatsappMessage}`, '_blank');
+    contactViaWhatsApp();
   };
 
   return (

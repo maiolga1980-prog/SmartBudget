@@ -3,9 +3,11 @@ import { Button } from '@/components/ui/button';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight, Users, TrendingUp, Heart, MessageCircle, Phone } from 'lucide-react';
 import { Link } from 'wouter';
+import { useExpertContact } from '@/hooks/use-expert-contact';
 
 export default function AboutExpert() {
   const { t } = useTranslation();
+  const { contactViaEmail, contactViaWhatsApp } = useExpertContact();
   
   return (
     <div className="container mx-auto px-4 py-8 max-w-4xl">
@@ -97,11 +99,7 @@ export default function AboutExpert() {
           <div className="space-y-4">
             <Button 
               className="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-4 text-base md:text-lg"
-              onClick={() => {
-                const message = `שלום! ראיתי את המחשבון שלכם ואת הסיפור שלך. אני מעוניין/ת לקבל עזרה להגיע לחופש כלכלי. איך נתחיל?`;
-                const phoneUrl = `https://wa.me/972528028352?text=${encodeURIComponent(message)}`;
-                window.open(phoneUrl, '_blank');
-              }}
+              onClick={contactViaWhatsApp}
               data-testid="button-contact-whatsapp"
             >
               <MessageCircle className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
@@ -111,9 +109,7 @@ export default function AboutExpert() {
             <Button 
               variant="outline"
               className="w-full border-2 border-green-600 text-green-600 hover:bg-green-50 font-medium py-4 text-base md:text-lg"
-              onClick={() => {
-                window.location.href = 'mailto:finolga10@gmail.com?subject=פנייה לייעוץ כלכלי&body=שלום! ראיתי את המחשבון שלכם ואת הסיפור שלך. אני מעוניין/ת לקבל עזרה להגיע לחופש כלכלי.';
-              }}
+              onClick={contactViaEmail}
               data-testid="button-contact-email"
             >
               <Phone className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
