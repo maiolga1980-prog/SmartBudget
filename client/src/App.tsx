@@ -53,7 +53,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <TooltipProvider>
-        <SidebarProvider style={sidebarStyle as React.CSSProperties}>
+        <SidebarProvider defaultOpen={true} style={sidebarStyle as React.CSSProperties}>
           <div className="flex h-screen w-full bg-background">
             <AppSidebar />
             <div className="flex flex-col flex-1 overflow-hidden">
