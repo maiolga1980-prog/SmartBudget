@@ -38,22 +38,12 @@ interface PlanOption {
   features: string[];
 }
 
-interface AppliedCoupon {
-  code: string;
-  discount: number;
-  type: "free_month" | "free_year";
-  description: string;
-}
 
 export function UpgradeModal({ open, onOpenChange }: UpgradeModalProps) {
   const { t } = useTranslation();
   const { toast } = useToast();
   const [selectedPlan, setSelectedPlan] = useState<"monthly" | "yearly">("monthly");
-  const [couponCode, setCouponCode] = useState("");
-  const [appliedCoupon, setAppliedCoupon] = useState<AppliedCoupon | null>(null);
-  const [isApplyingCoupon, setIsApplyingCoupon] = useState(false);
   const [isProcessingPayment, setIsProcessingPayment] = useState(false);
-  const [showCouponField, setShowCouponField] = useState(false);
 
   const plans: PlanOption[] = [
     {
@@ -90,65 +80,14 @@ export function UpgradeModal({ open, onOpenChange }: UpgradeModalProps) {
   ];
 
   const currentPlan = plans.find(p => p.id === selectedPlan)!;
-  let finalPrice = currentPlan.price;
-
-  // Apply coupon discount
-  if (appliedCoupon) {
-    if (appliedCoupon.type === "free_month" && selectedPlan === "monthly") {
-      finalPrice = 0;
-    } else if (appliedCoupon.type === "free_year" && selectedPlan === "yearly") {
-      finalPrice = 0;
-    }
-  }
-
-  const handleApplyCoupon = async () => {
-    if (!couponCode.trim()) return;
-    
-    setIsApplyingCoupon(true);
-    try {
-      const response = await apiRequest("POST", "/api/validate-coupon", {
-        code: couponCode.trim(),
-        planId: selectedPlan
-      });
-      const result = await response.json();
-
-      if (result.valid) {
-        setAppliedCoupon({
-          code: couponCode.trim(),
-          discount: result.discount || 0,
-          type: result.type,
-          description: result.description
-        });
-        toast({
-          title: t('upgrade.coupon_applied'),
-          description: result.description,
-          duration: 3000,
-        });
-      } else {
-        toast({
-          title: t('upgrade.invalid_coupon'),
-          description: "הקוד שהזנת אינו תקף או פג תוקפו",
-          variant: "destructive",
-        });
-      }
-    } catch (error) {
-      toast({
-        title: t('upgrade.invalid_coupon'),
-        description: "שגיאה בבדיקת הקופון",
-        variant: "destructive",
-      });
-    } finally {
-      setIsApplyingCoupon(false);
-    }
-  };
+  const finalPrice = currentPlan.price;
 
   const handleSubscribe = async () => {
     setIsProcessingPayment(true);
     try {
       const response = await apiRequest("POST", "/api/create-subscription", {
         planId: selectedPlan,
-        interval: selectedPlan === "monthly" ? "month" : "year",
-        couponCode: appliedCoupon?.code
+        interval: selectedPlan === "monthly" ? "month" : "year"
       });
       
       const result = await response.json();
@@ -213,10 +152,7 @@ export function UpgradeModal({ open, onOpenChange }: UpgradeModalProps) {
                   <CardTitle className="text-xl">{plan.name}</CardTitle>
                   <div className="space-y-2">
                     <div className="text-3xl font-bold">
-                      ${appliedCoupon && 
-                        ((appliedCoupon.type === "free_month" && plan.id === "monthly") ||
-                         (appliedCoupon.type === "free_year" && plan.id === "yearly"))
-                        ? "0" : plan.price}
+                      ${plan.price}
                     </div>
                     <div className="text-sm text-muted-foreground">
                       /{plan.interval === "month" ? "חודש" : "שנה"}
@@ -242,78 +178,6 @@ export function UpgradeModal({ open, onOpenChange }: UpgradeModalProps) {
             ))}
           </div>
 
-          {/* Coupon Section */}
-          <Card className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-950/20 dark:to-purple-950/20 border-blue-200 dark:border-blue-800">
-            <CardContent className="p-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Gift className="w-5 h-5 text-blue-600" />
-                  <span className="font-medium">{t('upgrade.have_coupon')}</span>
-                </div>
-                <Button 
-                  variant="ghost" 
-                  size="sm"
-                  onClick={() => setShowCouponField(!showCouponField)}
-                  data-testid="button-toggle-coupon"
-                >
-                  {showCouponField ? "הסתר" : "הצג"}
-                </Button>
-              </div>
-
-              {showCouponField && (
-                <div className="mt-4 space-y-3">
-                  {!appliedCoupon ? (
-                    <div className="flex gap-2">
-                      <Input
-                        placeholder={t('upgrade.enter_coupon')}
-                        value={couponCode}
-                        onChange={(e) => setCouponCode(e.target.value)}
-                        className="flex-1"
-                        data-testid="input-coupon-code"
-                      />
-                      <Button 
-                        onClick={handleApplyCoupon}
-                        disabled={isApplyingCoupon || !couponCode.trim()}
-                        data-testid="button-apply-coupon"
-                      >
-                        {isApplyingCoupon ? "מבדק..." : t('upgrade.apply_coupon')}
-                      </Button>
-                    </div>
-                  ) : (
-                    <div className="bg-green-100 dark:bg-green-900/20 border border-green-300 dark:border-green-800 rounded-lg p-3">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <Check className="w-4 h-4 text-green-600" />
-                            <span className="font-medium text-green-800 dark:text-green-200">
-                              {appliedCoupon.code}
-                            </span>
-                            <Badge variant="secondary" className="text-xs">
-                              {appliedCoupon.type === "free_month" ? t('upgrade.free_month') : t('upgrade.free_year')}
-                            </Badge>
-                          </div>
-                          <p className="text-sm text-green-700 dark:text-green-300 mt-1">
-                            {appliedCoupon.description}
-                          </p>
-                        </div>
-                        <Button 
-                          variant="ghost" 
-                          size="sm" 
-                          onClick={() => {
-                            setAppliedCoupon(null);
-                            setCouponCode("");
-                          }}
-                          data-testid="button-remove-coupon"
-                        >
-                          הסר
-                        </Button>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
-            </CardContent>
-          </Card>
 
           {/* Payment Summary */}
           <Card className="border-2">
@@ -328,13 +192,6 @@ export function UpgradeModal({ open, onOpenChange }: UpgradeModalProps) {
                 <span>{currentPlan.name}</span>
                 <span>${currentPlan.price}</span>
               </div>
-              
-              {appliedCoupon && (
-                <div className="flex justify-between items-center text-green-600">
-                  <span>הנחה ({appliedCoupon.code})</span>
-                  <span>-${currentPlan.price}</span>
-                </div>
-              )}
               
               <hr />
               

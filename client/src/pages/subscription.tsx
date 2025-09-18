@@ -30,11 +30,6 @@ interface SubscriptionPlan {
   features: string[];
   popular?: boolean;
   badge?: string;
-  coupon?: {
-    code: string;
-    description: string;
-    savings: string;
-  };
 }
 
 const SubscribeForm = ({ selectedPlan }: { selectedPlan: SubscriptionPlan }) => {
@@ -139,11 +134,6 @@ export default function Subscription() {
       originalPrice: 13.9,
       interval: "monthly",
       badge: t('subscription.first_month_free'),
-      coupon: {
-        code: 'FREEMONTH',
-        description: t('subscription.free_month_coupon_desc'),
-        savings: t('subscription.save_full_month')
-      },
       features: [
         t('subscription.feature_budget_tracking'),
         t('subscription.feature_investment_tracking'),
@@ -162,11 +152,6 @@ export default function Subscription() {
       interval: "yearly",
       popular: true,
       badge: t('subscription.best_deal'),
-      coupon: {
-        code: 'YEARLYSPECIAL',
-        description: t('subscription.yearly_coupon_desc'),
-        savings: t('subscription.save_30_percent')
-      },
       features: [
         t('subscription.feature_budget_tracking'),
         t('subscription.feature_investment_tracking'),
@@ -195,8 +180,7 @@ export default function Subscription() {
     try {
       const response = await apiRequest("POST", "/api/create-subscription", { 
         planId: plan.id,
-        interval: plan.interval,
-        couponCode: plan.coupon?.code // Send coupon code if available
+        interval: plan.interval
       });
       const data = await response.json();
       
@@ -286,21 +270,6 @@ export default function Subscription() {
                 <span className="text-muted-foreground">
                   /{t(`subscription.${plan.interval}`)}
                 </span>
-                
-                {/* Coupon display */}
-                {plan.coupon && (
-                  <div className="mt-4 p-3 bg-green-50 dark:bg-green-950/30 rounded-lg border border-green-200 dark:border-green-800">
-                    <div className="text-sm font-semibold text-green-700 dark:text-green-400 mb-1">
-                      {plan.coupon.code}
-                    </div>
-                    <div className="text-xs text-green-600 dark:text-green-400 mb-1">
-                      {plan.coupon.description}
-                    </div>
-                    <div className="text-sm font-bold text-green-700 dark:text-green-400">
-                      {plan.coupon.savings}
-                    </div>
-                  </div>
-                )}
               </div>
               {plan.interval === 'yearly' && (
                 <p className="text-sm text-green-600 font-medium">

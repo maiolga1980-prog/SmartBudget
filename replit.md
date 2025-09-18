@@ -4,6 +4,15 @@ SmartBudget is a full-stack personal finance management application built with R
 
 The application follows a clean architecture pattern with separate client and server directories, shared schema validation, and a component-based UI using shadcn/ui components with Tailwind CSS styling.
 
+# Recent Changes
+
+**September 18, 2025**: Removed coupon functionality per user request
+- Eliminated all coupon-related API endpoints (/api/validate-coupon)
+- Removed coupon logic from subscription creation process
+- Cleaned up coupon UI components and state from frontend
+- Simplified pricing display to show direct plan prices
+- Application reverted to version without coupon system
+
 # User Preferences
 
 Preferred communication style: Simple, everyday language.
