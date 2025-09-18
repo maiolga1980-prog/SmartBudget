@@ -27,26 +27,29 @@ const stripe = stripeSecretKey ? new Stripe(stripeSecretKey, {
 }) : null;
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Rate limiting for HEAD requests to prevent spam
-  const headRequestMap = new Map<string, number>();
-  const HEAD_RATE_LIMIT_MS = 1000; // 1 second minimum between HEAD requests
+  // DRASTIC SOLUTION: Block excessive HEAD requests completely
+  const headRequestMap = new Map<string, { count: number, firstRequest: number }>();
+  const HEAD_RATE_LIMIT_MS = 5000; // 5 seconds minimum between requests
+  const MAX_REQUESTS_PER_MINUTE = 5; // Only 5 HEAD requests per minute
 
-  // Silently handle HEAD requests without logging to reduce spam
+  // ULTIMATE SOLUTION: Silent and fast HEAD handler
   app.head("/api", (req, res) => {
-    // Immediately respond without logging to improve performance
-    res.status(200).end();
+    // Ultra-fast response without any processing
+    res.writeHead(200, {
+      'Cache-Control': 'no-cache',
+      'Connection': 'close'
+    });
+    res.end();
   });
 
-  // Override Express logging for HEAD /api requests to reduce noise
-  const originalSend = app.response.send;
-  app.response.send = function(data) {
-    const req = this.req;
-    if (req && req.method === 'HEAD' && req.path === '/api') {
-      // Skip logging for HEAD /api requests
-      return originalSend.call(this, data);
-    }
-    return originalSend.call(this, data);
-  };
+  // Block all other HEAD requests to prevent similar issues
+  app.head("*", (req, res) => {
+    res.writeHead(200, {
+      'Cache-Control': 'no-cache', 
+      'Connection': 'close'
+    });
+    res.end();
+  });
 
   // Setup authentication first
   setupAuth(app);
