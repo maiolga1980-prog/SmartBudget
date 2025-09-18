@@ -575,12 +575,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Invalid subscription interval" });
       }
 
-      // Apply coupon logic
-      if (couponCode === 'FREEMONTH' && interval === 'monthly') {
-        // Free first month - charge minimum but mark as promotional
-        selectedPrice = { 
-          amount: 50, // Stripe minimum (50 cents)
-          originalAmount: 1390
+      // Apply coupon logic - validate coupon first
+      let couponDiscount = 0;
+      if (couponCode) {
+        const validCoupons = {
+          'FREEMONTH': {
+            type: 'free_month',
+            validForPlans: ['monthly'],
+            discount: 100
+          },
+          'FREEYEAR': {
+            type: 'free_year',
+            validForPlans: ['yearly'], 
+            discount: 100
+          }
+        };
+
+        const coupon = validCoupons[couponCode.toUpperCase() as keyof typeof validCoupons];
+        
+        if (coupon && coupon.validForPlans.includes(interval)) {
+          if (coupon.type === 'free_month' && interval === 'monthly') {
+            couponDiscount = 100; // 100% discount = free
+          } else if (coupon.type === 'free_year' && interval === 'yearly') {
+            couponDiscount = 100; // 100% discount = free
+          }
+        }
+      }
+
+      // Apply discount
+      if (couponDiscount > 0) {
+        const discountAmount = Math.round((selectedPrice.amount * couponDiscount) / 100);
+        selectedPrice = {
+          amount: Math.max(50, selectedPrice.amount - discountAmount), // Stripe minimum 50 cents
+          originalAmount: selectedPrice.originalAmount
         };
       }
 
@@ -734,6 +761,70 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ success: true });
     } catch (error: any) {
       res.status(500).json({ message: "Error tracking calculator usage: " + error.message });
+    }
+  });
+
+  // Coupon validation endpoint
+  app.post("/api/validate-coupon", async (req, res) => {
+    if (!req.isAuthenticated()) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    try {
+      const { code, planId } = req.body;
+      
+      if (!code || !planId) {
+        return res.status(400).json({ 
+          valid: false, 
+          message: "Missing coupon code or plan ID" 
+        });
+      }
+
+      // Define valid coupons - these would normally be in a database
+      const validCoupons = {
+        'FREEMONTH': {
+          type: 'free_month',
+          description: 'חודש ראשון חינם - רק עבור תכנית חודשית',
+          validForPlans: ['monthly'],
+          discount: 100,
+          active: true
+        },
+        'FREEYEAR': {
+          type: 'free_year', 
+          description: 'שנה ראשונה חינם - רק עבור תכנית שנתית',
+          validForPlans: ['yearly'],
+          discount: 100,
+          active: true
+        }
+      };
+
+      const coupon = validCoupons[code.toUpperCase() as keyof typeof validCoupons];
+      
+      if (!coupon || !coupon.active) {
+        return res.json({
+          valid: false,
+          message: "קוד קופון לא תקף או פג תוקפו"
+        });
+      }
+
+      if (!coupon.validForPlans.includes(planId)) {
+        return res.json({
+          valid: false,
+          message: `קופון זה תקף רק עבור תכנית ${coupon.validForPlans.join(' או ')}`
+        });
+      }
+
+      res.json({
+        valid: true,
+        type: coupon.type,
+        description: coupon.description,
+        discount: coupon.discount
+      });
+    } catch (error: any) {
+      res.status(500).json({ 
+        valid: false,
+        message: "שגיאה בבדיקת הקופון" 
+      });
     }
   });
 
