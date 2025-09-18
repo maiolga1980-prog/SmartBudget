@@ -13,9 +13,9 @@ export function LanguageSwitcher() {
   const { i18n, t } = useTranslation();
 
   const languages = [
-    { code: "he", label: "עברית", short: "עב", dir: "rtl" },
+    { code: "he", label: "עברית", short: "HE", dir: "rtl" },
     { code: "en", label: "English", short: "EN", dir: "ltr" },
-    { code: "ru", label: "Русский", short: "РУ", dir: "ltr" },
+    { code: "ru", label: "Русский", short: "RU", dir: "ltr" },
   ];
 
   const changeLanguage = (lng: string, dir: string) => {
