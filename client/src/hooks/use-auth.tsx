@@ -7,6 +7,7 @@ import {
 import { insertUserSchema, PublicUser, InsertUser } from "@shared/schema";
 import { getQueryFn, apiRequest, queryClient } from "../lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { useTranslation } from "react-i18next";
 
 type AuthContextType = {
   user: PublicUser | null;
@@ -22,6 +23,7 @@ type LoginData = Pick<InsertUser, "username" | "password">;
 export const AuthContext = createContext<AuthContextType | null>(null);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const { toast } = useToast();
+  const { t } = useTranslation();
   const {
     data: user,
     error,
@@ -55,6 +57,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     },
     onSuccess: (user: PublicUser) => {
       queryClient.setQueryData(["/api/user"], user);
+      // Welcome the user by name after successful registration
+      toast({
+        title: t('auth.welcome_title'),
+        description: t('auth.welcome_message', { username: user.username }),
+        duration: 5000,
+      });
     },
     onError: (error: Error) => {
       toast({

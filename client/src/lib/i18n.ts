@@ -402,6 +402,11 @@ const he = {
   "auth_feature_analytics_desc": "קבל תובנות על דפוסי ההוצאות והמגמות שלך",
   "auth_feature_multilang": "רב-לשוני",
   "auth_feature_multilang_desc": "תמיכה בעברית, אנגלית ורוסית",
+
+  "auth": {
+    "welcome_title": "🎉 ברוכים הבאים!",
+    "welcome_message": "שלום {{username}}! נרשמת בהצלחה ל-SmartBudget. בואו נתחיל לנהל את הכספים שלך!"
+  },
   
   "subscription": {
     "choose_your_plan": "בחר/י את התכנית שלך",
@@ -888,6 +893,11 @@ const en = {
   "auth_feature_analytics_desc": "Get insights into your spending patterns and trends",
   "auth_feature_multilang": "Multi-Language",
   "auth_feature_multilang_desc": "Support for Hebrew, English, and Russian languages",
+
+  "auth": {
+    "welcome_title": "🎉 Welcome!",
+    "welcome_message": "Hello {{username}}! You've successfully registered for SmartBudget. Let's start managing your finances!"
+  },
   
   "subscription": {
     "choose_your_plan": "Choose Your Plan",
@@ -1374,6 +1384,11 @@ const ru = {
   "auth_feature_analytics_desc": "Получайте инсайты о ваших тратах и трендах",
   "auth_feature_multilang": "Многоязычность",
   "auth_feature_multilang_desc": "Поддержка иврита, английского и русского языков",
+
+  "auth": {
+    "welcome_title": "🎉 Добро пожаловать!",
+    "welcome_message": "Привет {{username}}! Вы успешно зарегистрировались в SmartBudget. Начнем управлять вашими финансами!"
+  },
   
   "subscription": {
     "choose_your_plan": "Выберите свой план",
