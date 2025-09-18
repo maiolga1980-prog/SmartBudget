@@ -1,4 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
+import { getQueryFn } from "@/lib/queryClient";
+import { useAuth } from "@/hooks/use-auth";
 
 export interface UsageLimits {
   isPremium: boolean;
@@ -22,10 +24,11 @@ export interface UsageLimits {
   };
 }
 
-export function useUsageLimits() {
+export function useUsageLimits(enabled: boolean = true) {
   return useQuery<UsageLimits>({
     queryKey: ['/api/usage-limits'],
-    enabled: true,
+    queryFn: getQueryFn({ on401: "returnNull" }),
+    enabled, // Allow caller to control when this runs
     staleTime: 1000 * 60 * 5, // 5 minutes - much longer cache
     refetchInterval: false, // No automatic refetch
     refetchOnWindowFocus: false, // No refetch on focus
@@ -34,7 +37,8 @@ export function useUsageLimits() {
 }
 
 export function useFeatureLimit(feature: keyof UsageLimits['usage']) {
-  const { data: limits } = useUsageLimits();
+  const { user, isLoading } = useAuth();
+  const { data: limits } = useUsageLimits(!isLoading && !!user);
   
   if (!limits) return { canUse: true, usage: 0, limit: -1, remaining: -1, isPremium: false };
   
