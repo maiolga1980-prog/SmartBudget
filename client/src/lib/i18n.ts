@@ -407,6 +407,26 @@ const he = {
     "welcome_title": "🎉 ברוכים הבאים!",
     "welcome_message": "שלום {{username}}! נרשמת בהצלחה ל-SmartBudget. בואו נתחיל לנהל את הכספים שלך!"
   },
+
+  "upgrade": {
+    "upgrade_to_premium": "שדרג/י לפרימיום",
+    "unlock_full_potential": "פתח/י את מלוא הפוטנציאל",
+    "choose_plan": "בחר/י תכנית",
+    "monthly_plan": "תכנית חודשית",
+    "yearly_plan": "תכנית שנתית",
+    "monthly_price": "$13.9/חודש",
+    "yearly_price": "$99/שנה",
+    "have_coupon": "יש לך קופון?",
+    "enter_coupon": "הזן קוד קופון",
+    "apply_coupon": "החל קופון",
+    "coupon_applied": "הקופון הוחל",
+    "invalid_coupon": "קוד קופון לא חוקי",
+    "free_month": "חודש חינם!",
+    "free_year": "שנה חינם!",
+    "start_subscription": "התחל/י מנוי",
+    "processing_payment": "מעבד תשלום...",
+    "payment_secure": "תשלום מאובטח דרך Stripe"
+  },
   
   "subscription": {
     "choose_your_plan": "בחר/י את התכנית שלך",
@@ -898,6 +918,26 @@ const en = {
     "welcome_title": "🎉 Welcome!",
     "welcome_message": "Hello {{username}}! You've successfully registered for SmartBudget. Let's start managing your finances!"
   },
+
+  "upgrade": {
+    "upgrade_to_premium": "Upgrade to Premium",
+    "unlock_full_potential": "Unlock Full Potential",
+    "choose_plan": "Choose Plan",
+    "monthly_plan": "Monthly Plan",
+    "yearly_plan": "Yearly Plan",
+    "monthly_price": "$13.9/month",
+    "yearly_price": "$99/year",
+    "have_coupon": "Have a coupon?",
+    "enter_coupon": "Enter coupon code",
+    "apply_coupon": "Apply Coupon",
+    "coupon_applied": "Coupon Applied",
+    "invalid_coupon": "Invalid coupon code",
+    "free_month": "Free Month!",
+    "free_year": "Free Year!",
+    "start_subscription": "Start Subscription",
+    "processing_payment": "Processing Payment...",
+    "payment_secure": "Secure payment via Stripe"
+  },
   
   "subscription": {
     "choose_your_plan": "Choose Your Plan",
@@ -1388,6 +1428,26 @@ const ru = {
   "auth": {
     "welcome_title": "🎉 Добро пожаловать!",
     "welcome_message": "Привет {{username}}! Вы успешно зарегистрировались в SmartBudget. Начнем управлять вашими финансами!"
+  },
+
+  "upgrade": {
+    "upgrade_to_premium": "Обновиться до Premium",
+    "unlock_full_potential": "Раскройте весь потенциал",
+    "choose_plan": "Выберите план",
+    "monthly_plan": "Месячный план",
+    "yearly_plan": "Годовой план",
+    "monthly_price": "$13.9/месяц",
+    "yearly_price": "$99/год",
+    "have_coupon": "Есть купон?",
+    "enter_coupon": "Введите код купона",
+    "apply_coupon": "Применить купон",
+    "coupon_applied": "Купон применен",
+    "invalid_coupon": "Неверный код купона",
+    "free_month": "Бесплатный месяц!",
+    "free_year": "Бесплатный год!",
+    "start_subscription": "Начать подписку",
+    "processing_payment": "Обработка платежа...",
+    "payment_secure": "Безопасный платеж через Stripe"
   },
   
   "subscription": {

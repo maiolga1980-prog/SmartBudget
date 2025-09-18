@@ -16,11 +16,21 @@ import {
   Target,
   Calculator,
   CreditCard,
+  Crown,
+  Sparkles
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { useUsageLimits } from "@/hooks/use-usage-limits";
+import { useState } from "react";
+import { UpgradeModal } from "@/components/upgrade-modal";
 
 export function AppSidebar() {
   const { t } = useTranslation();
   const [location] = useLocation();
+  const { data: limits } = useUsageLimits();
+  const [showUpgradeModal, setShowUpgradeModal] = useState(false);
+  
+  const isPremium = limits?.isPremium || false;
 
   const items = [
     {
@@ -78,6 +88,29 @@ export function AppSidebar() {
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
+        
+        {/* Upgrade to Premium Button for Free Users */}
+        {!isPremium && (
+          <SidebarGroup>
+            <SidebarGroupContent className="p-2">
+              <Button
+                onClick={() => setShowUpgradeModal(true)}
+                className="w-full bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 hover:from-yellow-500 hover:via-orange-600 hover:to-red-600 text-white font-bold shadow-lg transition-all duration-300 transform hover:scale-105"
+                data-testid="button-upgrade-sidebar"
+              >
+                <Crown className="w-4 h-4 mr-2" />
+                <span>{t('upgrade.upgrade_to_premium')}</span>
+                <Sparkles className="w-4 h-4 ml-2" />
+              </Button>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        )}
+        
+        {/* Upgrade Modal */}
+        <UpgradeModal 
+          open={showUpgradeModal} 
+          onOpenChange={setShowUpgradeModal}
+        />
       </SidebarContent>
     </Sidebar>
   );
