@@ -27,28 +27,13 @@ const stripe = stripeSecretKey ? new Stripe(stripeSecretKey, {
 }) : null;
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // DRASTIC SOLUTION: Block excessive HEAD requests completely
-  const headRequestMap = new Map<string, { count: number, firstRequest: number }>();
-  const HEAD_RATE_LIMIT_MS = 5000; // 5 seconds minimum between requests
-  const MAX_REQUESTS_PER_MINUTE = 5; // Only 5 HEAD requests per minute
-
-  // ULTIMATE SOLUTION: Silent and fast HEAD handler
-  app.head("/api", (req, res) => {
-    // Ultra-fast response without any processing
-    res.writeHead(200, {
-      'Cache-Control': 'no-cache',
-      'Connection': 'close'
-    });
-    res.end();
-  });
-
-  // Block all other HEAD requests to prevent similar issues
-  app.head("*", (req, res) => {
-    res.writeHead(200, {
-      'Cache-Control': 'no-cache', 
-      'Connection': 'close'
-    });
-    res.end();
+  // NUCLEAR SOLUTION: Completely disable HEAD requests
+  app.use((req, res, next) => {
+    if (req.method === 'HEAD') {
+      // Return 404 for all HEAD requests to stop the spam
+      return res.status(404).end();
+    }
+    next();
   });
 
   // Setup authentication first
