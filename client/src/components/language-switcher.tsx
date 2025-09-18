@@ -1,14 +1,21 @@
-import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 import { useEffect } from "react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Globe } from "lucide-react";
 
 export function LanguageSwitcher() {
   const { i18n, t } = useTranslation();
 
   const languages = [
-    { code: "he", label: "עב", dir: "rtl" },
-    { code: "en", label: "EN", dir: "ltr" },
-    { code: "ru", label: "РУ", dir: "ltr" },
+    { code: "he", label: "עברית", short: "עב", dir: "rtl" },
+    { code: "en", label: "English", short: "EN", dir: "ltr" },
+    { code: "ru", label: "Русский", short: "РУ", dir: "ltr" },
   ];
 
   const changeLanguage = (lng: string, dir: string) => {
@@ -27,29 +34,47 @@ export function LanguageSwitcher() {
     }
   }, [i18n.language]);
 
+  const currentLanguage = languages.find(lang => lang.code === i18n.language);
+
   return (
-    <div className="flex items-center space-x-2 rtl:space-x-reverse">
-      <span className="text-sm text-muted-foreground" data-testid="text-language-label">
-        {t('actions.change_language')}:
-      </span>
-      <div className="flex bg-muted rounded-lg p-1">
-        {languages.map((lang) => (
-          <Button
-            key={lang.code}
-            variant={i18n.language === lang.code ? "default" : "ghost"}
-            size="sm"
-            className={`px-3 py-1 text-xs font-medium h-auto ${
-              i18n.language === lang.code
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground"
-            }`}
-            onClick={() => changeLanguage(lang.code, lang.dir)}
-            data-testid={`button-language-${lang.code}`}
+    <Select
+      value={i18n.language}
+      onValueChange={(value) => {
+        const selectedLang = languages.find(lang => lang.code === value);
+        if (selectedLang) {
+          changeLanguage(selectedLang.code, selectedLang.dir);
+        }
+      }}
+      data-testid="select-language"
+    >
+      <SelectTrigger className="w-[140px] h-9">
+        <div className="flex items-center space-x-2 rtl:space-x-reverse">
+          <Globe className="h-4 w-4 text-muted-foreground" />
+          <SelectValue
+            placeholder={currentLanguage?.label || "בחר שפה"}
           >
-            {lang.label}
-          </Button>
+            <span className="text-sm font-medium">
+              {currentLanguage?.short || "בחר שפה"}
+            </span>
+          </SelectValue>
+        </div>
+      </SelectTrigger>
+      <SelectContent>
+        {languages.map((lang) => (
+          <SelectItem
+            key={lang.code}
+            value={lang.code}
+            data-testid={`option-language-${lang.code}`}
+          >
+            <div className="flex items-center space-x-2 rtl:space-x-reverse">
+              <span className="text-xs font-mono bg-muted px-1.5 py-0.5 rounded">
+                {lang.short}
+              </span>
+              <span>{lang.label}</span>
+            </div>
+          </SelectItem>
         ))}
-      </div>
-    </div>
+      </SelectContent>
+    </Select>
   );
 }
