@@ -24,12 +24,28 @@ export async function apiRequest(
 }
 
 type UnauthorizedBehavior = "returnNull" | "throw";
+// Rate limiter to prevent spam requests
+const requestQueue = new Map<string, number>();
+const RATE_LIMIT_MS = 100; // minimum 100ms between identical requests
+
 export const getQueryFn: <T>(options: {
   on401: UnauthorizedBehavior;
 }) => QueryFunction<T> =
   ({ on401: unauthorizedBehavior }) =>
   async ({ queryKey }) => {
-    const res = await fetch(queryKey.join("/") as string, {
+    const url = queryKey.join("/") as string;
+    const now = Date.now();
+    const lastRequest = requestQueue.get(url) || 0;
+    
+    // Rate limiting - prevent spam
+    if (now - lastRequest < RATE_LIMIT_MS) {
+      console.warn(`Rate limited request to ${url}`);
+      await new Promise(resolve => setTimeout(resolve, RATE_LIMIT_MS));
+    }
+    
+    requestQueue.set(url, now);
+    
+    const res = await fetch(url, {
       credentials: "include",
     });
 

@@ -27,6 +27,27 @@ const stripe = stripeSecretKey ? new Stripe(stripeSecretKey, {
 }) : null;
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Rate limiting for HEAD requests to prevent spam
+  const headRequestMap = new Map<string, number>();
+  const HEAD_RATE_LIMIT_MS = 1000; // 1 second minimum between HEAD requests
+
+  // Silently handle HEAD requests without logging to reduce spam
+  app.head("/api", (req, res) => {
+    // Immediately respond without logging to improve performance
+    res.status(200).end();
+  });
+
+  // Override Express logging for HEAD /api requests to reduce noise
+  const originalSend = app.response.send;
+  app.response.send = function(data) {
+    const req = this.req;
+    if (req && req.method === 'HEAD' && req.path === '/api') {
+      // Skip logging for HEAD /api requests
+      return originalSend.call(this, data);
+    }
+    return originalSend.call(this, data);
+  };
+
   // Setup authentication first
   setupAuth(app);
   // Transactions

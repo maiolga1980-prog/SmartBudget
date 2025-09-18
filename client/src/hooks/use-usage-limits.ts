@@ -26,7 +26,10 @@ export function useUsageLimits() {
   return useQuery<UsageLimits>({
     queryKey: ['/api/usage-limits'],
     enabled: true,
-    staleTime: 1000 * 30, // Refresh every 30 seconds
+    staleTime: 1000 * 60 * 5, // 5 minutes - much longer cache
+    refetchInterval: false, // No automatic refetch
+    refetchOnWindowFocus: false, // No refetch on focus
+    retry: false, // No retries to prevent loops
   });
 }
 
