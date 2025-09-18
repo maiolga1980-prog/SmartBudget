@@ -59,7 +59,7 @@ export function LanguageSwitcher() {
           </SelectValue>
         </div>
       </SelectTrigger>
-      <SelectContent className="bg-background border border-border shadow-md">
+      <SelectContent className="bg-white dark:bg-gray-800 border border-border shadow-lg backdrop-blur-none opacity-100">
         {languages.map((lang) => (
           <SelectItem
             key={lang.code}
