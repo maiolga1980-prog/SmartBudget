@@ -131,7 +131,7 @@ export default function Goals() {
               <p className="text-lg text-muted-foreground mb-4">
                 {t('goals.vision_board_subtitle')}
               </p>
-              <div className="bg-white dark:bg-black rounded-lg p-4 border border-primary">
+              <div className="bg-card rounded-lg p-4 border border-primary">
                 <p className="text-base font-medium text-foreground">
                   {randomMotivation}
                 </p>

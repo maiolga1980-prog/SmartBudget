@@ -384,7 +384,7 @@ export default function Savings() {
               <div className="flex flex-col sm:flex-row gap-3">
                 <Button 
                   onClick={handleContactWhatsApp}
-                  className="flex-1 bg-green-600 hover:bg-green-700 text-white"
+                  className="flex-1"
                   data-testid="button-contact-whatsapp"
                 >
                   <MessageCircle className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
@@ -393,7 +393,7 @@ export default function Savings() {
                 <Button 
                   onClick={handleContactExpert}
                   variant="outline"
-                  className="flex-1 border-blue-600 text-blue-600 hover:bg-blue-50"
+                  className="flex-1"
                   data-testid="button-contact-email"
                 >
                   <Mail className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
