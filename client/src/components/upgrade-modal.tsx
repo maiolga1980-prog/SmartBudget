@@ -104,7 +104,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
         const couponData = await response.json();
         setAppliedCoupon(couponData);
         toast({
-          title: "הקופון הוחל בהצלחה! 🎉",
+          title: "הקופון הוחל בהצלחה!",
           description: couponData.description,
         });
       }
@@ -146,14 +146,14 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
         setLocation(`/subscription?${searchParams.toString()}`);
         
         toast({
-          title: "Redirected to Payment 💳",
-          description: "Enter your credit card details to complete the upgrade",
+          title: "מועבר לתשלום",
+          description: "הכנס/י את פרטי כרטיס האשראי כדי להשלים את השדרוג",
         });
       }
     } catch (error: any) {
       toast({
         title: "אופס! משהו השתבש",
-        description: error.message || "נסה שוב מאוחר יותר",
+        description: error.message || "נסה/י שוב מאוחר יותר",
         variant: "destructive",
       });
     } finally {
@@ -209,7 +209,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
                 >
                   {t('subscription.yearly_plan')}
                   <Badge className="absolute -top-2 -right-2 bg-green-500 text-white text-xs px-2">
-                    {t('subscription.save_30_percent').split(' ')[1]} {t('subscription.save_30_percent').split(' ')[2]}
+                    {currentPlan.savingsPercent} חסכון
                   </Badge>
                 </TabsTrigger>
               </TabsList>
@@ -251,8 +251,9 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
                     /{currentPlan.interval === "month" ? t('subscription.monthly') : t('subscription.yearly')}
                   </div>
                   {currentPlan.savings && (
-                    <div className="bg-green-500 text-white px-4 py-2 rounded-full text-base font-bold inline-block">
-                      Save {currentPlan.savings} ({currentPlan.savingsPercent})
+                    <div className="bg-green-500 text-white px-4 py-2 rounded-full text-base font-bold inline-block flex items-center gap-2">
+                      <Sparkles className="w-4 h-4" />
+                      חסכון {currentPlan.savings} ({currentPlan.savingsPercent})
                     </div>
                   )}
                 </div>
@@ -277,7 +278,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
               <div className="flex items-center gap-2 mb-4">
                 <Tag className="w-5 h-5 text-amber-600" />
                 <h3 className="text-lg font-semibold text-amber-800 dark:text-amber-200">
-                  Do you have a coupon code?
+                  יש לך קוד קופון?
                 </h3>
               </div>
               
@@ -285,7 +286,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
                 <div className="bg-green-100 dark:bg-green-900/20 border border-green-300 dark:border-green-700 rounded-lg p-4 flex items-center justify-between">
                   <div>
                     <p className="font-semibold text-green-800 dark:text-green-200">
-                      Coupon {appliedCoupon.code} activated!
+                      קופון {appliedCoupon.code} הופעל בהצלחה!
                     </p>
                     <p className="text-sm text-green-600 dark:text-green-300">
                       {appliedCoupon.description}
@@ -306,7 +307,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
               ) : (
                 <div className="flex gap-2">
                   <Input
-                    placeholder="Enter coupon code"
+                    placeholder="הזן/י קוד קופון"
                     value={couponCode}
                     onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
                     className="flex-1"
@@ -318,7 +319,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
                     variant="outline"
                     className="bg-amber-500 hover:bg-amber-600 text-white border-amber-500 hover:border-amber-600"
                   >
-                    {couponLoading ? "Checking..." : "Apply"}
+                    {couponLoading ? "בודק..." : "החל"}
                   </Button>
                 </div>
               )}

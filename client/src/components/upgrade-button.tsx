@@ -80,7 +80,7 @@ export function MiniUpgradeButton(props: Omit<UpgradeButtonProps, 'compact' | 's
       size="sm"
       variant="outline"
       showSparkles={false}
-      text="שדרג"
+      text="שדרג/י"
       className="h-6 px-2 text-xs"
     />
   );
