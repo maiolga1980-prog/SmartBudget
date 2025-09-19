@@ -11,6 +11,8 @@ import { Input } from "@/components/ui/input";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
+import { PRICING } from "@/data/pricing";
+import { formatCurrency, type SupportedLanguage } from "@/utils/currency";
 
 interface UpgradeModalProps {
   open: boolean;
@@ -19,7 +21,7 @@ interface UpgradeModalProps {
 }
 
 export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { toast } = useToast();
   const [, setLocation] = useLocation();
   const [selectedInterval, setSelectedInterval] = useState<"monthly" | "yearly">("yearly");
@@ -28,11 +30,13 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
   const [appliedCoupon, setAppliedCoupon] = useState<any>(null);
   const [couponLoading, setCouponLoading] = useState(false);
 
+  const lang = i18n.language as SupportedLanguage;
+  
   const plans = [
     {
       id: "monthly",
       name: t('subscription.monthly_plan'),
-      price: 13.9,
+      price: PRICING.MONTHLY_PRICE,
       originalPrice: null,
       interval: "month",
       popular: false,
@@ -52,20 +56,20 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
     {
       id: "yearly",
       name: t('subscription.yearly_plan'),
-      price: 139,
-      originalPrice: 279,
+      price: PRICING.YEARLY_PRICE,
+      originalPrice: PRICING.ORIGINAL_YEARLY_PRICE,
       interval: "year", 
       popular: true,
       icon: Crown,
       description: t('subscription.yearly_description'),
       badge: t('subscription.best_deal'),
-      savings: "$140",
-      savingsPercent: "50%",
+      savings: formatCurrency(PRICING.YEARLY_SAVINGS, lang),
+      savingsPercent: `${PRICING.DISCOUNT_PERCENT}%`,
       highlight: true,
       features: [
-        "מגבלות חינמי",
-        "כל התכונות החזקות", 
-        "תמיכה צמודה"
+        t('subscription.feature_unlimited_limits'),
+        t('subscription.feature_all_powerful'), 
+        t('subscription.feature_dedicated_support')
       ]
     }
   ];
@@ -73,7 +77,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
   const currentPlan = plans.find(p => p.id === selectedInterval) || plans[1];
 
   // Calculate final price with coupon
-  const calculateFinalPrice = () => {
+  const calculateFinalPrice = (): number => {
     let finalPrice = currentPlan.price;
     if (appliedCoupon) {
       if (appliedCoupon.type === 'free_month' && selectedInterval === 'monthly') {

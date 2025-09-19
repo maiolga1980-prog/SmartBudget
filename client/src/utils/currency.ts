@@ -1,5 +1,8 @@
 import { CURRENCY_BY_LANG, type SupportedLanguage } from '@/data/pricing';
 
+// Re-export for convenience
+export type { SupportedLanguage };
+
 /**
  * Format currency amount according to language locale
  */
