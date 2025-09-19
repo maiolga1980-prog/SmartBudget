@@ -274,8 +274,8 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Calculator Form */}
-          <Card className="border-2 shadow-xl bg-gradient-to-br from-card to-card/80" data-testid="card-calculator-form">
-            <CardHeader className="bg-gradient-to-r from-primary/10 via-blue-500/10 to-purple-500/10">
+          <Card className="border-2 shadow-xl bg-gradient-to-br from-card to-card" data-testid="card-calculator-form">
+            <CardHeader className="bg-gradient-to-r from-primary via-blue-500 to-purple-500">
               <CardTitle className="flex items-center gap-2 text-2xl">
                 <PiggyBank className="w-6 h-6 text-primary" />
                 {t('calculator.smart_investment_calculator')}
@@ -379,7 +379,7 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
                 <Button 
                   onClick={handleCalculateClick} 
                   disabled={checkLimit('calculator', 0).isBlocked}
-                  className="w-full bg-gradient-to-r from-primary to-blue-600 hover:from-primary/90 hover:to-blue-700 text-white font-medium py-3 text-lg shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full bg-gradient-to-r from-primary to-blue-600 hover:from-primary hover:to-blue-700 text-white font-medium py-3 text-lg shadow-lg hover:shadow-xl transition-all duration-200 disabled:cursor-not-allowed"
                   data-testid="button-calculate"
                 >
                   <CalculatorIcon className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
@@ -387,7 +387,7 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
                 </Button>
                 
                 {/* Call to Action - Expert Button */}
-                <div className="mt-6 p-4 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-950/50 dark:to-emerald-950/50 border border-green-200 dark:border-green-800 rounded-lg">
+                <div className="mt-6 p-4 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-950 dark:to-emerald-950 border border-green-200 dark:border-green-800 rounded-lg">
                   <div className="flex items-center gap-3 mb-3">
                     <div className="flex-shrink-0">
                       <Users className="w-8 h-8 text-green-600 dark:text-green-400" />
@@ -419,8 +419,8 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
           </Card>
 
           {/* Results */}
-          <Card className="border-2 shadow-xl bg-gradient-to-br from-card to-card/80" data-testid="card-calculation-results">
-            <CardHeader className="bg-gradient-to-r from-green-50 via-blue-50 to-purple-50 dark:from-green-950/30 dark:via-blue-950/30 dark:to-purple-950/30">
+          <Card className="border-2 shadow-xl bg-gradient-to-br from-card to-card" data-testid="card-calculation-results">
+            <CardHeader className="bg-gradient-to-r from-green-50 via-blue-50 to-purple-50 dark:from-green-950 dark:via-blue-950 dark:to-purple-950">
               <CardTitle className="flex items-center gap-2 text-2xl">
                 <TrendingUp className="w-6 h-6 text-green-600" />
                 {t('calculator.your_results')}
@@ -438,14 +438,14 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
                       <div className="text-center">
                         <div className="flex items-center justify-center gap-2 mb-2">
                           <DollarSign className="w-6 h-6" />
-                          <p className="text-sm font-medium opacity-90">
+                          <p className="text-sm font-medium">
                             {t('calculator.total_end_period')}
                           </p>
                         </div>
                         <p className="text-3xl font-bold mb-2" data-testid="text-total-amount">
                           {formatCurrency(result.totalAmount)}
                         </p>
-                        <div className="inline-flex items-center gap-1 bg-white/20 px-3 py-1 rounded-full text-xs">
+                        <div className="inline-flex items-center gap-1 bg-white px-3 py-1 rounded-full text-xs">
                           <Sparkles className="w-3 h-3" />
                           {t('calculator.this_is_your_million')}
                         </div>
@@ -453,7 +453,7 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
                     </div>
 
                     <div className="grid grid-cols-2 gap-4">
-                      <div className="bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-blue-950/50 dark:to-indigo-950/50 border border-blue-200 dark:border-blue-800 rounded-xl p-4 text-center">
+                      <div className="bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-blue-950 dark:to-indigo-950 border border-blue-200 dark:border-blue-800 rounded-xl p-4 text-center">
                         <div className="flex items-center justify-center gap-1 mb-2">
                           <PiggyBank className="w-4 h-4 text-blue-600" />
                           <p className="text-xs text-blue-700 dark:text-blue-300 font-medium">
@@ -464,7 +464,7 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
                           {formatCurrency(result.totalInvestment)}
                         </p>
                       </div>
-                      <div className="bg-gradient-to-br from-purple-50 to-violet-100 dark:from-purple-950/50 dark:to-violet-950/50 border border-purple-200 dark:border-purple-800 rounded-xl p-4 text-center">
+                      <div className="bg-gradient-to-br from-purple-50 to-violet-100 dark:from-purple-950 dark:to-violet-950 border border-purple-200 dark:border-purple-800 rounded-xl p-4 text-center">
                         <div className="flex items-center justify-center gap-1 mb-2">
                           <TrendingUp className="w-4 h-4 text-purple-600" />
                           <p className="text-xs text-purple-700 dark:text-purple-300 font-medium">
@@ -492,7 +492,7 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
                             bottom: 5,
                           }}
                         >
-                          <CartesianGrid strokeDasharray="3 3" className="opacity-30" />
+                          <CartesianGrid strokeDasharray="3 3" />
                           <XAxis 
                             dataKey="year" 
                             tick={{ fontSize: 12 }}

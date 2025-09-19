@@ -4,15 +4,15 @@
 
 /* LIGHT MODE */
 :root {
-  --button-outline: rgba(0,0,0, .10);
-  --badge-outline: rgba(0,0,0, .05);
+  --button-outline: rgb(0,0,0);
+  --badge-outline: rgb(0,0,0);
 
   /* Automatic computation of border around primary / danger buttons */
   --opaque-button-border-intensity: -8; /* In terms of percentages */
 
   /* Backgrounds applied on top of other backgrounds when hovered/active */
-  --elevate-1: rgba(0,0,0, .03);
-  --elevate-2: rgba(0,0,0, .08);
+  --elevate-1: rgb(0,0,0);
+  --elevate-2: rgb(0,0,0);
 
   --background: hsl(0 0% 100%);
   --foreground: hsl(222.2 84% 4.9%);
@@ -53,14 +53,14 @@
   --font-serif: Georgia, serif;
   --font-mono: Menlo, monospace;
   --radius: .5rem; /* 8px */
-  --shadow-2xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.05);
-  --shadow-xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.05);
-  --shadow-sm: 0px 1px 2px 0px hsl(0 0% 0% / 0.05), 0px 1px 3px 0px hsl(0 0% 0% / 0.1);
-  --shadow: 0px 1px 3px 0px hsl(0 0% 0% / 0.1), 0px 1px 2px 0px hsl(0 0% 0% / 0.06);
-  --shadow-md: 0px 4px 6px -1px hsl(0 0% 0% / 0.1), 0px 2px 4px -1px hsl(0 0% 0% / 0.06);
-  --shadow-lg: 0px 10px 15px -3px hsl(0 0% 0% / 0.1), 0px 4px 6px -2px hsl(0 0% 0% / 0.05);
-  --shadow-xl: 0px 20px 25px -5px hsl(0 0% 0% / 0.1), 0px 10px 10px -5px hsl(0 0% 0% / 0.04);
-  --shadow-2xl: 0px 25px 50px -12px hsl(0 0% 0% / 0.25);
+  --shadow-2xs: 0px 1px 2px 0px hsl(0 0% 0%);
+  --shadow-xs: 0px 1px 2px 0px hsl(0 0% 0%);
+  --shadow-sm: 0px 1px 2px 0px hsl(0 0% 0%), 0px 1px 3px 0px hsl(0 0% 0%);
+  --shadow: 0px 1px 3px 0px hsl(0 0% 0%), 0px 1px 2px 0px hsl(0 0% 0%);
+  --shadow-md: 0px 4px 6px -1px hsl(0 0% 0%), 0px 2px 4px -1px hsl(0 0% 0%);
+  --shadow-lg: 0px 10px 15px -3px hsl(0 0% 0%), 0px 4px 6px -2px hsl(0 0% 0%);
+  --shadow-xl: 0px 20px 25px -5px hsl(0 0% 0%), 0px 10px 10px -5px hsl(0 0% 0%);
+  --shadow-2xl: 0px 25px 50px -12px hsl(0 0% 0%);
   --tracking-normal: 0em;
   --spacing: 0.25rem;
 
@@ -96,14 +96,14 @@
 }
 
 .dark {
-  --button-outline: rgba(255,255,255, .10);
-  --badge-outline: rgba(255,255,255, .05);
+  --button-outline: rgb(255,255,255);
+  --badge-outline: rgb(255,255,255);
 
   --opaque-button-border-intensity: 9;  /* In terms of percentages */
 
   /* Backgrounds applied on top of other backgrounds when hovered/active */
-  --elevate-1: rgba(255,255,255, .04);
-  --elevate-2: rgba(255,255,255, .09);
+  --elevate-1: rgb(255,255,255);
+  --elevate-2: rgb(255,255,255);
 
   --background: hsl(222.2 84% 4.9%);
   --foreground: hsl(210 40% 98%);
@@ -140,14 +140,14 @@
   --chart-4: hsl(0 84.2% 60.2%);
   --chart-5: hsl(263 85% 65%);
 
-  --shadow-2xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.3);
-  --shadow-xs: 0px 1px 2px 0px hsl(0 0% 0% / 0.3);
-  --shadow-sm: 0px 1px 2px 0px hsl(0 0% 0% / 0.3), 0px 1px 3px 0px hsl(0 0% 0% / 0.4);
-  --shadow: 0px 1px 3px 0px hsl(0 0% 0% / 0.4), 0px 1px 2px 0px hsl(0 0% 0% / 0.3);
-  --shadow-md: 0px 4px 6px -1px hsl(0 0% 0% / 0.4), 0px 2px 4px -1px hsl(0 0% 0% / 0.3);
-  --shadow-lg: 0px 10px 15px -3px hsl(0 0% 0% / 0.4), 0px 4px 6px -2px hsl(0 0% 0% / 0.25);
-  --shadow-xl: 0px 20px 25px -5px hsl(0 0% 0% / 0.4), 0px 10px 10px -5px hsl(0 0% 0% / 0.2);
-  --shadow-2xl: 0px 25px 50px -12px hsl(0 0% 0% / 0.5);
+  --shadow-2xs: 0px 1px 2px 0px hsl(0 0% 0%);
+  --shadow-xs: 0px 1px 2px 0px hsl(0 0% 0%);
+  --shadow-sm: 0px 1px 2px 0px hsl(0 0% 0%), 0px 1px 3px 0px hsl(0 0% 0%);
+  --shadow: 0px 1px 3px 0px hsl(0 0% 0%), 0px 1px 2px 0px hsl(0 0% 0%);
+  --shadow-md: 0px 4px 6px -1px hsl(0 0% 0%), 0px 2px 4px -1px hsl(0 0% 0%);
+  --shadow-lg: 0px 10px 15px -3px hsl(0 0% 0%), 0px 4px 6px -2px hsl(0 0% 0%);
+  --shadow-xl: 0px 20px 25px -5px hsl(0 0% 0%), 0px 10px 10px -5px hsl(0 0% 0%);
+  --shadow-2xl: 0px 25px 50px -12px hsl(0 0% 0%);
 }
 
 @layer base {
