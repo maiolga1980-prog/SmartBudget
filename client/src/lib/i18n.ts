@@ -1,5 +1,6 @@
 import i18next from "i18next";
 import { initReactI18next } from "react-i18next";
+import LanguageDetector from 'i18next-browser-languagedetector';
 
 const he = {
   "app_title": "SmartBudget",
@@ -1551,18 +1552,9 @@ const ru = {
 };
 
 const fallbackLng = "he";
-const detectBrowserLanguage = () => {
-  // Always return Hebrew as default language
-  return "he";
-};
-
-// Clear any stored language preference and force Hebrew as default
-if (typeof localStorage !== 'undefined') {
-  localStorage.removeItem('i18nextLng');
-  localStorage.setItem('i18nextLng', 'he');
-}
 
 i18next
+  .use(LanguageDetector)
   .use(initReactI18next)
   .init({
     compatibilityJSON: 'v4',
@@ -1571,8 +1563,12 @@ i18next
       en: { translation: en },
       ru: { translation: ru },
     },
-    lng: "he",
     fallbackLng,
+    detection: {
+      order: ['localStorage', 'navigator'],
+      lookupLocalStorage: 'i18nextLng',
+      caches: ['localStorage'],
+    },
     interpolation: { escapeValue: false },
   });
 
