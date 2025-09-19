@@ -61,7 +61,6 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
         "ניתוח מגמות פיננסיות",
         "התראות חכמות",
         "גישה מוקדמת לפיצ'רים חדשים",
-        "ביטוח כסף בחזרה - 30 יום",
         "חיסכון של $67.8 בשנה!"
       ]
     }
@@ -72,7 +71,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
   const handleUpgrade = async () => {
     setIsLoading(true);
     try {
-      const response = await apiRequest("/api/create-subscription", "POST", {
+      const response = await apiRequest("POST", "/api/create-subscription", {
         planId: selectedPlan,
         interval: currentPlan.interval === "month" ? "monthly" : "yearly"
       });
