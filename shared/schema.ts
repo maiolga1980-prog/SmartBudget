@@ -74,6 +74,7 @@ export const insertSavingsGoalSchema = createInsertSchema(savingsGoals).omit({
 
 export const insertGoalSchema = createInsertSchema(goals).omit({
   id: true,
+  userId: true,
   createdAt: true,
 });
 
