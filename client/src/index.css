@@ -4,15 +4,15 @@
 
 /* LIGHT MODE */
 :root {
-  --button-outline: rgb(0,0,0);
-  --badge-outline: rgb(0,0,0);
+  --button-outline: rgb(214 219 220);
+  --badge-outline: rgb(214 219 220);
 
   /* Automatic computation of border around primary / danger buttons */
   --opaque-button-border-intensity: -8; /* In terms of percentages */
 
   /* Backgrounds applied on top of other backgrounds when hovered/active */
-  --elevate-1: rgb(0,0,0);
-  --elevate-2: rgb(0,0,0);
+  --elevate-1: rgba(0, 0, 0, 0.05);
+  --elevate-2: rgba(0, 0, 0, 0.1);
 
   --background: hsl(0 0% 100%);
   --foreground: hsl(222.2 84% 4.9%);
@@ -96,14 +96,14 @@
 }
 
 .dark {
-  --button-outline: rgb(255,255,255);
-  --badge-outline: rgb(255,255,255);
+  --button-outline: rgb(64 72 88);
+  --badge-outline: rgb(64 72 88);
 
   --opaque-button-border-intensity: 9;  /* In terms of percentages */
 
   /* Backgrounds applied on top of other backgrounds when hovered/active */
-  --elevate-1: rgb(255,255,255);
-  --elevate-2: rgb(255,255,255);
+  --elevate-1: rgba(255, 255, 255, 0.05);
+  --elevate-2: rgba(255, 255, 255, 0.1);
 
   --background: hsl(222.2 84% 4.9%);
   --foreground: hsl(210 40% 98%);
