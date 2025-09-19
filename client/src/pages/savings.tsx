@@ -415,12 +415,14 @@ export default function Savings() {
                 limit={checkLimit('savingsGoals', 0).limit || 3}
                 featureName={t('savings.feature_name')}
               >
-                <AddSavingsDialog>
-                  <Button data-testid="button-add-savings-goal">
-                    <Plus className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
-                    {t('savings.add_goal')}
-                  </Button>
-                </AddSavingsDialog>
+                <AddSavingsDialog 
+                  trigger={
+                    <Button data-testid="button-add-savings-goal">
+                      <Plus className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
+                      {t('savings.add_goal')}
+                    </Button>
+                  }
+                />
               </PremiumGate>
             </div>
           </CardHeader>
