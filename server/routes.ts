@@ -278,9 +278,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
 
     try {
-      console.log('Received goal data:', JSON.stringify(req.body, null, 2));
       const validatedData = insertGoalSchema.parse(req.body);
-      console.log('Validated goal data:', JSON.stringify(validatedData, null, 2));
       const goal = await storage.createGoal({
         ...validatedData,
         userId: req.user.id
