@@ -175,7 +175,7 @@ export default function Subscription() {
     setSelectedPlan(plan);
     
     try {
-      const response = await apiRequest("POST", "/api/create-subscription", { 
+      const response = await apiRequest("/api/create-subscription", "POST", { 
         planId: plan.id,
         interval: plan.interval
       });
