@@ -444,5 +444,243 @@ export const popularGoals: PopularGoal[] = [
     imageUrl: '/api/placeholder/400/300?text=📚+Course',
     suggestedAmount: 15000,
     priority: 'medium'
+  },
+  {
+    id: 'coffee-with-friend',
+    name: {
+      he: 'קפה עם חבר',
+      en: 'Coffee with Friend',
+      ru: 'Кофе с другом'
+    },
+    description: {
+      he: 'ערב נחמד בבית קפה עם חבר או חברה טובה',
+      en: 'Nice evening at a coffee shop with a good friend',
+      ru: 'Хороший вечер в кафе с хорошим другом'
+    },
+    category: 'experiences',
+    imageUrl: '/api/placeholder/400/300?text=☕+Coffee+Date',
+    suggestedAmount: 100,
+    priority: 'low'
+  },
+  {
+    id: 'new-shoes',
+    name: {
+      he: 'נעליים חדשות',
+      en: 'New Shoes',
+      ru: 'Новая обувь'
+    },
+    description: {
+      he: 'זוג נעליים חדש ויפה שעיניי עליו כבר זמן',
+      en: 'A beautiful new pair of shoes I have been eyeing for a while',
+      ru: 'Красивая новая пара обуви, на которую я давно смотрю'
+    },
+    category: 'personal-care',
+    imageUrl: '/api/placeholder/400/300?text=👠+New+Shoes',
+    suggestedAmount: 400,
+    priority: 'low'
+  },
+  {
+    id: 'jewelry-treat',
+    name: {
+      he: 'תכשיט מיוחד',
+      en: 'Special Jewelry',
+      ru: 'Особенное украшение'
+    },
+    description: {
+      he: 'תכשיט יפה לפינוק עצמי או לאירוע מיוחד',
+      en: 'Beautiful jewelry for self-care or special occasion',
+      ru: 'Красивые украшения для ухода за собой или особого случая'
+    },
+    category: 'personal-care',
+    imageUrl: '/api/placeholder/400/300?text=💎+Jewelry',
+    suggestedAmount: 800,
+    priority: 'low'
+  },
+  {
+    id: 'time-with-parents',
+    name: {
+      he: 'זמן איכות עם הורים',
+      en: 'Quality Time with Parents',
+      ru: 'Качественное время с родителями'
+    },
+    description: {
+      he: 'יום מיוחד או פעילות עם ההורים - ארוחה, טיול או בילוי',
+      en: 'Special day or activity with parents - meal, trip or quality time',
+      ru: 'Особенный день или активность с родителями - еда, поездка или качественное время'
+    },
+    category: 'relationships',
+    imageUrl: '/api/placeholder/400/300?text=👨‍👩‍👧‍👦+Family+Time',
+    suggestedAmount: 500,
+    priority: 'medium'
+  },
+  {
+    id: 'art-gallery-visit',
+    name: {
+      he: 'ביקור בגלריה',
+      en: 'Art Gallery Visit',
+      ru: 'Посещение галереи'
+    },
+    description: {
+      he: 'ביקור בגלריה או מוזיאון לאמנות עם חברים',
+      en: 'Visit to an art gallery or museum with friends',
+      ru: 'Посещение художественной галереи или музея с друзьями'
+    },
+    category: 'experiences',
+    imageUrl: '/api/placeholder/400/300?text=🎨+Art+Gallery',
+    suggestedAmount: 150,
+    priority: 'low'
+  },
+  {
+    id: 'romantic-evening',
+    name: {
+      he: 'ערב רומנטי',
+      en: 'Romantic Evening',
+      ru: 'Романтический вечер'
+    },
+    description: {
+      he: 'ערב רומנטי במסעדה יפה או בבית עם האהוב/ה',
+      en: 'Romantic evening at a nice restaurant or at home with loved one',
+      ru: 'Романтический вечер в хорошем ресторане или дома с любимым человеком'
+    },
+    category: 'relationships',
+    imageUrl: '/api/placeholder/400/300?text=💕+Romance',
+    suggestedAmount: 300,
+    priority: 'low'
+  },
+  {
+    id: 'fresh-flowers',
+    name: {
+      he: 'פרחים לבית',
+      en: 'Fresh Flowers for Home',
+      ru: 'Свежие цветы для дома'
+    },
+    description: {
+      he: 'פרחים טריים ויפים לעיצוב הבית ולשיפור האווירה',
+      en: 'Fresh and beautiful flowers for home decoration and mood enhancement',
+      ru: 'Свежие и красивые цветы для украшения дома и улучшения настроения'
+    },
+    category: 'small-pleasures',
+    imageUrl: '/api/placeholder/400/300?text=🌸+Flowers',
+    suggestedAmount: 80,
+    priority: 'low'
+  },
+  {
+    id: 'new-book',
+    name: {
+      he: 'ספר חדש',
+      en: 'New Book',
+      ru: 'Новая книга'
+    },
+    description: {
+      he: 'ספר חדש ומעניין לקריאה בזמן הפנוי',
+      en: 'New and interesting book for leisure reading',
+      ru: 'Новая и интересная книга для досугового чтения'
+    },
+    category: 'small-pleasures',
+    imageUrl: '/api/placeholder/400/300?text=📖+Book',
+    suggestedAmount: 60,
+    priority: 'low'
+  },
+  {
+    id: 'picnic-outing',
+    name: {
+      he: 'פיקניק בטבע',
+      en: 'Nature Picnic',
+      ru: 'Пикник на природе'
+    },
+    description: {
+      he: 'יום כיף בטבע עם פיקניק וחברים טובים',
+      en: 'Fun day in nature with picnic and good friends',
+      ru: 'Веселый день на природе с пикником и хорошими друзьями'
+    },
+    category: 'experiences',
+    imageUrl: '/api/placeholder/400/300?text=🧺+Picnic',
+    suggestedAmount: 200,
+    priority: 'low'
+  },
+  {
+    id: 'spa-treatment',
+    name: {
+      he: 'יום ספא',
+      en: 'Spa Day',
+      ru: 'День в спа'
+    },
+    description: {
+      he: 'יום פינוק בספא עם עיסוי וטיפולי יופי',
+      en: 'Pampering spa day with massage and beauty treatments',
+      ru: 'Побалуйте себя спа-днем с массажем и косметическими процедурами'
+    },
+    category: 'personal-care',
+    imageUrl: '/api/placeholder/400/300?text=🧴+Spa',
+    suggestedAmount: 600,
+    priority: 'medium'
+  },
+  {
+    id: 'cooking-class',
+    name: {
+      he: 'שיעור בישול',
+      en: 'Cooking Class',
+      ru: 'Урок кулинарии'
+    },
+    description: {
+      he: 'שיעור בישול מקצועי ללימוד מטבח חדש',
+      en: 'Professional cooking class to learn new cuisine',
+      ru: 'Профессиональный урок кулинарии для изучения новой кухни'
+    },
+    category: 'experiences',
+    imageUrl: '/api/placeholder/400/300?text=👨‍🍳+Cooking',
+    suggestedAmount: 250,
+    priority: 'low'
+  },
+  {
+    id: 'concert-tickets',
+    name: {
+      he: 'כרטיסים להופעה',
+      en: 'Concert Tickets',
+      ru: 'Билеты на концерт'
+    },
+    description: {
+      he: 'כרטיסים להופעה של האמן הישראלי או הזר הקרוב ללבי',
+      en: 'Tickets to see my favorite Israeli or international artist perform',
+      ru: 'Билеты на концерт моего любимого израильского или международного исполнителя'
+    },
+    category: 'experiences',
+    imageUrl: '/api/placeholder/400/300?text=🎵+Concert',
+    suggestedAmount: 400,
+    priority: 'medium'
+  },
+  {
+    id: 'weekend-getaway',
+    name: {
+      he: 'סופ"ש בצימר',
+      en: 'Weekend Getaway',
+      ru: 'Отдых на выходных'
+    },
+    description: {
+      he: 'סוף שבוע רומנטי בצימר בצפון או בדרום',
+      en: 'Romantic weekend in a cabin in the north or south',
+      ru: 'Романтические выходные в домике на севере или юге'
+    },
+    category: 'relationships',
+    imageUrl: '/api/placeholder/400/300?text=🏡+Getaway',
+    suggestedAmount: 1200,
+    priority: 'medium'
+  },
+  {
+    id: 'nice-perfume',
+    name: {
+      he: 'בושם איכותי',
+      en: 'Quality Perfume',
+      ru: 'Качественный парфюм'
+    },
+    description: {
+      he: 'בושם יקר ואיכותי שאני חולמת עליו',
+      en: 'Expensive and quality perfume I have been dreaming about',
+      ru: 'Дорогой и качественный парфюм, о котором я мечтаю'
+    },
+    category: 'personal-care',
+    imageUrl: '/api/placeholder/400/300?text=💐+Perfume',
+    suggestedAmount: 350,
+    priority: 'low'
   }
 ];
