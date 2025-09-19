@@ -322,11 +322,6 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
                 </div>
               )}
               
-              {!appliedCoupon && (
-                <p className="text-sm text-muted-foreground mt-2">
-                  💡 רמז: נסה את הקוד FREEMONTH לחודש הראשון חינם!
-                </p>
-              )}
             </CardContent>
           </Card>
 
