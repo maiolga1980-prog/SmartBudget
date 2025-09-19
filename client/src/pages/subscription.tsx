@@ -130,10 +130,8 @@ export default function Subscription() {
       id: "monthly",
       name: t('subscription.monthly_plan'),
       description: t('subscription.monthly_description'),
-      price: 0,  // Display as free for first month
-      originalPrice: 13.9,
+      price: 13.9,
       interval: "monthly",
-      badge: t('subscription.first_month_free'),
       features: [
         t('subscription.feature_budget_tracking'),
         t('subscription.feature_investment_tracking'),
@@ -148,7 +146,6 @@ export default function Subscription() {
       name: t('subscription.yearly_plan'),
       description: t('subscription.yearly_description'),
       price: 99,
-      originalPrice: 139,
       interval: "yearly",
       popular: true,
       badge: t('subscription.best_deal'),
