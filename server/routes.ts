@@ -700,10 +700,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
           calculator: user.calculatorUsageCount || 0,
         },
         limits: {
-          transactions: isPremium ? -1 : 15, // -1 = unlimited
-          savingsGoals: isPremium ? -1 : 10,
-          goals: isPremium ? -1 : 10,
-          calculator: isPremium ? -1 : 5,
+          transactions: isPremium ? -1 : 10, // -1 = unlimited
+          savingsGoals: isPremium ? -1 : 2,
+          goals: isPremium ? -1 : 5,
+          calculator: isPremium ? -1 : 3,
         },
         canCreate: {
           transactions: await storage.checkTransactionLimit(req.user.id),

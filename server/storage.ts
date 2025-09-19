@@ -427,8 +427,8 @@ export class DatabaseStorage implements IStorage {
     // Premium users have no limits
     if (user.subscriptionStatus === 'active') return true;
     
-    // Free users limited to 15 transactions
-    return (user.transactionCount || 0) < 15;
+    // Free users limited to 10 transactions
+    return (user.transactionCount || 0) < 10;
   }
 
   async checkSavingsGoalLimit(userId: string): Promise<boolean> {
@@ -438,8 +438,8 @@ export class DatabaseStorage implements IStorage {
     // Premium users have no limits
     if (user.subscriptionStatus === 'active') return true;
     
-    // Free users limited to 10 savings goals
-    return (user.savingsGoalCount || 0) < 10;
+    // Free users limited to 2 savings goals
+    return (user.savingsGoalCount || 0) < 2;
   }
 
   async checkGoalLimit(userId: string): Promise<boolean> {
@@ -449,8 +449,8 @@ export class DatabaseStorage implements IStorage {
     // Premium users have no limits
     if (user.subscriptionStatus === 'active') return true;
     
-    // Free users limited to 10 goals
-    return (user.goalCount || 0) < 10;
+    // Free users limited to 5 goals
+    return (user.goalCount || 0) < 5;
   }
 
   async checkCalculatorLimit(userId: string): Promise<boolean> {
@@ -460,8 +460,8 @@ export class DatabaseStorage implements IStorage {
     // Premium users have no limits
     if (user.subscriptionStatus === 'active') return true;
     
-    // Free users limited to 5 calculator uses
-    return (user.calculatorUsageCount || 0) < 5;
+    // Free users limited to 3 calculator uses
+    return (user.calculatorUsageCount || 0) < 3;
   }
 
   async incrementCalculatorUsage(userId: string): Promise<void> {
