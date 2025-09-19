@@ -10,12 +10,12 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 
 interface UpgradeModalProps {
-  isOpen: boolean;
+  open: boolean;
   onOpenChange: (open: boolean) => void;
   featureName?: string;
 }
 
-export function UpgradeModal({ isOpen, onOpenChange, featureName }: UpgradeModalProps) {
+export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalProps) {
   const { t } = useTranslation();
   const { toast } = useToast();
   const [selectedPlan, setSelectedPlan] = useState<string>("yearly");
@@ -103,7 +103,7 @@ export function UpgradeModal({ isOpen, onOpenChange, featureName }: UpgradeModal
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-gradient-to-br from-white via-blue-50 to-indigo-100 dark:from-background dark:via-background dark:to-background border-2 border-blue-200 dark:border-border">
         <DialogHeader className="text-center space-y-4 pb-6">
           <div className="flex justify-center mb-4">
