@@ -29,11 +29,12 @@ export default function Goals() {
       currentAmount: "0",
       priority: popularGoal.priority,
       category: popularGoal.category,
-      imageUrl: popularGoal.imageUrl,
-      linkUrl: popularGoal.linkUrl,
-      linkTitle: popularGoal.linkTitle?.[currentLang],
+      imageUrl: popularGoal.imageUrl || null,
+      linkUrl: popularGoal.linkUrl || null,
+      linkTitle: popularGoal.linkTitle?.[currentLang] || null,
     };
 
+    console.log('Creating goal with data:', goalData);
     createGoal.mutate(goalData);
   };
 
