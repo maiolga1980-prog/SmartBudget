@@ -103,14 +103,14 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
         const couponData = await response.json();
         setAppliedCoupon(couponData);
         toast({
-          title: "קופון הופעל בהצלחה! 🎉",
+          title: "Coupon applied successfully! 🎉",
           description: couponData.description,
         });
       }
     } catch (error: any) {
       toast({
-        title: "קופון לא תקין",
-        description: error.message || "הקופון שהזנת אינו תקף או שפג תוקפו",
+        title: "Invalid coupon",
+        description: error.message || "The coupon code you entered is invalid or expired",
         variant: "destructive",
       });
     } finally {
@@ -276,7 +276,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
               <div className="flex items-center gap-2 mb-4">
                 <Tag className="w-5 h-5 text-amber-600" />
                 <h3 className="text-lg font-semibold text-amber-800 dark:text-amber-200">
-                  יש לך קוד קופון?
+                  Do you have a coupon code?
                 </h3>
               </div>
               
@@ -284,7 +284,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
                 <div className="bg-green-100 dark:bg-green-900/20 border border-green-300 dark:border-green-700 rounded-lg p-4 flex items-center justify-between">
                   <div>
                     <p className="font-semibold text-green-800 dark:text-green-200">
-                      קופון {appliedCoupon.code} הופעל!
+                      Coupon {appliedCoupon.code} activated!
                     </p>
                     <p className="text-sm text-green-600 dark:text-green-300">
                       {appliedCoupon.description}
@@ -305,7 +305,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
               ) : (
                 <div className="flex gap-2">
                   <Input
-                    placeholder="הזן קוד קופון (לדוגמה: FREEMONTH)"
+                    placeholder="Enter coupon code"
                     value={couponCode}
                     onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
                     className="flex-1"
@@ -317,7 +317,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
                     variant="outline"
                     className="bg-amber-500 hover:bg-amber-600 text-white border-amber-500 hover:border-amber-600"
                   >
-                    {couponLoading ? "בודק..." : "החל"}
+                    {couponLoading ? "Checking..." : "Apply"}
                   </Button>
                 </div>
               )}
@@ -356,11 +356,11 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
               {appliedCoupon && (
                 <div className="text-center bg-gradient-to-r from-green-100 to-emerald-100 dark:from-green-900/20 dark:to-emerald-900/20 p-4 rounded-lg border-2 border-green-300 dark:border-green-700">
                   <p className="text-green-700 dark:text-green-200 font-bold text-lg">
-                    🎉 קופון {appliedCoupon.code} - {appliedCoupon.description}
+                    🎉 Coupon {appliedCoupon.code} - {appliedCoupon.description}
                   </p>
                   {calculateFinalPrice() === 0 && (
                     <p className="text-green-600 dark:text-green-300 text-sm mt-1">
-                      החודש הראשון עלינו!
+                      First month is on us!
                     </p>
                   )}
                 </div>

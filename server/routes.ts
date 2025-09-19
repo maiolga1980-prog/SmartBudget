@@ -576,7 +576,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         'FREEMONTH': {
           code: 'FREEMONTH',
           type: 'free_month',
-          description: 'החודש הראשון חינם!',
+          description: 'First month free!',
           active: true,
           applicable_to: ['monthly']
         },
@@ -584,7 +584,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           code: 'WELCOME20',
           type: 'percentage',
           discount: 20,
-          description: '20% הנחה לחברים חדשים',
+          description: '20% discount for new members',
           active: true,
           applicable_to: ['monthly', 'yearly']
         },
@@ -592,7 +592,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           code: 'SAVE10',
           type: 'fixed',
           discount: 10,
-          description: '$10 הנחה על כל תוכנית',
+          description: '$10 off any plan',
           active: true,
           applicable_to: ['monthly', 'yearly']
         }
