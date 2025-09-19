@@ -162,12 +162,22 @@ export function useCreateGoal() {
         description: "Goal created successfully",
       });
     },
-    onError: () => {
-      toast({
-        title: "Error",
-        description: "Failed to create goal",
-        variant: "destructive",
-      });
+    onError: (error: any) => {
+      console.log('Goal creation error:', error);
+      // Check if it's a limit reached error (403 status with limit reached message)
+      if (error?.message?.includes('403') && (error?.message?.includes('Usage limit reached') || error?.message?.includes('LIMIT_REACHED'))) {
+        toast({
+          title: "הגעת למגבלת השימוש החינמי",
+          description: "שדרג לפרמיום כדי ליצור יעדים בלתי מוגבלים",
+          variant: "destructive",
+        });
+      } else {
+        toast({
+          title: "שגיאה",
+          description: "נכשל ביצירת היעד",
+          variant: "destructive",
+        });
+      }
     },
   });
 }
