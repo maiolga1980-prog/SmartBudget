@@ -429,20 +429,7 @@ export default function Savings() {
               {!savingsGoals || savingsGoals.length === 0 ? (
                 <div className="text-center py-8">
                   <PiggyBank className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-                  <p className="text-muted-foreground mb-4">{t('savings.no_savings_goals_yet')}</p>
-                  <PremiumGate
-                    isBlocked={checkLimit('savingsGoals', 0).isBlocked}
-                    currentCount={0}
-                    limit={checkLimit('savingsGoals', 0).limit || 3}
-                    featureName={t('savings.feature_name')}
-                  >
-                    <AddSavingsDialog>
-                      <Button variant="outline" data-testid="button-add-first-savings-goal">
-                        <Plus className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
-                        {t('savings.add_new_savings')}
-                      </Button>
-                    </AddSavingsDialog>
-                  </PremiumGate>
+                  <p className="text-muted-foreground">{t('savings.no_savings_goals_yet')}</p>
                 </div>
               ) : (
                 savingsGoals.map((goal, index) => {
