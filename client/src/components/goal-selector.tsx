@@ -120,7 +120,7 @@ export function GoalSelector({ onSelectGoal, trigger }: GoalSelectorProps) {
           </Button>
         )}
       </DialogTrigger>
-      <DialogContent className="max-w-5xl max-h-[85vh] overflow-y-auto bg-white dark:bg-gray-900 backdrop-blur-md border border-border shadow-2xl" aria-describedby="goal-selector-description">
+      <DialogContent className="max-w-5xl max-h-[85vh] overflow-y-auto bg-white/80 dark:bg-gray-900/80 backdrop-blur-lg border border-border/50 shadow-2xl" aria-describedby="goal-selector-description">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2 text-2xl">
             <Sparkles className="w-6 h-6 text-primary" />

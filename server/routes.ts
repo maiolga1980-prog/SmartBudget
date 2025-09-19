@@ -278,7 +278,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
 
     try {
+      console.log('Received goal data:', JSON.stringify(req.body, null, 2));
       const validatedData = insertGoalSchema.parse(req.body);
+      console.log('Validated goal data:', JSON.stringify(validatedData, null, 2));
       const goal = await storage.createGoal({
         ...validatedData,
         userId: req.user.id
@@ -286,6 +288,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(goal);
     } catch (error) {
       if (error instanceof z.ZodError) {
+        console.log('Validation errors:', JSON.stringify(error.errors, null, 2));
         res.status(400).json({ message: "Invalid goal data", errors: error.errors });
       } else if ((error as Error).message === 'LIMIT_REACHED') {
         res.status(403).json({ 
@@ -294,6 +297,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
           upgrade: true 
         });
       } else {
+        console.log('Goal creation error:', error);
         res.status(500).json({ message: "Failed to create goal" });
       }
     }
