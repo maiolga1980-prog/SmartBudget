@@ -64,7 +64,9 @@ export function CompactUpgradeButton(props: Omit<UpgradeButtonProps, 'compact'>)
       {...props} 
       compact={true}
       size="sm"
-      showSparkles={false}
+      showSparkles={true}
+      text="מנוי שנתי $99"
+      className="shadow-md hover:shadow-lg"
     />
   );
 }

@@ -61,6 +61,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
       badge: t('subscription.best_deal'),
       savings: "$67.8",
       savingsPercent: "40%",
+      highlight: true,
       features: [
         t('premium_gate.all_monthly_features'),
         t('subscription.feature_priority_support'),
@@ -103,14 +104,14 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
         const couponData = await response.json();
         setAppliedCoupon(couponData);
         toast({
-          title: "Coupon applied successfully! 🎉",
+          title: "הקופון הוחל בהצלחה! 🎉",
           description: couponData.description,
         });
       }
     } catch (error: any) {
       toast({
-        title: "Invalid coupon",
-        description: error.message || "The coupon code you entered is invalid or expired",
+        title: "קוד קופון לא חוקי",
+        description: error.message || "הקוד שהזנת אינו חוקי או פג תוקפו",
         variant: "destructive",
       });
     } finally {

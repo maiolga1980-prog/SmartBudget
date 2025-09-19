@@ -35,8 +35,8 @@ export default function Dashboard() {
     }).format(amount);
   };
 
-  const expenseCategories = summary?.expensesByCategory || {};
-  const recentTransactions = summary?.recentTransactions || [];
+  const expenseCategories = (summary as any)?.expensesByCategory || {};
+  const recentTransactions = (summary as any)?.recentTransactions || [];
 
   return (
     <div className="p-4 lg:p-8 fade-in" data-testid="page-dashboard">
@@ -64,7 +64,7 @@ export default function Dashboard() {
                 <div>
                   <p className="text-sm text-muted-foreground">{t('dashboard.total_balance')}</p>
                   <p className="text-2xl font-bold text-foreground" data-testid="text-total-balance">
-                    {formatCurrency(summary?.totalBalance || 0)}
+                    {formatCurrency((summary as any)?.totalBalance || 0)}
                   </p>
                 </div>
                 <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
@@ -81,7 +81,7 @@ export default function Dashboard() {
                 <div>
                   <p className="text-sm text-muted-foreground">{t('dashboard.monthly_income')}</p>
                   <p className="text-2xl font-bold text-financial-income" data-testid="text-monthly-income">
-                    {formatCurrency(summary?.monthlyIncome || 0)}
+                    {formatCurrency((summary as any)?.monthlyIncome || 0)}
                   </p>
                 </div>
                 <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
@@ -98,7 +98,7 @@ export default function Dashboard() {
                 <div>
                   <p className="text-sm text-muted-foreground">{t('dashboard.monthly_expenses')}</p>
                   <p className="text-2xl font-bold text-financial-expense" data-testid="text-monthly-expenses">
-                    {formatCurrency(summary?.monthlyExpenses || 0)}
+                    {formatCurrency((summary as any)?.monthlyExpenses || 0)}
                   </p>
                 </div>
                 <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
@@ -115,7 +115,7 @@ export default function Dashboard() {
                 <div>
                   <p className="text-sm text-muted-foreground">{t('savings.total_savings')}</p>
                   <p className="text-2xl font-bold text-financial-savings" data-testid="text-total-savings">
-                    {formatCurrency(summary?.totalSavings || 0)}
+                    {formatCurrency((summary as any)?.totalSavings || 0)}
                   </p>
                 </div>
                 <div className="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center">
