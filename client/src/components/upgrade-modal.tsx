@@ -1,227 +1,254 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { useToast } from "@/hooks/use-toast";
+import { Separator } from "@/components/ui/separator";
+import { Check, X, Star, Sparkles, Crown, Zap } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
-import {
-  Crown,
-  Check,
-  Gift,
-  Sparkles,
-  Star,
-  CreditCard,
-  Shield
-} from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 interface UpgradeModalProps {
-  open: boolean;
+  isOpen: boolean;
   onOpenChange: (open: boolean) => void;
+  featureName?: string;
 }
 
-interface PlanOption {
-  id: "monthly" | "yearly";
-  name: string;
-  price: number;
-  originalPrice: number;
-  interval: string;
-  popular?: boolean;
-  features: string[];
-}
-
-
-export function UpgradeModal({ open, onOpenChange }: UpgradeModalProps) {
+export function UpgradeModal({ isOpen, onOpenChange, featureName }: UpgradeModalProps) {
   const { t } = useTranslation();
   const { toast } = useToast();
-  const [selectedPlan, setSelectedPlan] = useState<"monthly" | "yearly">("monthly");
-  const [isProcessingPayment, setIsProcessingPayment] = useState(false);
+  const [selectedPlan, setSelectedPlan] = useState<string>("yearly");
+  const [isLoading, setIsLoading] = useState(false);
 
-  const plans: PlanOption[] = [
+  const plans = [
     {
       id: "monthly",
-      name: t('upgrade.monthly_plan'),
+      name: "תוכנית חודשית",
       price: 13.9,
-      originalPrice: 13.9,
+      originalPrice: null,
       interval: "month",
+      popular: false,
+      icon: Zap,
+      description: "מושלם לבדיקה ראשונית",
       features: [
-        "מעקב תקציב ללא הגבלה",
+        "מעקב הוצאות והכנסות ללא הגבלה",
         "מעקב יעדי חיסכון ללא הגבלה", 
-        "מחשבון פיננסי ללא הגבלה",
-        "יעוץ מומחה אישי",
-        "תמיכה רב-לשונית",
-        "אנליטיקס בזמן אמת"
+        "מעקב השקעות ללא הגבלה",
+        "מעקב יעדים אישיים ללא הגבלה",
+        "דו\"חות פיננסיים מתקדמים",
+        "תמיכה בעברית, אנגלית ורוסית",
+        "ייעוץ מומחה עם יועץ פיננסי מוסמך",
+        "סינכרון בין מכשירים"
       ]
     },
     {
       id: "yearly",
-      name: t('upgrade.yearly_plan'),
+      name: "תוכנית שנתית",
       price: 99,
-      originalPrice: 166.8, // 13.9 * 12 
-      interval: "year",
+      originalPrice: 166.8,
+      interval: "year", 
       popular: true,
+      icon: Crown,
+      description: "הבחירה החכמה ביותר",
+      badge: "הכי פופולרי",
+      savings: "$67.8",
+      savingsPercent: "40%",
       features: [
-        "כל התכונות של התכנית החודשית",
-        "חיסכון של $67.8 (40%)",
-        "תמיכה עדיפות",
-        "דוחות מתקדמים",
-        "גיבוי אוטומטי",
-        "אינטגרציה עם בנקים"
+        "כל מה שיש בתוכנית החודשית",
+        "תמיכה עדיפות במייל וצ'אט",
+        "דו\"חות מתקדמים נוספים",
+        "ניתוח מגמות פיננסיות",
+        "התראות חכמות",
+        "גישה מוקדמת לפיצ'רים חדשים",
+        "ביטוח כסף בחזרה - 30 יום",
+        "חיסכון של $67.8 בשנה!"
       ]
     }
   ];
 
-  const currentPlan = plans.find(p => p.id === selectedPlan)!;
-  const finalPrice = currentPlan.price;
+  const currentPlan = plans.find(p => p.id === selectedPlan) || plans[1];
 
-  const handleSubscribe = async () => {
-    setIsProcessingPayment(true);
+  const handleUpgrade = async () => {
+    setIsLoading(true);
     try {
-      const response = await apiRequest("POST", "/api/create-subscription", {
+      const response = await apiRequest("/api/create-subscription", "POST", {
         planId: selectedPlan,
-        interval: selectedPlan === "monthly" ? "month" : "year"
+        interval: currentPlan.interval === "month" ? "monthly" : "yearly"
       });
-      
-      const result = await response.json();
-      
-      if (result.success) {
+
+      if (response.ok) {
+        const data = await response.json();
+        
         toast({
-          title: "🎉 ברוכים הבאים ל-Premium!",
-          description: "המנוי שלך הופעל בהצלחה",
-          duration: 5000,
+          title: "נפלא! 🎉",
+          description: `שדרגת בהצלחה לתוכנית ${currentPlan.name}`,
         });
         onOpenChange(false);
-        window.location.reload(); // Refresh to show premium status
+        
+        // Redirect to payment or handle success
+        if (data.redirectUrl) {
+          window.location.href = data.redirectUrl;
+        }
       }
-    } catch (error) {
+    } catch (error: any) {
       toast({
-        title: "שגיאה בתשלום",
-        description: "אירעה שגיאה במהלך עיבוד התשלום",
+        title: "אופס! משהו השתבש",
+        description: error.message || "נסה שוב מאוחר יותר",
         variant: "destructive",
       });
     } finally {
-      setIsProcessingPayment(false);
+      setIsLoading(false);
     }
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto" data-testid="modal-upgrade">
-        <DialogHeader className="text-center">
-          <div className="flex items-center justify-center gap-2 mb-2">
-            <Crown className="w-8 h-8 text-yellow-500" />
-            <Sparkles className="w-6 h-6 text-purple-500" />
+    <Dialog open={isOpen} onOpenChange={onOpenChange}>
+      <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto bg-gradient-to-br from-white via-blue-50 to-indigo-100 dark:from-background dark:via-background dark:to-background border-2 border-blue-200 dark:border-border">
+        <DialogHeader className="text-center space-y-4 pb-6">
+          <div className="flex justify-center mb-4">
+            <div className="relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full blur-lg opacity-50"></div>
+              <div className="relative bg-gradient-to-r from-blue-500 to-purple-600 rounded-full p-4">
+                <Sparkles className="w-8 h-8 text-white" />
+              </div>
+            </div>
           </div>
-          <DialogTitle className="text-3xl font-bold bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 bg-clip-text text-transparent">
-            {t('upgrade.unlock_full_potential')}
+          
+          <DialogTitle className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+            שדרג ל-SmartBudget Pro
           </DialogTitle>
-          <DialogDescription className="text-lg text-muted-foreground">
-            {t('upgrade.choose_plan')}
-          </DialogDescription>
+          
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            פתח את כל הפוטנציאל של הניהול הפיננסי החכם שלך
+          </p>
+
+          {featureName && (
+            <div className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-100 to-orange-100 dark:from-amber-950 dark:to-orange-950 text-amber-800 dark:text-amber-200 px-4 py-2 rounded-full text-sm font-medium border border-amber-300 dark:border-amber-800">
+              <Star className="w-4 h-4" />
+              רוצה לגשת ל{featureName}? שדרג עכשיו!
+            </div>
+          )}
         </DialogHeader>
 
-        <div className="space-y-6">
+        <div className="space-y-8">
           {/* Plan Selection */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {plans.map((plan) => (
-              <Card 
-                key={plan.id}
-                className={`relative cursor-pointer transition-all duration-300 hover:shadow-lg ${
-                  selectedPlan === plan.id 
-                    ? 'ring-2 ring-primary border-primary shadow-lg' 
-                    : 'hover:border-primary/50'
-                } ${plan.popular ? 'border-yellow-400 shadow-yellow-100' : ''}`}
-                onClick={() => setSelectedPlan(plan.id)}
-                data-testid={`plan-${plan.id}`}
-              >
-                {plan.popular && (
-                  <Badge className="absolute -top-2 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-yellow-400 to-orange-500 text-black">
-                    <Star className="w-3 h-3 mr-1" />
-                    פופולרי ביותר
-                  </Badge>
-                )}
-                <CardHeader className="text-center pb-4">
-                  <CardTitle className="text-xl">{plan.name}</CardTitle>
-                  <div className="space-y-2">
-                    <div className="text-3xl font-bold">
-                      ${plan.price}
-                    </div>
-                    <div className="text-sm text-muted-foreground">
-                      /{plan.interval === "month" ? "חודש" : "שנה"}
-                    </div>
-                    {plan.id === "yearly" && (
-                      <div className="text-sm text-white font-medium">
-                        חיסכון של $67.8 (40%)
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {plans.map((plan) => {
+              const IconComponent = plan.icon;
+              return (
+                <Card 
+                  key={plan.id}
+                  className={`relative cursor-pointer transition-all duration-300 hover:shadow-2xl hover:scale-[1.02] ${
+                    selectedPlan === plan.id 
+                      ? 'ring-4 ring-blue-500 shadow-2xl border-blue-500' 
+                      : 'hover:border-blue-300 shadow-lg'
+                  } ${plan.popular ? 'bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/20 dark:to-indigo-950/20 border-blue-300' : 'bg-white dark:bg-card'} overflow-hidden`}
+                  onClick={() => setSelectedPlan(plan.id)}
+                  data-testid={`plan-${plan.id}`}
+                >
+                  {plan.popular && (
+                    <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-blue-500 to-purple-500 text-white text-sm px-4 py-1 shadow-lg">
+                      <Crown className="w-4 h-4 mr-1" />
+                      {plan.badge}
+                    </Badge>
+                  )}
+                  
+                  <CardHeader className="text-center pb-4 relative">
+                    <div className="flex justify-center mb-4">
+                      <div className={`p-3 rounded-full ${plan.popular ? 'bg-gradient-to-r from-blue-500 to-purple-500' : 'bg-gray-100 dark:bg-gray-800'}`}>
+                        <IconComponent className={`w-8 h-8 ${plan.popular ? 'text-white' : 'text-gray-600 dark:text-gray-300'}`} />
                       </div>
-                    )}
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-2">
+                    </div>
+                    
+                    <CardTitle className="text-2xl font-bold">{plan.name}</CardTitle>
+                    <p className="text-muted-foreground text-sm">{plan.description}</p>
+                    
+                    <div className="space-y-2 mt-4">
+                      <div className="flex items-center justify-center gap-2">
+                        <span className="text-4xl font-bold">${plan.price}</span>
+                        {plan.originalPrice && (
+                          <span className="text-xl text-muted-foreground line-through">${plan.originalPrice}</span>
+                        )}
+                      </div>
+                      <div className="text-sm text-muted-foreground">
+                        /{plan.interval === "month" ? "חודש" : "שנה"}
+                      </div>
+                      {plan.savings && (
+                        <div className="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold inline-block">
+                          חסוך {plan.savings} ({plan.savingsPercent})
+                        </div>
+                      )}
+                    </div>
+                  </CardHeader>
+                  
+                  <CardContent className="space-y-3">
                     {plan.features.map((feature, index) => (
-                      <li key={index} className="flex items-center gap-2 text-sm">
-                        <Check className="w-4 h-4 text-green-500 flex-shrink-0" />
-                        <span>{feature}</span>
-                      </li>
+                      <div key={index} className="flex items-start gap-3">
+                        <Check className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm leading-relaxed">{feature}</span>
+                      </div>
                     ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            ))}
+                  </CardContent>
+                </Card>
+              );
+            })}
           </div>
 
+          <Separator className="my-8" />
 
           {/* Payment Summary */}
-          <Card className="border-2">
+          <Card className="bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-950/20 dark:to-emerald-950/20 border-green-200 dark:border-green-800">
             <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <CreditCard className="w-5 h-5" />
-                סיכום התשלום
+              <CardTitle className="flex items-center gap-2 text-green-800 dark:text-green-200">
+                <Sparkles className="w-5 h-5" />
+                סיכום ההזמנה שלך
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="flex justify-between items-center">
-                <span>{currentPlan.name}</span>
-                <span>${currentPlan.price}</span>
+              <div className="flex justify-between items-center text-lg">
+                <span className="font-medium">{currentPlan.name}</span>
+                <div className="flex items-center gap-2">
+                  {currentPlan.originalPrice && (
+                    <span className="text-muted-foreground line-through">${currentPlan.originalPrice}</span>
+                  )}
+                  <span className="font-bold text-2xl text-green-600">${currentPlan.price}</span>
+                </div>
               </div>
               
-              <hr />
+              {currentPlan.savings && (
+                <div className="text-center bg-white dark:bg-card p-3 rounded-lg border-2 border-green-200 dark:border-green-800">
+                  <p className="text-green-600 font-bold text-lg">
+                    🎉 אתה חוסך {currentPlan.savings} השנה!
+                  </p>
+                </div>
+              )}
               
-              <div className="flex justify-between items-center text-lg font-bold">
-                <span>סך הכל</span>
-                <span>${finalPrice}</span>
-              </div>
-
-              <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
-                <Shield className="w-4 h-4" />
-                {t('upgrade.payment_secure')}
-              </div>
-
-              <Button
-                onClick={handleSubscribe}
-                disabled={isProcessingPayment}
-                className="w-full bg-gradient-to-r from-green-500 to-blue-600 hover:from-green-600 hover:to-blue-700 text-white font-bold py-3 text-lg"
-                data-testid="button-start-subscription"
+              <Button 
+                onClick={handleUpgrade} 
+                disabled={isLoading}
+                className="w-full h-14 text-lg font-bold bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
+                data-testid="button-upgrade-now"
               >
-                {isProcessingPayment ? (
-                  <span className="flex items-center gap-2">
-                    <div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent" />
-                    {t('upgrade.processing_payment')}
-                  </span>
-                ) : (
-                  t('upgrade.start_subscription')
-                )}
+                {isLoading ? "מעבד..." : `שדרג עכשיו ב-$${currentPlan.price}`}
               </Button>
+              
+              <div className="text-center text-sm text-muted-foreground">
+                <p>💳 תשלום מאובטח | 🛡️ ביטול בכל עת | 🔄 החזר כספי 30 יום</p>
+              </div>
             </CardContent>
           </Card>
+        </div>
+
+        <div className="flex justify-center pt-4">
+          <Button 
+            variant="ghost" 
+            onClick={() => onOpenChange(false)}
+            className="text-muted-foreground hover:text-foreground"
+            data-testid="button-close-modal"
+          >
+            אולי מאוחר יותר
+          </Button>
         </div>
       </DialogContent>
     </Dialog>
