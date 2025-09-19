@@ -160,7 +160,7 @@ export function GoalCard({ goal, index }: GoalCardProps) {
                 className="w-full"
                 onClick={(e) => {
                   e.stopPropagation();
-                  window.open(goal.linkUrl, '_blank');
+                  window.open(goal.linkUrl || '', '_blank');
                 }}
               >
                 <ExternalLink className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
