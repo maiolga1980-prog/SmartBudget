@@ -10,8 +10,6 @@ import { Progress } from "@/components/ui/progress";
 import { GoalCard } from "@/components/goal-card";
 import { GoalSelector } from "@/components/goal-selector";
 import { AddGoalDialog } from "@/components/add-goal-dialog";
-import { AchievementCelebration } from "@/components/achievement-celebration";
-import { DailyEngagement } from "@/components/daily-engagement";
 import { popularGoals, type PopularGoal } from "@/data/popular-goals";
 import { CompactUpgradeButton } from "@/components/upgrade-button";
 
@@ -86,86 +84,31 @@ export default function Goals() {
 
   const randomMotivation = dailyMotivation[Math.floor(Math.random() * dailyMotivation.length)];
 
-  // Mock data for achievements and daily engagement
-  const recentAchievements = [
-    {
-      id: "1",
-      title: t('goals.achievement_company_meeting'),
-      description: t('goals.achievement_company_meeting_desc'),
-      icon: "star" as const,
-      type: "small" as const,
-      isNew: true
-    },
-    {
-      id: "2", 
-      title: t('goals.achievement_new_shoes'),
-      description: t('goals.achievement_new_shoes_desc'),
-      icon: "gift" as const,
-      type: "small" as const,
-      isNew: true
-    },
-    {
-      id: "3",
-      title: t('goals.achievement_weekly_savings'),
-      description: t('goals.achievement_weekly_savings_desc'),
-      icon: "trophy" as const,
-      type: "medium" as const,
-      isNew: false
-    }
-  ];
-
-  const streakDays = 7; // This would come from user data
-  const todayGoalChecked = false; // This would come from user data
-  const lastVisit = t('goals.morning_today'); // This would be calculated from user data
-
   return (
     <div className="p-4 lg:p-8 fade-in" data-testid="page-goals">
       <div className="max-w-7xl mx-auto">
-        {/* Hero Section with Daily Motivation */}
-        <div className="mb-8 bg-gradient-to-r from-primary via-primary to-transparent rounded-2xl p-6 border border-primary">
-          <div className="flex items-center justify-between mb-6">
-            <div className="flex-1">
-              <h1 className="text-4xl font-bold bg-gradient-to-r from-primary to-primary bg-clip-text text-transparent mb-3">
-                {t('goals.vision_board_title')} 🌟
-              </h1>
-              <p className="text-lg text-muted-foreground mb-4">
-                {t('goals.vision_board_subtitle')}
-              </p>
-              <div className="bg-card rounded-lg p-4 border border-primary">
-                <p className="text-base font-medium text-foreground">
-                  {randomMotivation}
-                </p>
-              </div>
-            </div>
-            <div className="ml-4">
-              <CompactUpgradeButton />
-            </div>
-          </div>
-
-          {/* Achievement Stats */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-            <div className="bg-green-50 dark:bg-green-950 rounded-xl p-4 text-center border border-green-200 dark:border-green-800">
-              <div className="text-2xl font-bold text-green-600 dark:text-green-400">{completedGoals}</div>
-              <div className="text-sm text-green-600 dark:text-green-400">{t('goals.goals_achieved')} 🎉</div>
-            </div>
-            <div className="bg-blue-50 dark:bg-blue-950 rounded-xl p-4 text-center border border-blue-200 dark:border-blue-800">
-              <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">{goals?.length || 0}</div>
-              <div className="text-sm text-blue-600 dark:text-blue-400">{t('goals.active_goals')} 🎯</div>
-            </div>
-            <div className="bg-purple-50 dark:bg-purple-950 rounded-xl p-4 text-center border border-purple-200 dark:border-purple-800">
-              <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">
-                {new Intl.NumberFormat('he-IL', { minimumFractionDigits: 0 }).format(totalSaved)}
-              </div>
-              <div className="text-sm text-purple-600 dark:text-purple-400">{t('goals.total_saved')} 💰</div>
-            </div>
+        {/* Header Section */}
+        <div className="text-center mb-12">
+          <h1 className="text-4xl lg:text-5xl font-bold text-foreground mb-4">
+            {t('goals.vision_board_title')} 🌟
+          </h1>
+          <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+            {t('goals.vision_board_subtitle')}
+          </p>
+          
+          {/* Motivational Quote */}
+          <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-transparent rounded-2xl p-6 mb-8 max-w-4xl mx-auto border border-primary/20">
+            <p className="text-lg font-medium text-foreground italic">
+              "{randomMotivation}"
+            </p>
           </div>
 
           {/* Action Buttons */}
-          <div className="flex gap-6 justify-center items-center flex-wrap">
+          <div className="flex gap-4 justify-center items-center flex-wrap mb-8">
             <GoalSelector 
               onSelectGoal={handleSelectPopularGoal}
               trigger={
-                <Button variant="outline" size="lg" className="border-2 hover:border-primary transition-colors" data-testid="button-choose-popular-goal">
+                <Button size="lg" className="shadow-lg hover:shadow-xl transition-all duration-300" data-testid="button-choose-popular-goal">
                   <Plus className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
                   {t('goals.choose_popular_goal_button')}
                 </Button>
@@ -179,57 +122,51 @@ export default function Goals() {
             >
               <AddGoalDialog />
             </PremiumGate>
+            <CompactUpgradeButton />
           </div>
         </div>
 
-        {/* Vision Board Grid - Enhanced Layout */}
-        <div className="mb-6">
-          <h2 className="text-2xl font-bold text-foreground mb-4 text-center">
-            {t('goals.vision_board_title')} ✨
-          </h2>
-        </div>
+        {/* Stats Section - Only show if user has goals */}
+        {goals && goals.length > 0 && (
+          <div className="mb-12">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+              <div className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-950/20 dark:to-emerald-950/20 rounded-2xl p-6 text-center border border-green-200 dark:border-green-800 shadow-sm">
+                <div className="text-3xl font-bold text-green-600 dark:text-green-400">{completedGoals}</div>
+                <div className="text-sm font-medium text-green-600 dark:text-green-400">{t('goals.goals_achieved')} 🎉</div>
+              </div>
+              <div className="bg-gradient-to-br from-blue-50 to-sky-50 dark:from-blue-950/20 dark:to-sky-950/20 rounded-2xl p-6 text-center border border-blue-200 dark:border-blue-800 shadow-sm">
+                <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">{goals?.length || 0}</div>
+                <div className="text-sm font-medium text-blue-600 dark:text-blue-400">{t('goals.active_goals')} 🎯</div>
+              </div>
+              <div className="bg-gradient-to-br from-purple-50 to-violet-50 dark:from-purple-950/20 dark:to-violet-950/20 rounded-2xl p-6 text-center border border-purple-200 dark:border-purple-800 shadow-sm">
+                <div className="text-3xl font-bold text-purple-600 dark:text-purple-400">
+                  ${new Intl.NumberFormat('en-US', { minimumFractionDigits: 0 }).format(totalSaved)}
+                </div>
+                <div className="text-sm font-medium text-purple-600 dark:text-purple-400">{t('goals.total_saved')} 💰</div>
+              </div>
+            </div>
+          </div>
+        )}
 
-        {/* Daily Engagement Component */}
-        <DailyEngagement
-          streakDays={streakDays}
-          todayGoalChecked={todayGoalChecked}
-          lastVisit={lastVisit}
-          onDailyCheckIn={() => {
-            // Handle daily check-in
-            console.log("Daily check-in clicked");
-          }}
-          onQuickSave={() => {
-            // Handle quick save
-            console.log("Quick save clicked");
-          }}
-        />
-
-        {/* Achievement Celebration */}
-        <AchievementCelebration
-          achievements={recentAchievements}
-          onCelebrate={(achievementId) => {
-            console.log("Celebrating achievement:", achievementId);
-          }}
-        />
-        
+        {/* Goals Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {sortedGoals.length === 0 ? (
-            <div className="col-span-full text-center py-12">
-              <div className="bg-muted rounded-lg p-8 max-w-md mx-auto">
-                <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Plus className="w-8 h-8 text-muted-foreground" />
+            <div className="col-span-full text-center py-16">
+              <div className="max-w-lg mx-auto">
+                <div className="w-24 h-24 bg-gradient-to-br from-primary/20 to-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                  <Plus className="w-12 h-12 text-primary" />
                 </div>
-                <h3 className="text-lg font-semibold text-foreground mb-2">
+                <h3 className="text-2xl font-bold text-foreground mb-4">
                   {t('goals.no_goals_yet')}
                 </h3>
-                <p className="text-muted-foreground mb-6">
+                <p className="text-lg text-muted-foreground mb-8">
                   {t('goals.start_with_popular_goal')}
                 </p>
                 <GoalSelector 
                   onSelectGoal={handleSelectPopularGoal}
                   trigger={
-                    <Button className="w-full">
-                      <Plus className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
+                    <Button size="lg" className="shadow-lg hover:shadow-xl transition-all duration-300">
+                      <Plus className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
                       {t('goals.choose_popular_goal')}
                     </Button>
                   }
