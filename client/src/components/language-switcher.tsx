@@ -5,7 +5,6 @@ import {
   SelectContent,
   SelectItem,
   SelectTrigger,
-  SelectValue,
 } from "@/components/ui/select";
 import { Globe } from "lucide-react";
 
@@ -50,13 +49,9 @@ export function LanguageSwitcher() {
       <SelectTrigger className="w-[140px] h-9">
         <div className="flex items-center space-x-2 rtl:space-x-reverse">
           <Globe className="h-4 w-4 text-muted-foreground" />
-          <SelectValue
-            placeholder={currentLanguage?.label || "בחר שפה"}
-          >
-            <span className="text-sm font-medium">
-              {currentLanguage?.short || "בחר שפה"}
-            </span>
-          </SelectValue>
+          <span className="text-sm font-medium">
+            {currentLanguage?.short || "בחר שפה"}
+          </span>
         </div>
       </SelectTrigger>
       <SelectContent className="bg-white dark:bg-gray-800 border border-border shadow-lg backdrop-blur-none opacity-100">
