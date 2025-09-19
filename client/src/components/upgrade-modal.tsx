@@ -27,44 +27,44 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
   const plans = [
     {
       id: "monthly",
-      name: "תוכנית חודשית",
+      name: t('subscription.monthly_plan'),
       price: 13.9,
       originalPrice: null,
       interval: "month",
       popular: false,
       icon: Zap,
-      description: "מושלם לבדיקה ראשונית",
+      description: t('subscription.monthly_description'),
       features: [
-        "מעקב הוצאות והכנסות ללא הגבלה",
-        "מעקב יעדי חיסכון ללא הגבלה", 
-        "מעקב השקעות ללא הגבלה",
-        "מעקב יעדים אישיים ללא הגבלה",
-        "דו\"חות פיננסיים מתקדמים",
-        "תמיכה בעברית, אנגלית ורוסית",
-        "ייעוץ מומחה עם יועץ פיננסי מוסמך",
-        "סינכרון בין מכשירים"
+        t('subscription.feature_budget_tracking'),
+        t('subscription.feature_investment_tracking'),
+        t('subscription.feature_goals_management'),
+        t('subscription.feature_expert_consultation'),
+        t('subscription.feature_multi_language'),
+        t('subscription.feature_real_time_analytics'),
+        t('premium_gate.expert_support'),
+        t('premium_gate.advanced_analytics')
       ]
     },
     {
       id: "yearly",
-      name: "תוכנית שנתית",
+      name: t('subscription.yearly_plan'),
       price: 99,
       originalPrice: 166.8,
       interval: "year", 
       popular: true,
       icon: Crown,
-      description: "הבחירה החכמה ביותר",
-      badge: "הכי פופולרי",
+      description: t('subscription.yearly_description'),
+      badge: t('subscription.best_deal'),
       savings: "$67.8",
       savingsPercent: "40%",
       features: [
-        "כל מה שיש בתוכנית החודשית",
-        "תמיכה עדיפות במייל וצ'אט",
-        "דו\"חות מתקדמים נוספים",
-        "ניתוח מגמות פיננסיות",
-        "התראות חכמות",
-        "גישה מוקדמת לפיצ'רים חדשים",
-        "חיסכון של $67.8 בשנה!"
+        t('premium_gate.all_monthly_features'),
+        t('subscription.feature_priority_support'),
+        t('subscription.feature_advanced_reports'),
+        t('premium_gate.advanced_analytics'),
+        t('premium_gate.priority_support'),
+        t('premium_gate.unlimited_entries'),
+        t('subscription.save_money')
       ]
     }
   ];
@@ -96,8 +96,8 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
         setLocation(`/subscription?${searchParams.toString()}`);
         
         toast({
-          title: "הועבר לתשלום 💳",
-          description: "הזן את פרטי האשראי שלך להשלמת השדרוג",
+          title: "Redirected to Payment 💳",
+          description: "Enter your credit card details to complete the upgrade",
         });
       }
     } catch (error: any) {
@@ -125,17 +125,17 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
           </div>
           
           <DialogTitle className="text-4xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-            שדרג ל-SmartBudget Pro
+            {t('upgrade.upgrade_to_premium')}
           </DialogTitle>
           
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            פתח את כל הפוטנציאל של הניהול הפיננסי החכם שלך
+            {t('subscription.unlock_full_potential')}
           </p>
 
           {featureName && (
             <div className="inline-flex items-center gap-2 bg-gradient-to-r from-amber-100 to-orange-100 dark:from-amber-950 dark:to-orange-950 text-amber-800 dark:text-amber-200 px-4 py-2 rounded-full text-sm font-medium border border-amber-300 dark:border-amber-800">
               <Star className="w-4 h-4" />
-              רוצה לגשת ל{featureName}? שדרג עכשיו!
+              Want to access {featureName}? {t('premium_gate.upgrade_now')}!
             </div>
           )}
         </DialogHeader>
@@ -150,16 +150,16 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
                   className="text-base font-medium py-3 rounded-lg data-[state=active]:bg-white data-[state=active]:text-blue-600 data-[state=active]:shadow-sm"
                   data-testid="tab-monthly"
                 >
-                  תשלום חודשי
+                  {t('subscription.monthly_plan')}
                 </TabsTrigger>
                 <TabsTrigger 
                   value="yearly" 
                   className="text-base font-medium py-3 rounded-lg data-[state=active]:bg-white data-[state=active]:text-blue-600 data-[state=active]:shadow-sm relative"
                   data-testid="tab-yearly"
                 >
-                  תשלום שנתי
+                  {t('subscription.yearly_plan')}
                   <Badge className="absolute -top-2 -right-2 bg-green-500 text-white text-xs px-2">
-                    חסוך 40%
+                    {t('subscription.save_30_percent').split(' ')[1]} {t('subscription.save_30_percent').split(' ')[2]}
                   </Badge>
                 </TabsTrigger>
               </TabsList>
@@ -198,11 +198,11 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
                     )}
                   </div>
                   <div className="text-lg text-muted-foreground">
-                    /{currentPlan.interval === "month" ? "חודש" : "שנה"}
+                    /{currentPlan.interval === "month" ? t('subscription.monthly') : t('subscription.yearly')}
                   </div>
                   {currentPlan.savings && (
                     <div className="bg-green-500 text-white px-4 py-2 rounded-full text-base font-bold inline-block">
-                      חסוך {currentPlan.savings} ({currentPlan.savingsPercent})
+                      Save {currentPlan.savings} ({currentPlan.savingsPercent})
                     </div>
                   )}
                 </div>
@@ -226,7 +226,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-green-800 dark:text-green-200">
                 <Sparkles className="w-5 h-5" />
-                סיכום ההזמנה שלך
+                Order Summary
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -243,7 +243,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
               {currentPlan.savings && (
                 <div className="text-center bg-white dark:bg-card p-3 rounded-lg border-2 border-green-200 dark:border-green-800">
                   <p className="text-green-600 font-bold text-lg">
-                    🎉 אתה חוסך {currentPlan.savings} השנה!
+                    🎉 You save {currentPlan.savings} this year!
                   </p>
                 </div>
               )}
@@ -254,11 +254,11 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
                 className="w-full h-14 text-lg font-bold bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
                 data-testid="button-upgrade-now"
               >
-                {isLoading ? "מעבד..." : `שדרג עכשיו ב-$${currentPlan.price}`}
+                {isLoading ? t('subscription.processing') : `${t('premium_gate.upgrade_now')} - $${currentPlan.price}`}
               </Button>
               
               <div className="text-center text-sm text-muted-foreground">
-                <p>💳 תשלום מאובטח | 🛡️ ביטול בכל עת</p>
+                <p>💳 {t('upgrade.payment_secure')} | 🛡️ {t('subscription.cancel_anytime')}</p>
               </div>
             </CardContent>
           </Card>
@@ -271,7 +271,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
             className="text-muted-foreground hover:text-foreground"
             data-testid="button-close-modal"
           >
-            אולי מאוחר יותר
+            {t('premium_gate.continue_later')}
           </Button>
         </div>
       </DialogContent>
