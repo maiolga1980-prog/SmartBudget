@@ -5,8 +5,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { Check, X, Star, Sparkles, Crown, Zap } from "lucide-react";
+import { Check, X, Star, Sparkles, Crown, Zap, Tag } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { Input } from "@/components/ui/input";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
@@ -23,6 +24,9 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
   const [, setLocation] = useLocation();
   const [selectedInterval, setSelectedInterval] = useState<"monthly" | "yearly">("yearly");
   const [isLoading, setIsLoading] = useState(false);
+  const [couponCode, setCouponCode] = useState("");
+  const [appliedCoupon, setAppliedCoupon] = useState<any>(null);
+  const [couponLoading, setCouponLoading] = useState(false);
 
   const plans = [
     {
@@ -71,12 +75,57 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
 
   const currentPlan = plans.find(p => p.id === selectedInterval) || plans[1];
 
+  // Calculate final price with coupon
+  const calculateFinalPrice = () => {
+    let finalPrice = currentPlan.price;
+    if (appliedCoupon) {
+      if (appliedCoupon.type === 'free_month' && selectedInterval === 'monthly') {
+        finalPrice = 0; // First month free
+      } else if (appliedCoupon.type === 'percentage') {
+        finalPrice = finalPrice * (1 - appliedCoupon.discount / 100);
+      } else if (appliedCoupon.type === 'fixed') {
+        finalPrice = Math.max(0, finalPrice - appliedCoupon.discount);
+      }
+    }
+    return finalPrice;
+  };
+
+  const handleValidateCoupon = async () => {
+    if (!couponCode.trim()) return;
+    
+    setCouponLoading(true);
+    try {
+      const response = await apiRequest("POST", "/api/validate-coupon", {
+        code: couponCode.trim().toUpperCase()
+      });
+
+      if (response.ok) {
+        const couponData = await response.json();
+        setAppliedCoupon(couponData);
+        toast({
+          title: "קופון הופעל בהצלחה! 🎉",
+          description: couponData.description,
+        });
+      }
+    } catch (error: any) {
+      toast({
+        title: "קופון לא תקין",
+        description: error.message || "הקופון שהזנת אינו תקף או שפג תוקפו",
+        variant: "destructive",
+      });
+    } finally {
+      setCouponLoading(false);
+    }
+  };
+
   const handleUpgrade = async () => {
     setIsLoading(true);
     try {
       const response = await apiRequest("POST", "/api/create-subscription", {
         planId: selectedInterval,
-        interval: currentPlan.interval === "month" ? "monthly" : "yearly"
+        interval: currentPlan.interval === "month" ? "monthly" : "yearly",
+        couponCode: appliedCoupon?.code || null,
+        finalAmount: Math.round(calculateFinalPrice() * 100) // Convert to cents
       });
 
       if (response.ok) {
@@ -219,6 +268,68 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
             </Card>
           </div>
 
+          <Separator className="my-6" />
+
+          {/* Coupon Section */}
+          <Card className="bg-gradient-to-r from-yellow-50 to-amber-50 dark:from-yellow-950/20 dark:to-amber-950/20 border-yellow-200 dark:border-yellow-800">
+            <CardContent className="p-6">
+              <div className="flex items-center gap-2 mb-4">
+                <Tag className="w-5 h-5 text-amber-600" />
+                <h3 className="text-lg font-semibold text-amber-800 dark:text-amber-200">
+                  יש לך קוד קופון?
+                </h3>
+              </div>
+              
+              {appliedCoupon ? (
+                <div className="bg-green-100 dark:bg-green-900/20 border border-green-300 dark:border-green-700 rounded-lg p-4 flex items-center justify-between">
+                  <div>
+                    <p className="font-semibold text-green-800 dark:text-green-200">
+                      קופון {appliedCoupon.code} הופעל!
+                    </p>
+                    <p className="text-sm text-green-600 dark:text-green-300">
+                      {appliedCoupon.description}
+                    </p>
+                  </div>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      setAppliedCoupon(null);
+                      setCouponCode("");
+                    }}
+                    className="text-green-700 hover:text-green-800 dark:text-green-300 dark:hover:text-green-200"
+                  >
+                    <X className="w-4 h-4" />
+                  </Button>
+                </div>
+              ) : (
+                <div className="flex gap-2">
+                  <Input
+                    placeholder="הזן קוד קופון (לדוגמה: FREEMONTH)"
+                    value={couponCode}
+                    onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
+                    className="flex-1"
+                    onKeyDown={(e) => e.key === 'Enter' && handleValidateCoupon()}
+                  />
+                  <Button
+                    onClick={handleValidateCoupon}
+                    disabled={!couponCode.trim() || couponLoading}
+                    variant="outline"
+                    className="bg-amber-500 hover:bg-amber-600 text-white border-amber-500 hover:border-amber-600"
+                  >
+                    {couponLoading ? "בודק..." : "החל"}
+                  </Button>
+                </div>
+              )}
+              
+              {!appliedCoupon && (
+                <p className="text-sm text-muted-foreground mt-2">
+                  💡 רמז: נסה את הקוד FREEMONTH לחודש הראשון חינם!
+                </p>
+              )}
+            </CardContent>
+          </Card>
+
           <Separator className="my-8" />
 
           {/* Payment Summary */}
@@ -236,11 +347,31 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
                   {currentPlan.originalPrice && (
                     <span className="text-muted-foreground line-through">${currentPlan.originalPrice}</span>
                   )}
-                  <span className="font-bold text-2xl text-green-600">${currentPlan.price}</span>
+                  {appliedCoupon && calculateFinalPrice() !== currentPlan.price ? (
+                    <div className="flex items-center gap-2">
+                      <span className="text-muted-foreground line-through">${currentPlan.price}</span>
+                      <span className="font-bold text-2xl text-green-600">${calculateFinalPrice()}</span>
+                    </div>
+                  ) : (
+                    <span className="font-bold text-2xl text-green-600">${currentPlan.price}</span>
+                  )}
                 </div>
               </div>
               
-              {currentPlan.savings && (
+              {appliedCoupon && (
+                <div className="text-center bg-gradient-to-r from-green-100 to-emerald-100 dark:from-green-900/20 dark:to-emerald-900/20 p-4 rounded-lg border-2 border-green-300 dark:border-green-700">
+                  <p className="text-green-700 dark:text-green-200 font-bold text-lg">
+                    🎉 קופון {appliedCoupon.code} - {appliedCoupon.description}
+                  </p>
+                  {calculateFinalPrice() === 0 && (
+                    <p className="text-green-600 dark:text-green-300 text-sm mt-1">
+                      החודש הראשון עלינו!
+                    </p>
+                  )}
+                </div>
+              )}
+              
+              {currentPlan.savings && !appliedCoupon && (
                 <div className="text-center bg-white dark:bg-card p-3 rounded-lg border-2 border-green-200 dark:border-green-800">
                   <p className="text-green-600 font-bold text-lg">
                     🎉 You save {currentPlan.savings} this year!
@@ -254,7 +385,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
                 className="w-full h-14 text-lg font-bold bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
                 data-testid="button-upgrade-now"
               >
-                {isLoading ? t('subscription.processing') : `${t('premium_gate.upgrade_now')} - $${currentPlan.price}`}
+                {isLoading ? t('subscription.processing') : `${t('premium_gate.upgrade_now')} - $${calculateFinalPrice()}`}
               </Button>
               
               <div className="text-center text-sm text-muted-foreground">

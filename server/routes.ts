@@ -558,6 +558,59 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Coupon validation endpoint
+  app.post("/api/validate-coupon", async (req, res) => {
+    if (!req.isAuthenticated()) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    try {
+      const { code } = req.body;
+      
+      if (!code || typeof code !== 'string') {
+        return res.status(400).json({ message: "Coupon code is required" });
+      }
+
+      // Define available coupons
+      const coupons: Record<string, any> = {
+        'FREEMONTH': {
+          code: 'FREEMONTH',
+          type: 'free_month',
+          description: 'החודש הראשון חינם!',
+          active: true,
+          applicable_to: ['monthly']
+        },
+        'WELCOME20': {
+          code: 'WELCOME20',
+          type: 'percentage',
+          discount: 20,
+          description: '20% הנחה לחברים חדשים',
+          active: true,
+          applicable_to: ['monthly', 'yearly']
+        },
+        'SAVE10': {
+          code: 'SAVE10',
+          type: 'fixed',
+          discount: 10,
+          description: '$10 הנחה על כל תוכנית',
+          active: true,
+          applicable_to: ['monthly', 'yearly']
+        }
+      };
+
+      const coupon = coupons[code.toUpperCase()];
+      
+      if (!coupon || !coupon.active) {
+        return res.status(400).json({ message: "Invalid or expired coupon code" });
+      }
+
+      res.json(coupon);
+    } catch (error: any) {
+      console.error("Error validating coupon:", error);
+      res.status(500).json({ message: "Error validating coupon: " + error.message });
+    }
+  });
+
   // Stripe subscription routes - temporarily disabled until proper implementation
   app.post("/api/create-subscription", async (req, res) => {
     // Authentication check
@@ -571,7 +624,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
     try {
       // Input validation
-      const { planId, interval } = req.body;
+      const { planId, interval, couponCode, finalAmount } = req.body;
       
       if (!planId || !interval || !['monthly', 'yearly'].includes(interval)) {
         return res.status(400).json({ message: "Invalid subscription plan" });
@@ -588,13 +641,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Invalid subscription interval" });
       }
 
+      // Use final amount if coupon is applied, otherwise use base price
+      const finalPriceInCents = finalAmount || selectedPrice.amount;
+
       // Create payment intent with Stripe
       const paymentIntent = await stripe.paymentIntents.create({
-        amount: selectedPrice.amount, // Amount in cents
+        amount: finalPriceInCents, // Amount in cents (after coupon discount)
         currency: 'usd',
         metadata: {
           planId,
-          interval
+          interval,
+          couponCode: couponCode || 'none',
+          originalAmount: selectedPrice.amount.toString()
         },
         automatic_payment_methods: {
           enabled: true,
@@ -603,9 +661,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       res.json({ 
         clientSecret: paymentIntent.client_secret,
-        amount: selectedPrice.amount,
+        amount: finalPriceInCents, // Return actual amount to be charged
+        originalAmount: selectedPrice.amount,
         planId,
-        interval
+        interval,
+        couponApplied: couponCode || null
       });
     } catch (error: any) {
       res

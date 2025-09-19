@@ -6,12 +6,17 @@ The application follows a clean architecture pattern with separate client and se
 
 # Recent Changes
 
-**September 18, 2025**: Removed coupon functionality per user request
-- Eliminated all coupon-related API endpoints (/api/validate-coupon)
-- Removed coupon logic from subscription creation process
-- Cleaned up coupon UI components and state from frontend
-- Simplified pricing display to show direct plan prices
-- Application reverted to version without coupon system
+**September 19, 2025**: Re-implemented comprehensive coupon system
+- Added `/api/validate-coupon` endpoint with support for multiple coupon types
+- Implemented three coupon types: free_month, percentage discount, and fixed amount discount
+- Enhanced upgrade modal with coupon input UI and real-time validation
+- Added visual feedback for applied coupons with savings display
+- Integrated coupon discounts into Stripe payment processing
+- Pre-configured coupons: FREEMONTH (first month free), WELCOME20 (20% off), SAVE10 ($10 off)
+- Fixed language adaptation - all upgrade modal text now properly adapts to user's language setting
+- Updated pricing display to show original price with strikethrough when coupons are applied
+
+**September 18, 2025**: Previously removed coupon functionality (now restored)
 
 # User Preferences
 
