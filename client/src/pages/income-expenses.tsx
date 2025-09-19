@@ -8,6 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 // PremiumGate removed - now using UsageLimitWarning and useCanCreateFeature
 import { UsageLimitWarning, useCanCreateFeature } from "@/components/usage-limit-warning";
 import { useExpertContact } from "@/hooks/use-expert-contact";
+import { CompactUpgradeButton } from "@/components/upgrade-button";
 import { 
   Plus, Edit, Trash2, Paperclip, MessageCircle, Mail,
   Utensils, Car, Gamepad2, Heart, ShoppingBag, 
@@ -287,7 +288,9 @@ export default function IncomeExpenses() {
               {t('transactions.subtitle')}
             </p>
           </div>
-          <Button 
+          <div className="flex items-center gap-4">
+            <CompactUpgradeButton />
+            <Button 
             onClick={() => handleAddTransaction()}
             disabled={!canCreate}
             className="w-full sm:w-auto bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white font-bold px-8 py-4 text-lg rounded-xl shadow-2xl hover:shadow-3xl transform hover:scale-105 transition-all duration-300 border-4 border-orange-300 hover:border-orange-400 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
@@ -296,6 +299,7 @@ export default function IncomeExpenses() {
             <Plus className="w-6 h-6 mr-3 rtl:mr-0 rtl:ml-3" />
             {t('transactions.add_transaction')}
           </Button>
+          </div>
         </div>
 
         {/* Usage Limit Warning */}

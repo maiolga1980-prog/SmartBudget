@@ -27,6 +27,9 @@ import {
   Sparkles
 } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
+import { CompactUpgradeButton } from "@/components/upgrade-button";
+import { usePremiumLimits } from "@/components/premium-gate";
+import { apiRequest } from "@/lib/queryClient";
 
 interface CalculationResult {
   totalAmount: number;
@@ -48,6 +51,7 @@ export default function Calculator() {
   const [periodYears, setPeriodYears] = useState(10);
   const [compoundFrequency, setCompoundFrequency] = useState(12);
   const [result, setResult] = useState<CalculationResult | null>(null);
+  const { checkLimit } = usePremiumLimits();
 
   const formatCurrency = (amount: number) => {
     // Dynamic locale based on current language
@@ -128,6 +132,39 @@ export default function Calculator() {
     };
 
     setResult(calculationResult);
+
+    // Note: Usage tracking is now handled separately in handleCalculateClick
+  };
+
+
+  const handleCalculateClick = async () => {
+    // Check calculator usage limit first
+    const limitCheck = checkLimit('calculator', 0);
+    if (limitCheck.isBlocked) {
+      alert(t('calculator.usage_limit_reached'));
+      return;
+    }
+
+    try {
+      // Track calculator usage BEFORE calculating
+      await apiRequest('/api/calculator/track-usage', {
+        method: 'POST'
+      });
+      
+      // Only calculate if tracking succeeded
+      calculateCompoundInterest();
+      
+      // Invalidate usage limits to update UI
+      // queryClient.invalidateQueries(['usage-limits']);
+      
+    } catch (error: any) {
+      if (error.response?.data?.code === 'LIMIT_REACHED' || error.message?.includes('LIMIT_REACHED')) {
+        alert(t('calculator.usage_limit_reached'));
+      } else {
+        console.error('Error tracking calculator usage:', error);
+        alert('Error processing calculation. Please try again.');
+      }
+    }
   };
 
   // Real-time calculation when inputs change
@@ -204,9 +241,14 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
       <div className="max-w-6xl mx-auto">
         {/* Hero Section */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 bg-gradient-to-r from-yellow-400 to-orange-500 text-black px-4 py-2 rounded-full text-sm font-medium mb-4">
-            <Crown className="w-4 h-4" />
-            {t('calculator.financial_freedom_calculator')}
+          <div className="flex justify-center items-center mb-4">
+            <div className="inline-flex items-center gap-2 bg-gradient-to-r from-yellow-400 to-orange-500 text-black px-4 py-2 rounded-full text-sm font-medium">
+              <Crown className="w-4 h-4" />
+              {t('calculator.financial_freedom_calculator')}
+            </div>
+            <div className="ml-4">
+              <CompactUpgradeButton />
+            </div>
           </div>
           <h1 className="text-4xl lg:text-5xl font-bold text-foreground mb-4" data-testid="text-calculator-title">
             {t('calculator.how_much_first_million')}
@@ -335,12 +377,13 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
                 </div>
 
                 <Button 
-                  onClick={calculateCompoundInterest} 
-                  className="w-full bg-gradient-to-r from-primary to-blue-600 hover:from-primary/90 hover:to-blue-700 text-white font-medium py-3 text-lg shadow-lg hover:shadow-xl transition-all duration-200"
+                  onClick={handleCalculateClick} 
+                  disabled={checkLimit('calculator', 0).isBlocked}
+                  className="w-full bg-gradient-to-r from-primary to-blue-600 hover:from-primary/90 hover:to-blue-700 text-white font-medium py-3 text-lg shadow-lg hover:shadow-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                   data-testid="button-calculate"
                 >
                   <CalculatorIcon className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
-                  {t('calculator.calculate_now_button')}
+                  {checkLimit('calculator', 0).isBlocked ? t('calculator.usage_limit_reached') : t('calculator.calculate_now_button')}
                 </Button>
                 
                 {/* Call to Action - Expert Button */}

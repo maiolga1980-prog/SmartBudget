@@ -10,6 +10,7 @@ import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { AddSavingsDialog } from "@/components/add-savings-dialog";
 import { PremiumGate, usePremiumLimits } from "@/components/premium-gate";
+import { CompactUpgradeButton } from "@/components/upgrade-button";
 
 export default function Savings() {
   const { t } = useTranslation();
@@ -84,10 +85,12 @@ export default function Savings() {
                 {t('savings.subtitle')}
               </p>
             </div>
-            <PremiumGate
+            <div className="flex items-center gap-4">
+              <CompactUpgradeButton />
+              <PremiumGate
               isBlocked={checkLimit('savingsGoals', savingsGoals?.length || 0).isBlocked}
               currentCount={savingsGoals?.length || 0}
-              limit={checkLimit('savingsGoals', 0).limit || 3}
+              limit={checkLimit('savingsGoals', 0).limit || 2}
               featureName={t('savings.feature_name')}
             >
               <AddSavingsDialog />

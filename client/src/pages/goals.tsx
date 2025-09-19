@@ -13,6 +13,7 @@ import { AddGoalDialog } from "@/components/add-goal-dialog";
 import { AchievementCelebration } from "@/components/achievement-celebration";
 import { DailyEngagement } from "@/components/daily-engagement";
 import { popularGoals, type PopularGoal } from "@/data/popular-goals";
+import { CompactUpgradeButton } from "@/components/upgrade-button";
 
 export default function Goals() {
   const { t, i18n } = useTranslation();
@@ -135,6 +136,9 @@ export default function Goals() {
                   {randomMotivation}
                 </p>
               </div>
+            </div>
+            <div className="ml-4">
+              <CompactUpgradeButton />
             </div>
           </div>
 

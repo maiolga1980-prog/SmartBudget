@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useDashboardSummary } from "@/hooks/use-financial-data";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Wallet, TrendingUp, TrendingDown, Target, Paperclip } from "lucide-react";
+import { CompactUpgradeButton } from "@/components/upgrade-button";
 
 export default function Dashboard() {
   const { t } = useTranslation();
@@ -41,12 +42,17 @@ export default function Dashboard() {
     <div className="p-4 lg:p-8 fade-in" data-testid="page-dashboard">
       <div className="max-w-7xl mx-auto">
         <div className="mb-8">
-          <h2 className="text-2xl font-bold text-foreground mb-2" data-testid="text-dashboard-title">
-            {t('dashboard.title')}
-          </h2>
-          <p className="text-muted-foreground" data-testid="text-dashboard-subtitle">
-            {t('dashboard.subtitle')}
-          </p>
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-2xl font-bold text-foreground mb-2" data-testid="text-dashboard-title">
+                {t('dashboard.title')}
+              </h2>
+              <p className="text-muted-foreground" data-testid="text-dashboard-subtitle">
+                {t('dashboard.subtitle')}
+              </p>
+            </div>
+            <CompactUpgradeButton />
+          </div>
         </div>
 
         {/* Summary Cards */}
