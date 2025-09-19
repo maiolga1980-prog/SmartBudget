@@ -1556,9 +1556,10 @@ const detectBrowserLanguage = () => {
   return "he";
 };
 
-// Clear any stored language preference to force Hebrew default
+// Clear any stored language preference and force Hebrew as default
 if (typeof localStorage !== 'undefined') {
   localStorage.removeItem('i18nextLng');
+  localStorage.setItem('i18nextLng', 'he');
 }
 
 i18next
