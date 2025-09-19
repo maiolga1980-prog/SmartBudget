@@ -27,15 +27,20 @@ const stripe = stripeSecretKey ? new Stripe(stripeSecretKey, {
 }) : null;
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Block all HEAD requests to prevent server flooding
+  // Global HEAD request handler - MUST be first for Vite HMR
   app.use((req, res, next) => {
     if (req.method === 'HEAD') {
-      return res.status(404).end();
+      return res.sendStatus(200);
     }
     next();
   });
 
-  // Setup authentication first
+  // Health check endpoint
+  app.get("/api", (req, res) => {
+    res.json({ status: "ok", message: "SmartBudget API is running" });
+  });
+
+  // Setup authentication
   setupAuth(app);
   // Transactions
   app.get("/api/transactions", async (req, res) => {
