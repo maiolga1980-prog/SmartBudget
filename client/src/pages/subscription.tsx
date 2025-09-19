@@ -162,6 +162,48 @@ export default function Subscription() {
     }
   ];
 
+  // Check URL params for pre-selected plan and client secret
+  useEffect(() => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const planId = urlParams.get('planId');
+    const interval = urlParams.get('interval');
+    const urlClientSecret = urlParams.get('clientSecret');
+    const amount = urlParams.get('amount');
+
+    if (planId && interval && urlClientSecret) {
+      // Find the matching plan or create one from URL params
+      let plan = plans.find(p => p.id === planId);
+      
+      if (!plan && amount) {
+        // Create plan object from URL params if not found in predefined plans
+        plan = {
+          id: planId,
+          name: interval === 'monthly' ? t('subscription.monthly_plan') : t('subscription.yearly_plan'),
+          description: interval === 'monthly' ? t('subscription.monthly_description') : t('subscription.yearly_description'),
+          price: parseFloat(amount) / 100, // Convert from cents
+          interval: interval as 'monthly' | 'yearly',
+          features: [
+            t('subscription.feature_budget_tracking'),
+            t('subscription.feature_investment_tracking'),
+            t('subscription.feature_goals_management'),
+            t('subscription.feature_expert_consultation'),
+            t('subscription.feature_multi_language'),
+            t('subscription.feature_real_time_analytics'),
+          ]
+        };
+      }
+      
+      if (plan) {
+        setSelectedPlan(plan);
+        setClientSecret(urlClientSecret);
+        
+        // Clean up URL
+        const newUrl = window.location.pathname;
+        window.history.replaceState({}, '', newUrl);
+      }
+    }
+  }, [t, plans]);
+
   const handlePlanSelect = async (plan: SubscriptionPlan) => {
     if (!stripePromise) {
       toast({

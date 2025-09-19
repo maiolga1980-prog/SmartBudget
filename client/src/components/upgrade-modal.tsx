@@ -8,6 +8,7 @@ import { Separator } from "@/components/ui/separator";
 import { Check, X, Star, Sparkles, Crown, Zap } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { useLocation } from "wouter";
 
 interface UpgradeModalProps {
   open: boolean;
@@ -18,6 +19,7 @@ interface UpgradeModalProps {
 export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalProps) {
   const { t } = useTranslation();
   const { toast } = useToast();
+  const [, setLocation] = useLocation();
   const [selectedPlan, setSelectedPlan] = useState<string>("yearly");
   const [isLoading, setIsLoading] = useState(false);
 
@@ -79,16 +81,23 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
       if (response.ok) {
         const data = await response.json();
         
-        toast({
-          title: "נפלא! 🎉",
-          description: `שדרגת בהצלחה לתוכנית ${currentPlan.name}`,
-        });
+        // Close modal and redirect to subscription page with client secret
         onOpenChange(false);
         
-        // Redirect to payment or handle success
-        if (data.redirectUrl) {
-          window.location.href = data.redirectUrl;
-        }
+        // Navigate to subscription page with plan details
+        const searchParams = new URLSearchParams({
+          planId: selectedPlan,
+          interval: currentPlan.interval === "month" ? "monthly" : "yearly",
+          clientSecret: data.clientSecret || '',
+          amount: data.amount?.toString() || currentPlan.price.toString()
+        });
+        
+        setLocation(`/subscription?${searchParams.toString()}`);
+        
+        toast({
+          title: "הועבר לתשלום 💳",
+          description: "הזן את פרטי האשראי שלך להשלמת השדרוג",
+        });
       }
     } catch (error: any) {
       toast({
