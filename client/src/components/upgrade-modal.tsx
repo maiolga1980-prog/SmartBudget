@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { Check, X, Star, Sparkles, Crown, Zap, Tag } from "lucide-react";
+import { Check, X, Star, Sparkles, Crown, Zap, Tag, CreditCard, Shield } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { apiRequest } from "@/lib/queryClient";
@@ -52,24 +52,20 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
     {
       id: "yearly",
       name: t('subscription.yearly_plan'),
-      price: 99,
-      originalPrice: 166.8,
+      price: 139,
+      originalPrice: 279,
       interval: "year", 
       popular: true,
       icon: Crown,
       description: t('subscription.yearly_description'),
       badge: t('subscription.best_deal'),
-      savings: "$67.8",
-      savingsPercent: "40%",
+      savings: "$140",
+      savingsPercent: "50%",
       highlight: true,
       features: [
-        t('premium_gate.all_monthly_features'),
-        t('subscription.feature_priority_support'),
-        t('subscription.feature_advanced_reports'),
-        t('premium_gate.advanced_analytics'),
-        t('premium_gate.priority_support'),
-        t('premium_gate.unlimited_entries'),
-        t('subscription.save_money')
+        "מגבלות חינמי",
+        "כל התכונות החזקות", 
+        "תמיכה צמודה"
       ]
     }
   ];
@@ -209,7 +205,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
                 >
                   {t('subscription.yearly_plan')}
                   <Badge className="absolute -top-2 -right-2 bg-green-500 text-white text-xs px-2">
-                    {currentPlan.savingsPercent} חסכון
+                    חיסכון {currentPlan.savingsPercent}
                   </Badge>
                 </TabsTrigger>
               </TabsList>
@@ -334,7 +330,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-green-800 dark:text-green-200">
                 <Sparkles className="w-5 h-5" />
-                Order Summary
+                סיכום הזמנה
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -357,12 +353,13 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
               
               {appliedCoupon && (
                 <div className="text-center bg-gradient-to-r from-green-100 to-emerald-100 dark:from-green-900/20 dark:to-emerald-900/20 p-4 rounded-lg border-2 border-green-300 dark:border-green-700">
-                  <p className="text-green-700 dark:text-green-200 font-bold text-lg">
-                    🎉 Coupon {appliedCoupon.code} - {appliedCoupon.description}
+                  <p className="text-green-700 dark:text-green-200 font-bold text-lg flex items-center justify-center gap-2">
+                    <Sparkles className="w-5 h-5" />
+                    קופון {appliedCoupon.code} - {appliedCoupon.description}
                   </p>
                   {calculateFinalPrice() === 0 && (
                     <p className="text-green-600 dark:text-green-300 text-sm mt-1">
-                      First month is on us!
+                      החודש הראשון עלינו!
                     </p>
                   )}
                 </div>
@@ -370,8 +367,9 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
               
               {currentPlan.savings && !appliedCoupon && (
                 <div className="text-center bg-white dark:bg-card p-3 rounded-lg border-2 border-green-200 dark:border-green-800">
-                  <p className="text-green-600 font-bold text-lg">
-                    🎉 You save {currentPlan.savings} this year!
+                  <p className="text-green-600 font-bold text-lg flex items-center justify-center gap-2">
+                    <Sparkles className="w-5 h-5" />
+                    את/ה חוסך/ת {currentPlan.savings} השנה!
                   </p>
                 </div>
               )}
@@ -379,14 +377,14 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
               <Button 
                 onClick={handleUpgrade} 
                 disabled={isLoading}
-                className="w-full h-14 text-lg font-bold bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
+                className="w-full h-14 text-lg font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-lg"
                 data-testid="button-upgrade-now"
               >
-                {isLoading ? t('subscription.processing') : `${t('premium_gate.upgrade_now')} - $${calculateFinalPrice()}`}
+                {isLoading ? "מעבד..." : "שדרגו עכשיו!"}
               </Button>
               
               <div className="text-center text-sm text-muted-foreground">
-                <p>💳 {t('upgrade.payment_secure')} | 🛡️ {t('subscription.cancel_anytime')}</p>
+                <p>{t('upgrade.payment_secure')} | {t('subscription.cancel_anytime')}</p>
               </div>
             </CardContent>
           </Card>
