@@ -158,7 +158,7 @@ export function UpgradeModal({ open, onOpenChange }: UpgradeModalProps) {
                       /{plan.interval === "month" ? "חודש" : "שנה"}
                     </div>
                     {plan.id === "yearly" && (
-                      <div className="text-sm text-green-600 font-medium">
+                      <div className="text-sm text-white font-medium">
                         חיסכון של $67.8 (40%)
                       </div>
                     )}
