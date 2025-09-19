@@ -1552,9 +1552,14 @@ const ru = {
 
 const fallbackLng = "he";
 const detectBrowserLanguage = () => {
-  const browserLang = navigator.language.split('-')[0];
-  return ["he", "en", "ru"].includes(browserLang) ? browserLang : fallbackLng;
+  // Always return Hebrew as default language
+  return "he";
 };
+
+// Clear any stored language preference to force Hebrew default
+if (typeof localStorage !== 'undefined') {
+  localStorage.removeItem('i18nextLng');
+}
 
 i18next
   .use(initReactI18next)
