@@ -28,7 +28,6 @@ import {
 } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { CompactUpgradeButton } from "@/components/upgrade-button";
-import { usePremiumLimits } from "@/components/premium-gate";
 import { apiRequest } from "@/lib/queryClient";
 
 interface CalculationResult {
@@ -51,7 +50,6 @@ export default function Calculator() {
   const [periodYears, setPeriodYears] = useState(10);
   const [compoundFrequency, setCompoundFrequency] = useState(12);
   const [result, setResult] = useState<CalculationResult | null>(null);
-  const { checkLimit } = usePremiumLimits();
 
   const formatCurrency = (amount: number) => {
     // Dynamic locale based on current language
@@ -138,18 +136,11 @@ export default function Calculator() {
 
 
   const handleCalculateClick = async () => {
-    // Check calculator usage limit first
-    const limitCheck = checkLimit('calculator', 0);
-    if (limitCheck.isBlocked) {
-      alert(t('calculator.usage_limit_reached'));
-      return;
-    }
-
+    // Skip premium check for calculator for now
+    
     try {
       // Track calculator usage BEFORE calculating
-      await apiRequest('/api/calculator/track-usage', {
-        method: 'POST'
-      });
+      await apiRequest('/api/calculator/track-usage', 'POST');
       
       // Only calculate if tracking succeeded
       calculateCompoundInterest();
@@ -378,12 +369,12 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
 
                 <Button 
                   onClick={handleCalculateClick} 
-                  disabled={checkLimit('calculator', 0).isBlocked}
+                  disabled={false}
                   className="w-full bg-gradient-to-r from-primary to-blue-600 hover:from-primary hover:to-blue-700 text-white font-medium py-3 text-lg shadow-lg hover:shadow-xl transition-all duration-200 disabled:cursor-not-allowed"
                   data-testid="button-calculate"
                 >
                   <CalculatorIcon className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
-                  {checkLimit('calculator', 0).isBlocked ? t('calculator.usage_limit_reached') : t('calculator.calculate_now_button')}
+                  {t('calculator.calculate_now_button')}
                 </Button>
                 
                 {/* Call to Action - Expert Button */}
