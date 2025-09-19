@@ -78,6 +78,8 @@ export function CompactUpgradeButton(props: Omit<UpgradeButtonProps, 'compact'>)
 
 // Mini version for inline usage
 export function MiniUpgradeButton(props: Omit<UpgradeButtonProps, 'compact' | 'size'>) {
+  const { t } = useTranslation();
+  
   return (
     <UpgradeButton 
       {...props} 
@@ -85,7 +87,7 @@ export function MiniUpgradeButton(props: Omit<UpgradeButtonProps, 'compact' | 's
       size="sm"
       variant="outline"
       showSparkles={false}
-      text="שדרג/י"
+      text={t('upgrade.upgrade')}
       className="h-6 px-2 text-xs"
     />
   );

@@ -78,7 +78,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
 
   // Calculate final price with coupon
   const calculateFinalPrice = (): number => {
-    let finalPrice = currentPlan.price;
+    let finalPrice: number = currentPlan.price;
     if (appliedCoupon) {
       if (appliedCoupon.type === 'free_month' && selectedInterval === 'monthly') {
         finalPrice = 0; // First month free
@@ -104,14 +104,14 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
         const couponData = await response.json();
         setAppliedCoupon(couponData);
         toast({
-          title: "הקופון הוחל בהצלחה!",
+          title: t('subscription.coupon_applied_success'),
           description: couponData.description,
         });
       }
     } catch (error: any) {
       toast({
-        title: "קוד קופון לא חוקי",
-        description: error.message || "הקוד שהזנת אינו חוקי או פג תוקפו",
+        title: t('subscription.invalid_coupon_code'),
+        description: error.message || t('subscription.coupon_invalid_expired'),
         variant: "destructive",
       });
     } finally {
@@ -125,8 +125,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
       const response = await apiRequest("POST", "/api/create-subscription", {
         planId: selectedInterval,
         interval: currentPlan.interval === "month" ? "monthly" : "yearly",
-        couponCode: appliedCoupon?.code || null,
-        finalAmount: Math.round(calculateFinalPrice() * 100) // Convert to cents
+        couponCode: appliedCoupon?.code || null
       });
 
       if (response.ok) {
@@ -146,8 +145,8 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
         setLocation(`/subscription?${searchParams.toString()}`);
         
         toast({
-          title: "מועבר לתשלום",
-          description: "הכנס/י את פרטי כרטיס האשראי כדי להשלים את השדרוג",
+          title: t('subscription.redirecting_to_payment'),
+          description: t('subscription.redirect_description'),
         });
       }
     } catch (error: any) {

@@ -625,17 +625,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
 
     try {
-      // Input validation
-      const { planId, interval, couponCode, finalAmount } = req.body;
+      // Input validation (removed finalAmount for security)
+      const { planId, interval, couponCode } = req.body;
       
       if (!planId || !interval || !['monthly', 'yearly'].includes(interval)) {
         return res.status(400).json({ message: "Invalid subscription plan" });
       }
 
-      // Define base prices
+      // Import centralized pricing
+      const { SERVER_PRICING, VALID_COUPONS } = await import('./data/pricing');
+      
+      // Define base prices from centralized config
       const basePrices = {
-        monthly: { amount: 1390 }, // $13.90 monthly
-        yearly: { amount: 9900 }   // $99 yearly
+        monthly: { amount: SERVER_PRICING.MONTHLY_PRICE * 100 }, // Convert to cents
+        yearly: { amount: SERVER_PRICING.YEARLY_PRICE * 100 }    // Convert to cents
       };
       
       const selectedPrice = basePrices[interval as keyof typeof basePrices];
@@ -643,8 +646,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Invalid subscription interval" });
       }
 
-      // Use final amount if coupon is applied, otherwise use base price
-      const finalPriceInCents = finalAmount || selectedPrice.amount;
+      // Calculate final price with coupon validation (server-side calculation)
+      let finalPriceInCents = selectedPrice.amount;
+      
+      if (couponCode) {
+        const coupon = VALID_COUPONS[couponCode.toUpperCase() as keyof typeof VALID_COUPONS];
+        
+        if (coupon && coupon.eligiblePlans.includes(interval)) {
+          if (coupon.type === 'free_month' && interval === 'monthly') {
+            finalPriceInCents = 0; // First month free
+          } else if (coupon.type === 'percentage' && 'discount' in coupon) {
+            finalPriceInCents = Math.round(finalPriceInCents * (1 - coupon.discount / 100));
+          } else if (coupon.type === 'fixed' && 'discount' in coupon) {
+            finalPriceInCents = Math.max(0, finalPriceInCents - (coupon.discount * 100)); // Convert to cents
+          }
+        }
+      }
 
       // Create payment intent with Stripe
       const paymentIntent = await stripe.paymentIntents.create({
