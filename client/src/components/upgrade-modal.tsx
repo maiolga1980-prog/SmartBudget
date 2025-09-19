@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Check, X, Star, Sparkles, Crown, Zap } from "lucide-react";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
@@ -20,7 +21,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
   const { t } = useTranslation();
   const { toast } = useToast();
   const [, setLocation] = useLocation();
-  const [selectedPlan, setSelectedPlan] = useState<string>("yearly");
+  const [selectedInterval, setSelectedInterval] = useState<"monthly" | "yearly">("yearly");
   const [isLoading, setIsLoading] = useState(false);
 
   const plans = [
@@ -68,13 +69,13 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
     }
   ];
 
-  const currentPlan = plans.find(p => p.id === selectedPlan) || plans[1];
+  const currentPlan = plans.find(p => p.id === selectedInterval) || plans[1];
 
   const handleUpgrade = async () => {
     setIsLoading(true);
     try {
       const response = await apiRequest("POST", "/api/create-subscription", {
-        planId: selectedPlan,
+        planId: selectedInterval,
         interval: currentPlan.interval === "month" ? "monthly" : "yearly"
       });
 
@@ -86,7 +87,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
         
         // Navigate to subscription page with plan details
         const searchParams = new URLSearchParams({
-          planId: selectedPlan,
+          planId: selectedInterval,
           interval: currentPlan.interval === "month" ? "monthly" : "yearly",
           clientSecret: data.clientSecret || '',
           amount: data.amount?.toString() || currentPlan.price.toString()
@@ -140,67 +141,82 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
         </DialogHeader>
 
         <div className="space-y-8">
-          {/* Plan Selection */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {plans.map((plan) => {
-              const IconComponent = plan.icon;
-              return (
-                <Card 
-                  key={plan.id}
-                  className={`relative cursor-pointer transition-all duration-300 hover:shadow-2xl hover:scale-[1.02] ${
-                    selectedPlan === plan.id 
-                      ? 'ring-4 ring-blue-500 shadow-2xl border-blue-500' 
-                      : 'hover:border-blue-300 shadow-lg'
-                  } ${plan.popular ? 'bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/20 dark:to-indigo-950/20 border-blue-300' : 'bg-white dark:bg-card'} overflow-hidden`}
-                  onClick={() => setSelectedPlan(plan.id)}
-                  data-testid={`plan-${plan.id}`}
+          {/* Plan Selection Tabs */}
+          <div className="flex justify-center">
+            <Tabs value={selectedInterval} onValueChange={(value) => setSelectedInterval(value as "monthly" | "yearly")} className="w-full max-w-md">
+              <TabsList className="grid w-full grid-cols-2 h-14 bg-gray-100 dark:bg-gray-800 rounded-xl p-1">
+                <TabsTrigger 
+                  value="monthly" 
+                  className="text-base font-medium py-3 rounded-lg data-[state=active]:bg-white data-[state=active]:text-blue-600 data-[state=active]:shadow-sm"
+                  data-testid="tab-monthly"
                 >
-                  {plan.popular && (
-                    <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-blue-500 to-purple-500 text-white text-sm px-4 py-1 shadow-lg">
-                      <Crown className="w-4 h-4 mr-1" />
-                      {plan.badge}
-                    </Badge>
+                  תשלום חודשי
+                </TabsTrigger>
+                <TabsTrigger 
+                  value="yearly" 
+                  className="text-base font-medium py-3 rounded-lg data-[state=active]:bg-white data-[state=active]:text-blue-600 data-[state=active]:shadow-sm relative"
+                  data-testid="tab-yearly"
+                >
+                  תשלום שנתי
+                  <Badge className="absolute -top-2 -right-2 bg-green-500 text-white text-xs px-2">
+                    חסוך 40%
+                  </Badge>
+                </TabsTrigger>
+              </TabsList>
+            </Tabs>
+          </div>
+
+          {/* Selected Plan Display */}
+          <div className="flex justify-center">
+            <Card className={`w-full max-w-lg relative transition-all duration-300 shadow-2xl ${
+              currentPlan.popular 
+                ? 'bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-950/20 dark:to-indigo-950/20 border-blue-300 ring-2 ring-blue-500' 
+                : 'bg-white dark:bg-card border-gray-200'
+            }`}>
+              {currentPlan.popular && (
+                <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-blue-500 to-purple-500 text-white text-sm px-4 py-1 shadow-lg">
+                  <Crown className="w-4 h-4 mr-1" />
+                  {currentPlan.badge}
+                </Badge>
+              )}
+              
+              <CardHeader className="text-center pb-4 relative">
+                <div className="flex justify-center mb-4">
+                  <div className={`p-3 rounded-full ${currentPlan.popular ? 'bg-gradient-to-r from-blue-500 to-purple-500' : 'bg-gray-100 dark:bg-gray-800'}`}>
+                    <currentPlan.icon className={`w-8 h-8 ${currentPlan.popular ? 'text-white' : 'text-gray-600 dark:text-gray-300'}`} />
+                  </div>
+                </div>
+                
+                <CardTitle className="text-3xl font-bold">{currentPlan.name}</CardTitle>
+                <p className="text-muted-foreground">{currentPlan.description}</p>
+                
+                <div className="space-y-3 mt-6">
+                  <div className="flex items-center justify-center gap-2">
+                    <span className="text-5xl font-bold text-blue-600">${currentPlan.price}</span>
+                    {currentPlan.originalPrice && (
+                      <span className="text-2xl text-muted-foreground line-through">${currentPlan.originalPrice}</span>
+                    )}
+                  </div>
+                  <div className="text-lg text-muted-foreground">
+                    /{currentPlan.interval === "month" ? "חודש" : "שנה"}
+                  </div>
+                  {currentPlan.savings && (
+                    <div className="bg-green-500 text-white px-4 py-2 rounded-full text-base font-bold inline-block">
+                      חסוך {currentPlan.savings} ({currentPlan.savingsPercent})
+                    </div>
                   )}
-                  
-                  <CardHeader className="text-center pb-4 relative">
-                    <div className="flex justify-center mb-4">
-                      <div className={`p-3 rounded-full ${plan.popular ? 'bg-gradient-to-r from-blue-500 to-purple-500' : 'bg-gray-100 dark:bg-gray-800'}`}>
-                        <IconComponent className={`w-8 h-8 ${plan.popular ? 'text-white' : 'text-gray-600 dark:text-gray-300'}`} />
-                      </div>
-                    </div>
-                    
-                    <CardTitle className="text-2xl font-bold">{plan.name}</CardTitle>
-                    <p className="text-muted-foreground text-sm">{plan.description}</p>
-                    
-                    <div className="space-y-2 mt-4">
-                      <div className="flex items-center justify-center gap-2">
-                        <span className="text-4xl font-bold">${plan.price}</span>
-                        {plan.originalPrice && (
-                          <span className="text-xl text-muted-foreground line-through">${plan.originalPrice}</span>
-                        )}
-                      </div>
-                      <div className="text-sm text-muted-foreground">
-                        /{plan.interval === "month" ? "חודש" : "שנה"}
-                      </div>
-                      {plan.savings && (
-                        <div className="bg-green-500 text-white px-3 py-1 rounded-full text-sm font-bold inline-block">
-                          חסוך {plan.savings} ({plan.savingsPercent})
-                        </div>
-                      )}
-                    </div>
-                  </CardHeader>
-                  
-                  <CardContent className="space-y-3">
-                    {plan.features.map((feature, index) => (
-                      <div key={index} className="flex items-start gap-3">
-                        <Check className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
-                        <span className="text-sm leading-relaxed">{feature}</span>
-                      </div>
-                    ))}
-                  </CardContent>
-                </Card>
-              );
-            })}
+                </div>
+              </CardHeader>
+              
+              <CardContent className="space-y-4">
+                {currentPlan.features.map((feature, index) => (
+                  <div key={index} className="flex items-start gap-3">
+                    <Check className="w-5 h-5 text-green-500 mt-0.5 flex-shrink-0" />
+                    <span className="text-base leading-relaxed">{feature}</span>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
           </div>
 
           <Separator className="my-8" />
