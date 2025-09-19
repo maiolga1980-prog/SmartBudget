@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { popularGoals, type PopularGoal } from "@/data/popular-goals";
-import { Car, Plane, Laptop, Home, Heart, Gamepad2, Shield, Dumbbell, Plus, ExternalLink, Sparkles } from "lucide-react";
+import { Car, Plane, Laptop, Home, Heart, Gamepad2, Shield, Dumbbell, Plus, ExternalLink, Sparkles, Coffee, Users, Star, Gift } from "lucide-react";
 
 interface GoalSelectorProps {
   onSelectGoal: (goal: PopularGoal) => void;
@@ -35,6 +35,14 @@ export function GoalSelector({ onSelectGoal, trigger }: GoalSelectorProps) {
         return Shield;
       case 'health':
         return Dumbbell;
+      case 'experiences':
+        return Coffee;
+      case 'relationships':
+        return Users;
+      case 'personal-care':
+        return Star;
+      case 'small-pleasures':
+        return Gift;
       default:
         return Plus;
     }
@@ -86,7 +94,11 @@ export function GoalSelector({ onSelectGoal, trigger }: GoalSelectorProps) {
       'life-events': { he: 'אירועי חיים', en: 'Life Events', ru: 'События жизни' },
       gaming: { he: 'משחקים', en: 'Gaming', ru: 'Игры' },
       savings: { he: 'חיסכון', en: 'Savings', ru: 'Накопления' },
-      health: { he: 'בריאות', en: 'Health', ru: 'Здоровье' }
+      health: { he: 'בריאות', en: 'Health', ru: 'Здоровье' },
+      experiences: { he: 'חוויות', en: 'Experiences', ru: 'Впечатления' },
+      relationships: { he: 'מערכות יחסים', en: 'Relationships', ru: 'Отношения' },
+      'personal-care': { he: 'טיפוח עצמי', en: 'Personal Care', ru: 'Личный уход' },
+      'small-pleasures': { he: 'הנאות קטנות', en: 'Small Pleasures', ru: 'Маленькие радости' }
     };
     return {
       name: (categoryNames as any)[category]?.[currentLang] || category,
