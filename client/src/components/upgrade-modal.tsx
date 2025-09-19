@@ -258,7 +258,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
               </Button>
               
               <div className="text-center text-sm text-muted-foreground">
-                <p>💳 תשלום מאובטח | 🛡️ ביטול בכל עת | 🔄 החזר כספי 30 יום</p>
+                <p>💳 תשלום מאובטח | 🛡️ ביטול בכל עת</p>
               </div>
             </CardContent>
           </Card>
