@@ -30,14 +30,16 @@ export const goals = pgTable("goals", {
   userId: varchar("user_id").notNull(),
   name: text("name").notNull(),
   description: text("description"),
-  targetAmount: decimal("target_amount", { precision: 10, scale: 2 }).notNull(),
-  currentAmount: decimal("current_amount", { precision: 10, scale: 2 }).notNull().default("0"),
+  type: text("type", { enum: ["financial", "wish"] }).notNull().default("financial"),
+  targetAmount: decimal("target_amount", { precision: 10, scale: 2 }),
+  currentAmount: decimal("current_amount", { precision: 10, scale: 2 }).default("0"),
   priority: text("priority", { enum: ["high", "medium", "low"] }).notNull().default("medium"),
   targetDate: timestamp("target_date"),
   category: text("category").notNull(),
   imageUrl: text("image_url"),
   linkUrl: text("link_url"),
   linkTitle: text("link_title"),
+  completed: text("completed", { enum: ["true", "false"] }).notNull().default("false"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
@@ -76,6 +78,9 @@ export const insertGoalSchema = createInsertSchema(goals).omit({
   id: true,
   userId: true,
   createdAt: true,
+}).extend({
+  targetAmount: z.string().optional().transform((val) => val || undefined),
+  currentAmount: z.string().optional().transform((val) => val || "0"),
 });
 
 export const insertCategorySchema = createInsertSchema(categories).omit({
