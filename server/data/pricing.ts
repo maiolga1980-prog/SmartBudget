@@ -1,10 +1,35 @@
 // Server-side pricing configuration - authoritative source
 export const SERVER_PRICING = {
-  MONTHLY_PRICE: 11.9,
-  YEARLY_PRICE: 119,
-  ORIGINAL_YEARLY_PRICE: 279,
-  DISCOUNT_PERCENT: 57,
-  YEARLY_SAVINGS: 160
+  MONTHLY_PRICE: 9.9,
+  YEARLY_PRICE: 99,
+  ORIGINAL_YEARLY_PRICE: 199,
+  DISCOUNT_PERCENT: 50,
+  YEARLY_SAVINGS: 100
+} as const;
+
+// Language-specific pricing for server-side operations
+export const SERVER_PRICING_BY_LANG = {
+  he: {
+    MONTHLY_PRICE: 35, // ~$9.9 in ILS
+    YEARLY_PRICE: 350, // ~$99 in ILS
+    ORIGINAL_YEARLY_PRICE: 700, // ~$199 in ILS
+    DISCOUNT_PERCENT: 50,
+    YEARLY_SAVINGS: 350
+  },
+  en: {
+    MONTHLY_PRICE: 9.9,
+    YEARLY_PRICE: 99,
+    ORIGINAL_YEARLY_PRICE: 199,
+    DISCOUNT_PERCENT: 50,
+    YEARLY_SAVINGS: 100
+  },
+  ru: {
+    MONTHLY_PRICE: 9.9,
+    YEARLY_PRICE: 99,
+    ORIGINAL_YEARLY_PRICE: 199,
+    DISCOUNT_PERCENT: 50,
+    YEARLY_SAVINGS: 100
+  }
 } as const;
 
 // Server-side coupon configuration

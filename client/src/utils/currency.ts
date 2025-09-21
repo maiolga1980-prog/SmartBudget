@@ -1,10 +1,17 @@
-import { CURRENCY_BY_LANG, type SupportedLanguage } from '@/data/pricing';
+import { CURRENCY_BY_LANG, PRICING_BY_LANG, type SupportedLanguage } from '@/data/pricing';
 
 // Re-export for convenience
 export type { SupportedLanguage };
 
 /**
- * Format currency amount according to language locale
+ * Get language-specific pricing
+ */
+export function getPricingForLanguage(language: SupportedLanguage = 'he') {
+  return PRICING_BY_LANG[language];
+}
+
+/**
+ * Format currency amount according to language locale using pre-converted amounts
  */
 export function formatCurrency(amount: number, language: SupportedLanguage = 'he'): string {
   const currencyInfo = CURRENCY_BY_LANG[language];
@@ -16,8 +23,6 @@ export function formatCurrency(amount: number, language: SupportedLanguage = 'he
     ru: 'ru-RU'
   };
   
-  // For Hebrew, convert USD to ILS (approximate rate: 1 USD = 3.7 ILS)
-  const finalAmount = language === 'he' ? amount * 3.7 : amount;
   const currency = currencyInfo.code;
   
   return new Intl.NumberFormat(localeMap[language], {
@@ -25,7 +30,7 @@ export function formatCurrency(amount: number, language: SupportedLanguage = 'he
     currency: currency,
     minimumFractionDigits: 0,
     maximumFractionDigits: currency === 'ILS' ? 0 : 2
-  }).format(finalAmount);
+  }).format(amount);
 }
 
 /**

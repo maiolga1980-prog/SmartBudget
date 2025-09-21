@@ -9,6 +9,8 @@ import { Separator } from "@/components/ui/separator";
 import { Check, Crown, CreditCard } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { PRICING_BY_LANG, CURRENCY_BY_LANG, type SupportedLanguage } from "@/data/pricing";
+import { formatCurrency, getPricingForLanguage } from "@/utils/currency";
 
 // Load Stripe - temporarily disabled until environment variables are properly configured
 // In production, this should come from process.env.VITE_STRIPE_PUBLIC_KEY
@@ -36,7 +38,7 @@ const SubscribeForm = ({ selectedPlan }: { selectedPlan: SubscriptionPlan }) => 
   const stripe = useStripe();
   const elements = useElements();
   const { toast } = useToast();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -88,7 +90,7 @@ const SubscribeForm = ({ selectedPlan }: { selectedPlan: SubscriptionPlan }) => 
             {selectedPlan.name}
           </CardTitle>
           <CardDescription>
-            <span className="text-3xl font-bold">${selectedPlan.price}</span>
+            <span className="text-3xl font-bold">{formatCurrency(selectedPlan.price, i18n.language as SupportedLanguage)}</span>
             <span className="text-muted-foreground">/{t(`subscription.${selectedPlan.interval}`)}</span>
           </CardDescription>
         </CardHeader>
@@ -120,17 +122,21 @@ const SubscribeForm = ({ selectedPlan }: { selectedPlan: SubscriptionPlan }) => 
 };
 
 export default function Subscription() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [selectedPlan, setSelectedPlan] = useState<SubscriptionPlan | null>(null);
   const [clientSecret, setClientSecret] = useState("");
   const { toast } = useToast();
+
+  // Get language-specific pricing
+  const currentLang = i18n.language as SupportedLanguage;
+  const pricing = getPricingForLanguage(currentLang);
 
   const plans: SubscriptionPlan[] = [
     {
       id: "monthly",
       name: t('subscription.monthly_plan'),
       description: t('subscription.monthly_description'),
-      price: 13.9,
+      price: pricing.MONTHLY_PRICE,
       interval: "monthly",
       features: [
         t('subscription.feature_budget_tracking'),
@@ -145,7 +151,8 @@ export default function Subscription() {
       id: "yearly",
       name: t('subscription.yearly_plan'),
       description: t('subscription.yearly_description'),
-      price: 99,
+      price: pricing.YEARLY_PRICE,
+      originalPrice: pricing.ORIGINAL_YEARLY_PRICE,
       interval: "yearly",
       popular: true,
       badge: t('subscription.best_deal'),
@@ -301,9 +308,9 @@ export default function Subscription() {
               <CardDescription>{plan.description}</CardDescription>
               <div className="mt-4">
                 <div className="flex items-center justify-center gap-2">
-                  <span className="text-4xl font-bold">${plan.price}</span>
+                  <span className="text-4xl font-bold">{formatCurrency(plan.price, currentLang)}</span>
                   {plan.originalPrice && plan.originalPrice > plan.price && (
-                    <span className="text-lg text-muted-foreground line-through">${plan.originalPrice}</span>
+                    <span className="text-lg text-muted-foreground line-through">{formatCurrency(plan.originalPrice, currentLang)}</span>
                   )}
                 </div>
                 <span className="text-muted-foreground">
