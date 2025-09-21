@@ -23,9 +23,12 @@ export function GoalCard({ goal, index }: GoalCardProps) {
     }).format(numAmount);
   };
 
-  const currentAmount = parseFloat(goal.currentAmount);
-  const targetAmount = parseFloat(goal.targetAmount);
+  // Handle both financial goals and wishes
+  const isWish = goal.type === 'wish';
+  const currentAmount = goal.currentAmount ? parseFloat(goal.currentAmount) : 0;
+  const targetAmount = goal.targetAmount ? parseFloat(goal.targetAmount) : 0;
   const percentage = targetAmount > 0 ? (currentAmount / targetAmount) * 100 : 0;
+  const isCompleted = goal.completed === 'true';
 
   // Calculate time remaining
   const targetDate = goal.targetDate ? new Date(goal.targetDate) : null;
@@ -105,6 +108,13 @@ export function GoalCard({ goal, index }: GoalCardProps) {
     });
   };
 
+  const handleToggleCompleted = () => {
+    updateGoal.mutate({
+      id: goal.id,
+      data: { completed: isCompleted ? 'false' : 'true' }
+    });
+  };
+
   const handleEdit = () => {
     // This would typically open an edit modal
     console.log('Edit goal:', goal.id);
@@ -169,23 +179,42 @@ export function GoalCard({ goal, index }: GoalCardProps) {
             </div>
           )}
 
-          {/* Progress */}
-          <div className="mb-4">
-            <div className="flex justify-between text-sm mb-2">
-              <span className="text-muted-foreground">{t('goals.progress')}</span>
-              <span className="text-foreground font-medium">
-                {formatCurrency(currentAmount)} / {formatCurrency(targetAmount)}
-              </span>
+          {/* Progress or Completion Status */}
+          {isWish ? (
+            <div className="mb-4">
+              <div className="flex items-center justify-center">
+                {isCompleted ? (
+                  <div className="flex items-center space-x-2 text-green-600 dark:text-green-400">
+                    <div className="w-8 h-8 rounded-full bg-green-100 dark:bg-green-900 flex items-center justify-center">
+                      <span className="text-xl">✓</span>
+                    </div>
+                    <span className="font-medium">{t('subscription.wish_completed')}</span>
+                  </div>
+                ) : (
+                  <div className="text-muted-foreground text-center">
+                    <span>{t('subscription.wish_card_title')}</span>
+                  </div>
+                )}
+              </div>
             </div>
-            <Progress 
-              value={Math.min(percentage, 100)} 
-              className="h-2"
-              data-testid={`progress-goal-${index}`}
-            />
-            <p className="text-xs text-muted-foreground mt-1">
-              {percentage.toFixed(1)}% {t('savings.completed')}
-            </p>
-          </div>
+          ) : (
+            <div className="mb-4">
+              <div className="flex justify-between text-sm mb-2">
+                <span className="text-muted-foreground">{t('goals.progress')}</span>
+                <span className="text-foreground font-medium">
+                  {formatCurrency(currentAmount)} / {formatCurrency(targetAmount)}
+                </span>
+              </div>
+              <Progress 
+                value={Math.min(percentage, 100)} 
+                className="h-2"
+                data-testid={`progress-goal-${index}`}
+              />
+              <p className="text-xs text-muted-foreground mt-1">
+                {percentage.toFixed(1)}% {t('savings.completed')}
+              </p>
+            </div>
+          )}
 
           {/* Details */}
           <div className="space-y-2 text-sm mb-4">
@@ -200,7 +229,7 @@ export function GoalCard({ goal, index }: GoalCardProps) {
                 </span>
               </div>
             )}
-            {monthlyRequired > 0 && (
+            {!isWish && monthlyRequired > 0 && (
               <div className="flex justify-between">
                 <span className="text-muted-foreground">{t('goals.monthly_required')}:</span>
                 <span className="text-foreground font-medium">
@@ -212,22 +241,46 @@ export function GoalCard({ goal, index }: GoalCardProps) {
 
           {/* Action Buttons */}
           <div className="flex space-x-2 rtl:space-x-reverse">
-            <Button
-              className="flex-1"
-              onClick={handleAddAmount}
-              disabled={updateGoal.isPending}
-              data-testid={`button-add-amount-${index}`}
-            >
-              {t('goals.add_amount')}
-            </Button>
-            <Button
-              variant="outline"
-              size="icon"
-              onClick={handleEdit}
-              data-testid={`button-edit-goal-${index}`}
-            >
-              <Edit className="w-4 h-4" />
-            </Button>
+            {isWish ? (
+              <>
+                <Button
+                  className="flex-1"
+                  onClick={handleToggleCompleted}
+                  disabled={updateGoal.isPending}
+                  variant={isCompleted ? "outline" : "default"}
+                  data-testid={`button-toggle-completed-${index}`}
+                >
+                  {isCompleted ? t('subscription.wish_completed') : t('subscription.mark_completed')}
+                </Button>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  onClick={handleEdit}
+                  data-testid={`button-edit-wish-${index}`}
+                >
+                  <Edit className="w-4 h-4" />
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button
+                  className="flex-1"
+                  onClick={handleAddAmount}
+                  disabled={updateGoal.isPending}
+                  data-testid={`button-add-amount-${index}`}
+                >
+                  {t('goals.add_amount')}
+                </Button>
+                <Button
+                  variant="outline"
+                  size="icon"
+                  onClick={handleEdit}
+                  data-testid={`button-edit-goal-${index}`}
+                >
+                  <Edit className="w-4 h-4" />
+                </Button>
+              </>
+            )}
           </div>
         </div>
       </CardContent>
