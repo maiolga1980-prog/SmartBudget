@@ -38,6 +38,7 @@ export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
     defaultValues: {
       name: "",
       description: "",
+      type: "financial",
       targetAmount: "0",
       currentAmount: "0",
       priority: "medium",
@@ -48,12 +49,14 @@ export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
     },
   });
 
+  const watchedType = form.watch("type");
+
   const onSubmit = async (data: GoalFormData) => {
     try {
       const submitData = {
         ...data,
-        targetAmount: data.targetAmount?.toString() || "0",
-        currentAmount: data.currentAmount?.toString() || "0",
+        targetAmount: data.type === "wish" ? undefined : (data.targetAmount?.toString() || "0"),
+        currentAmount: data.type === "wish" ? "0" : (data.currentAmount?.toString() || "0"),
         targetDate: data.targetDate || undefined,
       };
 
@@ -120,13 +123,35 @@ export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
 
             <FormField
               control={form.control}
+              name="type"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel className="text-base font-semibold text-foreground">{t('goal_form.goal_type')} *</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger className="h-12 border-2 focus:border-primary transition-colors">
+                        <SelectValue placeholder={t('goal_form.select_type')} />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value="financial">{t('subscription.financial_type')}</SelectItem>
+                      <SelectItem value="wish">{t('subscription.wish_type')}</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
               name="description"
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>{t('goal_form.description')}</FormLabel>
                   <FormControl>
                     <Textarea 
-                      placeholder={t('goal_form.description_placeholder')} 
+                      placeholder={watchedType === "wish" ? t('goal_form.wish_description_placeholder') : t('goal_form.description_placeholder')} 
                       {...field} 
                       value={field.value || ""}
                     />
@@ -136,43 +161,45 @@ export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
               )}
             />
 
-            <div className="grid grid-cols-2 gap-4">
-              <FormField
-                control={form.control}
-                name="targetAmount"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('goal_form.target_amount')} *</FormLabel>
-                    <FormControl>
-                      <Input 
-                        type="number" 
-                        placeholder="150000" 
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+            {watchedType === "financial" && (
+              <div className="grid grid-cols-2 gap-4">
+                <FormField
+                  control={form.control}
+                  name="targetAmount"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('goal_form.target_amount')} *</FormLabel>
+                      <FormControl>
+                        <Input 
+                          type="number" 
+                          placeholder="150000" 
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
 
-              <FormField
-                control={form.control}
-                name="currentAmount"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('goal_form.current_amount')}</FormLabel>
-                    <FormControl>
-                      <Input 
-                        type="number" 
-                        placeholder="0" 
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            </div>
+                <FormField
+                  control={form.control}
+                  name="currentAmount"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>{t('goal_form.current_amount')}</FormLabel>
+                      <FormControl>
+                        <Input 
+                          type="number" 
+                          placeholder="0" 
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+            )}
 
             <div className="grid grid-cols-2 gap-4">
               <FormField

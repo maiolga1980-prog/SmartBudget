@@ -253,8 +253,11 @@ const he = {
   },
   "goal_form": {
     "new_goal": "משאלה חדשה",
-    "goal_name": "שם המשאלה",
+    "goal_name": "שם המטרה/משאלה",
     "goal_name_placeholder": "לדוגמה: רכב חדש",
+    "goal_type": "סוג",
+    "select_type": "בחר/י סוג",
+    "wish_description_placeholder": "תאר/י את המשאלה שלך...",
     "description": "תיאור",
     "description_placeholder": "תאר את המשאלה שלך...",
     "target_amount": "סכום יעד",
