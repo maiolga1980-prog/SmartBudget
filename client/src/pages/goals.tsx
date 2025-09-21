@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { useTranslation } from "react-i18next";
 import { useGoals, useCreateGoal } from "@/hooks/use-financial-data";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Plus, Edit } from "lucide-react";
+import { Plus, Edit, Target, Heart } from "lucide-react";
 import { PremiumGate, usePremiumLimits } from "@/components/premium-gate";
 import { Progress } from "@/components/ui/progress";
 import { GoalCard } from "@/components/goal-card";
@@ -12,12 +12,15 @@ import { GoalSelector } from "@/components/goal-selector";
 import { AddGoalDialog } from "@/components/add-goal-dialog";
 import { popularGoals, type PopularGoal } from "@/data/popular-goals";
 import { CompactUpgradeButton } from "@/components/upgrade-button";
+import { useState } from "react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function Goals() {
   const { t, i18n } = useTranslation();
   const { data: goals, isLoading } = useGoals();
   const createGoal = useCreateGoal();
   const { checkLimit } = usePremiumLimits();
+  const [activeTab, setActiveTab] = useState("all");
 
   const handleSelectPopularGoal = (popularGoal: PopularGoal) => {
     const currentLang = i18n.language as 'he' | 'en' | 'ru';
@@ -64,15 +67,31 @@ export default function Goals() {
     return (priorityOrder[b.priority] || 0) - (priorityOrder[a.priority] || 0);
   }) || [];
 
+  // Filter goals based on active tab
+  const filteredGoals = sortedGoals.filter(goal => {
+    if (activeTab === "all") return true;
+    if (activeTab === "financial") return goal.type === "financial";
+    if (activeTab === "wishes") return goal.type === "wish";
+    return true;
+  });
+
+  const financialGoals = sortedGoals.filter(goal => goal.type === "financial");
+  const wishes = sortedGoals.filter(goal => goal.type === "wish");
+  const completedWishes = wishes.filter(wish => wish.completed === "true").length;
+
   // Calculate achievements for motivation
   const completedGoals = goals?.filter(goal => {
-    const current = parseFloat(goal.currentAmount);
-    const target = parseFloat(goal.targetAmount);
+    if (goal.type === "wish") {
+      return goal.completed === "true";
+    }
+    const current = parseFloat(goal.currentAmount || "0");
+    const target = parseFloat(goal.targetAmount || "0");
     return current >= target;
   }).length || 0;
 
   const totalSaved = goals?.reduce((sum, goal) => {
-    return sum + parseFloat(goal.currentAmount);
+    if (goal.type === "wish") return sum;
+    return sum + parseFloat(goal.currentAmount || "0");
   }, 0) || 0;
 
   const dailyMotivation = [
@@ -130,14 +149,18 @@ export default function Goals() {
         {/* Stats Section - Only show if user has goals */}
         {goals && goals.length > 0 && (
           <div className="mb-12">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
               <div className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-950/20 dark:to-emerald-950/20 rounded-2xl p-6 text-center border border-green-200 dark:border-green-800 shadow-sm">
                 <div className="text-3xl font-bold text-green-600 dark:text-green-400">{completedGoals}</div>
                 <div className="text-sm font-medium text-green-600 dark:text-green-400">{t('goals.goals_achieved')} 🎉</div>
               </div>
               <div className="bg-gradient-to-br from-blue-50 to-sky-50 dark:from-blue-950/20 dark:to-sky-950/20 rounded-2xl p-6 text-center border border-blue-200 dark:border-blue-800 shadow-sm">
-                <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">{goals?.length || 0}</div>
-                <div className="text-sm font-medium text-blue-600 dark:text-blue-400">{t('goals.active_goals')} 🎯</div>
+                <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">{financialGoals.length}</div>
+                <div className="text-sm font-medium text-blue-600 dark:text-blue-400">{t('goals.financial_goals')} 🎯</div>
+              </div>
+              <div className="bg-gradient-to-br from-pink-50 to-rose-50 dark:from-pink-950/20 dark:to-rose-950/20 rounded-2xl p-6 text-center border border-pink-200 dark:border-pink-800 shadow-sm">
+                <div className="text-3xl font-bold text-pink-600 dark:text-pink-400">{wishes.length}</div>
+                <div className="text-sm font-medium text-pink-600 dark:text-pink-400">{t('goals.wishes')} 💝</div>
               </div>
               <div className="bg-gradient-to-br from-purple-50 to-violet-50 dark:from-purple-950/20 dark:to-violet-950/20 rounded-2xl p-6 text-center border border-purple-200 dark:border-purple-800 shadow-sm">
                 <div className="text-3xl font-bold text-purple-600 dark:text-purple-400">
@@ -149,37 +172,63 @@ export default function Goals() {
           </div>
         )}
 
-        {/* Goals Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {sortedGoals.length === 0 ? (
-            <div className="col-span-full text-center py-16">
-              <div className="max-w-lg mx-auto">
-                <div className="w-24 h-24 bg-gradient-to-br from-primary/20 to-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                  <Plus className="w-12 h-12 text-primary" />
+        {/* Tabs for filtering goals/wishes */}
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+          <TabsList className="grid w-full max-w-md mx-auto grid-cols-3 mb-8">
+            <TabsTrigger value="all" className="flex items-center gap-2" data-testid="tab-all">
+              <Target className="w-4 h-4" />
+              {t('goals.all')}
+            </TabsTrigger>
+            <TabsTrigger value="financial" className="flex items-center gap-2" data-testid="tab-financial">
+              <Target className="w-4 h-4" />
+              {t('goals.financial')}
+            </TabsTrigger>
+            <TabsTrigger value="wishes" className="flex items-center gap-2" data-testid="tab-wishes">
+              <Heart className="w-4 h-4" />
+              {t('goals.wishes')}
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value={activeTab}>
+            {/* Goals Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              {filteredGoals.length === 0 ? (
+                <div className="col-span-full text-center py-16">
+                  <div className="max-w-lg mx-auto">
+                    <div className="w-24 h-24 bg-gradient-to-br from-primary/20 to-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                      <Plus className="w-12 h-12 text-primary" />
+                    </div>
+                    <h3 className="text-2xl font-bold text-foreground mb-4">
+                      {activeTab === "wishes" ? t('goals.no_wishes_yet') : 
+                       activeTab === "financial" ? t('goals.no_financial_goals_yet') : 
+                       t('goals.no_goals_yet')}
+                    </h3>
+                    <p className="text-lg text-muted-foreground mb-8">
+                      {activeTab === "wishes" ? t('goals.start_with_first_wish') :
+                       activeTab === "financial" ? t('goals.start_with_financial_goal') :
+                       t('goals.start_with_popular_goal')}
+                    </p>
+                    <GoalSelector 
+                      onSelectGoal={handleSelectPopularGoal}
+                      trigger={
+                        <Button size="lg" className="shadow-lg hover:shadow-xl transition-all duration-300">
+                          <Plus className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
+                          {activeTab === "wishes" ? t('goals.add_first_wish') :
+                           activeTab === "financial" ? t('goals.add_financial_goal') :
+                           t('goals.choose_popular_goal')}
+                        </Button>
+                      }
+                    />
+                  </div>
                 </div>
-                <h3 className="text-2xl font-bold text-foreground mb-4">
-                  {t('goals.no_goals_yet')}
-                </h3>
-                <p className="text-lg text-muted-foreground mb-8">
-                  {t('goals.start_with_popular_goal')}
-                </p>
-                <GoalSelector 
-                  onSelectGoal={handleSelectPopularGoal}
-                  trigger={
-                    <Button size="lg" className="shadow-lg hover:shadow-xl transition-all duration-300">
-                      <Plus className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
-                      {t('goals.choose_popular_goal')}
-                    </Button>
-                  }
-                />
-              </div>
+              ) : (
+                filteredGoals.map((goal, index) => (
+                  <GoalCard key={goal.id} goal={goal} index={index} />
+                ))
+              )}
             </div>
-          ) : (
-            sortedGoals.map((goal, index) => (
-              <GoalCard key={goal.id} goal={goal} index={index} />
-            ))
-          )}
-        </div>
+          </TabsContent>
+        </Tabs>
       </div>
     </div>
   );
