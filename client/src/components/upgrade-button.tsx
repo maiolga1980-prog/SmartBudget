@@ -4,8 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Crown, Sparkles } from "lucide-react";
 import { UpgradeModal } from "@/components/upgrade-modal";
 import { useUsageLimits } from "@/hooks/use-usage-limits";
-import { PRICING } from "@/data/pricing";
-import { formatCurrency, type SupportedLanguage } from "@/utils/currency";
+import { getPricingForLanguage, formatCurrency, type SupportedLanguage } from "@/utils/currency";
 
 interface UpgradeButtonProps {
   variant?: "default" | "secondary" | "outline" | "ghost" | "destructive";
@@ -62,7 +61,9 @@ export function UpgradeButton({
 // Compact version for headers and toolbars
 export function CompactUpgradeButton(props: Omit<UpgradeButtonProps, 'compact'>) {
   const { t, i18n } = useTranslation();
-  const price = formatCurrency(PRICING.YEARLY_PRICE, i18n.language as SupportedLanguage);
+  const lang = i18n.language as SupportedLanguage;
+  const pricing = getPricingForLanguage(lang);
+  const price = formatCurrency(pricing.YEARLY_PRICE, lang);
   
   return (
     <UpgradeButton 
