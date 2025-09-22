@@ -201,9 +201,10 @@ export function PremiumGate({
                 </Button>
               </Link>
               <Button 
-                variant="outline" 
+                variant="secondary" 
                 size="lg" 
                 onClick={closeModal}
+                className="bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-gray-200 border border-gray-300 dark:border-gray-600 hover:bg-gray-200 dark:hover:bg-gray-700"
                 data-testid="button-continue-later"
               >
                 {t('premium_gate.continue_later')}
