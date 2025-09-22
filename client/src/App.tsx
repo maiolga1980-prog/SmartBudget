@@ -7,6 +7,7 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import { MobileTabs } from "@/components/mobile-tabs";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { GenderSelector } from "@/components/gender-selector";
 import { Wallet } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import "@/lib/i18n";
@@ -72,9 +73,10 @@ function App() {
                       </h1>
                     </div>
 
-                    {/* Language Switcher */}
-                    <div className="relative z-10">
+                    {/* Language Switcher and Gender Selector */}
+                    <div className="flex items-center gap-3 relative z-10">
                       <LanguageSwitcher />
+                      <GenderSelector />
                     </div>
                   </div>
                 </div>
