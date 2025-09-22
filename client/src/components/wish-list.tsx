@@ -17,7 +17,7 @@ import { useToast } from "@/hooks/use-toast";
 import type { WishListItem, InsertWishListItem } from "@shared/schema";
 
 const wishListSchema = z.object({
-  title: z.string().min(1, "כותרת נדרשת"),
+  title: z.string().min(1, "required"),
   description: z.string().optional(),
 });
 
@@ -58,14 +58,14 @@ export function WishList() {
       setIsAddDialogOpen(false);
       form.reset();
       toast({
-        title: "משאלה נוספה בהצלחה!",
-        description: "המשאלה החדשה נוספה לרשימה שלך",
+        title: t('wishlist.wish_added'),
+        description: t('wishlist.wish_added_desc'),
       });
     },
     onError: () => {
       toast({
-        title: "שגיאה",
-        description: "לא ניתן היה להוסיף את המשאלה",
+        title: t('wishlist.error'),
+        description: t('wishlist.error_add'),
         variant: "destructive",
       });
     },
@@ -87,8 +87,8 @@ export function WishList() {
     },
     onError: () => {
       toast({
-        title: "שגיאה",
-        description: "לא ניתן היה לעדכן את המשאלה",
+        title: t('wishlist.error'),
+        description: t('wishlist.error_update'),
         variant: "destructive",
       });
     },
@@ -106,14 +106,14 @@ export function WishList() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['/api/wishlist'] });
       toast({
-        title: "משאלה נמחקה",
-        description: "המשאלה הוסרה מהרשימה שלך",
+        title: t('wishlist.wish_deleted'),
+        description: t('wishlist.wish_deleted_desc'),
       });
     },
     onError: () => {
       toast({
-        title: "שגיאה",
-        description: "לא ניתן היה למחוק את המשאלה",
+        title: t('wishlist.error'),
+        description: t('wishlist.error_delete'),
         variant: "destructive",
       });
     },
@@ -134,7 +134,7 @@ export function WishList() {
   };
 
   const handleDelete = (id: string) => {
-    if (confirm("האם אתה בטוח שברצונך למחוק משאלה זו?")) {
+    if (confirm(t('wishlist.delete_confirmation'))) {
       deleteMutation.mutate(id);
     }
   };
@@ -145,7 +145,7 @@ export function WishList() {
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
             <Heart className="w-5 h-5 text-pink-500" />
-            רשימת משאלות
+            {t('wishlist.title')}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -161,7 +161,7 @@ export function WishList() {
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2">
             <Heart className="w-5 h-5 text-pink-500" />
-            רשימת משאלות
+            {t('wishlist.title')}
           </CardTitle>
           <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
             <DialogTrigger asChild>
@@ -171,12 +171,12 @@ export function WishList() {
                 className="flex items-center gap-1"
               >
                 <Plus className="w-4 h-4" />
-                הוסף משאלה
+                {t('wishlist.add_wish')}
               </Button>
             </DialogTrigger>
             <DialogContent className="sm:max-w-md">
               <DialogHeader>
-                <DialogTitle>הוסף משאלה חדשה</DialogTitle>
+                <DialogTitle>{t('wishlist.add_new_wish')}</DialogTitle>
               </DialogHeader>
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
@@ -185,11 +185,11 @@ export function WishList() {
                     name="title"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>כותרת המשאלה</FormLabel>
+                        <FormLabel>{t('wishlist.wish_title')}</FormLabel>
                         <FormControl>
                           <Input 
                             {...field}
-                            placeholder="למשל: טיול באיטליה"
+                            placeholder={t('wishlist.wish_title_placeholder')}
                             data-testid="input-wish-title"
                           />
                         </FormControl>
@@ -202,11 +202,11 @@ export function WishList() {
                     name="description"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>תיאור (אופציונלי)</FormLabel>
+                        <FormLabel>{t('wishlist.wish_description')}</FormLabel>
                         <FormControl>
                           <Textarea
                             {...field}
-                            placeholder="פרטים נוספים על המשאלה..."
+                            placeholder={t('wishlist.wish_description_placeholder')}
                             rows={3}
                             data-testid="input-wish-description"
                           />
@@ -222,14 +222,14 @@ export function WishList() {
                       onClick={() => setIsAddDialogOpen(false)}
                       data-testid="button-cancel-wish"
                     >
-                      ביטול
+                      {t('wishlist.cancel')}
                     </Button>
                     <Button 
                       type="submit" 
                       disabled={createMutation.isPending}
                       data-testid="button-save-wish"
                     >
-                      {createMutation.isPending ? "שומר..." : "שמור"}
+                      {createMutation.isPending ? t('wishlist.saving') : t('wishlist.save')}
                     </Button>
                   </div>
                 </form>
@@ -242,8 +242,8 @@ export function WishList() {
         {wishList.length === 0 ? (
           <div className="text-center text-muted-foreground py-8">
             <Heart className="w-12 h-12 mx-auto mb-4 text-pink-200" />
-            <p>עדיין אין לך משאלות ברשימה</p>
-            <p className="text-sm">הוסף משאלות שתרצה להגשים בעתיד</p>
+            <p>{t('wishlist.no_wishes_yet')}</p>
+            <p className="text-sm">{t('wishlist.no_wishes_subtitle')}</p>
           </div>
         ) : (
           <div className="space-y-3">
@@ -289,7 +289,7 @@ export function WishList() {
                   {item.completed === "true" && (
                     <div className="flex items-center gap-1 mt-2 text-green-600 dark:text-green-400">
                       <Star className="w-4 h-4 fill-current" />
-                      <span className="text-xs font-medium">הושלמה!</span>
+                      <span className="text-xs font-medium">{t('wishlist.completed')}</span>
                     </div>
                   )}
                 </div>
