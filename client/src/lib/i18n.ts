@@ -102,7 +102,7 @@ const he = {
     "conservative_bonds_desc": "איגרות חוב בטוחות של הממשלה וחברות",
     "tech_growth_desc": "קרן צמיחה המתמקדת בתחום הטכנולוגיה",
     "contact_expert": "פנה למומחה",
-    "expert_consultation": "ייעוץ מומחה",
+    "expert_consultation": "פנה למומחה",
     "need_help": "זקוק/ה לעזרה עם ההשקעות שלך?",
     "contact_financial_advisor": "פנה/י ליועץ/ת הפיננסי/ת שלנו",
     "no_savings_goals_yet": "אין יעדי חיסכון עדיין",
