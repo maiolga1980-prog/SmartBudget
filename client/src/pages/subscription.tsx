@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useTranslation } from "react-i18next";
+import { useGenderedTranslation } from "@/hooks/use-gendered-translation";
 import { useStripe, Elements, PaymentElement, useElements } from '@stripe/react-stripe-js';
 import { loadStripe } from '@stripe/stripe-js';
 import { Button } from "@/components/ui/button";
@@ -38,7 +38,7 @@ const SubscribeForm = ({ selectedPlan }: { selectedPlan: SubscriptionPlan }) => 
   const stripe = useStripe();
   const elements = useElements();
   const { toast } = useToast();
-  const { t, i18n } = useTranslation();
+  const { t, i18n } = useGenderedTranslation();
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -122,7 +122,7 @@ const SubscribeForm = ({ selectedPlan }: { selectedPlan: SubscriptionPlan }) => 
 };
 
 export default function Subscription() {
-  const { t, i18n } = useTranslation();
+  const { t, i18n } = useGenderedTranslation();
   const [selectedPlan, setSelectedPlan] = useState<SubscriptionPlan | null>(null);
   const [clientSecret, setClientSecret] = useState("");
   const { toast } = useToast();

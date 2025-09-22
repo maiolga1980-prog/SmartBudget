@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { useTranslation } from "react-i18next";
+import { useGenderedTranslation } from "@/hooks/use-gendered-translation";
 import { TransactionForm } from "@/components/transaction-form";
 import { useTransactions, useDeleteTransaction } from "@/hooks/use-financial-data";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -48,7 +48,7 @@ import {
 } from "@/components/ui/alert-dialog";
 
 export default function IncomeExpenses() {
-  const { t } = useTranslation();
+  const { t } = useGenderedTranslation();
   const { data: transactions, isLoading } = useTransactions();
   const deleteTransaction = useDeleteTransaction();
   const { canCreate, shouldShowUpgrade } = useCanCreateFeature('transactions');

@@ -1,7 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { useTranslation } from "react-i18next";
+import { useGenderedTranslation } from "@/hooks/use-gendered-translation";
 import { useGoals, useCreateGoal } from "@/hooks/use-financial-data";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Plus, Edit, Target, Heart } from "lucide-react";
@@ -16,7 +16,7 @@ import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function Goals() {
-  const { t, i18n } = useTranslation();
+  const { t, i18n } = useGenderedTranslation();
   const { data: goals, isLoading } = useGoals();
   const createGoal = useCreateGoal();
   const { checkLimit } = usePremiumLimits();
