@@ -12,6 +12,8 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Crown, Check, CreditCard, X } from "lucide-react";
 import { Link } from "wouter";
+import { PRICING_BY_LANG } from "@/data/pricing";
+import { formatCurrency } from "@/utils/currency";
 
 interface PremiumGateProps {
   isBlocked: boolean;
@@ -30,8 +32,12 @@ export function PremiumGate({
   onClose,
   children 
 }: PremiumGateProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [showUpgradeModal, setShowUpgradeModal] = useState(isBlocked);
+  
+  // Get pricing based on current language
+  const currentLang = (i18n.language as 'he' | 'en' | 'ru') || 'he';
+  const pricing = PRICING_BY_LANG[currentLang];
 
   const closeModal = () => {
     setShowUpgradeModal(false);
@@ -131,10 +137,10 @@ export function PremiumGate({
                   <div className="mt-3 pt-3 border-t">
                     <div className="flex items-baseline gap-2">
                       <span className="text-2xl font-bold text-blue-800 dark:text-blue-300">
-                        $13.9
+                        {formatCurrency(pricing.MONTHLY_PRICE, currentLang)}
                       </span>
                       <span className="text-sm text-muted-foreground line-through">
-                        $27.8
+                        {formatCurrency(pricing.MONTHLY_PRICE * 2, currentLang)}
                       </span>
                       <span className="text-xs">{t('premium_gate.per_month')}</span>
                     </div>
@@ -170,10 +176,10 @@ export function PremiumGate({
                   <div className="mt-3 pt-3 border-t">
                     <div className="flex items-baseline gap-2">
                       <span className="text-2xl font-bold text-purple-800 dark:text-purple-300">
-                        $139
+                        {formatCurrency(pricing.YEARLY_PRICE, currentLang)}
                       </span>
                       <span className="text-sm text-muted-foreground line-through">
-                        $278
+                        {formatCurrency(pricing.ORIGINAL_YEARLY_PRICE, currentLang)}
                       </span>
                       <span className="text-xs">{t('premium_gate.per_year')}</span>
                     </div>
