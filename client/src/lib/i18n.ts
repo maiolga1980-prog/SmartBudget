@@ -1026,7 +1026,8 @@ const en = {
     "expert_title": "Expertise",
     "expert_description": "Professional advice from experienced financial consultant",
     "multilingual_title": "Multi-lingual",
-    "multilingual_description": "Full support for Hebrew, English, and Russian"
+    "multilingual_description": "Full support for Hebrew, English, and Russian",
+    "yearly_subscription": "Yearly subscription {{price}}"
   },
   
   "premium_gate": {
@@ -1551,7 +1552,8 @@ const ru = {
     "expert_title": "Экспертиза",
     "expert_description": "Профессиональные консультации от опытного финансового консультанта",
     "multilingual_title": "Многоязычность",
-    "multilingual_description": "Полная поддержка иврита, английского и русского языков"
+    "multilingual_description": "Полная поддержка иврита, английского и русского языков",
+    "yearly_subscription": "Годовая подписка {{price}}"
   },
   
   "premium_gate": {
