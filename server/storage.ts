@@ -11,12 +11,15 @@ import {
   type InsertCategory,
   type Investment,
   type InsertInvestment,
+  type WishListItem,
+  type InsertWishListItem,
   users,
   transactions,
   savingsGoals,
   goals,
   categories,
   investments,
+  wishList,
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 import session from "express-session";
@@ -73,6 +76,13 @@ export interface IStorage {
   createInvestment(investment: InsertInvestment): Promise<Investment>;
   updateInvestment(id: string, investment: Partial<InsertInvestment>): Promise<Investment | undefined>;
   deleteInvestment(id: string): Promise<boolean>;
+
+  // Wish List
+  getWishList(userId: string): Promise<WishListItem[]>;
+  getWishListItem(id: string): Promise<WishListItem | undefined>;
+  createWishListItem(item: InsertWishListItem & { userId: string }): Promise<WishListItem>;
+  updateWishListItem(id: string, item: Partial<InsertWishListItem>): Promise<WishListItem | undefined>;
+  deleteWishListItem(id: string): Promise<boolean>;
 }
 
 const MemoryStore = createMemoryStore(session);
@@ -365,6 +375,42 @@ export class DatabaseStorage implements IStorage {
     return (result.rowCount ?? 0) > 0;
   }
 
+  // Wish List
+  async getWishList(userId: string): Promise<WishListItem[]> {
+    return db.select().from(wishList).where(eq(wishList.userId, userId)).orderBy(desc(wishList.createdAt));
+  }
+
+  async getWishListItem(id: string): Promise<WishListItem | undefined> {
+    const [item] = await db.select().from(wishList).where(eq(wishList.id, id));
+    return item || undefined;
+  }
+
+  async createWishListItem(insertItem: InsertWishListItem & { userId: string }): Promise<WishListItem> {
+    const [item] = await db
+      .insert(wishList)
+      .values({
+        ...insertItem,
+        description: insertItem.description || null,
+      })
+      .returning();
+    
+    return item;
+  }
+
+  async updateWishListItem(id: string, updates: Partial<InsertWishListItem>): Promise<WishListItem | undefined> {
+    const [item] = await db
+      .update(wishList)
+      .set(updates)
+      .where(eq(wishList.id, id))
+      .returning();
+    return item || undefined;
+  }
+
+  async deleteWishListItem(id: string): Promise<boolean> {
+    const result = await db.delete(wishList).where(eq(wishList.id, id));
+    return (result.rowCount ?? 0) > 0;
+  }
+
   // Initialize default categories for new database
   private async initializeDefaultCategories() {
     const defaultCategories = [
@@ -482,6 +528,7 @@ export class MemStorage implements IStorage {
   private goals: Map<string, Goal>;
   private categories: Map<string, Category>;
   private investments: Map<string, Investment>;
+  private wishListItems: Map<string, WishListItem>;
 
   constructor() {
     this.sessionStore = new MemoryStore({
@@ -493,6 +540,7 @@ export class MemStorage implements IStorage {
     this.goals = new Map();
     this.categories = new Map();
     this.investments = new Map();
+    this.wishListItems = new Map();
 
     // Initialize with default categories and demo investments
     this.initializeDefaultCategories();
@@ -848,6 +896,49 @@ export class MemStorage implements IStorage {
 
   async deleteInvestment(id: string): Promise<boolean> {
     return this.investments.delete(id);
+  }
+
+  // Wish List
+  async getWishList(userId: string): Promise<WishListItem[]> {
+    return Array.from(this.wishListItems.values())
+      .filter(item => item.userId === userId)
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  }
+
+  async getWishListItem(id: string): Promise<WishListItem | undefined> {
+    return this.wishListItems.get(id);
+  }
+
+  async createWishListItem(insertItem: InsertWishListItem & { userId: string }): Promise<WishListItem> {
+    const id = randomUUID();
+    const item: WishListItem = {
+      id,
+      userId: insertItem.userId,
+      title: insertItem.title,
+      description: insertItem.description || null,
+      completed: insertItem.completed || "false",
+      createdAt: new Date(),
+    };
+    
+    this.wishListItems.set(id, item);
+    return item;
+  }
+
+  async updateWishListItem(id: string, updates: Partial<InsertWishListItem>): Promise<WishListItem | undefined> {
+    const existing = this.wishListItems.get(id);
+    if (!existing) return undefined;
+    
+    const updated: WishListItem = {
+      ...existing,
+      ...updates,
+    };
+    
+    this.wishListItems.set(id, updated);
+    return updated;
+  }
+
+  async deleteWishListItem(id: string): Promise<boolean> {
+    return this.wishListItems.delete(id);
   }
 
   // Usage limit checks (Memory storage - always return true for development)
