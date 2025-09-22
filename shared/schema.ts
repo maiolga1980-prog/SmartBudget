@@ -63,6 +63,15 @@ export const investments = pgTable("investments", {
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
+export const wishList = pgTable("wish_list", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(),
+  title: text("title").notNull(),
+  description: text("description"),
+  completed: text("completed", { enum: ["true", "false"] }).notNull().default("false"),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
 // Insert schemas
 export const insertTransactionSchema = createInsertSchema(transactions).omit({
   id: true,
@@ -92,6 +101,12 @@ export const insertInvestmentSchema = createInsertSchema(investments).omit({
   createdAt: true,
 });
 
+export const insertWishListSchema = createInsertSchema(wishList).omit({
+  id: true,
+  userId: true,
+  createdAt: true,
+});
+
 // Types
 export type Transaction = typeof transactions.$inferSelect;
 export type InsertTransaction = z.infer<typeof insertTransactionSchema>;
@@ -107,6 +122,9 @@ export type InsertCategory = z.infer<typeof insertCategorySchema>;
 
 export type Investment = typeof investments.$inferSelect;
 export type InsertInvestment = z.infer<typeof insertInvestmentSchema>;
+
+export type WishListItem = typeof wishList.$inferSelect;
+export type InsertWishListItem = z.infer<typeof insertWishListSchema>;
 
 // Keep existing users schema with usage tracking
 export const users = pgTable("users", {
