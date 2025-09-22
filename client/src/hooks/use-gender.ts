@@ -26,17 +26,20 @@ export function getGenderedText(maleText: string, femaleText: string, gender: Ge
   return gender === 'male' ? maleText : femaleText;
 }
 
-// Helper function to parse text with "\" notation and return appropriate form
+// Helper function to parse text with space notation and return appropriate form
 export function parseGenderedText(text: string, gender: Gender): string {
-  // Handle format like "זקוק\ה" - masculine\feminine
-  const genderMatch = text.match(/([^\\]+)\\([^\\s]+)/g);
+  // Handle format like "זכר נקבה" - masculine followed by space and feminine
+  const genderMatch = text.match(/(\S+)\s+(\S+)/g);
   
   if (genderMatch) {
     let result = text;
     genderMatch.forEach(match => {
-      const [masculine, feminine] = match.split('\\');
-      const replacement = gender === 'male' ? masculine : feminine;
-      result = result.replace(match, replacement);
+      const parts = match.split(/\s+/);
+      if (parts.length === 2) {
+        const [masculine, feminine] = parts;
+        const replacement = gender === 'male' ? masculine : feminine;
+        result = result.replace(match, replacement);
+      }
     });
     return result;
   }
