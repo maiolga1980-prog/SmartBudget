@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertTransactionSchema, insertSavingsGoalSchema, insertGoalSchema, insertCategorySchema, insertInvestmentSchema } from "@shared/schema";
+import { insertTransactionSchema, insertSavingsGoalSchema, insertGoalSchema, insertCategorySchema, insertInvestmentSchema, insertWishListSchema } from "@shared/schema";
 import { z } from "zod";
 import {
   ObjectStorageService,
@@ -353,6 +353,96 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ message: "Goal deleted successfully" });
     } catch (error) {
       res.status(500).json({ message: "Failed to delete goal" });
+    }
+  });
+
+  // Wish List endpoints
+  app.get("/api/wishlist", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    try {
+      const wishList = await storage.getWishList(req.user.id);
+      res.json(wishList);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch wish list" });
+    }
+  });
+
+  app.post("/api/wishlist", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    try {
+      const validatedData = insertWishListSchema.parse(req.body);
+      const item = await storage.createWishListItem({
+        ...validatedData,
+        userId: req.user.id
+      });
+      res.json(item);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid wish list item data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to create wish list item" });
+      }
+    }
+  });
+
+  app.put("/api/wishlist/:id", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    try {
+      const { id } = req.params;
+      const validatedData = insertWishListSchema.partial().parse(req.body);
+      
+      // Check ownership before updating
+      const existingItem = await storage.getWishListItem(id);
+      if (!existingItem) {
+        return res.status(404).json({ message: "Wish list item not found" });
+      }
+      
+      if (existingItem.userId !== req.user.id) {
+        return res.status(403).json({ message: "Access denied: You can only update your own wish list items" });
+      }
+      
+      const item = await storage.updateWishListItem(id, validatedData);
+      res.json(item);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid wish list item data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to update wish list item" });
+      }
+    }
+  });
+
+  app.delete("/api/wishlist/:id", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    try {
+      const { id } = req.params;
+      
+      // Check ownership before deleting
+      const existingItem = await storage.getWishListItem(id);
+      if (!existingItem) {
+        return res.status(404).json({ message: "Wish list item not found" });
+      }
+      
+      if (existingItem.userId !== req.user.id) {
+        return res.status(403).json({ message: "Access denied: You can only delete your own wish list items" });
+      }
+      
+      const deleted = await storage.deleteWishListItem(id);
+      res.json({ message: "Wish list item deleted successfully" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to delete wish list item" });
     }
   });
 
