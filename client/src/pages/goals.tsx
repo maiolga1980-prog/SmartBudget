@@ -12,6 +12,7 @@ import { GoalSelector } from "@/components/goal-selector";
 import { AddGoalDialog } from "@/components/add-goal-dialog";
 import { popularGoals, type PopularGoal } from "@/data/popular-goals";
 import { CompactUpgradeButton } from "@/components/upgrade-button";
+import { WishList } from "@/components/wish-list";
 import { useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -171,6 +172,9 @@ export default function Goals() {
             </div>
           </div>
         )}
+
+        {/* Wish List Component */}
+        <WishList />
 
         {/* Tabs for filtering goals/wishes */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
