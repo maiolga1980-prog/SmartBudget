@@ -424,8 +424,8 @@ const he = {
   },
 
   "upgrade": {
-    "upgrade_to_premium": "שדרג/י לפרימיום",
-    "unlock_full_potential": "פתח/י את מלוא הפוטנציאל",
+    "upgrade_to_premium": "שדרג שדרגי לפרימיום",
+    "unlock_full_potential": "פתח פתחי את מלוא הפוטנציאל",
     "choose_plan": "בחר בחרי תכנית",
     "monthly_plan": "תכנית חודשית",
     "yearly_plan": "תכנית שנתית",
@@ -522,8 +522,8 @@ const he = {
     "save_50_percent": "חסכי 50%",
     "per_month": "לחודש",
     "per_year": "לשנה",
-    "upgrade_now": "שדרגי עכשיו",
-    "continue_later": "המשיכי מאוחר יותר",
+    "upgrade_now": "שדרג שדרגי עכשיו",
+    "continue_later": "המשך המשיכי מאוחר יותר",
     "features": {
       "transactions": "הכנסות והוצאות",
       "savings_goals": "יעדי חיסכון", 
@@ -542,9 +542,9 @@ const he = {
       "remaining": "נותרו: {{remaining}}"
     },
     "limit_warnings": {
-      "close_to_limit": "את/ה קרוב/ה למגבלה! נותרו רק {{remaining}} שימושים ב{{feature}}",
-      "reached_limit": "הגעת למגבלת השימוש ב{{feature}}. שדרג/י למנוי Premium להמשך",
-      "upgrade_to_continue": "שדרג/י ל-Premium כדי להמשיך",
+      "close_to_limit": "אתה את קרוב קרובה למגבלה! נותרו רק {{remaining}} שימושים ב{{feature}}",
+      "reached_limit": "הגעת למגבלת השימוש ב{{feature}}. שדרג שדרגי למנוי Premium להמשך",
+      "upgrade_to_continue": "שדרג שדרגי ל-Premium כדי להמשיך",
       "remaining_uses": "נותרו {{remaining}} שימושים"
     }
   },

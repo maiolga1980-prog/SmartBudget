@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
+import { useGenderedTranslation } from "@/hooks/use-gendered-translation";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -21,7 +21,7 @@ interface UpgradeModalProps {
 }
 
 export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalProps) {
-  const { t, i18n } = useTranslation();
+  const { t, i18n } = useGenderedTranslation();
   const { toast } = useToast();
   const [, setLocation] = useLocation();
   const [selectedInterval, setSelectedInterval] = useState<"monthly" | "yearly">("yearly");
@@ -379,7 +379,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
                 <div className="text-center bg-white dark:bg-card p-3 rounded-lg border-2 border-green-200 dark:border-green-800">
                   <p className="text-green-600 font-bold text-lg flex items-center justify-center gap-2">
                     <Sparkles className="w-5 h-5" />
-                    את/ה חוסך/ת {currentPlan.savings} השנה!
+                    אתה את חוסך חוסכת {currentPlan.savings} השנה!
                   </p>
                 </div>
               )}
@@ -390,7 +390,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
                 className="w-full h-14 text-lg font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-lg"
                 data-testid="button-upgrade-now"
               >
-                {isLoading ? "מעבד..." : "שדרגו עכשיו!"}
+                {isLoading ? "מעבד..." : t('premium_gate.upgrade_now')}
               </Button>
               
               <div className="text-center text-sm text-muted-foreground">

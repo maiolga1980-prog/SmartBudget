@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useGenderedTranslation } from "@/hooks/use-gendered-translation";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -10,7 +10,7 @@ interface GenderSelectorProps {
 }
 
 export function GenderSelector({ className }: GenderSelectorProps) {
-  const { t, i18n } = useTranslation();
+  const { t, i18n } = useGenderedTranslation();
   const { gender, updateGender } = useGender();
 
   // Only show for Hebrew language

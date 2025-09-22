@@ -2,7 +2,7 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Crown, AlertTriangle } from "lucide-react";
-import { useTranslation } from "react-i18next";
+import { useGenderedTranslation } from "@/hooks/use-gendered-translation";
 import { useFeatureLimit } from "@/hooks/use-usage-limits";
 import { Link } from "wouter";
 
@@ -12,7 +12,7 @@ interface UsageLimitWarningProps {
 }
 
 export function UsageLimitWarning({ feature, showProgress = true }: UsageLimitWarningProps) {
-  const { t } = useTranslation();
+  const { t } = useGenderedTranslation();
   const { canUse, usage, limit, remaining, isPremium } = useFeatureLimit(feature);
 
   // Don't show anything for premium users or when there are no limits

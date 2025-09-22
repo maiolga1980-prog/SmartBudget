@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
+import { useGenderedTranslation } from "@/hooks/use-gendered-translation";
 import { Button } from "@/components/ui/button";
 import { Crown, Sparkles } from "lucide-react";
 import { UpgradeModal } from "@/components/upgrade-modal";
@@ -25,7 +25,7 @@ export function UpgradeButton({
   text,
   compact = false
 }: UpgradeButtonProps) {
-  const { t } = useTranslation();
+  const { t } = useGenderedTranslation();
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   const { data: limits } = useUsageLimits();
 
@@ -60,7 +60,7 @@ export function UpgradeButton({
 
 // Compact version for headers and toolbars
 export function CompactUpgradeButton(props: Omit<UpgradeButtonProps, 'compact'>) {
-  const { t, i18n } = useTranslation();
+  const { t, i18n } = useGenderedTranslation();
   const lang = i18n.language as SupportedLanguage;
   const pricing = getPricingForLanguage(lang);
   const price = formatCurrency(pricing.YEARLY_PRICE, lang);
@@ -79,7 +79,7 @@ export function CompactUpgradeButton(props: Omit<UpgradeButtonProps, 'compact'>)
 
 // Mini version for inline usage
 export function MiniUpgradeButton(props: Omit<UpgradeButtonProps, 'compact' | 'size'>) {
-  const { t } = useTranslation();
+  const { t } = useGenderedTranslation();
   
   return (
     <UpgradeButton 

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useTranslation } from "react-i18next";
+import { useGenderedTranslation } from "@/hooks/use-gendered-translation";
 import { 
   Dialog, 
   DialogContent, 
@@ -32,7 +32,7 @@ export function PremiumGate({
   onClose,
   children 
 }: PremiumGateProps) {
-  const { t, i18n } = useTranslation();
+  const { t, i18n } = useGenderedTranslation();
   const [showUpgradeModal, setShowUpgradeModal] = useState(isBlocked);
   
   // Get pricing based on current language
