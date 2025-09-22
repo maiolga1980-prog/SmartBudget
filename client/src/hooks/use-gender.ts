@@ -26,15 +26,15 @@ export function getGenderedText(maleText: string, femaleText: string, gender: Ge
   return gender === 'male' ? maleText : femaleText;
 }
 
-// Helper function to parse text with "/" notation and return appropriate form
+// Helper function to parse text with "\" notation and return appropriate form
 export function parseGenderedText(text: string, gender: Gender): string {
-  // Handle format like "זקוק/ה" - masculine/feminine
-  const genderMatch = text.match(/([^/]+)\/([^/\s]+)/g);
+  // Handle format like "זקוק\ה" - masculine\feminine
+  const genderMatch = text.match(/([^\\]+)\\([^\\s]+)/g);
   
   if (genderMatch) {
     let result = text;
     genderMatch.forEach(match => {
-      const [masculine, feminine] = match.split('/');
+      const [masculine, feminine] = match.split('\\');
       const replacement = gender === 'male' ? masculine : feminine;
       result = result.replace(match, replacement);
     });
