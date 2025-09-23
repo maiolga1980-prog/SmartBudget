@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import React from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -16,6 +17,14 @@ export function GoalSelector({ onSelectGoal, trigger }: GoalSelectorProps) {
   const { t, i18n } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
+
+  // Force Hebrew language on component mount
+  React.useEffect(() => {
+    if (i18n.language !== 'he') {
+      console.log('GoalSelector: forcing Hebrew language');
+      i18n.changeLanguage('he');
+    }
+  }, [i18n]);
 
   const getIcon = (category: string) => {
     switch (category) {

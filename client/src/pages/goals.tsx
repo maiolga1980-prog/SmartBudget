@@ -22,6 +22,14 @@ export default function Goals() {
   const { data: goals, isLoading } = useGoals();
   const createGoal = useCreateGoal();
   const { checkLimit } = usePremiumLimits();
+
+  // Force Hebrew language on goals page mount
+  React.useEffect(() => {
+    if (i18n.language !== 'he') {
+      console.log('Goals: forcing Hebrew language');
+      i18n.changeLanguage('he');
+    }
+  }, [i18n]);
   // Smart default tab selection: start with wishes, fallback to financial if no wishes, then all
   const getDefaultTab = () => {
     if (!goals || goals.length === 0) return "wishes";
