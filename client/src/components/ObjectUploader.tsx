@@ -35,6 +35,14 @@ export function ObjectUploader({
   const [localLinkUrl, setLocalLinkUrl] = useState(linkUrl);
   const [localLinkTitle, setLocalLinkTitle] = useState(linkTitle);
   const [isUploading, setIsUploading] = useState(false);
+  
+  // Function to trigger file input click
+  const triggerFileInput = () => {
+    const fileInput = document.getElementById('image-upload') as HTMLInputElement;
+    if (fileInput) {
+      fileInput.click();
+    }
+  };
 
   const handleImageUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -116,13 +124,16 @@ export function ObjectUploader({
               onChange={handleImageUpload}
               disabled={isUploading}
               className="flex-1"
+              data-testid="input-file-upload"
             />
             <Button
               type="button"
               variant="outline"
               size="sm"
               disabled={isUploading}
+              onClick={triggerFileInput}
               className={buttonClassName}
+              data-testid="button-upload"
             >
               <Upload className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
               {isUploading ? t('object_uploader.uploading') : t('object_uploader.upload')}
