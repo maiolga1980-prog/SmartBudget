@@ -155,18 +155,18 @@ export default function Goals() {
         {/* Main Content Area with Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <div className="flex items-center justify-between mb-6">
-            <TabsList className="grid grid-cols-3 w-fit">
-              <TabsTrigger value="wishes" className="flex items-center gap-2" data-testid="tab-wishes">
+            <TabsList className="grid grid-cols-3 w-fit gap-1">
+              <TabsTrigger value="wishes" className="flex items-center gap-2 px-4 py-2" data-testid="tab-wishes">
                 <Heart className="w-4 h-4" />
-                {t('goals.wishes')}
+                <span>{t('goals.wishes', 'משאלות')}</span>
               </TabsTrigger>
-              <TabsTrigger value="financial" className="flex items-center gap-2" data-testid="tab-financial">
+              <TabsTrigger value="financial" className="flex items-center gap-2 px-4 py-2" data-testid="tab-financial">
                 <Target className="w-4 h-4" />
-                {t('goals.financial')}
+                <span>{t('goals.financial', 'כספיות')}</span>
               </TabsTrigger>
-              <TabsTrigger value="all" className="flex items-center gap-2" data-testid="tab-all">
+              <TabsTrigger value="all" className="flex items-center gap-2 px-4 py-2" data-testid="tab-all">
                 <Target className="w-4 h-4" />
-                {t('goals.all')}
+                <span>{t('goals.all', 'הכל')}</span>
               </TabsTrigger>
             </TabsList>
             
