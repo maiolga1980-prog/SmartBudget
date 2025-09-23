@@ -23,13 +23,6 @@ export default function Goals() {
   const createGoal = useCreateGoal();
   const { checkLimit } = usePremiumLimits();
 
-  // Force Hebrew language on goals page mount
-  React.useEffect(() => {
-    if (i18n.language !== 'he') {
-      console.log('Goals: forcing Hebrew language');
-      i18n.changeLanguage('he');
-    }
-  }, [i18n]);
   // Smart default tab selection: start with wishes, fallback to financial if no wishes, then all
   const getDefaultTab = () => {
     if (!goals || goals.length === 0) return "wishes";
@@ -42,6 +35,15 @@ export default function Goals() {
   };
   
   const [activeTab, setActiveTab] = useState(getDefaultTab());
+  
+  // Force Hebrew language on goals page mount
+  React.useEffect(() => {
+    console.log('Goals: Current language:', i18n.language);
+    if (i18n.language !== 'he') {
+      console.log('Goals: forcing Hebrew language');
+      i18n.changeLanguage('he');
+    }
+  }, [i18n]);
 
   const handleSelectPopularGoal = (popularGoal: PopularGoal) => {
     const currentLang = i18n.language as 'he' | 'en' | 'ru';
@@ -115,12 +117,13 @@ export default function Goals() {
     return sum + parseFloat(goal.currentAmount || "0");
   }, 0) || 0;
 
+  // Hebrew motivational quotes with fallback
   const dailyMotivation = [
-    t('goals.daily_motivation_1'),
-    t('goals.daily_motivation_2'),
-    t('goals.daily_motivation_3'),
-    t('goals.daily_motivation_4'),
-    t('goals.daily_motivation_5')
+    t('goals.daily_motivation_1', 'כל יום חדש הוא הזדמנות להתקרב למשאלותיך!'),
+    t('goals.daily_motivation_2', 'צעד קטן היום = הישג גדול מחר!'),
+    t('goals.daily_motivation_3', 'המשאלות שלך מחכות לך - בוא נגשים אותן יחד!'),
+    t('goals.daily_motivation_4', 'כל סכום שתחסוך מקרב אותך לחלום!'),
+    t('goals.daily_motivation_5', 'היעדים שלך הם לא רק חלומות - הם התוכנית שלך להצלחה!')
   ];
 
   const randomMotivation = dailyMotivation[Math.floor(Math.random() * dailyMotivation.length)];
@@ -170,43 +173,21 @@ export default function Goals() {
               </TabsTrigger>
             </TabsList>
             
-            {/* Unified Action Buttons */}
-            <div className="flex gap-2 flex-wrap">
+            {/* Single Action Button with Dropdown Menu */}
+            <div className="relative">
               <Button 
                 variant="outline" 
                 size="sm"
-                onClick={() => {
-                  setActiveTab("wishes");
-                  // Trigger wish dialog if WishList component has one
-                }}
                 className="flex items-center gap-2" 
-                data-testid="button-add-wish"
+                data-testid="button-add-actions"
+                onClick={() => {
+                  // Default action - add wish
+                  setActiveTab("wishes");
+                }}
               >
-                <Heart className="w-4 h-4" />
-                {t('goals.add_wish_button', 'הוסף משאלה')}
+                <Plus className="w-4 h-4" />
+                {t('goals.add_actions', 'הוסף')}
               </Button>
-              <PremiumGate
-                isBlocked={checkLimit('goals', goals?.length || 0).isBlocked}
-                currentCount={goals?.length || 0}
-                limit={checkLimit('goals', 0).limit || 5}
-                featureName={t('goals.feature_name')}
-              >
-                <AddGoalDialog trigger={
-                  <Button variant="outline" size="sm" className="flex items-center gap-2" data-testid="button-add-goal">
-                    <Plus className="w-4 h-4" />
-                    {t('goals.add_goal', 'הוסף יעד')}
-                  </Button>
-                } />
-              </PremiumGate>
-              <GoalSelector 
-                onSelectGoal={handleSelectPopularGoal}
-                trigger={
-                  <Button variant="outline" size="sm" className="flex items-center gap-2" data-testid="button-choose-popular-goal">
-                    <Target className="w-4 h-4" />
-                    {t('goals.choose_popular_goal_button')}
-                  </Button>
-                }
-              />
             </div>
           </div>
 
