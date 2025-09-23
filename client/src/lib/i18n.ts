@@ -1709,35 +1709,35 @@ const ru = {
 const fallbackLng = "he";
 const defaultLng = "he"; // Force Hebrew as default
 
-// Clear any existing language preference and force Hebrew
+// Completely reset and force Hebrew
 if (typeof window !== 'undefined') {
-  localStorage.removeItem('i18nextLng');
+  // Clear all language-related storage
+  localStorage.clear();
+  sessionStorage.clear();
+  
+  // Force Hebrew in all possible ways
   localStorage.setItem('i18nextLng', 'he');
+  sessionStorage.setItem('i18nextLng', 'he');
+  
+  // Set HTML attributes immediately
+  document.documentElement.setAttribute('lang', 'he');
+  document.documentElement.setAttribute('dir', 'rtl');
 }
 
+// Initialize with Hebrew as the only option, no detection
 i18next
-  .use(LanguageDetector)
-  .use(initReactI18next)
+  .use(initReactI18next) // Remove LanguageDetector completely
   .init({
     compatibilityJSON: 'v4',
-    lng: 'he', // Always force Hebrew
+    lng: 'he', // Hard-coded Hebrew
+    fallbackLng: 'he',
     resources: {
       he: { translation: he },
       en: { translation: en },
       ru: { translation: ru },
     },
-    fallbackLng: 'he', // Hebrew fallback
     debug: false,
-    detection: {
-      order: ['localStorage'], // Only check localStorage which we set to Hebrew
-      lookupLocalStorage: 'i18nextLng',
-      caches: ['localStorage'],
-    },
     interpolation: { escapeValue: false },
-  })
-  .then(() => {
-    // Ensure language is set to Hebrew after initialization
-    i18next.changeLanguage('he');
   });
 
 export default i18next;

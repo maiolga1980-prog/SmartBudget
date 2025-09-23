@@ -14,6 +14,7 @@ import { popularGoals, type PopularGoal } from "@/data/popular-goals";
 import { CompactUpgradeButton } from "@/components/upgrade-button";
 import { WishList } from "@/components/wish-list";
 import { useState } from "react";
+import React from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 export default function Goals() {
