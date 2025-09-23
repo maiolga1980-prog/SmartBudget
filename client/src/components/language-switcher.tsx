@@ -23,15 +23,12 @@ export function LanguageSwitcher() {
     document.documentElement.setAttribute("lang", lng);
   };
 
-  // Force Hebrew language on mount
+  // Set document attributes based on current language on mount
   useEffect(() => {
-    if (i18n.language !== 'he') {
-      console.log('LanguageSwitcher: forcing Hebrew language');
-      changeLanguage('he', 'rtl');
-    } else {
-      // Ensure the document attributes are set correctly
-      document.documentElement.setAttribute("dir", "rtl");
-      document.documentElement.setAttribute("lang", "he");
+    const currentLang = languages.find(lang => lang.code === i18n.language);
+    if (currentLang) {
+      document.documentElement.setAttribute("dir", currentLang.dir);
+      document.documentElement.setAttribute("lang", currentLang.code);
     }
   }, []);
 

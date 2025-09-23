@@ -1709,28 +1709,13 @@ const ru = {
 const fallbackLng = "he";
 const defaultLng = "he"; // Force Hebrew as default
 
-// Completely reset and force Hebrew
-if (typeof window !== 'undefined') {
-  // Clear all language-related storage
-  localStorage.clear();
-  sessionStorage.clear();
-  
-  // Force Hebrew in all possible ways
-  localStorage.setItem('i18nextLng', 'he');
-  sessionStorage.setItem('i18nextLng', 'he');
-  
-  // Set HTML attributes immediately
-  document.documentElement.setAttribute('lang', 'he');
-  document.documentElement.setAttribute('dir', 'rtl');
-}
-
-// Initialize with Hebrew as the only option, no detection
+// Initialize i18next with proper language detection
 i18next
-  .use(initReactI18next) // Remove LanguageDetector completely
+  .use(LanguageDetector)
+  .use(initReactI18next)
   .init({
     compatibilityJSON: 'v4',
-    lng: 'he', // Hard-coded Hebrew
-    fallbackLng: 'he',
+    fallbackLng: 'he', // Hebrew as fallback
     resources: {
       he: { translation: he },
       en: { translation: en },
@@ -1738,6 +1723,10 @@ i18next
     },
     debug: false,
     interpolation: { escapeValue: false },
+    detection: {
+      order: ['localStorage', 'navigator', 'htmlTag'],
+      caches: ['localStorage'],
+    },
   });
 
 export default i18next;

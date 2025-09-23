@@ -38,14 +38,7 @@ export default function Goals() {
   
   const [activeTab, setActiveTab] = useState(getDefaultTab());
   
-  // Force Hebrew language on goals page mount
-  React.useEffect(() => {
-    console.log('Goals: Current language:', i18n.language);
-    if (i18n.language !== 'he') {
-      console.log('Goals: forcing Hebrew language');
-      i18n.changeLanguage('he');
-    }
-  }, [i18n]);
+  // No forced language change - respect user's choice
 
   const handleSelectPopularGoal = (popularGoal: PopularGoal) => {
     const currentLang = i18n.language as 'he' | 'en' | 'ru';

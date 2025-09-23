@@ -18,13 +18,7 @@ export function GoalSelector({ onSelectGoal, trigger }: GoalSelectorProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
 
-  // Force Hebrew language on component mount
-  React.useEffect(() => {
-    if (i18n.language !== 'he') {
-      console.log('GoalSelector: forcing Hebrew language');
-      i18n.changeLanguage('he');
-    }
-  }, [i18n]);
+  // No forced language change - respect user's choice
 
   const getIcon = (category: string) => {
     switch (category) {
