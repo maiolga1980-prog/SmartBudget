@@ -45,12 +45,7 @@ export function WishList() {
   // Create wish list item mutation
   const createMutation = useMutation({
     mutationFn: async (data: InsertWishListItem) => {
-      const response = await fetch('/api/wishlist', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-      });
-      if (!response.ok) throw new Error('Failed to create wish list item');
+      const response = await apiRequest('POST', '/api/wishlist', data);
       return response.json();
     },
     onSuccess: () => {
@@ -74,12 +69,7 @@ export function WishList() {
   // Toggle completion mutation
   const toggleCompletionMutation = useMutation({
     mutationFn: async ({ id, completed }: { id: string; completed: boolean }) => {
-      const response = await fetch(`/api/wishlist/${id}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ completed: completed ? "true" : "false" }),
-      });
-      if (!response.ok) throw new Error('Failed to update wish list item');
+      const response = await apiRequest('PUT', `/api/wishlist/${id}`, { completed: completed ? "true" : "false" });
       return response.json();
     },
     onSuccess: () => {
@@ -97,10 +87,7 @@ export function WishList() {
   // Delete wish list item mutation
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
-      const response = await fetch(`/api/wishlist/${id}`, {
-        method: 'DELETE',
-      });
-      if (!response.ok) throw new Error('Failed to delete wish list item');
+      const response = await apiRequest('DELETE', `/api/wishlist/${id}`);
       return response.json();
     },
     onSuccess: () => {
