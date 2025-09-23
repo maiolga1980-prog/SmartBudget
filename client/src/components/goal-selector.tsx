@@ -116,7 +116,7 @@ export function GoalSelector({ onSelectGoal, trigger }: GoalSelectorProps) {
         {trigger || (
           <Button variant="outline" className="w-full">
             <Plus className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
-            {t('goals.choose_popular_goal')}
+            {t('goals.choose_popular_goal_button')}
           </Button>
         )}
       </DialogTrigger>
