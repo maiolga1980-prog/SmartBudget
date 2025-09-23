@@ -282,7 +282,9 @@ const he = {
     "cancel": "ביטול",
     "creating": "יוצר...",
     "create_goal": "צור משאלה",
-    "form_description": "צור משאלה פיננסית חדשה עם תמונה ולינק אופציונלי"
+    "form_description": "צור משאלה פיננסית חדשה עם תמונה ולינק אופציונלי",
+    "goal_wishes": "משאלות מיעדים",
+    "add_financial_goal": "הוסף יעד פיננסי"
   },
   "wishlist": {
     "title": "רשימת משאלות",
@@ -849,7 +851,9 @@ const en = {
     "cancel": "Cancel",
     "creating": "Creating...",
     "create_goal": "Create Goal",
-    "form_description": "Create a new financial goal with optional image and link"
+    "form_description": "Create a new financial goal with optional image and link",
+    "goal_wishes": "Goal Wishes",
+    "add_financial_goal": "Add Financial Goal"
   },
   "wishlist": {
     "title": "Wish List",
@@ -1402,7 +1406,9 @@ const ru = {
     "cancel": "Отмена",
     "creating": "Создаю...",
     "create_goal": "Создать цель",
-    "form_description": "Создайте новую финансовую цель с дополнительным изображением и ссылкой"
+    "form_description": "Создайте новую финансовую цель с дополнительным изображением и ссылкой",
+    "goal_wishes": "Желания из целей",
+    "add_financial_goal": "Добавить финансовую цель"
   },
   "wishlist": {
     "title": "Список желаний",

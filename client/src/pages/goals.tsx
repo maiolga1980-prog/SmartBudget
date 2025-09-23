@@ -109,117 +109,168 @@ export default function Goals() {
     <div className="p-4 lg:p-8 fade-in" data-testid="page-goals">
       <div className="max-w-7xl mx-auto">
         {/* Header Section */}
-        <div className="text-center mb-12">
-          <h1 className="text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            {t('goals.vision_board_title')} 🌟
-          </h1>
-          <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
-            {t('goals.vision_board_subtitle')}
-          </p>
-          
-          {/* Motivational Quote */}
-          <div className="bg-gradient-to-r from-primary/10 via-primary/5 to-transparent rounded-2xl p-6 mb-8 max-w-4xl mx-auto border border-primary/20">
-            <p className="text-lg font-medium text-foreground italic">
-              "{randomMotivation}"
-            </p>
-          </div>
-
-          {/* Action Buttons */}
-          <div className="flex gap-4 justify-center items-center flex-wrap mb-8">
-            <GoalSelector 
-              onSelectGoal={handleSelectPopularGoal}
-              trigger={
-                <Button size="lg" className="shadow-lg hover:shadow-xl transition-all duration-300" data-testid="button-choose-popular-goal">
-                  <Plus className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
-                  {t('goals.choose_popular_goal_button')}
-                </Button>
-              }
-            />
-            <PremiumGate
-              isBlocked={checkLimit('goals', goals?.length || 0).isBlocked}
-              currentCount={goals?.length || 0}
-              limit={checkLimit('goals', 0).limit || 5}
-              featureName={t('goals.feature_name')}
-            >
-              <AddGoalDialog />
-            </PremiumGate>
+        <div className="mb-8">
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <h1 className="text-3xl font-bold text-foreground mb-2">
+                {t('goals.title')}
+              </h1>
+              <p className="text-lg text-muted-foreground">
+                {t('goals.subtitle')}
+              </p>
+            </div>
             <CompactUpgradeButton />
           </div>
+          
+          {/* Motivational Quote - More compact */}
+          {goals && goals.length > 0 && (
+            <div className="bg-primary/5 rounded-lg p-4 mb-6 border border-primary/10">
+              <p className="text-base font-medium text-foreground italic text-center">
+                "{randomMotivation}"
+              </p>
+            </div>
+          )}
         </div>
 
-        {/* Stats Section - Only show if user has goals */}
-        {goals && goals.length > 0 && (
-          <div className="mb-12">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-5xl mx-auto">
-              <div className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-950/20 dark:to-emerald-950/20 rounded-2xl p-6 text-center border border-green-200 dark:border-green-800 shadow-sm">
-                <div className="text-3xl font-bold text-green-600 dark:text-green-400">{completedGoals}</div>
-                <div className="text-sm font-medium text-green-600 dark:text-green-400">{t('goals.goals_achieved')} 🎉</div>
-              </div>
-              <div className="bg-gradient-to-br from-blue-50 to-sky-50 dark:from-blue-950/20 dark:to-sky-950/20 rounded-2xl p-6 text-center border border-blue-200 dark:border-blue-800 shadow-sm">
-                <div className="text-3xl font-bold text-blue-600 dark:text-blue-400">{financialGoals.length}</div>
-                <div className="text-sm font-medium text-blue-600 dark:text-blue-400">{t('goals.financial_goals')} 🎯</div>
-              </div>
-              <div className="bg-gradient-to-br from-pink-50 to-rose-50 dark:from-pink-950/20 dark:to-rose-950/20 rounded-2xl p-6 text-center border border-pink-200 dark:border-pink-800 shadow-sm">
-                <div className="text-3xl font-bold text-pink-600 dark:text-pink-400">{wishes.length}</div>
-                <div className="text-sm font-medium text-pink-600 dark:text-pink-400">{t('goals.wishes')} 💝</div>
-              </div>
-              <div className="bg-gradient-to-br from-purple-50 to-violet-50 dark:from-purple-950/20 dark:to-violet-950/20 rounded-2xl p-6 text-center border border-purple-200 dark:border-purple-800 shadow-sm">
-                <div className="text-3xl font-bold text-purple-600 dark:text-purple-400">
-                  ${new Intl.NumberFormat('en-US', { minimumFractionDigits: 0 }).format(totalSaved)}
-                </div>
-                <div className="text-sm font-medium text-purple-600 dark:text-purple-400">{t('goals.total_saved')} 💰</div>
-              </div>
+        {/* Main Content Area with Tabs */}
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+          <div className="flex items-center justify-between mb-6">
+            <TabsList className="grid grid-cols-3 w-fit">
+              <TabsTrigger value="all" className="flex items-center gap-2" data-testid="tab-all">
+                <Target className="w-4 h-4" />
+                {t('goals.all')}
+              </TabsTrigger>
+              <TabsTrigger value="financial" className="flex items-center gap-2" data-testid="tab-financial">
+                <Target className="w-4 h-4" />
+                {t('goals.financial')}
+              </TabsTrigger>
+              <TabsTrigger value="wishes" className="flex items-center gap-2" data-testid="tab-wishes">
+                <Heart className="w-4 h-4" />
+                {t('goals.wishes')}
+              </TabsTrigger>
+            </TabsList>
+            
+            {/* Action Buttons */}
+            <div className="flex gap-3">
+              <GoalSelector 
+                onSelectGoal={handleSelectPopularGoal}
+                trigger={
+                  <Button className="flex items-center gap-2" data-testid="button-choose-popular-goal">
+                    <Plus className="w-4 h-4" />
+                    {t('goals.choose_popular_goal_button')}
+                  </Button>
+                }
+              />
+              <PremiumGate
+                isBlocked={checkLimit('goals', goals?.length || 0).isBlocked}
+                currentCount={goals?.length || 0}
+                limit={checkLimit('goals', 0).limit || 5}
+                featureName={t('goals.feature_name')}
+              >
+                <AddGoalDialog />
+              </PremiumGate>
             </div>
           </div>
-        )}
 
-        {/* Wish List Component */}
-        <WishList />
+          {/* Stats Section - Only show if user has goals and in relevant tabs */}
+          {goals && goals.length > 0 && activeTab === "all" && (
+            <div className="mb-8">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="bg-green-50 dark:bg-green-950/20 rounded-lg p-4 text-center border border-green-200 dark:border-green-800">
+                  <div className="text-2xl font-bold text-green-600 dark:text-green-400">{completedGoals}</div>
+                  <div className="text-sm font-medium text-green-600 dark:text-green-400">{t('goals.goals_achieved')}</div>
+                </div>
+                <div className="bg-blue-50 dark:bg-blue-950/20 rounded-lg p-4 text-center border border-blue-200 dark:border-blue-800">
+                  <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">{financialGoals.length}</div>
+                  <div className="text-sm font-medium text-blue-600 dark:text-blue-400">{t('goals.financial_goals')}</div>
+                </div>
+                <div className="bg-pink-50 dark:bg-pink-950/20 rounded-lg p-4 text-center border border-pink-200 dark:border-pink-800">
+                  <div className="text-2xl font-bold text-pink-600 dark:text-pink-400">{wishes.length}</div>
+                  <div className="text-sm font-medium text-pink-600 dark:text-pink-400">{t('goals.wishes')}</div>
+                </div>
+                <div className="bg-purple-50 dark:bg-purple-950/20 rounded-lg p-4 text-center border border-purple-200 dark:border-purple-800">
+                  <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">
+                    ${new Intl.NumberFormat('en-US', { minimumFractionDigits: 0 }).format(totalSaved)}
+                  </div>
+                  <div className="text-sm font-medium text-purple-600 dark:text-purple-400">{t('goals.total_saved')}</div>
+                </div>
+              </div>
+            </div>
+          )}
 
-        {/* Tabs for filtering goals/wishes */}
-        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="grid w-full max-w-md mx-auto grid-cols-3 mb-8">
-            <TabsTrigger value="all" className="flex items-center gap-2" data-testid="tab-all">
-              <Target className="w-4 h-4" />
-              {t('goals.all')}
-            </TabsTrigger>
-            <TabsTrigger value="financial" className="flex items-center gap-2" data-testid="tab-financial">
-              <Target className="w-4 h-4" />
-              {t('goals.financial')}
-            </TabsTrigger>
-            <TabsTrigger value="wishes" className="flex items-center gap-2" data-testid="tab-wishes">
-              <Heart className="w-4 h-4" />
-              {t('goals.wishes')}
-            </TabsTrigger>
-          </TabsList>
+          {/* Tab Content */}
+          <TabsContent value="wishes" className="mt-0">
+            <WishList />
+            
+            {/* Wishes from goals (if any) */}
+            {wishes.length > 0 && (
+              <div className="mt-8">
+                <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
+                  <Heart className="w-5 h-5 text-pink-500" />
+                  {t('goals.goal_wishes')}
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {wishes.map((goal, index) => (
+                    <GoalCard key={goal.id} goal={goal} index={index} />
+                  ))}
+                </div>
+              </div>
+            )}
+          </TabsContent>
 
-          <TabsContent value={activeTab}>
-            {/* Goals Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-              {filteredGoals.length === 0 ? (
+          <TabsContent value="financial" className="mt-0">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {financialGoals.length === 0 ? (
                 <div className="col-span-full text-center py-16">
                   <div className="max-w-lg mx-auto">
-                    <div className="w-24 h-24 bg-gradient-to-br from-primary/20 to-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                      <Plus className="w-12 h-12 text-primary" />
+                    <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                      <Target className="w-10 h-10 text-primary" />
                     </div>
-                    <h3 className="text-2xl font-bold text-foreground mb-4">
-                      {activeTab === "wishes" ? t('goals.no_wishes_yet') : 
-                       activeTab === "financial" ? t('goals.no_financial_goals_yet') : 
-                       t('goals.no_goals_yet')}
+                    <h3 className="text-xl font-bold text-foreground mb-3">
+                      {t('goals.no_financial_goals_yet')}
                     </h3>
-                    <p className="text-lg text-muted-foreground mb-8">
-                      {activeTab === "wishes" ? t('goals.start_with_first_wish') :
-                       activeTab === "financial" ? t('goals.start_with_financial_goal') :
-                       t('goals.start_with_popular_goal')}
+                    <p className="text-base text-muted-foreground mb-6">
+                      {t('goals.start_with_financial_goal')}
                     </p>
                     <GoalSelector 
                       onSelectGoal={handleSelectPopularGoal}
                       trigger={
-                        <Button size="lg" className="shadow-lg hover:shadow-xl transition-all duration-300">
-                          <Plus className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
-                          {activeTab === "wishes" ? t('goals.add_first_wish') :
-                           activeTab === "financial" ? t('goals.add_financial_goal') :
-                           t('goals.choose_popular_goal')}
+                        <Button className="flex items-center gap-2">
+                          <Plus className="w-4 h-4" />
+                          {t('goals.add_financial_goal')}
+                        </Button>
+                      }
+                    />
+                  </div>
+                </div>
+              ) : (
+                financialGoals.map((goal, index) => (
+                  <GoalCard key={goal.id} goal={goal} index={index} />
+                ))
+              )}
+            </div>
+          </TabsContent>
+
+          <TabsContent value="all" className="mt-0">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredGoals.length === 0 ? (
+                <div className="col-span-full text-center py-16">
+                  <div className="max-w-lg mx-auto">
+                    <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                      <Plus className="w-10 h-10 text-primary" />
+                    </div>
+                    <h3 className="text-xl font-bold text-foreground mb-3">
+                      {t('goals.no_goals_yet')}
+                    </h3>
+                    <p className="text-base text-muted-foreground mb-6">
+                      {t('goals.start_with_popular_goal')}
+                    </p>
+                    <GoalSelector 
+                      onSelectGoal={handleSelectPopularGoal}
+                      trigger={
+                        <Button className="flex items-center gap-2">
+                          <Plus className="w-4 h-4" />
+                          {t('goals.choose_popular_goal')}
                         </Button>
                       }
                     />
