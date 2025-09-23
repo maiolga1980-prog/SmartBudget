@@ -1707,12 +1707,14 @@ const ru = {
 };
 
 const fallbackLng = "he";
+const defaultLng = "he"; // Force Hebrew as default
 
 i18next
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
     compatibilityJSON: 'v4',
+    lng: defaultLng, // Force Hebrew language
     resources: {
       he: { translation: he },
       en: { translation: en },
