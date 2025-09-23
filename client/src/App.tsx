@@ -12,6 +12,7 @@ import { Wallet } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import "@/lib/i18n";
 import { AuthProvider } from "@/hooks/use-auth";
+import { useEffect } from "react";
 
 // Pages
 import Dashboard from "@/pages/dashboard";
@@ -43,7 +44,35 @@ function Router() {
 }
 
 function App() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+
+  // Aggressive Hebrew enforcement - clear all stored languages and force Hebrew
+  useEffect(() => {
+    console.log('App: Current language on mount:', i18n.language);
+    
+    // Clear all possible stored language settings
+    localStorage.removeItem('i18nextLng');
+    sessionStorage.removeItem('i18nextLng');
+    localStorage.removeItem('selectedLanguage');
+    sessionStorage.removeItem('selectedLanguage');
+    
+    // Force Hebrew language immediately
+    if (i18n.language !== 'he') {
+      console.log('App: Forcing Hebrew language change');
+      i18n.changeLanguage('he').then(() => {
+        console.log('App: Language changed to Hebrew');
+        document.documentElement.setAttribute("dir", "rtl");
+        document.documentElement.setAttribute("lang", "he");
+        // Force a re-render by updating localStorage
+        localStorage.setItem('i18nextLng', 'he');
+      });
+    } else {
+      // Ensure document attributes are set correctly
+      document.documentElement.setAttribute("dir", "rtl");
+      document.documentElement.setAttribute("lang", "he");
+      localStorage.setItem('i18nextLng', 'he');
+    }
+  }, [i18n]);
 
   const sidebarStyle = {
     "--sidebar-width": "16rem",
