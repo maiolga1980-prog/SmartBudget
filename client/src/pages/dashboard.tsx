@@ -4,10 +4,12 @@ import { useDashboardSummary } from "@/hooks/use-financial-data";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Wallet, TrendingUp, TrendingDown, Target, Paperclip } from "lucide-react";
 import { CompactUpgradeButton } from "@/components/upgrade-button";
+import { useLocation } from "wouter";
 
 export default function Dashboard() {
   const { t } = useTranslation();
   const { data: summary, isLoading } = useDashboardSummary();
+  const [, setLocation] = useLocation();
 
   if (isLoading) {
     return (
@@ -58,7 +60,11 @@ export default function Dashboard() {
         {/* Summary Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           {/* Total Balance Card */}
-          <Card data-testid="card-total-balance">
+          <Card 
+            data-testid="card-total-balance"
+            className="cursor-pointer hover-elevate transition-colors"
+            onClick={() => setLocation('/income-expenses')}
+          >
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
@@ -75,7 +81,11 @@ export default function Dashboard() {
           </Card>
 
           {/* Monthly Income Card */}
-          <Card data-testid="card-monthly-income">
+          <Card 
+            data-testid="card-monthly-income"
+            className="cursor-pointer hover-elevate transition-colors"
+            onClick={() => setLocation('/income-expenses')}
+          >
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
@@ -92,7 +102,11 @@ export default function Dashboard() {
           </Card>
 
           {/* Monthly Expenses Card */}
-          <Card data-testid="card-monthly-expenses">
+          <Card 
+            data-testid="card-monthly-expenses"
+            className="cursor-pointer hover-elevate transition-colors"
+            onClick={() => setLocation('/income-expenses')}
+          >
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
@@ -109,7 +123,11 @@ export default function Dashboard() {
           </Card>
 
           {/* Total Savings Card */}
-          <Card data-testid="card-total-savings">
+          <Card 
+            data-testid="card-total-savings"
+            className="cursor-pointer hover-elevate transition-colors"
+            onClick={() => setLocation('/savings')}
+          >
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
