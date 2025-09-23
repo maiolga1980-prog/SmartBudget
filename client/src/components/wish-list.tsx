@@ -136,7 +136,9 @@ export function WishList() {
           </CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="text-center text-muted-foreground">טוען...</div>
+          <div className="text-center text-muted-foreground text-lg font-medium">
+            {t('common.loading')}
+          </div>
         </CardContent>
       </Card>
     );
@@ -227,10 +229,10 @@ export function WishList() {
       </CardHeader>
       <CardContent>
         {wishList.length === 0 ? (
-          <div className="text-center text-muted-foreground py-8">
-            <Heart className="w-12 h-12 mx-auto mb-4 text-pink-200" />
-            <p>{t('wishlist.no_wishes_yet')}</p>
-            <p className="text-sm">{t('wishlist.no_wishes_subtitle')}</p>
+          <div className="text-center py-12">
+            <Heart className="w-16 h-16 mx-auto mb-6 text-pink-400" />
+            <p className="text-lg font-medium text-foreground mb-2">{t('wishlist.no_wishes_yet')}</p>
+            <p className="text-muted-foreground text-base">{t('wishlist.no_wishes_subtitle')}</p>
           </div>
         ) : (
           <div className="space-y-3">

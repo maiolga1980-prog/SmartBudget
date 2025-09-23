@@ -25,7 +25,8 @@ const he = {
     "monthly_expenses": "הוצאות חודשיות",
     "savings_goal": "יעד חיסכון",
     "expense_categories": "הוצאות לפי קטגוריות",
-    "recent_transactions": "עסקאות אחרונות"
+    "recent_transactions": "עסקאות אחרונות",
+    "no_expense_data": "אין נתוני הוצאות זמינים"
   },
   "transactions": {
     "title": "הכנסות והוצאות",
@@ -603,7 +604,8 @@ const en = {
     "monthly_expenses": "Monthly Expenses",
     "savings_goal": "Savings Goal",
     "expense_categories": "Expenses by Categories",
-    "recent_transactions": "Recent Transactions"
+    "recent_transactions": "Recent Transactions",
+    "no_expense_data": "No expense data available"
   },
   "transactions": {
     "title": "Income & Expenses",
@@ -1154,7 +1156,8 @@ const ru = {
     "monthly_expenses": "Ежемесячные расходы",
     "savings_goal": "Цель сбережений",
     "expense_categories": "Расходы по категориям",
-    "recent_transactions": "Последние транзакции"
+    "recent_transactions": "Последние транзакции",
+    "no_expense_data": "Данные о расходах недоступны"
   },
   "transactions": {
     "title": "Доходы и расходы",

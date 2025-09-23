@@ -107,25 +107,6 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
         
-        {/* Upgrade to Premium Button for Free Users */}
-        {!isPremium && (
-          <SidebarGroup>
-            <SidebarGroupContent className="p-2">
-              <Button
-                onClick={() => {
-                  console.log('Upgrade button clicked!');
-                  setShowUpgradeModal(true);
-                }}
-                className="w-full bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 hover:from-yellow-500 hover:via-orange-600 hover:to-red-600 text-white font-bold shadow-lg transition-all duration-300 transform hover:scale-105"
-                data-testid="button-upgrade-sidebar"
-              >
-                <Crown className="w-4 h-4 mr-2" />
-                <span>{t('upgrade.upgrade_to_premium')}</span>
-                <Sparkles className="w-4 h-4 ml-2" />
-              </Button>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        )}
         
         
         {/* Upgrade Modal */}

@@ -44,10 +44,10 @@ export default function Dashboard() {
         <div className="mb-8">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-2xl font-bold text-foreground mb-2" data-testid="text-dashboard-title">
+              <h2 className="text-3xl font-bold text-foreground mb-3" data-testid="text-dashboard-title">
                 {t('dashboard.title')}
               </h2>
-              <p className="text-muted-foreground" data-testid="text-dashboard-subtitle">
+              <p className="text-lg text-muted-foreground" data-testid="text-dashboard-subtitle">
                 {t('dashboard.subtitle')}
               </p>
             </div>
@@ -62,8 +62,8 @@ export default function Dashboard() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-muted-foreground">{t('dashboard.total_balance')}</p>
-                  <p className="text-2xl font-bold text-foreground" data-testid="text-total-balance">
+                  <p className="text-base font-medium text-muted-foreground">{t('dashboard.total_balance')}</p>
+                  <p className="text-3xl font-bold text-foreground" data-testid="text-total-balance">
                     {formatCurrency((summary as any)?.totalBalance || 0)}
                   </p>
                 </div>
@@ -79,8 +79,8 @@ export default function Dashboard() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-muted-foreground">{t('dashboard.monthly_income')}</p>
-                  <p className="text-2xl font-bold text-financial-income" data-testid="text-monthly-income">
+                  <p className="text-base font-medium text-muted-foreground">{t('dashboard.monthly_income')}</p>
+                  <p className="text-3xl font-bold text-financial-income" data-testid="text-monthly-income">
                     {formatCurrency((summary as any)?.monthlyIncome || 0)}
                   </p>
                 </div>
@@ -96,8 +96,8 @@ export default function Dashboard() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-muted-foreground">{t('dashboard.monthly_expenses')}</p>
-                  <p className="text-2xl font-bold text-financial-expense" data-testid="text-monthly-expenses">
+                  <p className="text-base font-medium text-muted-foreground">{t('dashboard.monthly_expenses')}</p>
+                  <p className="text-3xl font-bold text-financial-expense" data-testid="text-monthly-expenses">
                     {formatCurrency((summary as any)?.monthlyExpenses || 0)}
                   </p>
                 </div>
@@ -113,8 +113,8 @@ export default function Dashboard() {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-muted-foreground">{t('savings.total_savings')}</p>
-                  <p className="text-2xl font-bold text-financial-savings" data-testid="text-total-savings">
+                  <p className="text-base font-medium text-muted-foreground">{t('savings.total_savings')}</p>
+                  <p className="text-3xl font-bold text-financial-savings" data-testid="text-total-savings">
                     {formatCurrency((summary as any)?.totalSavings || 0)}
                   </p>
                 </div>
@@ -136,8 +136,8 @@ export default function Dashboard() {
             <CardContent>
               <div className="space-y-4">
                 {Object.entries(expenseCategories).length === 0 ? (
-                  <p className="text-muted-foreground text-center py-4">
-                    No expense data available
+                  <p className="text-muted-foreground text-center py-8 text-lg">
+                    {t('dashboard.no_expense_data')}
                   </p>
                 ) : (
                   Object.entries(expenseCategories).map(([category, amount], index) => (
