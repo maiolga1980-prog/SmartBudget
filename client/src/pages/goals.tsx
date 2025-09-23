@@ -16,6 +16,8 @@ import { WishList } from "@/components/wish-list";
 import { useState } from "react";
 import React from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { ChevronDown } from "lucide-react";
 
 export default function Goals() {
   const { t, i18n } = useGenderedTranslation();
@@ -173,22 +175,60 @@ export default function Goals() {
               </TabsTrigger>
             </TabsList>
             
-            {/* Single Action Button with Dropdown Menu */}
-            <div className="relative">
-              <Button 
-                variant="outline" 
-                size="sm"
-                className="flex items-center gap-2" 
-                data-testid="button-add-actions"
-                onClick={() => {
-                  // Default action - add wish
-                  setActiveTab("wishes");
-                }}
-              >
-                <Plus className="w-4 h-4" />
-                {t('goals.add_actions', 'הוסף')}
-              </Button>
-            </div>
+            {/* Action Dropdown Menu */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  className="flex items-center gap-2" 
+                  data-testid="button-add-actions"
+                >
+                  <Plus className="w-4 h-4" />
+                  {t('goals.add_actions', 'הוסף')}
+                  <ChevronDown className="w-3 h-3" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuItem 
+                  onClick={() => {
+                    setActiveTab("wishes");
+                    // Trigger wish dialog if WishList component has one
+                  }}
+                  className="flex items-center gap-2"
+                  data-testid="menu-add-wish"
+                >
+                  <Heart className="w-4 h-4" />
+                  {t('goals.add_wish_button', 'הוסף משאלה')}
+                </DropdownMenuItem>
+                
+                <PremiumGate
+                  isBlocked={checkLimit('goals', goals?.length || 0).isBlocked}
+                  currentCount={goals?.length || 0}
+                  limit={checkLimit('goals', 0).limit || 5}
+                  featureName={t('goals.feature_name')}
+                >
+                  <DropdownMenuItem asChild>
+                    <AddGoalDialog trigger={
+                      <div className="flex items-center gap-2 w-full px-2 py-1.5 text-sm cursor-pointer hover:bg-accent rounded-sm" data-testid="menu-add-goal">
+                        <Plus className="w-4 h-4" />
+                        {t('goals.add_goal', 'הוסף יעד')}
+                      </div>
+                    } />
+                  </DropdownMenuItem>
+                </PremiumGate>
+                
+                <GoalSelector 
+                  onSelectGoal={handleSelectPopularGoal}
+                  trigger={
+                    <DropdownMenuItem className="flex items-center gap-2" data-testid="menu-choose-popular-goal">
+                      <Target className="w-4 h-4" />
+                      {t('goals.choose_popular_goal_button', 'בחר יעד פופולרי')}
+                    </DropdownMenuItem>
+                  }
+                />
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
 
           {/* Stats Section - Only show if user has goals and in relevant tabs */}
