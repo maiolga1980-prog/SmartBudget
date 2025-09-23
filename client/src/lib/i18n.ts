@@ -288,7 +288,8 @@ const he = {
     "section_wishes": "משאלות",
     "section_financial": "יעדים פיננסיים",
     "add_wish_button": "הוסף משאלה",
-    "add_goal": "הוסף יעד"
+    "add_goal": "הוסף יעד",
+    "add_actions": "הוסף"
   },
   "wishlist": {
     "title": "רשימת משאלות",
@@ -861,7 +862,8 @@ const en = {
     "section_wishes": "Wishes",
     "section_financial": "Financial Goals",
     "add_wish_button": "Add Wish",
-    "add_goal": "Add Goal"
+    "add_goal": "Add Goal",
+    "add_actions": "Add"
   },
   "wishlist": {
     "title": "Wish List",
@@ -1420,7 +1422,8 @@ const ru = {
     "section_wishes": "Желания",
     "section_financial": "Финансовые цели",
     "add_wish_button": "Добавить желание",
-    "add_goal": "Добавить цель"
+    "add_goal": "Добавить цель",
+    "add_actions": "Добавить"
   },
   "wishlist": {
     "title": "Список желаний",
