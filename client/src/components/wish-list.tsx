@@ -163,10 +163,10 @@ export function WishList() {
                 {t('wishlist.add_wish')}
               </Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-md">
+            <DialogContent className="sm:max-w-md bg-background text-foreground" aria-describedby="add-wish-description">
               <DialogHeader>
                 <DialogTitle>{t('wishlist.add_new_wish')}</DialogTitle>
-                <DialogDescription>
+                <DialogDescription id="add-wish-description">
                   {t('wishlist.add_new_wish_description')}
                 </DialogDescription>
               </DialogHeader>
