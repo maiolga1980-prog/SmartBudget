@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Plus, Check, X, Heart, Star } from "lucide-react";
 import { useForm } from "react-hook-form";
@@ -166,6 +166,9 @@ export function WishList() {
             <DialogContent className="sm:max-w-md">
               <DialogHeader>
                 <DialogTitle>{t('wishlist.add_new_wish')}</DialogTitle>
+                <DialogDescription>
+                  {t('wishlist.add_new_wish_description')}
+                </DialogDescription>
               </DialogHeader>
               <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
