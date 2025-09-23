@@ -284,7 +284,11 @@ const he = {
     "create_goal": "צור משאלה",
     "form_description": "צור משאלה פיננסית חדשה עם תמונה ולינק אופציונלי",
     "goal_wishes": "משאלות מיעדים",
-    "add_financial_goal": "הוסף יעד פיננסי"
+    "add_financial_goal": "הוסף יעד פיננסי",
+    "section_wishes": "משאלות",
+    "section_financial": "יעדים פיננסיים",
+    "add_wish_button": "הוסף משאלה",
+    "add_goal": "הוסף יעד"
   },
   "wishlist": {
     "title": "רשימת משאלות",
@@ -853,7 +857,11 @@ const en = {
     "create_goal": "Create Goal",
     "form_description": "Create a new financial goal with optional image and link",
     "goal_wishes": "Goal Wishes",
-    "add_financial_goal": "Add Financial Goal"
+    "add_financial_goal": "Add Financial Goal",
+    "section_wishes": "Wishes",
+    "section_financial": "Financial Goals",
+    "add_wish_button": "Add Wish",
+    "add_goal": "Add Goal"
   },
   "wishlist": {
     "title": "Wish List",
@@ -1408,7 +1416,11 @@ const ru = {
     "create_goal": "Создать цель",
     "form_description": "Создайте новую финансовую цель с дополнительным изображением и ссылкой",
     "goal_wishes": "Желания из целей",
-    "add_financial_goal": "Добавить финансовую цель"
+    "add_financial_goal": "Добавить финансовую цель",
+    "section_wishes": "Желания",
+    "section_financial": "Финансовые цели",
+    "add_wish_button": "Добавить желание",
+    "add_goal": "Добавить цель"
   },
   "wishlist": {
     "title": "Список желаний",

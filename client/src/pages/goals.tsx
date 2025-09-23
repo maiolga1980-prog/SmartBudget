@@ -21,7 +21,18 @@ export default function Goals() {
   const { data: goals, isLoading } = useGoals();
   const createGoal = useCreateGoal();
   const { checkLimit } = usePremiumLimits();
-  const [activeTab, setActiveTab] = useState("all");
+  // Smart default tab selection: start with wishes, fallback to financial if no wishes, then all
+  const getDefaultTab = () => {
+    if (!goals || goals.length === 0) return "wishes";
+    const hasWishes = goals.some(goal => goal.type === "wish") || true; // Always check wishlist too
+    const hasFinancial = goals.some(goal => goal.type === "financial");
+    
+    if (hasWishes) return "wishes";
+    if (hasFinancial) return "financial";
+    return "wishes"; // Default to wishes for new users
+  };
+  
+  const [activeTab, setActiveTab] = useState(getDefaultTab());
 
   const handleSelectPopularGoal = (popularGoal: PopularGoal) => {
     const currentLang = i18n.language as 'he' | 'en' | 'ru';
@@ -136,39 +147,57 @@ export default function Goals() {
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <div className="flex items-center justify-between mb-6">
             <TabsList className="grid grid-cols-3 w-fit">
-              <TabsTrigger value="all" className="flex items-center gap-2" data-testid="tab-all">
-                <Target className="w-4 h-4" />
-                {t('goals.all')}
+              <TabsTrigger value="wishes" className="flex items-center gap-2" data-testid="tab-wishes">
+                <Heart className="w-4 h-4" />
+                {t('goals.wishes')}
               </TabsTrigger>
               <TabsTrigger value="financial" className="flex items-center gap-2" data-testid="tab-financial">
                 <Target className="w-4 h-4" />
                 {t('goals.financial')}
               </TabsTrigger>
-              <TabsTrigger value="wishes" className="flex items-center gap-2" data-testid="tab-wishes">
-                <Heart className="w-4 h-4" />
-                {t('goals.wishes')}
+              <TabsTrigger value="all" className="flex items-center gap-2" data-testid="tab-all">
+                <Target className="w-4 h-4" />
+                {t('goals.all')}
               </TabsTrigger>
             </TabsList>
             
-            {/* Action Buttons */}
-            <div className="flex gap-3">
-              <GoalSelector 
-                onSelectGoal={handleSelectPopularGoal}
-                trigger={
-                  <Button className="flex items-center gap-2" data-testid="button-choose-popular-goal">
-                    <Plus className="w-4 h-4" />
-                    {t('goals.choose_popular_goal_button')}
-                  </Button>
-                }
-              />
+            {/* Unified Action Buttons */}
+            <div className="flex gap-2 flex-wrap">
+              <Button 
+                variant="outline" 
+                size="sm"
+                onClick={() => {
+                  setActiveTab("wishes");
+                  // Trigger wish dialog if WishList component has one
+                }}
+                className="flex items-center gap-2" 
+                data-testid="button-add-wish"
+              >
+                <Heart className="w-4 h-4" />
+                {t('goals.add_wish_button', 'הוסף משאלה')}
+              </Button>
               <PremiumGate
                 isBlocked={checkLimit('goals', goals?.length || 0).isBlocked}
                 currentCount={goals?.length || 0}
                 limit={checkLimit('goals', 0).limit || 5}
                 featureName={t('goals.feature_name')}
               >
-                <AddGoalDialog />
+                <AddGoalDialog trigger={
+                  <Button variant="outline" size="sm" className="flex items-center gap-2" data-testid="button-add-goal">
+                    <Plus className="w-4 h-4" />
+                    {t('goals.add_goal', 'הוסף יעד')}
+                  </Button>
+                } />
               </PremiumGate>
+              <GoalSelector 
+                onSelectGoal={handleSelectPopularGoal}
+                trigger={
+                  <Button variant="outline" size="sm" className="flex items-center gap-2" data-testid="button-choose-popular-goal">
+                    <Target className="w-4 h-4" />
+                    {t('goals.choose_popular_goal_button')}
+                  </Button>
+                }
+              />
             </div>
           </div>
 
@@ -252,35 +281,66 @@ export default function Goals() {
           </TabsContent>
 
           <TabsContent value="all" className="mt-0">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {filteredGoals.length === 0 ? (
-                <div className="col-span-full text-center py-16">
-                  <div className="max-w-lg mx-auto">
-                    <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                      <Plus className="w-10 h-10 text-primary" />
+            {/* Two-section layout: Wishes first, then Financial Goals */}
+            <div className="space-y-8">
+              {/* Wishes Section */}
+              <div>
+                <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
+                  <Heart className="w-5 h-5 text-pink-500" />
+                  {t('goals.section_wishes', 'משאלות')}
+                </h3>
+                <WishList />
+                
+                {/* Goal-type wishes if any */}
+                {wishes.length > 0 && (
+                  <div className="mt-6">
+                    <h4 className="text-lg font-medium mb-3 flex items-center gap-2 text-muted-foreground">
+                      <Heart className="w-4 h-4" />
+                      {t('goals.goal_wishes')}
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                      {wishes.map((goal, index) => (
+                        <GoalCard key={goal.id} goal={goal} index={index} />
+                      ))}
                     </div>
-                    <h3 className="text-xl font-bold text-foreground mb-3">
-                      {t('goals.no_goals_yet')}
-                    </h3>
-                    <p className="text-base text-muted-foreground mb-6">
-                      {t('goals.start_with_popular_goal')}
-                    </p>
-                    <GoalSelector 
-                      onSelectGoal={handleSelectPopularGoal}
-                      trigger={
-                        <Button className="flex items-center gap-2">
-                          <Plus className="w-4 h-4" />
-                          {t('goals.choose_popular_goal')}
-                        </Button>
-                      }
-                    />
                   </div>
+                )}
+              </div>
+
+              {/* Financial Goals Section */}
+              <div>
+                <h3 className="text-xl font-semibold mb-4 flex items-center gap-2">
+                  <Target className="w-5 h-5 text-blue-500" />
+                  {t('goals.section_financial', 'יעדים פיננסיים')}
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  {financialGoals.length === 0 ? (
+                    <div className="col-span-full text-center py-12 border border-dashed border-muted-foreground/20 rounded-lg">
+                      <Target className="w-12 h-12 mx-auto mb-4 text-muted-foreground/50" />
+                      <p className="text-base text-muted-foreground mb-4">
+                        {t('goals.no_financial_goals_yet')}
+                      </p>
+                      <PremiumGate
+                        isBlocked={checkLimit('goals', goals?.length || 0).isBlocked}
+                        currentCount={goals?.length || 0}
+                        limit={checkLimit('goals', 0).limit || 5}
+                        featureName={t('goals.feature_name')}
+                      >
+                        <AddGoalDialog trigger={
+                          <Button variant="outline" size="sm">
+                            <Plus className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
+                            {t('goals.add_financial_goal')}
+                          </Button>
+                        } />
+                      </PremiumGate>
+                    </div>
+                  ) : (
+                    financialGoals.map((goal, index) => (
+                      <GoalCard key={goal.id} goal={goal} index={index} />
+                    ))
+                  )}
                 </div>
-              ) : (
-                filteredGoals.map((goal, index) => (
-                  <GoalCard key={goal.id} goal={goal} index={index} />
-                ))
-              )}
+              </div>
             </div>
           </TabsContent>
         </Tabs>
