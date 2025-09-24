@@ -52,12 +52,12 @@ export function PremiumGate({
     <>
       {children}
       <Dialog open={showUpgradeModal} onOpenChange={closeModal}>
-        <DialogContent className="max-w-2xl bg-background/95 backdrop-blur-sm border-2 shadow-2xl" data-testid="modal-premium-upgrade">
+        <DialogContent className="max-w-2xl bg-white dark:bg-gray-900 backdrop-blur-md border-4 border-gray-300 dark:border-gray-600 shadow-2xl" data-testid="modal-premium-upgrade">
           <DialogHeader>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Crown className="w-6 h-6 text-yellow-500" />
-                <DialogTitle className="text-2xl font-bold text-foreground">
+                <DialogTitle className="text-2xl font-bold text-gray-900 dark:text-white">
                   {t('premium_gate.upgrade_required')}
                 </DialogTitle>
               </div>
@@ -70,7 +70,7 @@ export function PremiumGate({
                 <X className="w-4 h-4" />
               </Button>
             </div>
-            <DialogDescription className="text-lg text-foreground/80 font-medium">
+            <DialogDescription className="text-lg text-gray-700 dark:text-gray-200 font-semibold">
               {t('premium_gate.limit_reached', { 
                 feature: featureName, 
                 current: currentCount, 
@@ -81,21 +81,21 @@ export function PremiumGate({
           
           <div className="space-y-6">
             {/* Current Plan Status */}
-            <Card className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900 border-2 shadow-lg">
+            <Card className="bg-white dark:bg-gray-800 border-4 border-gray-400 dark:border-gray-500 shadow-xl">
               <CardContent className="p-4">
                 <div className="flex justify-between items-center">
                   <div>
-                    <h3 className="font-semibold">{t('premium_gate.current_plan')}</h3>
-                    <p className="text-sm text-muted-foreground">
+                    <h3 className="font-bold text-gray-900 dark:text-white">{t('premium_gate.current_plan')}</h3>
+                    <p className="text-sm text-gray-700 dark:text-gray-300 font-medium">
                       {t('premium_gate.free_plan_description')}
                     </p>
                   </div>
                   <Badge variant="secondary">{t('premium_gate.free')}</Badge>
                 </div>
                 <div className="mt-3">
-                  <div className="flex justify-between text-sm mb-1">
-                    <span>{featureName}</span>
-                    <span>{currentCount}/{limit}</span>
+                  <div className="flex justify-between text-sm mb-1 font-semibold">
+                    <span className="text-gray-900 dark:text-white">{featureName}</span>
+                    <span className="text-gray-900 dark:text-white">{currentCount}/{limit}</span>
                   </div>
                   <div className="w-full bg-gray-200 rounded-full h-2 dark:bg-gray-700">
                     <div 
@@ -109,11 +109,11 @@ export function PremiumGate({
 
             {/* Premium Benefits */}
             <div className="grid md:grid-cols-2 gap-4">
-              <Card className="bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-900/30 dark:to-purple-900/30 border-2 border-blue-300 shadow-lg">
+              <Card className="bg-blue-50 dark:bg-blue-900/50 border-4 border-blue-500 dark:border-blue-400 shadow-xl">
                 <CardContent className="p-4">
                   <div className="flex items-center gap-2 mb-3">
                     <CreditCard className="w-5 h-5 text-blue-600" />
-                    <h4 className="font-semibold text-blue-800 dark:text-blue-300">
+                    <h4 className="font-bold text-blue-900 dark:text-blue-200">
                       {t('premium_gate.monthly_plan')}
                     </h4>
                     <Badge className="bg-green-100 text-green-800 border-green-300">
@@ -123,15 +123,15 @@ export function PremiumGate({
                   <div className="space-y-2">
                     <div className="flex items-center gap-2">
                       <Check className="w-4 h-4 text-green-600" />
-                      <span className="text-sm">{t('premium_gate.unlimited_entries')}</span>
+                      <span className="text-sm font-medium text-gray-800 dark:text-gray-200">{t('premium_gate.unlimited_entries')}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <Check className="w-4 h-4 text-green-600" />
-                      <span className="text-sm">{t('premium_gate.expert_support')}</span>
+                      <span className="text-sm font-medium text-gray-800 dark:text-gray-200">{t('premium_gate.expert_support')}</span>
                     </div>
                     <div className="flex items-center gap-2">
                       <Check className="w-4 h-4 text-green-600" />
-                      <span className="text-sm">{t('premium_gate.advanced_analytics')}</span>
+                      <span className="text-sm font-medium text-gray-800 dark:text-gray-200">{t('premium_gate.advanced_analytics')}</span>
                     </div>
                   </div>
                   <div className="mt-3 pt-3 border-t">
@@ -148,14 +148,14 @@ export function PremiumGate({
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/30 dark:to-pink-900/30 border-2 border-purple-300 shadow-lg">
+              <Card className="bg-purple-50 dark:bg-purple-900/50 border-4 border-purple-500 dark:border-purple-400 shadow-xl">
                 <CardContent className="p-4 relative">
                   <Badge className="absolute top-2 right-2 bg-purple-100 text-purple-800 border-purple-300">
                     {t('premium_gate.best_value')}
                   </Badge>
                   <div className="flex items-center gap-2 mb-3">
                     <Crown className="w-5 h-5 text-purple-600" />
-                    <h4 className="font-semibold text-purple-800 dark:text-purple-300">
+                    <h4 className="font-bold text-purple-900 dark:text-purple-200">
                       {t('premium_gate.yearly_plan')}
                     </h4>
                   </div>
