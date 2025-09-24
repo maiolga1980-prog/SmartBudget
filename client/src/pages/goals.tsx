@@ -173,13 +173,12 @@ export default function Goals() {
               <DropdownMenuTrigger asChild>
                 <Button 
                   variant="default" 
-                  size="sm"
-                  className="flex items-center gap-1 bg-orange-500 text-white hover:bg-orange-600 border border-orange-500 shadow-sm font-medium px-2 py-1 h-7 text-xs max-w-[80px]" 
+                  size="icon"
+                  className="relative bg-orange-500 text-white hover:bg-orange-600 border border-orange-500 shadow-md rounded-full w-10 h-10 flex items-center justify-center" 
                   data-testid="button-add-actions"
                 >
-                  <Plus className="w-3 h-3" />
-                  <span className="font-medium truncate">{t('goals.add_actions', 'Add')}</span>
-                  <ChevronDown className="w-2.5 h-2.5" />
+                  <Plus className="w-5 h-5" />
+                  <ChevronDown className="absolute bottom-0 right-0 w-3 h-3 bg-orange-600 rounded-full p-0.5" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-64 border-2 border-gray-300 dark:border-gray-600 shadow-xl bg-white dark:bg-gray-900">
