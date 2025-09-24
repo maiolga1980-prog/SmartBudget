@@ -174,11 +174,10 @@ export default function Goals() {
                 <Button 
                   variant="default" 
                   size="icon"
-                  className="relative bg-orange-500 text-white hover:bg-orange-600 border border-orange-500 shadow-md rounded-full w-10 h-10 flex items-center justify-center" 
+                  className="bg-orange-500 text-white hover:bg-orange-600 border border-orange-500 shadow-md rounded-full w-8 h-8 flex items-center justify-center shrink-0" 
                   data-testid="button-add-actions"
                 >
-                  <Plus className="w-5 h-5" />
-                  <ChevronDown className="absolute bottom-0 right-0 w-3 h-3 bg-orange-600 rounded-full p-0.5" />
+                  <Plus className="w-4 h-4" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-64 border-2 border-gray-300 dark:border-gray-600 shadow-xl bg-white dark:bg-gray-900">
