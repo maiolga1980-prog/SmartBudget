@@ -1,6 +1,6 @@
 // Server-side pricing configuration - authoritative source
 export const SERVER_PRICING = {
-  MONTHLY_PRICE: 9.99,
+  MONTHLY_PRICE: 13.9,
   YEARLY_PRICE: 99,
   ORIGINAL_YEARLY_PRICE: 99,
   DISCOUNT_PERCENT: 0,
@@ -10,21 +10,21 @@ export const SERVER_PRICING = {
 // Language-specific pricing for server-side operations
 export const SERVER_PRICING_BY_LANG = {
   he: {
-    MONTHLY_PRICE: 36, // ~$9.99 in ILS
-    YEARLY_PRICE: 350, // ~$99 in ILS
-    ORIGINAL_YEARLY_PRICE: 350,
+    MONTHLY_PRICE: 13.9, // $13.9 USD
+    YEARLY_PRICE: 99, // $99 USD
+    ORIGINAL_YEARLY_PRICE: 99,
     DISCOUNT_PERCENT: 0,
     YEARLY_SAVINGS: 0
   },
   en: {
-    MONTHLY_PRICE: 9.99,
+    MONTHLY_PRICE: 13.9,
     YEARLY_PRICE: 99,
     ORIGINAL_YEARLY_PRICE: 99,
     DISCOUNT_PERCENT: 0,
     YEARLY_SAVINGS: 0
   },
   ru: {
-    MONTHLY_PRICE: 9.99,
+    MONTHLY_PRICE: 13.9,
     YEARLY_PRICE: 99,
     ORIGINAL_YEARLY_PRICE: 99,
     DISCOUNT_PERCENT: 0,
@@ -58,7 +58,7 @@ type Coupon = FreeCoupon | PercentageCoupon | FixedCoupon;
 export const VALID_COUPONS: Record<string, Coupon> = {
   'FREEMONTH': {
     type: 'free_month',
-    description: 'החודש הראשון עלינו - אחר כך $9.99/חודש',
+    description: 'החודש הראשון עלינו - אחר כך $13.9/חודש',
     eligiblePlans: ['monthly']
   },
   'WELCOME20': {
