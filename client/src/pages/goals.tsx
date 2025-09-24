@@ -174,7 +174,7 @@ export default function Goals() {
                 <Button 
                   variant="default" 
                   size="default"
-                  className="flex items-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 border-2 border-primary shadow-lg font-semibold" 
+                  className="flex items-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 border-2 border-primary shadow-lg font-semibold min-w-[140px] whitespace-nowrap px-4" 
                   data-testid="button-add-actions"
                 >
                   <Plus className="w-4 h-4" />
