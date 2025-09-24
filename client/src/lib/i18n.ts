@@ -819,7 +819,7 @@ const en = {
     "this_is_your_million": "This is your million!"
   },
   "expert": {
-    "page_title": "Today I'm here to lead you to financial freedom efficiently and affordably",
+    "page_title": "Today I'm here to lead you to financial freedom efficiently",
     "page_subtitle": "Contact me and get closer to your first million",
     "story_title": "My Story - Why I'm Here for You",
     "story_intro": "I'm a financial coach today and have helped hundreds of people achieve financial freedom. But my path wasn't easy...",
@@ -1379,7 +1379,7 @@ const ru = {
     "this_is_your_million": "Это ваш миллион!"
   },
   "expert": {
-    "page_title": "Сегодня я здесь, чтобы привести вас к финансовой свободе дешево и эффективно",
+    "page_title": "Сегодня я здесь, чтобы привести вас к финансовой свободе эффективно",
     "page_subtitle": "Свяжитесь со мной и приблизьтесь к своему первому миллиону",
     "story_title": "Моя История - Почему Я Здесь Для Вас",
     "story_intro": "Сегодня я финансовый тренер и помогла сотням людей достичь финансовой свободы. Но мой путь не был легким...",
