@@ -90,7 +90,7 @@ const SubscribeForm = ({ selectedPlan }: { selectedPlan: SubscriptionPlan }) => 
             {selectedPlan.name}
           </CardTitle>
           <CardDescription>
-            <span className="text-3xl font-bold">{formatCurrency(selectedPlan.price, i18n.language as SupportedLanguage)}</span>
+            <span className="text-3xl font-bold">${selectedPlan.price}</span>
             <span className="text-muted-foreground">/{t(`subscription.${selectedPlan.interval}`)}</span>
           </CardDescription>
         </CardHeader>
@@ -308,9 +308,9 @@ export default function Subscription() {
               <CardDescription>{plan.description}</CardDescription>
               <div className="mt-4">
                 <div className="flex items-center justify-center gap-2">
-                  <span className="text-4xl font-bold">{formatCurrency(plan.price, currentLang)}</span>
+                  <span className="text-4xl font-bold">${plan.price}</span>
                   {plan.originalPrice && plan.originalPrice > plan.price && (
-                    <span className="text-lg text-muted-foreground line-through">{formatCurrency(plan.originalPrice, currentLang)}</span>
+                    <span className="text-lg text-muted-foreground line-through">${plan.originalPrice}</span>
                   )}
                 </div>
                 <span className="text-muted-foreground">
