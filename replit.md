@@ -6,6 +6,12 @@ The application follows a clean architecture pattern with separate client and se
 
 # Recent Changes
 
+**September 24, 2025**: Replaced all instances of "ייעוץ" (advice/consultation) with "ליווי מקצועי" (professional guidance)
+- Updated expert contact messages and email subjects 
+- Modified UI components with category names
+- Changed income category "שירותים ייעוץ" to "שירותי ליווי מקצועי"
+- Ensured consistent terminology across all Hebrew text in the application
+
 **September 19, 2025**: Re-implemented comprehensive coupon system
 - Added `/api/validate-coupon` endpoint with support for multiple coupon types
 - Implemented three coupon types: free_month, percentage discount, and fixed amount discount

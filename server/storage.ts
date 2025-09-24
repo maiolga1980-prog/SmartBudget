@@ -603,7 +603,7 @@ export class MemStorage implements IStorage {
       
       // הכנסות מסחירה ועסק
       { name: "מכירות מוצרים", type: "income", color: "#059669" },
-      { name: "שירותים ייעוץ", type: "income", color: "#0891b2" },
+      { name: "שירותי ליווי מקצועי", type: "income", color: "#0891b2" },
       { name: "רווחי מסחר", type: "income", color: "#7c2d12" },
       { name: "עמלות ומתווכות", type: "income", color: "#be123c" },
       { name: "הכנסות אחרות", type: "income", color: "#65a30d" },

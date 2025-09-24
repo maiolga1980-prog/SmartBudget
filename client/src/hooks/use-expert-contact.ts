@@ -42,7 +42,7 @@ export function useExpertContact() {
     const content = {
       he: {
         greeting: 'שלום!',
-        intro: 'אני משתמש/ת באפליקציית SmartBudget ומעוניין/ת לקבל ייעוץ פיננסי מקצועי.',
+        intro: 'אני משתמש/ת באפליקציית SmartBudget ומעוניין/ת לקבל ליווי מקצועי פיננסי.',
         currentSituation: '📊 המצב הפיננסי הנוכחי שלי:',
         
         incomeExpenses: '💰 הכנסות והוצאות:',
@@ -66,8 +66,8 @@ export function useExpertContact() {
         investmentsValue: `ערך השקעות נוכחי: ${formatCurrency(totalInvestmentValue)} ₪`,
         investmentsTarget: `יעד השקעות: ${formatCurrency(totalInvestmentTarget)} ₪`,
         
-        request: 'אשמח לקבל ייעוץ מקצועי לשיפור המצב הפיננסי שלי ולהגיע ליעדים.',
-        meeting: 'אשמח לקבוע פגישה לייעוץ 📅',
+        request: 'אשמח לקבל ליווי מקצועי לשיפור המצב הפיננסי שלי ולהגיע ליעדים.',
+        meeting: 'אשמח לקבוע פגישה לליווי מקצועי 📅',
         thanks: 'תודה רבה!'
       },
       en: {
@@ -177,7 +177,7 @@ ${lang.thanks}`;
 
   const contactViaEmail = () => {
     const currentLang = i18n.language;
-    const subject = currentLang === 'he' ? 'בקשה לייעוץ פיננסי - SmartBudget' :
+    const subject = currentLang === 'he' ? 'בקשה לליווי מקצועי פיננסי - SmartBudget' :
                    currentLang === 'ru' ? 'Запрос на финансовую консультацию - SmartBudget' :
                    'Financial Consultation Request - SmartBudget';
     

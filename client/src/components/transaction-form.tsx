@@ -109,7 +109,7 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
       "הכנסות קריפטו": "crypto_income",
       "הכנסות מהימורים/לוטו": "gambling_lottery",
       "מכירות מוצרים": "product_sales",
-      "שירותים ייעוץ": "consulting",
+      "שירותי ליווי מקצועי": "consulting",
       "רווחי מסחר": "trading_profits",
       "עמלות ומתווכות": "commissions",
       "הכנסות אחרות": "other_income"
@@ -173,7 +173,7 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
       
       // הכנסות עסק
       "מכירות מוצרים": Store,
-      "שירותים ייעוץ": Users,
+      "שירותי ליווי מקצועי": Users,
       "רווחי מסחר": BarChart3,
       "עמלות ומתווכות": Handshake,
       "הכנסות אחרות": Wallet
