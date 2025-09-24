@@ -52,12 +52,12 @@ export function PremiumGate({
     <>
       {children}
       <Dialog open={showUpgradeModal} onOpenChange={closeModal}>
-        <DialogContent className="max-w-2xl" data-testid="modal-premium-upgrade">
+        <DialogContent className="max-w-2xl bg-background/95 backdrop-blur-sm border-2 shadow-2xl" data-testid="modal-premium-upgrade">
           <DialogHeader>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Crown className="w-6 h-6 text-yellow-500" />
-                <DialogTitle className="text-2xl">
+                <DialogTitle className="text-2xl font-bold text-foreground">
                   {t('premium_gate.upgrade_required')}
                 </DialogTitle>
               </div>
@@ -70,7 +70,7 @@ export function PremiumGate({
                 <X className="w-4 h-4" />
               </Button>
             </div>
-            <DialogDescription className="text-lg">
+            <DialogDescription className="text-lg text-foreground/80 font-medium">
               {t('premium_gate.limit_reached', { 
                 feature: featureName, 
                 current: currentCount, 
@@ -81,7 +81,7 @@ export function PremiumGate({
           
           <div className="space-y-6">
             {/* Current Plan Status */}
-            <Card className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900">
+            <Card className="bg-gradient-to-r from-gray-50 to-gray-100 dark:from-gray-800 dark:to-gray-900 border-2 shadow-lg">
               <CardContent className="p-4">
                 <div className="flex justify-between items-center">
                   <div>
@@ -109,7 +109,7 @@ export function PremiumGate({
 
             {/* Premium Benefits */}
             <div className="grid md:grid-cols-2 gap-4">
-              <Card className="bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 border-blue-200">
+              <Card className="bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-900/30 dark:to-purple-900/30 border-2 border-blue-300 shadow-lg">
                 <CardContent className="p-4">
                   <div className="flex items-center gap-2 mb-3">
                     <CreditCard className="w-5 h-5 text-blue-600" />
@@ -148,7 +148,7 @@ export function PremiumGate({
                 </CardContent>
               </Card>
 
-              <Card className="bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/20 dark:to-pink-900/20 border-purple-200">
+              <Card className="bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-900/30 dark:to-pink-900/30 border-2 border-purple-300 shadow-lg">
                 <CardContent className="p-4 relative">
                   <Badge className="absolute top-2 right-2 bg-purple-100 text-purple-800 border-purple-300">
                     {t('premium_gate.best_value')}
