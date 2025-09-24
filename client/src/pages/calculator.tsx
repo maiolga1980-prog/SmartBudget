@@ -140,7 +140,7 @@ export default function Calculator() {
     
     try {
       // Track calculator usage BEFORE calculating
-      await apiRequest('/api/calculator/track-usage', 'POST');
+      await apiRequest('POST', '/api/calculator/track-usage');
       
       // Only calculate if tracking succeeded
       calculateCompoundInterest();
