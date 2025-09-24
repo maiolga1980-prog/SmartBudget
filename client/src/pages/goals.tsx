@@ -172,9 +172,9 @@ export default function Goals() {
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button 
-                  variant="outline" 
-                  size="sm"
-                  className="flex items-center gap-2" 
+                  variant="default" 
+                  size="default"
+                  className="flex items-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 border-2 border-primary shadow-lg font-semibold" 
                   data-testid="button-add-actions"
                 >
                   <Plus className="w-4 h-4" />
@@ -182,17 +182,17 @@ export default function Goals() {
                   <ChevronDown className="w-3 h-3" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-56">
+              <DropdownMenuContent align="end" className="w-64 border-2 border-gray-300 dark:border-gray-600 shadow-xl bg-white dark:bg-gray-900">
                 <DropdownMenuItem 
                   onClick={() => {
                     setActiveTab("wishes");
                     // Trigger wish dialog if WishList component has one
                   }}
-                  className="flex items-center gap-2"
+                  className="flex items-center gap-3 p-3 font-medium text-gray-900 dark:text-gray-100 hover:bg-pink-50 dark:hover:bg-pink-900/20"
                   data-testid="menu-add-wish"
                 >
-                  <Heart className="w-4 h-4" />
-                  {t('goals.add_wish_button', 'הוסף משאלה')}
+                  <Heart className="w-5 h-5 text-pink-500" />
+                  <span className="text-sm font-semibold">{t('goals.add_wish_button', 'הוסף משאלה')}</span>
                 </DropdownMenuItem>
                 
                 <PremiumGate
@@ -203,9 +203,9 @@ export default function Goals() {
                 >
                   <DropdownMenuItem asChild>
                     <AddGoalDialog trigger={
-                      <div className="flex items-center gap-2 w-full px-2 py-1.5 text-sm cursor-pointer hover:bg-accent rounded-sm" data-testid="menu-add-goal">
-                        <Plus className="w-4 h-4" />
-                        {t('goals.add_goal', 'הוסף יעד')}
+                      <div className="flex items-center gap-3 w-full p-3 text-sm font-medium cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900/20 text-gray-900 dark:text-gray-100 rounded-sm" data-testid="menu-add-goal">
+                        <Plus className="w-5 h-5 text-blue-500" />
+                        <span className="font-semibold">{t('goals.add_goal', 'הוסף יעד')}</span>
                       </div>
                     } />
                   </DropdownMenuItem>
@@ -214,9 +214,9 @@ export default function Goals() {
                 <GoalSelector 
                   onSelectGoal={handleSelectPopularGoal}
                   trigger={
-                    <DropdownMenuItem className="flex items-center gap-2" data-testid="menu-choose-popular-goal">
-                      <Target className="w-4 h-4" />
-                      {t('goals.choose_popular_goal_button', 'בחר יעד פופולרי')}
+                    <DropdownMenuItem className="flex items-center gap-3 p-3 font-medium text-gray-900 dark:text-gray-100 hover:bg-green-50 dark:hover:bg-green-900/20" data-testid="menu-choose-popular-goal">
+                      <Target className="w-5 h-5 text-green-500" />
+                      <span className="text-sm font-semibold">{t('goals.choose_popular_goal_button', 'בחר יעד פופולרי')}</span>
                     </DropdownMenuItem>
                   }
                 />
