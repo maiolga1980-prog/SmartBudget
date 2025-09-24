@@ -31,8 +31,8 @@ export function useExpertContact() {
     const currentSavingsAmount = savingsGoals?.reduce((sum, goal) => sum + parseFloat(goal.currentAmount), 0) || 0;
     
     const totalGoals = goals?.length || 0;
-    const totalGoalsTarget = goals?.reduce((sum, goal) => sum + parseFloat(goal.targetAmount), 0) || 0;
-    const currentGoalsAmount = goals?.reduce((sum, goal) => sum + parseFloat(goal.currentAmount), 0) || 0;
+    const totalGoalsTarget = goals?.reduce((sum, goal) => sum + parseFloat(goal.targetAmount || '0'), 0) || 0;
+    const currentGoalsAmount = goals?.reduce((sum, goal) => sum + parseFloat(goal.currentAmount || '0'), 0) || 0;
     
     const totalInvestments = investments?.length || 0;
     const totalInvestmentValue = investments?.reduce((sum, inv) => sum + parseFloat(inv.currentAmount), 0) || 0;
@@ -46,25 +46,25 @@ export function useExpertContact() {
         currentSituation: '📊 המצב הפיננסי הנוכחי שלי:',
         
         incomeExpenses: '💰 הכנסות והוצאות:',
-        totalIncome: `סך הכנסות: $${formatCurrency(totalIncome)}`,
-        totalExpenses: `סך הוצאות: $${formatCurrency(totalExpenses)}`,
-        netBalance: `מאזן נקי: $${formatCurrency(netBalance)}`,
+        totalIncome: `סך הכנסות: ${formatCurrency(totalIncome)}`,
+        totalExpenses: `סך הוצאות: ${formatCurrency(totalExpenses)}`,
+        netBalance: `מאזן נקי: ${formatCurrency(netBalance)}`,
         transactionCount: `מספר עסקאות: ${transactions?.length || 0}`,
         
         savingsSection: '🎯 יעדי חיסכון:',
         savingsCount: `מספר יעדי חיסכון: ${totalSavingsGoals}`,
-        savingsTarget: `יעד חיסכון כולל: $${formatCurrency(totalSavingsTarget)}`,
-        savingsCurrent: `חיסכון נוכחי: $${formatCurrency(currentSavingsAmount)}`,
+        savingsTarget: `יעד חיסכון כולל: ${formatCurrency(totalSavingsTarget)}`,
+        savingsCurrent: `חיסכון נוכחי: ${formatCurrency(currentSavingsAmount)}`,
         
         goalsSection: '🏆 מטרות פיננסיות:',
         goalsCount: `מספר מטרות: ${totalGoals}`,
-        goalsTarget: `יעד מטרות כולל: $${formatCurrency(totalGoalsTarget)}`,
-        goalsCurrent: `הושגו עד כה: $${formatCurrency(currentGoalsAmount)}`,
+        goalsTarget: `יעד מטרות כולל: ${formatCurrency(totalGoalsTarget)}`,
+        goalsCurrent: `הושגו עד כה: ${formatCurrency(currentGoalsAmount)}`,
         
         investmentsSection: '📈 השקעות:',
         investmentsCount: `מספר השקעות: ${totalInvestments}`,
-        investmentsValue: `ערך השקעות נוכחי: $${formatCurrency(totalInvestmentValue)}`,
-        investmentsTarget: `יעד השקעות: $${formatCurrency(totalInvestmentTarget)}`,
+        investmentsValue: `ערך השקעות נוכחי: ${formatCurrency(totalInvestmentValue)}`,
+        investmentsTarget: `יעד השקעות: ${formatCurrency(totalInvestmentTarget)}`,
         
         request: 'אשמח לקבל ליווי מקצועי לשיפור המצב הפיננסי שלי ולהגיע ליעדים.',
         meeting: 'אשמח לקבוע פגישה לליווי מקצועי 📅',
@@ -76,25 +76,25 @@ export function useExpertContact() {
         currentSituation: '📊 My current financial situation:',
         
         incomeExpenses: '💰 Income and Expenses:',
-        totalIncome: `Total Income: $${formatCurrency(totalIncome)}`,
-        totalExpenses: `Total Expenses: $${formatCurrency(totalExpenses)}`,
-        netBalance: `Net Balance: $${formatCurrency(netBalance)}`,
+        totalIncome: `Total Income: ${formatCurrency(totalIncome)}`,
+        totalExpenses: `Total Expenses: ${formatCurrency(totalExpenses)}`,
+        netBalance: `Net Balance: ${formatCurrency(netBalance)}`,
         transactionCount: `Number of transactions: ${transactions?.length || 0}`,
         
         savingsSection: '🎯 Savings Goals:',
         savingsCount: `Number of savings goals: ${totalSavingsGoals}`,
-        savingsTarget: `Total savings target: $${formatCurrency(totalSavingsTarget)}`,
-        savingsCurrent: `Current savings: $${formatCurrency(currentSavingsAmount)}`,
+        savingsTarget: `Total savings target: ${formatCurrency(totalSavingsTarget)}`,
+        savingsCurrent: `Current savings: ${formatCurrency(currentSavingsAmount)}`,
         
         goalsSection: '🏆 Financial Goals:',
         goalsCount: `Number of goals: ${totalGoals}`,
-        goalsTarget: `Total goals target: $${formatCurrency(totalGoalsTarget)}`,
-        goalsCurrent: `Achieved so far: $${formatCurrency(currentGoalsAmount)}`,
+        goalsTarget: `Total goals target: ${formatCurrency(totalGoalsTarget)}`,
+        goalsCurrent: `Achieved so far: ${formatCurrency(currentGoalsAmount)}`,
         
         investmentsSection: '📈 Investments:',
         investmentsCount: `Number of investments: ${totalInvestments}`,
-        investmentsValue: `Current investment value: $${formatCurrency(totalInvestmentValue)}`,
-        investmentsTarget: `Investment target: $${formatCurrency(totalInvestmentTarget)}`,
+        investmentsValue: `Current investment value: ${formatCurrency(totalInvestmentValue)}`,
+        investmentsTarget: `Investment target: ${formatCurrency(totalInvestmentTarget)}`,
         
         request: 'I would appreciate professional advice to improve my financial situation and achieve my goals.',
         meeting: 'I would like to schedule a consultation meeting 📅',
@@ -106,25 +106,25 @@ export function useExpertContact() {
         currentSituation: '📊 Моя текущая финансовая ситуация:',
         
         incomeExpenses: '💰 Доходы и расходы:',
-        totalIncome: `Общий доход: $${formatCurrency(totalIncome)}`,
-        totalExpenses: `Общие расходы: $${formatCurrency(totalExpenses)}`,
-        netBalance: `Чистый баланс: $${formatCurrency(netBalance)}`,
+        totalIncome: `Общий доход: ${formatCurrency(totalIncome)}`,
+        totalExpenses: `Общие расходы: ${formatCurrency(totalExpenses)}`,
+        netBalance: `Чистый баланс: ${formatCurrency(netBalance)}`,
         transactionCount: `Количество транзакций: ${transactions?.length || 0}`,
         
         savingsSection: '🎯 Цели сбережений:',
         savingsCount: `Количество целей сбережений: ${totalSavingsGoals}`,
-        savingsTarget: `Общая цель сбережений: $${formatCurrency(totalSavingsTarget)}`,
-        savingsCurrent: `Текущие сбережения: $${formatCurrency(currentSavingsAmount)}`,
+        savingsTarget: `Общая цель сбережений: ${formatCurrency(totalSavingsTarget)}`,
+        savingsCurrent: `Текущие сбережения: ${formatCurrency(currentSavingsAmount)}`,
         
         goalsSection: '🏆 Финансовые цели:',
         goalsCount: `Количество целей: ${totalGoals}`,
-        goalsTarget: `Общая цель: $${formatCurrency(totalGoalsTarget)}`,
-        goalsCurrent: `Достигнуто на данный момент: $${formatCurrency(currentGoalsAmount)}`,
+        goalsTarget: `Общая цель: ${formatCurrency(totalGoalsTarget)}`,
+        goalsCurrent: `Достигнуто на данный момент: ${formatCurrency(currentGoalsAmount)}`,
         
         investmentsSection: '📈 Инвестиции:',
         investmentsCount: `Количество инвестиций: ${totalInvestments}`,
-        investmentsValue: `Текущая стоимость инвестиций: $${formatCurrency(totalInvestmentValue)}`,
-        investmentsTarget: `Цель инвестиций: $${formatCurrency(totalInvestmentTarget)}`,
+        investmentsValue: `Текущая стоимость инвестиций: ${formatCurrency(totalInvestmentValue)}`,
+        investmentsTarget: `Цель инвестиций: ${formatCurrency(totalInvestmentTarget)}`,
         
         request: 'Буду благодарен за профессиональный совет по улучшению моей финансовой ситуации и достижению целей.',
         meeting: 'Буду рад назначить встречу для консультации 📅',
