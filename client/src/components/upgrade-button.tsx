@@ -63,7 +63,7 @@ export function CompactUpgradeButton(props: Omit<UpgradeButtonProps, 'compact'>)
   const { t, i18n } = useGenderedTranslation();
   const lang = i18n.language as SupportedLanguage;
   const pricing = getPricingForLanguage(lang);
-  const price = formatCurrency(pricing.YEARLY_PRICE, lang);
+  const price = `$${pricing.YEARLY_PRICE}`;
   
   return (
     <UpgradeButton 
