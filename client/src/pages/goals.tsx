@@ -174,12 +174,12 @@ export default function Goals() {
                 <Button 
                   variant="default" 
                   size="default"
-                  className="flex items-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 border border-primary shadow-md font-semibold min-w-[120px] whitespace-nowrap px-3 h-9" 
+                  className="flex items-center gap-2 bg-orange-500 text-white hover:bg-orange-600 border-2 border-orange-500 shadow-lg font-bold min-w-[130px] whitespace-nowrap px-4 py-2 h-10 text-base" 
                   data-testid="button-add-actions"
                 >
-                  <Plus className="w-4 h-4" />
-                  {t('goals.add_actions', 'Add')}
-                  <ChevronDown className="w-3 h-3" />
+                  <Plus className="w-5 h-5" />
+                  <span className="font-bold">{t('goals.add_actions', 'Add')}</span>
+                  <ChevronDown className="w-4 h-4" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-64 border-2 border-gray-300 dark:border-gray-600 shadow-xl bg-white dark:bg-gray-900">
