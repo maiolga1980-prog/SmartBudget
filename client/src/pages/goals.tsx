@@ -173,11 +173,11 @@ export default function Goals() {
               <DropdownMenuTrigger asChild>
                 <Button 
                   variant="default" 
-                  size="default"
-                  className="flex items-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 border-2 border-primary shadow-lg font-semibold min-w-[140px] whitespace-nowrap px-4" 
+                  size="sm"
+                  className="flex items-center gap-1.5 bg-primary text-primary-foreground hover:bg-primary/90 border border-primary shadow-md font-medium min-w-[110px] whitespace-nowrap px-3 text-sm" 
                   data-testid="button-add-actions"
                 >
-                  <Plus className="w-4 h-4" />
+                  <Plus className="w-3.5 h-3.5" />
                   {t('goals.add_actions', 'Add')}
                   <ChevronDown className="w-3 h-3" />
                 </Button>
