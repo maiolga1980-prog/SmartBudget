@@ -31,8 +31,7 @@ export default function Dashboard() {
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('he-IL', {
-      style: 'currency',
-      currency: 'ILS',
+      style: 'decimal',
       minimumFractionDigits: 0,
     }).format(amount);
   };

@@ -42,5 +42,5 @@ export function formatCurrency(amount: number, language: SupportedLanguage = 'he
 export function getCurrencySymbol(language: SupportedLanguage = 'he'): string {
   const validLanguage = Object.keys(CURRENCY_BY_LANG).includes(language) ? language : 'he';
   const currencyInfo = CURRENCY_BY_LANG[validLanguage as SupportedLanguage];
-  return currencyInfo?.symbol || '₪';
+  return currencyInfo?.symbol || '';
 }
