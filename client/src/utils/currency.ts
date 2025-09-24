@@ -30,9 +30,8 @@ export function formatCurrency(amount: number, language: SupportedLanguage = 'he
   const locale = localeMap[validLanguage as SupportedLanguage] || 'he-IL';
   
   return new Intl.NumberFormat(locale, {
-    style: 'currency',
-    currency: 'USD',
-    minimumFractionDigits: 2,
+    style: 'decimal',
+    minimumFractionDigits: 0,
     maximumFractionDigits: 2
   }).format(amount);
 }
