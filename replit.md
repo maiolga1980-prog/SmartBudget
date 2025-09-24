@@ -6,11 +6,15 @@ The application follows a clean architecture pattern with separate client and se
 
 # Recent Changes
 
-**September 24, 2025**: Replaced all instances of "ייעוץ" (advice/consultation) with "ליווי מקצועי" (professional guidance)
+**September 24, 2025**: Major pricing and terminology updates
+- Updated pricing structure: Monthly $9.99, Yearly $99 (consistent across all languages)
+- Added FREEMONTH coupon for first month free (then $9.99/month)
+- Restored currency symbol display with $ for all prices and financial displays
+- Replaced all instances of "ייעוץ" (advice/consultation) with "ליווי מקצועי" (professional guidance)
 - Updated expert contact messages and email subjects 
 - Modified UI components with category names
 - Changed income category "שירותים ייעוץ" to "שירותי ליווי מקצועי"
-- Ensured consistent terminology across all Hebrew text in the application
+- Fixed Stripe payment integration with proper rounding for cent conversion
 
 **September 19, 2025**: Re-implemented comprehensive coupon system
 - Added `/api/validate-coupon` endpoint with support for multiple coupon types

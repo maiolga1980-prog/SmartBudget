@@ -34,7 +34,7 @@ export const PRICING_BY_LANG = {
 
 // Currency mapping by language
 export const CURRENCY_BY_LANG = {
-  he: { code: 'ILS', symbol: '' },
+  he: { code: 'USD', symbol: '$' },
   en: { code: 'USD', symbol: '$' },
   ru: { code: 'USD', symbol: '$' }
 } as const;
