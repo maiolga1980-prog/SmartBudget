@@ -1709,8 +1709,7 @@ const ru = {
   }
 };
 
-const fallbackLng = "he";
-const defaultLng = "he"; // Force Hebrew as default
+const fallbackLng = "en";
 
 // Initialize i18next with proper language detection
 i18next
@@ -1718,7 +1717,7 @@ i18next
   .use(initReactI18next)
   .init({
     compatibilityJSON: 'v4',
-    fallbackLng: 'he', // Hebrew as fallback
+    fallbackLng: 'en', // English as fallback
     resources: {
       he: { translation: he },
       en: { translation: en },
