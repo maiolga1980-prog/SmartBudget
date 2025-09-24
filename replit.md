@@ -7,9 +7,10 @@ The application follows a clean architecture pattern with separate client and se
 # Recent Changes
 
 **September 24, 2025**: Major pricing and terminology updates
-- Updated pricing structure: Monthly $9.99, Yearly $99 (consistent across all languages)
-- Added FREEMONTH coupon for first month free (then $9.99/month)
-- Restored currency symbol display with $ for all prices and financial displays
+- Updated pricing structure: Monthly $13.9, Yearly $99 (consistent across all languages)
+- Calculated annual savings: $67.8 yearly ($13.9 × 12 - $99)
+- Added FREEMONTH coupon for first month free (then $13.9/month)
+- Selective currency symbol display: $ appears ONLY in subscription pricing, removed from all other financial displays
 - Replaced all instances of "ייעוץ" (advice/consultation) with "ליווי מקצועי" (professional guidance)
 - Updated expert contact messages and email subjects 
 - Modified UI components with category names
