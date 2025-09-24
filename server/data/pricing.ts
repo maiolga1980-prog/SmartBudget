@@ -4,7 +4,7 @@ export const SERVER_PRICING = {
   YEARLY_PRICE: 99,
   ORIGINAL_YEARLY_PRICE: 99,
   DISCOUNT_PERCENT: 0,
-  YEARLY_SAVINGS: 0
+  YEARLY_SAVINGS: 67.8
 } as const;
 
 // Language-specific pricing for server-side operations
@@ -14,21 +14,21 @@ export const SERVER_PRICING_BY_LANG = {
     YEARLY_PRICE: 99, // $99 USD
     ORIGINAL_YEARLY_PRICE: 99,
     DISCOUNT_PERCENT: 0,
-    YEARLY_SAVINGS: 0
+    YEARLY_SAVINGS: 67.8
   },
   en: {
     MONTHLY_PRICE: 13.9,
     YEARLY_PRICE: 99,
     ORIGINAL_YEARLY_PRICE: 99,
     DISCOUNT_PERCENT: 0,
-    YEARLY_SAVINGS: 0
+    YEARLY_SAVINGS: 67.8
   },
   ru: {
     MONTHLY_PRICE: 13.9,
     YEARLY_PRICE: 99,
     ORIGINAL_YEARLY_PRICE: 99,
     DISCOUNT_PERCENT: 0,
-    YEARLY_SAVINGS: 0
+    YEARLY_SAVINGS: 67.8
   }
 } as const;
 
