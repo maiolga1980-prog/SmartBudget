@@ -178,7 +178,7 @@ export default function Goals() {
                   data-testid="button-add-actions"
                 >
                   <Plus className="w-4 h-4" />
-                  {t('goals.add_actions', 'הוסף')}
+                  {t('goals.add_actions', 'Add')}
                   <ChevronDown className="w-3 h-3" />
                 </Button>
               </DropdownMenuTrigger>
@@ -192,7 +192,7 @@ export default function Goals() {
                   data-testid="menu-add-wish"
                 >
                   <Heart className="w-5 h-5 text-pink-500" />
-                  <span className="text-sm font-semibold">{t('goals.add_wish_button', 'הוסף משאלה')}</span>
+                  <span className="text-sm font-semibold">{t('goals.add_wish_button', 'Add Wish')}</span>
                 </DropdownMenuItem>
                 
                 <PremiumGate
@@ -205,7 +205,7 @@ export default function Goals() {
                     <AddGoalDialog trigger={
                       <div className="flex items-center gap-3 w-full p-3 text-sm font-medium cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900/20 text-gray-900 dark:text-gray-100 rounded-sm" data-testid="menu-add-goal">
                         <Plus className="w-5 h-5 text-blue-500" />
-                        <span className="font-semibold">{t('goals.add_goal', 'הוסף יעד')}</span>
+                        <span className="font-semibold">{t('goals.add_goal', 'Add Goal')}</span>
                       </div>
                     } />
                   </DropdownMenuItem>
@@ -216,7 +216,7 @@ export default function Goals() {
                   trigger={
                     <DropdownMenuItem className="flex items-center gap-3 p-3 font-medium text-gray-900 dark:text-gray-100 hover:bg-green-50 dark:hover:bg-green-900/20" data-testid="menu-choose-popular-goal">
                       <Target className="w-5 h-5 text-green-500" />
-                      <span className="text-sm font-semibold">{t('goals.choose_popular_goal_button', 'בחר יעד פופולרי')}</span>
+                      <span className="text-sm font-semibold">{t('goals.choose_popular_goal_button', 'Choose Popular Goal')}</span>
                     </DropdownMenuItem>
                   }
                 />
