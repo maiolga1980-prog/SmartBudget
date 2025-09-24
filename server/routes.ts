@@ -727,8 +727,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Define base prices from centralized config
       const basePrices = {
-        monthly: { amount: SERVER_PRICING.MONTHLY_PRICE * 100 }, // Convert to cents
-        yearly: { amount: SERVER_PRICING.YEARLY_PRICE * 100 }    // Convert to cents
+        monthly: { amount: Math.round(SERVER_PRICING.MONTHLY_PRICE * 100) }, // Convert to cents with proper rounding
+        yearly: { amount: Math.round(SERVER_PRICING.YEARLY_PRICE * 100) }    // Convert to cents with proper rounding
       };
       
       const selectedPrice = basePrices[interval as keyof typeof basePrices];
