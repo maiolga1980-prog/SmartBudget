@@ -39,7 +39,7 @@ export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
       name: "",
       description: "",
       type: "financial",
-      targetAmount: "0",
+      targetAmount: "",
       currentAmount: "0",
       priority: "medium",
       category: "general",
@@ -168,7 +168,7 @@ export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
                   name="targetAmount"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>{t('goal_form.target_amount')} *</FormLabel>
+                      <FormLabel>{t('goal_form.target_amount')}</FormLabel>
                       <FormControl>
                         <Input 
                           type="number" 

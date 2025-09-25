@@ -23,7 +23,7 @@ if (!stripeSecretKey) {
 }
 
 const stripe = stripeSecretKey ? new Stripe(stripeSecretKey, {
-  apiVersion: "2024-06-20", // Use a valid Stripe API version
+  apiVersion: "2025-08-27.basil", // Use a valid Stripe API version
 }) : null;
 
 export async function registerRoutes(app: Express): Promise<Server> {
