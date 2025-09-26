@@ -259,7 +259,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
                   {currentPlan.savings && (
                     <div className="bg-green-500 text-white px-4 py-2 rounded-full text-base font-bold inline-block flex items-center gap-2">
                       <Sparkles className="w-4 h-4" />
-                      חסכון {currentPlan.savings} ({currentPlan.savingsPercent})
+                      {t('subscription.savings_amount', { amount: currentPlan.savings, percent: currentPlan.savingsPercent })}
                     </div>
                   )}
                 </div>
@@ -284,7 +284,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
               <div className="flex items-center gap-2 mb-4">
                 <Tag className="w-5 h-5 text-amber-600" />
                 <h3 className="text-lg font-semibold text-amber-800 dark:text-amber-200">
-                  יש לך קוד קופון?
+                  {t('subscription.have_coupon_code')}
                 </h3>
               </div>
               
@@ -292,7 +292,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
                 <div className="bg-green-100 dark:bg-green-900/20 border border-green-300 dark:border-green-700 rounded-lg p-4 flex items-center justify-between">
                   <div>
                     <p className="font-semibold text-green-800 dark:text-green-200">
-                      קופון {appliedCoupon.code} הופעל בהצלחה!
+                      {t('subscription.coupon_applied_successfully', { code: appliedCoupon.code })}
                     </p>
                     <p className="text-sm text-green-600 dark:text-green-300">
                       {appliedCoupon.description}
@@ -313,7 +313,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
               ) : (
                 <div className="flex gap-2">
                   <Input
-                    placeholder="הזן/י קוד קופון"
+                    placeholder={t('subscription.enter_coupon_code')}
                     value={couponCode}
                     onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
                     className="flex-1"
@@ -325,7 +325,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
                     variant="outline"
                     className="bg-amber-500 hover:bg-amber-600 text-white border-amber-500 hover:border-amber-600"
                   >
-                    {couponLoading ? "בודק..." : "החל"}
+                    {couponLoading ? t('subscription.checking_coupon') : t('subscription.apply_coupon')}
                   </Button>
                 </div>
               )}
@@ -340,7 +340,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
             <CardHeader>
               <CardTitle className="flex items-center gap-2 text-green-800 dark:text-green-200">
                 <Sparkles className="w-5 h-5" />
-                סיכום הזמנה
+                {t('subscription.order_summary')}
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
