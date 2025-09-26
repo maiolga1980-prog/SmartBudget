@@ -1643,6 +1643,7 @@ const ru = {
     "first_month_free": "Первый месяц бесплатно",
     "best_deal": "Лучшая сделка",
     "first_month_coupon_desc": "Первый месяц за наш счет - платите со второго месяца",
+    "yearly_savings": "Вы экономите {{amount}} в год!",
     "yearly_coupon_desc": "Специальная скидка на годовую подписку",
     "save_first_month": "Экономьте $13.9",
     "save_30_percent": "Экономьте $40 (30%)",

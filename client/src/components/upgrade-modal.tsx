@@ -365,11 +365,11 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
                 <div className="text-center bg-gradient-to-r from-green-100 to-emerald-100 dark:from-green-900/20 dark:to-emerald-900/20 p-4 rounded-lg border-2 border-green-300 dark:border-green-700">
                   <p className="text-green-700 dark:text-green-200 font-bold text-lg flex items-center justify-center gap-2">
                     <Sparkles className="w-5 h-5" />
-                    קופון {appliedCoupon.code} - {appliedCoupon.description}
+                    {t('subscription.coupon_applied', { code: appliedCoupon.code })} - {appliedCoupon.description}
                   </p>
                   {calculateFinalPrice() === 0 && (
                     <p className="text-green-600 dark:text-green-300 text-sm mt-1">
-                      החודש הראשון עלינו!
+                      {t('subscription.first_month_free')}
                     </p>
                   )}
                 </div>
@@ -379,7 +379,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
                 <div className="text-center bg-white dark:bg-card p-3 rounded-lg border-2 border-green-200 dark:border-green-800">
                   <p className="text-green-600 font-bold text-lg flex items-center justify-center gap-2">
                     <Sparkles className="w-5 h-5" />
-                    אתה את חוסך חוסכת {currentPlan.savings} השנה!
+                    {t('subscription.yearly_savings', { amount: currentPlan.savings })}
                   </p>
                 </div>
               )}
@@ -390,7 +390,7 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
                 className="w-full h-14 text-lg font-bold bg-blue-600 hover:bg-blue-700 text-white shadow-lg"
                 data-testid="button-upgrade-now"
               >
-                {isLoading ? "מעבד..." : t('premium_gate.upgrade_now')}
+                {isLoading ? t('subscription.processing') : t('premium_gate.upgrade_now')}
               </Button>
               
               <div className="text-center text-sm text-muted-foreground">
