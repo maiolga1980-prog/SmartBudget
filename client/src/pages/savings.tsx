@@ -458,12 +458,6 @@ export default function Savings() {
               ) : (
                 savingsGoals.map((goal, index) => {
                   const currentAmount = parseFloat(goal.currentAmount);
-                  const targetAmount = parseFloat(goal.targetAmount);
-                  const percentage = targetAmount > 0 ? (currentAmount / targetAmount) * 100 : 0;
-                  
-                  // Calculate months remaining (simplified)
-                  const monthsRemaining = Math.max(0, Math.ceil((targetAmount - currentAmount) / (monthlySavings || 1)));
-                  const monthlyNeeded = monthsRemaining > 0 ? (targetAmount - currentAmount) / monthsRemaining : 0;
 
                   return (
                     <div key={goal.id} className="border border-border rounded-lg p-4" data-testid={`item-savings-goal-${index}`}>
@@ -474,7 +468,7 @@ export default function Savings() {
                         </div>
                       </div>
                       
-                      {/* Simplified - Current Value Only */}
+                      {/* Current Value Only */}
                       <div className="text-center mt-4">
                         <div className="text-muted-foreground text-sm mb-1">{t('savings.current_value')}</div>
                         <div className="font-bold text-2xl">{formatCurrency(currentAmount)}</div>
