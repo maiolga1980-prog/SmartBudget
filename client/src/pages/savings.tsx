@@ -426,35 +426,12 @@ export default function Savings() {
                           <h4 className="font-semibold text-foreground">{goal.name}</h4>
                           <p className="text-sm text-muted-foreground">{goal.description}</p>
                         </div>
-                        <div className="text-left rtl:text-right">
-                          <p className="text-lg font-bold text-foreground">
-                            <span>{formatCurrency(currentAmount)}</span>
-                            <span className="text-sm text-muted-foreground"> / </span>
-                            <span>{formatCurrency(targetAmount)}</span>
-                          </p>
-                          <p className="text-sm text-muted-foreground">{percentage.toFixed(1)}% {t('savings.completed')}</p>
-                        </div>
                       </div>
                       
-                      {/* Progress Bar */}
-                      <div className="mb-4">
-                        <Progress value={Math.min(percentage, 100)} className="h-3" />
-                      </div>
-                      
-                      {/* Additional Info */}
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-                        {monthsRemaining > 0 && (
-                          <div>
-                            <span className="text-muted-foreground">{t('savings.months_remaining')}: </span>
-                            <span className="font-medium">{monthsRemaining}</span>
-                          </div>
-                        )}
-                        {monthlyNeeded > 0 && (
-                          <div>
-                            <span className="text-muted-foreground">{t('savings.monthly_needed')}: </span>
-                            <span className="font-medium">{formatCurrency(monthlyNeeded)}</span>
-                          </div>
-                        )}
+                      {/* Simplified - Current Value Only */}
+                      <div className="text-center mt-4">
+                        <div className="text-muted-foreground text-sm mb-1">{t('savings.current_value')}</div>
+                        <div className="font-bold text-2xl">{formatCurrency(currentAmount)}</div>
                       </div>
                     </div>
                   );
