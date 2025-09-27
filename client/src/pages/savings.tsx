@@ -205,6 +205,11 @@ export default function Savings() {
                     const progress = investment.targetValue > 0 ? (investment.currentValue / investment.targetValue) * 100 : 0;
                     const performance = getPerformanceStatus(investment.annualReturn);
                     const PerformanceIcon = performance.icon;
+                    
+                    // Calculate profit/loss from initial investment (demo data - using 90% of current as initial)
+                    const initialInvestment = investment.currentValue * 0.9; // Simplified for demo
+                    const profitLoss = investment.currentValue - initialInvestment;
+                    const profitLossPercent = initialInvestment > 0 ? ((profitLoss / initialInvestment) * 100) : 0;
 
                     return (
                       <div key={investment.id} className="border border-border rounded-lg p-4" data-testid={`item-investment-${index}`}>
@@ -253,26 +258,42 @@ export default function Savings() {
                           </div>
                         )}
                         
-                        {/* Performance and Return Analysis */}
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-                          <div>
-                            <span className="text-muted-foreground">{t('savings.current_value')}: </span>
-                            <span className="font-medium">{formatCurrency(investment.currentValue)}</span>
+                        {/* Enhanced Performance and Return Analysis */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                          <div className="bg-gray-50 dark:bg-gray-800/50 p-3 rounded-lg">
+                            <div className="text-muted-foreground text-xs mb-1">{t('savings.current_value')}</div>
+                            <div className="font-bold text-lg">{formatCurrency(investment.currentValue)}</div>
                           </div>
-                          {investment.targetValue > 0 && (
-                            <div>
-                              <span className="text-muted-foreground">{t('savings.target_value')}: </span>
-                              <span className="font-medium">{formatCurrency(investment.targetValue)}</span>
+                          
+                          <div className="bg-gray-50 dark:bg-gray-800/50 p-3 rounded-lg">
+                            <div className="text-muted-foreground text-xs mb-1">{t('savings.total_return')}</div>
+                            <div className={`font-bold text-lg flex items-center gap-1 ${
+                              profitLoss >= 0 ? 'text-green-600' : 'text-red-600'
+                            }`}>
+                              {profitLoss >= 0 ? '+' : ''}{formatCurrency(profitLoss)}
+                              <span className="text-xs">({profitLossPercent >= 0 ? '+' : ''}{profitLossPercent.toFixed(1)}%)</span>
                             </div>
-                          )}
-                          <div>
-                            <span className="text-muted-foreground">{t('savings.performance')}: </span>
-                            <span className={`font-medium ${
+                          </div>
+                          
+                          <div className="bg-gray-50 dark:bg-gray-800/50 p-3 rounded-lg">
+                            <div className="text-muted-foreground text-xs mb-1">{t('savings.annual_return')}</div>
+                            <div className={`font-bold text-lg flex items-center gap-2 ${
+                              investment.annualReturn >= 5 ? 'text-green-600' : 'text-red-600'
+                            }`}>
+                              <PerformanceIcon className="w-4 h-4" />
+                              {investment.annualReturn}%
+                            </div>
+                          </div>
+                          
+                          <div className="bg-gray-50 dark:bg-gray-800/50 p-3 rounded-lg">
+                            <div className="text-muted-foreground text-xs mb-1">{t('savings.performance_status')}</div>
+                            <div className={`font-bold text-sm flex items-center gap-1 ${
                               performance.color === 'green' ? 'text-green-600' :
                               performance.color === 'red' ? 'text-red-600' : 'text-blue-600'
                             }`}>
+                              <PerformanceIcon className="w-3 h-3" />
                               {t(`savings.${performance.status}`)}
-                            </span>
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -283,11 +304,16 @@ export default function Savings() {
                 // Display real investment data
                 investments.map((investment, index) => {
                   const currentAmount = parseFloat(investment.currentAmount);
+                  const initialAmount = parseFloat(investment.initialAmount);
                   const targetAmount = parseFloat(investment.targetAmount || "0");
                   const progress = targetAmount > 0 ? (currentAmount / targetAmount) * 100 : 0;
                   const annualReturn = parseFloat(investment.annualReturn);
                   const performance = getPerformanceStatus(annualReturn);
                   const PerformanceIcon = performance.icon;
+                  
+                  // Calculate actual profit/loss from real data
+                  const profitLoss = currentAmount - initialAmount;
+                  const profitLossPercent = initialAmount > 0 ? ((profitLoss / initialAmount) * 100) : 0;
 
                   return (
                     <div key={investment.id} className="border border-border rounded-lg p-4" data-testid={`item-real-investment-${index}`}>
@@ -333,26 +359,42 @@ export default function Savings() {
                         </div>
                       )}
                       
-                      {/* Performance Analysis */}
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-                        <div>
-                          <span className="text-muted-foreground">{t('savings.current_value')}: </span>
-                          <span className="font-medium">{formatCurrency(currentAmount)}</span>
+                      {/* Enhanced Performance Analysis for Real Data */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+                        <div className="bg-gray-50 dark:bg-gray-800/50 p-3 rounded-lg">
+                          <div className="text-muted-foreground text-xs mb-1">{t('savings.current_value')}</div>
+                          <div className="font-bold text-lg">{formatCurrency(currentAmount)}</div>
                         </div>
-                        {targetAmount > 0 && (
-                          <div>
-                            <span className="text-muted-foreground">{t('savings.target_value')}: </span>
-                            <span className="font-medium">{formatCurrency(targetAmount)}</span>
+                        
+                        <div className="bg-gray-50 dark:bg-gray-800/50 p-3 rounded-lg">
+                          <div className="text-muted-foreground text-xs mb-1">{t('savings.total_return')}</div>
+                          <div className={`font-bold text-lg flex items-center gap-1 ${
+                            profitLoss >= 0 ? 'text-green-600' : 'text-red-600'
+                          }`}>
+                            {profitLoss >= 0 ? '+' : ''}{formatCurrency(profitLoss)}
+                            <span className="text-xs">({profitLossPercent >= 0 ? '+' : ''}{profitLossPercent.toFixed(1)}%)</span>
                           </div>
-                        )}
-                        <div>
-                          <span className="text-muted-foreground">{t('savings.performance')}: </span>
-                          <span className={`font-medium ${
+                        </div>
+                        
+                        <div className="bg-gray-50 dark:bg-gray-800/50 p-3 rounded-lg">
+                          <div className="text-muted-foreground text-xs mb-1">{t('savings.annual_return')}</div>
+                          <div className={`font-bold text-lg flex items-center gap-2 ${
+                            annualReturn >= 5 ? 'text-green-600' : 'text-red-600'
+                          }`}>
+                            <PerformanceIcon className="w-4 h-4" />
+                            {annualReturn}%
+                          </div>
+                        </div>
+                        
+                        <div className="bg-gray-50 dark:bg-gray-800/50 p-3 rounded-lg">
+                          <div className="text-muted-foreground text-xs mb-1">{t('savings.performance_status')}</div>
+                          <div className={`font-bold text-sm flex items-center gap-1 ${
                             performance.color === 'green' ? 'text-green-600' :
                             performance.color === 'red' ? 'text-red-600' : 'text-blue-600'
                           }`}>
+                            <PerformanceIcon className="w-3 h-3" />
                             {t(`savings.${performance.status}`)}
-                          </span>
+                          </div>
                         </div>
                       </div>
                     </div>
