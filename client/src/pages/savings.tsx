@@ -258,43 +258,10 @@ export default function Savings() {
                           </div>
                         )}
                         
-                        {/* Enhanced Performance and Return Analysis */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
-                          <div className="bg-gray-50 dark:bg-gray-800/50 p-3 rounded-lg">
-                            <div className="text-muted-foreground text-xs mb-1">{t('savings.current_value')}</div>
-                            <div className="font-bold text-lg">{formatCurrency(investment.currentValue)}</div>
-                          </div>
-                          
-                          <div className="bg-gray-50 dark:bg-gray-800/50 p-3 rounded-lg">
-                            <div className="text-muted-foreground text-xs mb-1">{t('savings.total_return')}</div>
-                            <div className={`font-bold text-lg flex items-center gap-1 ${
-                              profitLoss >= 0 ? 'text-green-600' : 'text-red-600'
-                            }`}>
-                              {profitLoss >= 0 ? '+' : ''}{formatCurrency(profitLoss)}
-                              <span className="text-xs">({profitLossPercent >= 0 ? '+' : ''}{profitLossPercent.toFixed(1)}%)</span>
-                            </div>
-                          </div>
-                          
-                          <div className="bg-gray-50 dark:bg-gray-800/50 p-3 rounded-lg">
-                            <div className="text-muted-foreground text-xs mb-1">{t('savings.annual_return')}</div>
-                            <div className={`font-bold text-lg flex items-center gap-2 ${
-                              investment.annualReturn >= 5 ? 'text-green-600' : 'text-red-600'
-                            }`}>
-                              <PerformanceIcon className="w-4 h-4" />
-                              {investment.annualReturn}%
-                            </div>
-                          </div>
-                          
-                          <div className="bg-gray-50 dark:bg-gray-800/50 p-3 rounded-lg">
-                            <div className="text-muted-foreground text-xs mb-1">{t('savings.performance_status')}</div>
-                            <div className={`font-bold text-sm flex items-center gap-1 ${
-                              performance.color === 'green' ? 'text-green-600' :
-                              performance.color === 'red' ? 'text-red-600' : 'text-blue-600'
-                            }`}>
-                              <PerformanceIcon className="w-3 h-3" />
-                              {t(`savings.${performance.status}`)}
-                            </div>
-                          </div>
+                        {/* Simplified - Current Value Only */}
+                        <div className="text-center">
+                          <div className="text-muted-foreground text-sm mb-1">{t('savings.current_value')}</div>
+                          <div className="font-bold text-2xl">{formatCurrency(investment.currentValue)}</div>
                         </div>
                       </div>
                     );
@@ -359,43 +326,10 @@ export default function Savings() {
                         </div>
                       )}
                       
-                      {/* Enhanced Performance Analysis for Real Data */}
-                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
-                        <div className="bg-gray-50 dark:bg-gray-800/50 p-3 rounded-lg">
-                          <div className="text-muted-foreground text-xs mb-1">{t('savings.current_value')}</div>
-                          <div className="font-bold text-lg">{formatCurrency(currentAmount)}</div>
-                        </div>
-                        
-                        <div className="bg-gray-50 dark:bg-gray-800/50 p-3 rounded-lg">
-                          <div className="text-muted-foreground text-xs mb-1">{t('savings.total_return')}</div>
-                          <div className={`font-bold text-lg flex items-center gap-1 ${
-                            profitLoss >= 0 ? 'text-green-600' : 'text-red-600'
-                          }`}>
-                            {profitLoss >= 0 ? '+' : ''}{formatCurrency(profitLoss)}
-                            <span className="text-xs">({profitLossPercent >= 0 ? '+' : ''}{profitLossPercent.toFixed(1)}%)</span>
-                          </div>
-                        </div>
-                        
-                        <div className="bg-gray-50 dark:bg-gray-800/50 p-3 rounded-lg">
-                          <div className="text-muted-foreground text-xs mb-1">{t('savings.annual_return')}</div>
-                          <div className={`font-bold text-lg flex items-center gap-2 ${
-                            annualReturn >= 5 ? 'text-green-600' : 'text-red-600'
-                          }`}>
-                            <PerformanceIcon className="w-4 h-4" />
-                            {annualReturn}%
-                          </div>
-                        </div>
-                        
-                        <div className="bg-gray-50 dark:bg-gray-800/50 p-3 rounded-lg">
-                          <div className="text-muted-foreground text-xs mb-1">{t('savings.performance_status')}</div>
-                          <div className={`font-bold text-sm flex items-center gap-1 ${
-                            performance.color === 'green' ? 'text-green-600' :
-                            performance.color === 'red' ? 'text-red-600' : 'text-blue-600'
-                          }`}>
-                            <PerformanceIcon className="w-3 h-3" />
-                            {t(`savings.${performance.status}`)}
-                          </div>
-                        </div>
+                      {/* Simplified - Current Value Only */}
+                      <div className="text-center">
+                        <div className="text-muted-foreground text-sm mb-1">{t('savings.current_value')}</div>
+                        <div className="font-bold text-2xl">{formatCurrency(currentAmount)}</div>
                       </div>
                     </div>
                   );
