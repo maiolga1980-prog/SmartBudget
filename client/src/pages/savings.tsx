@@ -353,7 +353,7 @@ export default function Savings() {
                   trigger={
                     <Button data-testid="button-add-savings-goal">
                       <Plus className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
-                      {t('savings.add_goal')}
+                      {t('savings.add_investment')}
                     </Button>
                   }
                 />

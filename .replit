@@ -66,9 +66,5 @@ externalPort = 4200
 localPort = 43705
 externalPort = 3001
 
-[[ports]]
-localPort = 44855
-externalPort = 6000
-
 [agent]
 integrations = ["javascript_object_storage:1.0.0", "javascript_auth_all_persistance:1.0.0", "javascript_stripe:1.0.0", "javascript_database:1.0.0"]
