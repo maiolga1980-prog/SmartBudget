@@ -282,56 +282,12 @@ export default function Savings() {
                             </span>
                           </div>
                         </div>
-                        <div className="text-left rtl:text-right">
-                          <p className="text-lg font-bold text-foreground">
-                            <span>{formatCurrency(currentAmount)}</span>
-                            {targetAmount > 0 && (
-                              <>
-                                <span className="text-sm text-muted-foreground"> / </span>
-                                <span>{formatCurrency(targetAmount)}</span>
-                              </>
-                            )}
-                          </p>
-                          {targetAmount > 0 && (
-                            <p className="text-sm text-muted-foreground">{progress.toFixed(1)}% {t('savings.completed')}</p>
-                          )}
-                        </div>
                       </div>
                       
-                      {/* Progress Bar */}
-                      {targetAmount > 0 && (
-                        <div className="mb-3">
-                          <Progress value={Math.min(progress, 100)} className="h-2" />
-                        </div>
-                      )}
-                      
-                      {/* Current Value, Return, and Recommendation */}
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
-                        <div className="bg-gray-50 dark:bg-gray-800/50 p-3 rounded-lg text-center">
-                          <div className="text-muted-foreground text-xs mb-1">{t('savings.current_value')}</div>
-                          <div className="font-bold text-lg">{formatCurrency(currentAmount)}</div>
-                        </div>
-                        
-                        <div className="bg-gray-50 dark:bg-gray-800/50 p-3 rounded-lg text-center">
-                          <div className="text-muted-foreground text-xs mb-1">{t('savings.annual_return')}</div>
-                          <div className={`font-bold text-lg flex items-center justify-center gap-2 ${
-                            annualReturn >= 5 ? 'text-green-600' : 'text-red-600'
-                          }`}>
-                            <PerformanceIcon className="w-4 h-4" />
-                            {annualReturn}%
-                          </div>
-                        </div>
-                        
-                        <div className="bg-gray-50 dark:bg-gray-800/50 p-3 rounded-lg text-center">
-                          <div className="text-muted-foreground text-xs mb-1">{t('savings.recommendation')}</div>
-                          <div className={`font-bold text-sm flex items-center justify-center gap-1 ${
-                            performance.color === 'green' ? 'text-green-600' :
-                            performance.color === 'red' ? 'text-red-600' : 'text-blue-600'
-                          }`}>
-                            <PerformanceIcon className="w-3 h-3" />
-                            {t(`savings.${performance.status}`)}
-                          </div>
-                        </div>
+                      {/* Current Value Only */}
+                      <div className="text-center mt-4">
+                        <div className="text-muted-foreground text-sm mb-1">{t('savings.current_value')}</div>
+                        <div className="font-bold text-2xl">{formatCurrency(currentAmount)}</div>
                       </div>
                     </div>
                   );
