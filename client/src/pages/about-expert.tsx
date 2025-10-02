@@ -85,41 +85,45 @@ export default function AboutExpert() {
 
       {/* Contact Section */}
       <Card className="border-2 shadow-xl bg-gradient-to-br from-card to-card/80">
-        <CardHeader className="bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-950/30 dark:to-emerald-950/30 text-center">
-          <CardTitle className="flex items-center justify-center gap-2 text-xl md:text-2xl">
-            <MessageCircle className="w-6 h-6 text-green-600" />
+        <CardHeader className="bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-950/30 dark:to-emerald-950/30 text-center p-6">
+          <div className="flex items-center justify-center gap-3 mb-2">
+            <div className="w-12 h-12 rounded-full bg-green-500 flex items-center justify-center shrink-0">
+              <MessageCircle className="w-6 h-6 text-white" />
+            </div>
+          </div>
+          <CardTitle className="text-lg sm:text-xl md:text-2xl leading-tight">
             {t('expert.contact_title')}
           </CardTitle>
         </CardHeader>
-        <CardContent className="p-6 md:p-8 text-center">
-          <p className="text-base md:text-lg mb-6">
+        <CardContent className="p-4 sm:p-6 md:p-8 text-center">
+          <p className="text-sm sm:text-base md:text-lg mb-6 text-muted-foreground">
             {t('expert.contact_subtitle')}
           </p>
           
-          <div className="space-y-4">
+          <div className="space-y-3 sm:space-y-4">
             <Button 
-              className="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-4 text-base md:text-lg"
+              className="w-full bg-green-600 hover:bg-green-700 text-white font-medium h-14 sm:h-16 text-sm sm:text-base md:text-lg px-4"
               onClick={contactViaWhatsApp}
               data-testid="button-contact-whatsapp"
             >
-              <MessageCircle className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
-              {t('expert.whatsapp_button')}
+              <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6 mr-2 rtl:mr-0 rtl:ml-2 shrink-0" />
+              <span className="truncate">{t('expert.whatsapp_button')}</span>
             </Button>
             
             <Button 
               variant="outline"
-              className="w-full border-2 border-green-600 text-green-600 hover:bg-green-50 font-medium py-4 text-base md:text-lg"
+              className="w-full border-2 border-green-600 text-green-600 hover:bg-green-50 dark:hover:bg-green-950/20 font-medium h-14 sm:h-16 text-sm sm:text-base md:text-lg px-4"
               onClick={contactViaEmail}
               data-testid="button-contact-email"
             >
-              <Phone className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
-              {t('expert.email_button')}
+              <Phone className="w-5 h-5 sm:w-6 sm:h-6 mr-2 rtl:mr-0 rtl:ml-2 shrink-0" />
+              <span className="truncate">{t('expert.email_button')}</span>
             </Button>
           </div>
           
-          <div className="mt-8 pt-6 border-t">
+          <div className="mt-6 sm:mt-8 pt-6 border-t flex justify-center">
             <Link to="/calculator">
-              <Button variant="ghost" className="text-muted-foreground">
+              <Button variant="ghost" className="text-muted-foreground h-12">
                 <ArrowRight className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2 rotate-180 rtl:rotate-0" />
                 {t('expert.back_calculator')}
               </Button>
