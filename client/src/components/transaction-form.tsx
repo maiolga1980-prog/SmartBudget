@@ -239,7 +239,7 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" data-testid="form-transaction">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
         <div>
           <Label htmlFor="category" className="block text-sm font-medium text-foreground mb-2">
             {t('transactions.category')}

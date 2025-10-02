@@ -596,9 +596,16 @@ export default function IncomeExpenses() {
                                 <Paperclip className="w-3 h-3 text-muted-foreground" />
                               )}
                             </div>
-                            <p className="text-xs text-muted-foreground">
-                              {new Date(transaction.date).toLocaleDateString('he-IL')}
-                            </p>
+                            <div className="flex items-center gap-2">
+                              {transaction.subcategory && (
+                                <span className="text-xs text-muted-foreground bg-muted px-2 py-0.5 rounded">
+                                  {transaction.subcategory}
+                                </span>
+                              )}
+                              <p className="text-xs text-muted-foreground">
+                                {new Date(transaction.date).toLocaleDateString('he-IL')}
+                              </p>
+                            </div>
                           </div>
                           <div className="flex items-center space-x-2 rtl:space-x-reverse">
                             <span className={`text-sm font-medium ${
