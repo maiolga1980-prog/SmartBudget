@@ -57,6 +57,7 @@ export default function IncomeExpenses() {
   const [editingTransaction, setEditingTransaction] = useState<any>(null);
   const [selectedView, setSelectedView] = useState<'all' | 'income' | 'expense'>('all');
   const [preselectedType, setPreselectedType] = useState<'income' | 'expense' | null>(null);
+  const [showTypeSelector, setShowTypeSelector] = useState(false);
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('he-IL', {
@@ -233,7 +234,19 @@ export default function IncomeExpenses() {
       return;
     }
     
-    setPreselectedType(type || null);
+    if (type) {
+      // If type is specified, open form directly
+      setPreselectedType(type);
+      setShowForm(true);
+    } else {
+      // If no type specified, show type selector dialog first
+      setShowTypeSelector(true);
+    }
+  };
+
+  const handleTypeSelection = (type: 'income' | 'expense') => {
+    setShowTypeSelector(false);
+    setPreselectedType(type);
     setShowForm(true);
   };
 
@@ -376,6 +389,44 @@ export default function IncomeExpenses() {
             </CardHeader>
           </Card>
         </div>
+
+        {/* Type Selector Dialog */}
+        {showTypeSelector && (
+          <Card className="mb-6" data-testid="card-type-selector">
+            <CardHeader>
+              <CardTitle>{t('transactions.select_transaction_type')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <Button
+                  onClick={() => handleTypeSelection('income')}
+                  className="h-32 flex flex-col items-center justify-center gap-3 bg-green-500 hover:bg-green-600 text-white"
+                  data-testid="button-select-income"
+                >
+                  <ArrowUpRight className="w-12 h-12" />
+                  <span className="text-xl font-bold">{t('transactions.add_income')}</span>
+                </Button>
+                <Button
+                  onClick={() => handleTypeSelection('expense')}
+                  className="h-32 flex flex-col items-center justify-center gap-3 bg-red-500 hover:bg-red-600 text-white"
+                  data-testid="button-select-expense"
+                >
+                  <ArrowDownRight className="w-12 h-12" />
+                  <span className="text-xl font-bold">{t('transactions.add_expense')}</span>
+                </Button>
+              </div>
+              <div className="mt-4 flex justify-end">
+                <Button
+                  onClick={() => setShowTypeSelector(false)}
+                  variant="outline"
+                  data-testid="button-cancel-type-selector"
+                >
+                  {t('actions.cancel')}
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         {/* Add Transaction Form */}
         {showForm && (
