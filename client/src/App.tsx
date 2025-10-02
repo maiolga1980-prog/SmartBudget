@@ -71,25 +71,31 @@ function App() {
         <TooltipProvider>
         <SidebarProvider defaultOpen={true} style={sidebarStyle as React.CSSProperties}>
           <div className="flex h-screen w-full bg-background">
-            <AppSidebar />
+            {/* Desktop Sidebar - hidden on mobile */}
+            <div className="hidden md:block">
+              <AppSidebar />
+            </div>
             <div className="flex flex-col flex-1 overflow-hidden">
-              {/* Header */}
+              {/* Header - responsive padding and spacing */}
               <header className="bg-card border-b border-border shadow-sm relative z-50" data-testid="header-main">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                  <div className="flex items-center justify-between h-16">
-                    {/* Logo and Title */}
-                    <div className="flex items-center space-x-4 rtl:space-x-reverse">
-                      <SidebarTrigger data-testid="button-sidebar-toggle" />
-                      <div className="flex items-center justify-center w-10 h-10 bg-primary text-primary-foreground rounded-lg">
-                        <Wallet className="w-5 h-5" />
+                <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+                  <div className="flex items-center justify-between h-14 sm:h-16">
+                    {/* Logo and Title - responsive */}
+                    <div className="flex items-center space-x-2 sm:space-x-4 rtl:space-x-reverse">
+                      {/* Show sidebar trigger only on desktop */}
+                      <div className="hidden md:block">
+                        <SidebarTrigger data-testid="button-sidebar-toggle" />
                       </div>
-                      <h1 className="text-xl font-bold text-foreground" data-testid="text-app-title">
+                      <div className="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 bg-primary text-primary-foreground rounded-lg">
+                        <Wallet className="w-4 h-4 sm:w-5 sm:h-5" />
+                      </div>
+                      <h1 className="text-lg sm:text-xl font-bold text-foreground" data-testid="text-app-title">
                         {t('app_title')}
                       </h1>
                     </div>
 
-                    {/* Language Switcher and Gender Selector */}
-                    <div className="flex items-center gap-3 relative z-10">
+                    {/* Language Switcher and Gender Selector - responsive gap */}
+                    <div className="flex items-center gap-2 sm:gap-3 relative z-10">
                       <LanguageSwitcher />
                       <GenderSelector />
                     </div>
@@ -97,11 +103,13 @@ function App() {
                 </div>
               </header>
 
-              {/* Mobile Tabs */}
-              <MobileTabs />
+              {/* Mobile Tabs - visible only on mobile */}
+              <div className="md:hidden">
+                <MobileTabs />
+              </div>
 
-              {/* Main Content */}
-              <main className="flex-1 overflow-y-auto">
+              {/* Main Content - add padding bottom for mobile tabs */}
+              <main className="flex-1 overflow-y-auto pb-16 md:pb-0">
                 <Router />
               </main>
             </div>
