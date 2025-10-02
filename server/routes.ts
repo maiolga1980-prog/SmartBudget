@@ -858,10 +858,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(404).json({ message: "User not found" });
       }
 
-      const isPremium = user.subscriptionStatus === 'active';
+      // Check if user is premium or on trial
+      const now = new Date();
+      const isOnTrial = user.trialEndDate && new Date(user.trialEndDate) > now;
+      const isPremium = user.subscriptionStatus === 'active' || isOnTrial;
       
       res.json({
         isPremium,
+        isOnTrial,
+        trialEndDate: user.trialEndDate,
         usage: {
           transactions: user.transactionCount || 0,
           savingsGoals: user.savingsGoalCount || 0,

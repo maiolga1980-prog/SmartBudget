@@ -4,6 +4,8 @@ import { useAuth } from "@/hooks/use-auth";
 
 export interface UsageLimits {
   isPremium: boolean;
+  isOnTrial?: boolean;
+  trialEndDate?: string | null;
   usage: {
     transactions: number;
     savingsGoals: number;

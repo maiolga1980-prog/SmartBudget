@@ -113,6 +113,10 @@ export class DatabaseStorage implements IStorage {
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
+    const now = new Date();
+    const trialEnd = new Date();
+    trialEnd.setDate(trialEnd.getDate() + 7); // 7 days trial
+
     const [user] = await db
       .insert(users)
       .values({
@@ -120,7 +124,9 @@ export class DatabaseStorage implements IStorage {
         email: insertUser.email || null,
         stripeCustomerId: null,
         stripeSubscriptionId: null,
-        subscriptionStatus: "inactive"
+        subscriptionStatus: "inactive",
+        trialStartDate: now,
+        trialEndDate: trialEnd,
       })
       .returning();
     return user;
@@ -690,6 +696,10 @@ export class MemStorage implements IStorage {
 
   async createUser(insertUser: InsertUser): Promise<User> {
     const id = randomUUID();
+    const now = new Date();
+    const trialEnd = new Date();
+    trialEnd.setDate(trialEnd.getDate() + 7); // 7 days trial
+
     const user: User = { 
       ...insertUser, 
       id,
@@ -697,10 +707,13 @@ export class MemStorage implements IStorage {
       stripeCustomerId: null,
       stripeSubscriptionId: null,
       subscriptionStatus: "inactive",
+      trialStartDate: now,
+      trialEndDate: trialEnd,
       transactionCount: 0,
       savingsGoalCount: 0,
       goalCount: 0,
       calculatorUsageCount: 0,
+      createdAt: now,
     };
     this.users.set(id, user);
     return user;

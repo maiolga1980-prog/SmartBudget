@@ -31,6 +31,12 @@ export function AppSidebar() {
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   
   const isPremium = limits?.isPremium || false;
+  const isOnTrial = limits?.isOnTrial || false;
+  
+  // Calculate days left in trial
+  const daysLeft = limits?.trialEndDate 
+    ? Math.max(0, Math.ceil((new Date(limits.trialEndDate).getTime() - Date.now()) / (1000 * 60 * 60 * 24)))
+    : 0;
   
 
   const items = [
@@ -69,8 +75,25 @@ export function AppSidebar() {
   return (
     <Sidebar data-testid="sidebar-main">
       <SidebarContent>
-        {/* Upgrade to Premium Button */}
-        {!isPremium && (
+        {/* Trial Period Info or Upgrade Button */}
+        {!isPremium && isOnTrial ? (
+          <SidebarGroup>
+            <SidebarGroupContent className="p-2">
+              <div className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white p-3 rounded-lg shadow-lg" data-testid="trial-info-badge">
+                <div className="flex items-center justify-between mb-1">
+                  <span className="text-xs font-semibold flex items-center gap-1">
+                    <Sparkles className="w-3 h-3" />
+                    {t('upgrade.trial_active')}
+                  </span>
+                  <Crown className="w-4 h-4" />
+                </div>
+                <div className="text-sm font-bold">
+                  {daysLeft === 0 ? t('upgrade.trial_ends_today') : t('upgrade.trial_days_left', { days: daysLeft })}
+                </div>
+              </div>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ) : !isPremium && (
           <SidebarGroup>
             <SidebarGroupContent className="p-2">
               <Button
@@ -78,9 +101,9 @@ export function AppSidebar() {
                 className="w-full bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 hover:from-yellow-500 hover:via-orange-600 hover:to-red-600 text-white font-bold shadow-lg transition-all duration-300 transform hover:scale-105"
                 data-testid="button-upgrade-sidebar"
               >
-                <Crown className="w-4 h-4 mr-2" />
+                <Crown className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
                 <span>{t('upgrade.upgrade_to_premium')}</span>
-                <Sparkles className="w-4 h-4 ml-2" />
+                <Sparkles className="w-4 h-4 ml-2 rtl:ml-0 rtl:mr-2" />
               </Button>
             </SidebarGroupContent>
           </SidebarGroup>

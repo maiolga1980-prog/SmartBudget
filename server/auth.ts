@@ -78,6 +78,11 @@ export function setupAuth(app: Express) {
         const publicUser: PublicUser = {
           id: user.id,
           username: user.username,
+          email: user.email,
+          subscriptionStatus: user.subscriptionStatus,
+          trialStartDate: user.trialStartDate || null,
+          trialEndDate: user.trialEndDate || null,
+          createdAt: user.createdAt,
         };
         done(null, publicUser);
       } else {
@@ -110,6 +115,11 @@ export function setupAuth(app: Express) {
       const publicUser: PublicUser = {
         id: user.id,
         username: user.username,
+        email: user.email,
+        subscriptionStatus: user.subscriptionStatus,
+        trialStartDate: user.trialStartDate || null,
+        trialEndDate: user.trialEndDate || null,
+        createdAt: user.createdAt,
       };
 
       req.login(publicUser, (err) => {
@@ -137,6 +147,11 @@ export function setupAuth(app: Express) {
       const publicUser: PublicUser = {
         id: user.id,
         username: user.username,
+        email: user.email,
+        subscriptionStatus: user.subscriptionStatus,
+        trialStartDate: user.trialStartDate || null,
+        trialEndDate: user.trialEndDate || null,
+        createdAt: user.createdAt,
       };
 
       req.login(publicUser, (loginErr) => {

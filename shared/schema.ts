@@ -137,11 +137,15 @@ export const users = pgTable("users", {
   subscriptionStatus: text("subscription_status", { 
     enum: ["active", "inactive", "canceled", "past_due"] 
   }).default("inactive"),
+  // Trial period tracking
+  trialStartDate: timestamp("trial_start_date"),
+  trialEndDate: timestamp("trial_end_date"),
   // Usage tracking for freemium limits
   transactionCount: integer("transaction_count").default(0),
   savingsGoalCount: integer("savings_goal_count").default(0),
   goalCount: integer("goal_count").default(0), 
   calculatorUsageCount: integer("calculator_usage_count").default(0),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
 export const insertUserSchema = createInsertSchema(users).pick({
@@ -154,10 +158,13 @@ export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
 
 // Public user type without password for API responses
-export const publicUserSchema = createInsertSchema(users).pick({
-  id: true,
-  username: true,
-  email: true,
-  subscriptionStatus: true,
+export const publicUserSchema = z.object({
+  id: z.string(),
+  username: z.string(),
+  email: z.string().nullable(),
+  subscriptionStatus: z.enum(["active", "inactive", "canceled", "past_due"]).nullable(),
+  trialStartDate: z.date().nullable().optional(),
+  trialEndDate: z.date().nullable().optional(),
+  createdAt: z.date().optional(),
 });
 export type PublicUser = z.infer<typeof publicUserSchema>;
