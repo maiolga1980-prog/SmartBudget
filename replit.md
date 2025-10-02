@@ -6,7 +6,13 @@ The application follows a clean architecture pattern with separate client and se
 
 # Recent Changes
 
-**October 2, 2025**: Mobile responsiveness and UX improvements
+**October 2, 2025**: Mobile responsiveness, UX improvements, and subcategory feature
+- **Subcategory Feature**: Added optional subcategory field to transactions
+  - Added subcategory column to transactions schema
+  - Subcategory input field in transaction form (5-field layout)
+  - Subcategory displays inline within description as "description - subcategory"
+  - Multi-language support: translations for Hebrew, English, and Russian
+  - Date formatting now adapts to user's language (he-IL, en-US, ru-RU)
 - **Mobile-First Responsive Design**: Completely optimized all pages for mobile devices
   - Sidebar hidden on mobile (<768px), replaced with bottom navigation tabs
   - Responsive typography: headers scale from text-2xl (mobile) to text-3xl (desktop)
@@ -17,7 +23,9 @@ The application follows a clean architecture pattern with separate client and se
 - Fixed language mixing issue on Goals page - added missing translation keys (section_wishes, section_financial, goal_wishes, add_wish_button) for Hebrew, English, and Russian
 - Enhanced transaction creation UX: clicking the + button now shows a type selector dialog with clear "Add Income" (green) and "Add Expense" (red) buttons before opening the form
 - Improved user flow - no need to select transaction type after opening the form, selection happens upfront
+- Auto-scroll functionality to transaction form when clicking "Add Income/Expense/Transaction" buttons
 - Removed "Target Amount" field from savings form - simplified savings creation to focus on current value tracking
+- Transaction form improvements: Category field now appears first, Save button positioned closer to fields
 
 **September 24, 2025**: Major pricing and terminology updates
 - Updated pricing structure: Monthly $13.9, Yearly $99 (consistent across all languages)

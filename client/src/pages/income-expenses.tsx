@@ -48,7 +48,7 @@ import {
 } from "@/components/ui/alert-dialog";
 
 export default function IncomeExpenses() {
-  const { t } = useGenderedTranslation();
+  const { t, i18n } = useGenderedTranslation();
   const { data: transactions, isLoading } = useTransactions();
   const deleteTransaction = useDeleteTransaction();
   const { canCreate, shouldShowUpgrade } = useCanCreateFeature('transactions');
@@ -74,6 +74,11 @@ export default function IncomeExpenses() {
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
     }).format(amount);
+  };
+
+  const formatDate = (date: string | Date) => {
+    const locale = i18n.language === 'he' ? 'he-IL' : i18n.language === 'ru' ? 'ru-RU' : 'en-US';
+    return new Date(date).toLocaleDateString(locale);
   };
 
   // Contact expert handlers - now with complete financial data
@@ -591,21 +596,19 @@ export default function IncomeExpenses() {
                         <div key={transaction.id} className="flex items-center justify-between p-3 bg-muted/30 rounded-lg hover:bg-muted/50 transition-colors" data-testid={`transaction-${transaction.id}`}>
                           <div className="flex-1">
                             <div className="flex items-center space-x-2 rtl:space-x-reverse mb-1">
-                              <p className="text-sm font-medium text-foreground">{transaction.description}</p>
+                              <p className="text-sm font-medium text-foreground">
+                                {transaction.description}
+                                {transaction.subcategory && (
+                                  <span className="text-muted-foreground"> - {transaction.subcategory}</span>
+                                )}
+                              </p>
                               {transaction.attachments && transaction.attachments.length > 0 && (
                                 <Paperclip className="w-3 h-3 text-muted-foreground" />
                               )}
                             </div>
-                            <div className="flex items-center gap-2">
-                              {transaction.subcategory && (
-                                <span className="text-xs text-muted-foreground bg-muted px-2 py-0.5 rounded">
-                                  {transaction.subcategory}
-                                </span>
-                              )}
-                              <p className="text-xs text-muted-foreground">
-                                {new Date(transaction.date).toLocaleDateString('he-IL')}
-                              </p>
-                            </div>
+                            <p className="text-xs text-muted-foreground">
+                              {formatDate(transaction.date)}
+                            </p>
                           </div>
                           <div className="flex items-center space-x-2 rtl:space-x-reverse">
                             <span className={`text-sm font-medium ${
