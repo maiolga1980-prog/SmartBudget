@@ -143,6 +143,17 @@ export default function Savings() {
                 <BarChart3 className="w-5 h-5" />
                 {t('savings.investment_tracking')}
               </CardTitle>
+              <AddSavingsDialog 
+                trigger={
+                  <Button
+                    size="icon"
+                    className="bg-green-500 hover:bg-green-600 text-white rounded-full w-9 h-9 sm:w-10 sm:h-10 shrink-0"
+                    data-testid="button-add-investment"
+                  >
+                    <Plus className="w-4 h-4 sm:w-5 sm:h-5" />
+                  </Button>
+                }
+              />
             </div>
           </CardHeader>
           <CardContent>
