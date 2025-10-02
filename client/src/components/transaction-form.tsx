@@ -50,6 +50,7 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
       description: transaction?.description || "",
       amount: transaction?.amount || "",
       category: transaction?.category || "",
+      subcategory: transaction?.subcategory || "",
       type: transaction?.type || initialType || "",
     },
   });
@@ -301,6 +302,18 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
           {errors.description && (
             <p className="text-sm text-destructive mt-1">{String(errors.description.message)}</p>
           )}
+        </div>
+
+        <div>
+          <Label htmlFor="subcategory" className="block text-sm font-medium text-foreground mb-2">
+            {t('transactions.subcategory')}
+          </Label>
+          <Input
+            id="subcategory"
+            {...register("subcategory")}
+            placeholder={t('transactions.subcategory_placeholder')}
+            data-testid="input-transaction-subcategory"
+          />
         </div>
 
         <div>
