@@ -13,15 +13,15 @@ export default function Dashboard() {
 
   if (isLoading) {
     return (
-      <div className="p-4 lg:p-8 fade-in" data-testid="page-dashboard">
+      <div className="p-3 sm:p-4 lg:p-8 fade-in" data-testid="page-dashboard">
         <div className="max-w-7xl mx-auto">
-          <div className="mb-8">
-            <Skeleton className="h-8 w-64 mb-2" />
-            <Skeleton className="h-4 w-96" />
+          <div className="mb-6 sm:mb-8">
+            <Skeleton className="h-7 sm:h-8 w-48 sm:w-64 mb-2" />
+            <Skeleton className="h-4 w-64 sm:w-96" />
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {Array.from({ length: 4 }).map((_, i) => (
-              <Skeleton key={i} className="h-32" />
+              <Skeleton key={i} className="h-28 sm:h-32" />
             ))}
           </div>
         </div>
@@ -40,15 +40,15 @@ export default function Dashboard() {
   const recentTransactions = (summary as any)?.recentTransactions || [];
 
   return (
-    <div className="p-4 lg:p-8 fade-in" data-testid="page-dashboard">
+    <div className="p-3 sm:p-4 lg:p-8 fade-in" data-testid="page-dashboard">
       <div className="max-w-7xl mx-auto">
-        <div className="mb-8">
-          <div className="flex items-center justify-between">
+        <div className="mb-6 sm:mb-8">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
             <div>
-              <h2 className="text-3xl font-bold text-foreground mb-3" data-testid="text-dashboard-title">
+              <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-1 sm:mb-3" data-testid="text-dashboard-title">
                 {t('dashboard.title')}
               </h2>
-              <p className="text-lg text-muted-foreground" data-testid="text-dashboard-subtitle">
+              <p className="text-sm sm:text-lg text-muted-foreground" data-testid="text-dashboard-subtitle">
                 {t('dashboard.subtitle')}
               </p>
             </div>
@@ -57,23 +57,23 @@ export default function Dashboard() {
         </div>
 
         {/* Summary Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-6 sm:mb-8">
           {/* Total Balance Card */}
           <Card 
             data-testid="card-total-balance"
             className="cursor-pointer hover-elevate transition-colors"
             onClick={() => setLocation('/income-expenses')}
           >
-            <CardContent className="p-6">
+            <CardContent className="p-4 sm:p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-base font-medium text-muted-foreground">{t('dashboard.total_balance')}</p>
-                  <p className="text-3xl font-bold text-foreground" data-testid="text-total-balance">
+                  <p className="text-xs sm:text-base font-medium text-muted-foreground">{t('dashboard.total_balance')}</p>
+                  <p className="text-2xl sm:text-3xl font-bold text-foreground" data-testid="text-total-balance">
                     {formatCurrency((summary as any)?.totalBalance || 0)}
                   </p>
                 </div>
-                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-                  <Wallet className="w-6 h-6 text-primary" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                  <Wallet className="w-5 h-5 sm:w-6 sm:h-6 text-primary" />
                 </div>
               </div>
             </CardContent>
@@ -85,16 +85,16 @@ export default function Dashboard() {
             className="cursor-pointer hover-elevate transition-colors"
             onClick={() => setLocation('/income-expenses')}
           >
-            <CardContent className="p-6">
+            <CardContent className="p-4 sm:p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-base font-medium text-muted-foreground">{t('dashboard.monthly_income')}</p>
-                  <p className="text-3xl font-bold text-financial-income" data-testid="text-monthly-income">
+                  <p className="text-xs sm:text-base font-medium text-muted-foreground">{t('dashboard.monthly_income')}</p>
+                  <p className="text-2xl sm:text-3xl font-bold text-financial-income" data-testid="text-monthly-income">
                     {formatCurrency((summary as any)?.monthlyIncome || 0)}
                   </p>
                 </div>
-                <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-                  <TrendingUp className="w-6 h-6 text-green-600" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-green-100 dark:bg-green-900/20 rounded-lg flex items-center justify-center">
+                  <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6 text-green-600 dark:text-green-400" />
                 </div>
               </div>
             </CardContent>
@@ -106,16 +106,16 @@ export default function Dashboard() {
             className="cursor-pointer hover-elevate transition-colors"
             onClick={() => setLocation('/income-expenses')}
           >
-            <CardContent className="p-6">
+            <CardContent className="p-4 sm:p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-base font-medium text-muted-foreground">{t('dashboard.monthly_expenses')}</p>
-                  <p className="text-3xl font-bold text-financial-expense" data-testid="text-monthly-expenses">
+                  <p className="text-xs sm:text-base font-medium text-muted-foreground">{t('dashboard.monthly_expenses')}</p>
+                  <p className="text-2xl sm:text-3xl font-bold text-financial-expense" data-testid="text-monthly-expenses">
                     {formatCurrency((summary as any)?.monthlyExpenses || 0)}
                   </p>
                 </div>
-                <div className="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
-                  <TrendingDown className="w-6 h-6 text-red-600" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-red-100 dark:bg-red-900/20 rounded-lg flex items-center justify-center">
+                  <TrendingDown className="w-5 h-5 sm:w-6 sm:h-6 text-red-600 dark:text-red-400" />
                 </div>
               </div>
             </CardContent>
@@ -127,16 +127,16 @@ export default function Dashboard() {
             className="cursor-pointer hover-elevate transition-colors"
             onClick={() => setLocation('/savings')}
           >
-            <CardContent className="p-6">
+            <CardContent className="p-4 sm:p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-base font-medium text-muted-foreground">{t('savings.total_savings')}</p>
-                  <p className="text-3xl font-bold text-financial-savings" data-testid="text-total-savings">
+                  <p className="text-xs sm:text-base font-medium text-muted-foreground">{t('savings.total_savings')}</p>
+                  <p className="text-2xl sm:text-3xl font-bold text-financial-savings" data-testid="text-total-savings">
                     {formatCurrency((summary as any)?.totalSavings || 0)}
                   </p>
                 </div>
-                <div className="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center">
-                  <Target className="w-6 h-6 text-amber-600" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 bg-amber-100 dark:bg-amber-900/20 rounded-lg flex items-center justify-center">
+                  <Target className="w-5 h-5 sm:w-6 sm:h-6 text-amber-600 dark:text-amber-400" />
                 </div>
               </div>
             </CardContent>

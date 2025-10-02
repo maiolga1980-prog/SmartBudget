@@ -72,30 +72,30 @@ export default function Savings() {
   };
 
   return (
-    <div className="p-4 lg:p-8 fade-in" data-testid="page-savings">
+    <div className="p-3 sm:p-4 lg:p-8 fade-in" data-testid="page-savings">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="mb-8">
-          <h2 className="text-2xl font-bold text-foreground mb-2" data-testid="text-savings-title">
+        <div className="mb-6 sm:mb-8">
+          <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-1 sm:mb-2" data-testid="text-savings-title">
             {t('savings.title')}
           </h2>
-          <p className="text-muted-foreground" data-testid="text-savings-subtitle">
+          <p className="text-sm sm:text-base text-muted-foreground" data-testid="text-savings-subtitle">
             {t('savings.subtitle')}
           </p>
         </div>
 
         {/* Savings Overview */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
           <Card data-testid="card-total-savings">
-            <CardContent className="p-6">
+            <CardContent className="p-4 sm:p-6">
               <div className="text-center">
-                <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <PiggyBank className="w-8 h-8 text-green-600" />
+                <div className="w-12 h-12 sm:w-16 sm:h-16 bg-green-100 dark:bg-green-900/20 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                  <PiggyBank className="w-6 h-6 sm:w-8 sm:h-8 text-green-600 dark:text-green-400" />
                 </div>
-                <h3 className="text-lg font-semibold text-foreground mb-2">
+                <h3 className="text-base sm:text-lg font-semibold text-foreground mb-1 sm:mb-2">
                   {t('savings.total_savings')}
                 </h3>
-                <p className="text-3xl font-bold text-green-600" data-testid="text-total-savings-amount">
+                <p className="text-2xl sm:text-3xl font-bold text-green-600 dark:text-green-400" data-testid="text-total-savings-amount">
                   {formatCurrency(totalSavings)}
                 </p>
               </div>
@@ -103,15 +103,15 @@ export default function Savings() {
           </Card>
 
           <Card data-testid="card-monthly-savings">
-            <CardContent className="p-6">
+            <CardContent className="p-4 sm:p-6">
               <div className="text-center">
-                <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <TrendingUp className="w-8 h-8 text-blue-600" />
+                <div className="w-12 h-12 sm:w-16 sm:h-16 bg-blue-100 dark:bg-blue-900/20 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                  <TrendingUp className="w-6 h-6 sm:w-8 sm:h-8 text-blue-600 dark:text-blue-400" />
                 </div>
-                <h3 className="text-lg font-semibold text-foreground mb-2">
+                <h3 className="text-base sm:text-lg font-semibold text-foreground mb-1 sm:mb-2">
                   {t('savings.monthly_savings')}
                 </h3>
-                <p className="text-3xl font-bold text-blue-600" data-testid="text-monthly-savings-amount">
+                <p className="text-2xl sm:text-3xl font-bold text-blue-600 dark:text-blue-400" data-testid="text-monthly-savings-amount">
                   {formatCurrency(monthlySavings)}
                 </p>
               </div>
@@ -119,10 +119,10 @@ export default function Savings() {
           </Card>
 
           <Card data-testid="card-goal-achieved">
-            <CardContent className="p-6">
+            <CardContent className="p-4 sm:p-6">
               <div className="text-center">
-                <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Trophy className="w-8 h-8 text-amber-600" />
+                <div className="w-12 h-12 sm:w-16 sm:h-16 bg-amber-100 dark:bg-amber-900/20 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
+                  <Trophy className="w-6 h-6 sm:w-8 sm:h-8 text-amber-600 dark:text-amber-400" />
                 </div>
                 <h3 className="text-lg font-semibold text-foreground mb-2">
                   {t('savings.goal_achieved')}

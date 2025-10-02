@@ -61,18 +61,18 @@ export default function Goals() {
 
   if (isLoading) {
     return (
-      <div className="p-4 lg:p-8 fade-in" data-testid="page-goals">
+      <div className="p-3 sm:p-4 lg:p-8 fade-in" data-testid="page-goals">
         <div className="max-w-7xl mx-auto">
-          <div className="flex items-center justify-between mb-8">
+          <div className="flex items-center justify-between mb-6 sm:mb-8">
             <div>
-              <Skeleton className="h-8 w-64 mb-2" />
-              <Skeleton className="h-4 w-96" />
+              <Skeleton className="h-7 sm:h-8 w-48 sm:w-64 mb-2" />
+              <Skeleton className="h-4 w-64 sm:w-96" />
             </div>
-            <Skeleton className="h-10 w-32" />
+            <Skeleton className="h-10 w-24 sm:w-32" />
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
             {Array.from({ length: 6 }).map((_, i) => (
-              <Skeleton key={i} className="h-96" />
+              <Skeleton key={i} className="h-80 sm:h-96" />
             ))}
           </div>
         </div>
@@ -124,16 +124,16 @@ export default function Goals() {
   const randomMotivation = dailyMotivation[Math.floor(Math.random() * dailyMotivation.length)];
 
   return (
-    <div className="p-4 lg:p-8 fade-in" data-testid="page-goals">
+    <div className="p-3 sm:p-4 lg:p-8 fade-in" data-testid="page-goals">
       <div className="max-w-7xl mx-auto">
         {/* Header Section */}
-        <div className="mb-8">
-          <div className="flex items-center justify-between mb-6">
+        <div className="mb-6 sm:mb-8">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-6">
             <div>
-              <h1 className="text-3xl font-bold text-foreground mb-2">
+              <h1 className="text-2xl sm:text-3xl font-bold text-foreground mb-1 sm:mb-2">
                 {t('goals.title')}
               </h1>
-              <p className="text-lg text-muted-foreground">
+              <p className="text-sm sm:text-lg text-muted-foreground">
                 {t('goals.subtitle')}
               </p>
             </div>
@@ -142,8 +142,8 @@ export default function Goals() {
           
           {/* Motivational Quote - More compact */}
           {goals && goals.length > 0 && (
-            <div className="bg-primary/5 rounded-lg p-4 mb-6 border border-primary/10">
-              <p className="text-base font-medium text-foreground italic text-center">
+            <div className="bg-primary/5 rounded-lg p-3 sm:p-4 mb-4 sm:mb-6 border border-primary/10">
+              <p className="text-sm sm:text-base font-medium text-foreground italic text-center">
                 "{randomMotivation}"
               </p>
             </div>
@@ -152,18 +152,18 @@ export default function Goals() {
 
         {/* Main Content Area with Tabs */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <div className="flex items-center justify-between mb-6">
-            <TabsList className="grid grid-cols-3 w-fit gap-1">
-              <TabsTrigger value="wishes" className="flex items-center gap-2 px-4 py-2" data-testid="tab-wishes">
-                <Heart className="w-4 h-4" />
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-6">
+            <TabsList className="grid grid-cols-3 w-full sm:w-fit gap-1">
+              <TabsTrigger value="wishes" className="flex items-center gap-1 sm:gap-2 px-2 sm:px-4 py-2 text-xs sm:text-sm" data-testid="tab-wishes">
+                <Heart className="w-3 h-3 sm:w-4 sm:h-4" />
                 <span>{t('goals.wishes', 'משאלות')}</span>
               </TabsTrigger>
-              <TabsTrigger value="financial" className="flex items-center gap-2 px-4 py-2" data-testid="tab-financial">
-                <Target className="w-4 h-4" />
+              <TabsTrigger value="financial" className="flex items-center gap-1 sm:gap-2 px-2 sm:px-4 py-2 text-xs sm:text-sm" data-testid="tab-financial">
+                <Target className="w-3 h-3 sm:w-4 sm:h-4" />
                 <span>{t('goals.financial', 'כספיות')}</span>
               </TabsTrigger>
-              <TabsTrigger value="all" className="flex items-center gap-2 px-4 py-2" data-testid="tab-all">
-                <Target className="w-4 h-4" />
+              <TabsTrigger value="all" className="flex items-center gap-1 sm:gap-2 px-2 sm:px-4 py-2 text-xs sm:text-sm" data-testid="tab-all">
+                <Target className="w-3 h-3 sm:w-4 sm:h-4" />
                 <span>{t('goals.all', 'הכל')}</span>
               </TabsTrigger>
             </TabsList>
@@ -174,10 +174,10 @@ export default function Goals() {
                 <Button 
                   variant="default" 
                   size="icon"
-                  className="bg-orange-500 text-white hover:bg-orange-600 border border-orange-500 shadow-md rounded-full w-8 h-8 flex items-center justify-center shrink-0" 
+                  className="bg-orange-500 text-white hover:bg-orange-600 border border-orange-500 shadow-md rounded-full w-11 h-11 flex items-center justify-center shrink-0" 
                   data-testid="button-add-actions"
                 >
-                  <Plus className="w-4 h-4" />
+                  <Plus className="w-5 h-5" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-64 border-2 border-gray-300 dark:border-gray-600 shadow-xl bg-white dark:bg-gray-900">
@@ -224,25 +224,25 @@ export default function Goals() {
 
           {/* Stats Section - Only show if user has goals and in relevant tabs */}
           {goals && goals.length > 0 && activeTab === "all" && (
-            <div className="mb-8">
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="bg-green-50 dark:bg-green-950/20 rounded-lg p-4 text-center border border-green-200 dark:border-green-800">
-                  <div className="text-2xl font-bold text-green-600 dark:text-green-400">{completedGoals}</div>
-                  <div className="text-sm font-medium text-green-600 dark:text-green-400">{t('goals.goals_achieved')}</div>
+            <div className="mb-6 sm:mb-8">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+                <div className="bg-green-50 dark:bg-green-950/20 rounded-lg p-3 sm:p-4 text-center border border-green-200 dark:border-green-800">
+                  <div className="text-xl sm:text-2xl font-bold text-green-600 dark:text-green-400">{completedGoals}</div>
+                  <div className="text-xs sm:text-sm font-medium text-green-600 dark:text-green-400">{t('goals.goals_achieved')}</div>
                 </div>
-                <div className="bg-blue-50 dark:bg-blue-950/20 rounded-lg p-4 text-center border border-blue-200 dark:border-blue-800">
-                  <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">{financialGoals.length}</div>
-                  <div className="text-sm font-medium text-blue-600 dark:text-blue-400">{t('goals.financial_goals')}</div>
+                <div className="bg-blue-50 dark:bg-blue-950/20 rounded-lg p-3 sm:p-4 text-center border border-blue-200 dark:border-blue-800">
+                  <div className="text-xl sm:text-2xl font-bold text-blue-600 dark:text-blue-400">{financialGoals.length}</div>
+                  <div className="text-xs sm:text-sm font-medium text-blue-600 dark:text-blue-400">{t('goals.financial_goals')}</div>
                 </div>
-                <div className="bg-pink-50 dark:bg-pink-950/20 rounded-lg p-4 text-center border border-pink-200 dark:border-pink-800">
-                  <div className="text-2xl font-bold text-pink-600 dark:text-pink-400">{wishes.length}</div>
-                  <div className="text-sm font-medium text-pink-600 dark:text-pink-400">{t('goals.wishes')}</div>
+                <div className="bg-pink-50 dark:bg-pink-950/20 rounded-lg p-3 sm:p-4 text-center border border-pink-200 dark:border-pink-800">
+                  <div className="text-xl sm:text-2xl font-bold text-pink-600 dark:text-pink-400">{wishes.length}</div>
+                  <div className="text-xs sm:text-sm font-medium text-pink-600 dark:text-pink-400">{t('goals.wishes')}</div>
                 </div>
-                <div className="bg-purple-50 dark:bg-purple-950/20 rounded-lg p-4 text-center border border-purple-200 dark:border-purple-800">
-                  <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">
+                <div className="bg-purple-50 dark:bg-purple-950/20 rounded-lg p-3 sm:p-4 text-center border border-purple-200 dark:border-purple-800">
+                  <div className="text-xl sm:text-2xl font-bold text-purple-600 dark:text-purple-400">
                     ${new Intl.NumberFormat('en-US', { minimumFractionDigits: 0 }).format(totalSaved)}
                   </div>
-                  <div className="text-sm font-medium text-purple-600 dark:text-purple-400">{t('goals.total_saved')}</div>
+                  <div className="text-xs sm:text-sm font-medium text-purple-600 dark:text-purple-400">{t('goals.total_saved')}</div>
                 </div>
               </div>
             </div>

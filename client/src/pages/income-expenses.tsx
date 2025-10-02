@@ -289,25 +289,25 @@ export default function IncomeExpenses() {
   }
 
   return (
-    <div className="p-4 lg:p-8 fade-in" data-testid="page-income-expenses">
+    <div className="p-3 sm:p-4 lg:p-8 fade-in" data-testid="page-income-expenses">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 mb-6 sm:mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-foreground mb-2" data-testid="text-transactions-title">
+            <h1 className="text-2xl sm:text-3xl font-bold text-foreground mb-1 sm:mb-2" data-testid="text-transactions-title">
               {t('transactions.title')}
             </h1>
-            <p className="text-muted-foreground text-lg" data-testid="text-transactions-subtitle">
+            <p className="text-muted-foreground text-sm sm:text-lg" data-testid="text-transactions-subtitle">
               {t('transactions.subtitle')}
             </p>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4">
             <CompactUpgradeButton />
             <Button 
             onClick={() => handleAddTransaction()}
             disabled={!canCreate}
             size="icon"
-            className="bg-orange-500 text-white hover:bg-orange-600 border border-orange-500 shadow-md rounded-full w-10 h-10 flex items-center justify-center shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="bg-orange-500 text-white hover:bg-orange-600 border border-orange-500 shadow-md rounded-full w-11 h-11 flex items-center justify-center shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
             data-testid="button-add-transaction-header"
           >
             <Plus className="w-5 h-5" />
@@ -319,38 +319,38 @@ export default function IncomeExpenses() {
         <UsageLimitWarning feature="transactions" />
 
         {/* Financial Overview Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
           <Card className="border-2 border-green-200 dark:border-green-800 bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20" data-testid="card-total-income">
-            <CardHeader className="pb-3">
+            <CardHeader className="pb-2 sm:pb-3 p-4 sm:p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-green-700 dark:text-green-300">
+                  <p className="text-xs sm:text-sm font-medium text-green-700 dark:text-green-300">
                     {t('transactions.total_income')}
                   </p>
-                  <p className="text-2xl font-bold text-green-800 dark:text-green-200">
+                  <p className="text-xl sm:text-2xl font-bold text-green-800 dark:text-green-200">
                     {formatCurrency(overview.totalIncome)}
                   </p>
                 </div>
-                <div className="p-3 bg-green-200 dark:bg-green-800 rounded-lg">
-                  <ArrowUpRight className="w-6 h-6 text-green-700 dark:text-green-300" />
+                <div className="p-2 sm:p-3 bg-green-200 dark:bg-green-800 rounded-lg">
+                  <ArrowUpRight className="w-5 h-5 sm:w-6 sm:h-6 text-green-700 dark:text-green-300" />
                 </div>
               </div>
             </CardHeader>
           </Card>
 
           <Card className="border-2 border-red-200 dark:border-red-800 bg-gradient-to-br from-red-50 to-red-100 dark:from-red-900/20 dark:to-red-800/20" data-testid="card-total-expenses">
-            <CardHeader className="pb-3">
+            <CardHeader className="pb-2 sm:pb-3 p-4 sm:p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-medium text-red-700 dark:text-red-300">
+                  <p className="text-xs sm:text-sm font-medium text-red-700 dark:text-red-300">
                     {t('transactions.total_expenses')}
                   </p>
-                  <p className="text-2xl font-bold text-red-800 dark:text-red-200">
+                  <p className="text-xl sm:text-2xl font-bold text-red-800 dark:text-red-200">
                     {formatCurrency(overview.totalExpenses)}
                   </p>
                 </div>
-                <div className="p-3 bg-red-200 dark:bg-red-800 rounded-lg">
-                  <ArrowDownRight className="w-6 h-6 text-red-700 dark:text-red-300" />
+                <div className="p-2 sm:p-3 bg-red-200 dark:bg-red-800 rounded-lg">
+                  <ArrowDownRight className="w-5 h-5 sm:w-6 sm:h-6 text-red-700 dark:text-red-300" />
                 </div>
               </div>
             </CardHeader>
@@ -360,27 +360,27 @@ export default function IncomeExpenses() {
             ? 'border-blue-200 dark:border-blue-800 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20' 
             : 'border-orange-200 dark:border-orange-800 bg-gradient-to-br from-orange-50 to-orange-100 dark:from-orange-900/20 dark:to-orange-800/20'
           }`} data-testid="card-net-balance">
-            <CardHeader className="pb-3">
+            <CardHeader className="pb-2 sm:pb-3 p-4 sm:p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className={`text-sm font-medium ${overview.netBalance >= 0 
+                  <p className={`text-xs sm:text-sm font-medium ${overview.netBalance >= 0 
                     ? 'text-blue-700 dark:text-blue-300' 
                     : 'text-orange-700 dark:text-orange-300'
                   }`}>
                     {t('transactions.net_balance')}
                   </p>
-                  <p className={`text-2xl font-bold ${overview.netBalance >= 0 
+                  <p className={`text-xl sm:text-2xl font-bold ${overview.netBalance >= 0 
                     ? 'text-blue-800 dark:text-blue-200' 
                     : 'text-orange-800 dark:text-orange-200'
                   }`}>
                     {overview.netBalance >= 0 ? '+' : ''}{formatCurrency(overview.netBalance)}
                   </p>
                 </div>
-                <div className={`p-3 ${overview.netBalance >= 0 
+                <div className={`p-2 sm:p-3 ${overview.netBalance >= 0 
                   ? 'bg-blue-200 dark:bg-blue-800' 
                   : 'bg-orange-200 dark:bg-orange-800'
                 } rounded-lg`}>
-                  <Wallet className={`w-6 h-6 ${overview.netBalance >= 0 
+                  <Wallet className={`w-5 h-5 sm:w-6 sm:h-6 ${overview.netBalance >= 0 
                     ? 'text-blue-700 dark:text-blue-300' 
                     : 'text-orange-700 dark:text-orange-300'
                   }`} />
@@ -392,30 +392,30 @@ export default function IncomeExpenses() {
 
         {/* Type Selector Dialog */}
         {showTypeSelector && (
-          <Card className="mb-6" data-testid="card-type-selector">
-            <CardHeader>
-              <CardTitle>{t('transactions.select_transaction_type')}</CardTitle>
+          <Card className="mb-4 sm:mb-6" data-testid="card-type-selector">
+            <CardHeader className="p-4 sm:p-6">
+              <CardTitle className="text-lg sm:text-xl">{t('transactions.select_transaction_type')}</CardTitle>
             </CardHeader>
-            <CardContent>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <CardContent className="p-4 sm:p-6 pt-0">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
                 <Button
                   onClick={() => handleTypeSelection('income')}
-                  className="h-32 flex flex-col items-center justify-center gap-3 bg-green-500 hover:bg-green-600 text-white"
+                  className="h-24 sm:h-32 flex flex-col items-center justify-center gap-2 sm:gap-3 bg-green-500 hover:bg-green-600 text-white"
                   data-testid="button-select-income"
                 >
-                  <ArrowUpRight className="w-12 h-12" />
-                  <span className="text-xl font-bold">{t('transactions.add_income')}</span>
+                  <ArrowUpRight className="w-10 h-10 sm:w-12 sm:h-12" />
+                  <span className="text-lg sm:text-xl font-bold">{t('transactions.add_income')}</span>
                 </Button>
                 <Button
                   onClick={() => handleTypeSelection('expense')}
-                  className="h-32 flex flex-col items-center justify-center gap-3 bg-red-500 hover:bg-red-600 text-white"
+                  className="h-24 sm:h-32 flex flex-col items-center justify-center gap-2 sm:gap-3 bg-red-500 hover:bg-red-600 text-white"
                   data-testid="button-select-expense"
                 >
-                  <ArrowDownRight className="w-12 h-12" />
-                  <span className="text-xl font-bold">{t('transactions.add_expense')}</span>
+                  <ArrowDownRight className="w-10 h-10 sm:w-12 sm:h-12" />
+                  <span className="text-lg sm:text-xl font-bold">{t('transactions.add_expense')}</span>
                 </Button>
               </div>
-              <div className="mt-4 flex justify-end">
+              <div className="mt-3 sm:mt-4 flex justify-end">
                 <Button
                   onClick={() => setShowTypeSelector(false)}
                   variant="outline"
@@ -449,13 +449,13 @@ export default function IncomeExpenses() {
 
 
         {/* View Selection */}
-        <div className="flex justify-center mb-6">
-          <div className="flex bg-muted rounded-lg p-1" data-testid="toggle-view-type">
+        <div className="flex justify-center mb-4 sm:mb-6">
+          <div className="flex bg-muted rounded-lg p-1 w-full max-w-md sm:w-auto" data-testid="toggle-view-type">
             <Button
               variant={selectedView === 'all' ? "default" : "ghost"}
               size="sm"
               onClick={() => setSelectedView('all')}
-              className={`px-6 ${selectedView === 'all' ? 'bg-primary text-primary-foreground' : ''}`}
+              className={`flex-1 sm:flex-none px-3 sm:px-6 text-xs sm:text-sm ${selectedView === 'all' ? 'bg-primary text-primary-foreground' : ''}`}
               data-testid="button-view-all"
             >
               {t('transactions.all_transactions')}
@@ -464,7 +464,7 @@ export default function IncomeExpenses() {
               variant={selectedView === 'income' ? "default" : "ghost"}
               size="sm"
               onClick={() => setSelectedView('income')}
-              className={`px-6 ${selectedView === 'income' ? 'bg-green-500 text-white hover:bg-green-600' : ''}`}
+              className={`flex-1 sm:flex-none px-3 sm:px-6 text-xs sm:text-sm ${selectedView === 'income' ? 'bg-green-500 text-white hover:bg-green-600' : ''}`}
               data-testid="button-view-income"
             >
               {t('transactions.income')}
@@ -473,7 +473,7 @@ export default function IncomeExpenses() {
               variant={selectedView === 'expense' ? "default" : "ghost"}
               size="sm"
               onClick={() => setSelectedView('expense')}
-              className={`px-6 ${selectedView === 'expense' ? 'bg-red-500 text-white hover:bg-red-600' : ''}`}
+              className={`flex-1 sm:flex-none px-3 sm:px-6 text-xs sm:text-sm ${selectedView === 'expense' ? 'bg-red-500 text-white hover:bg-red-600' : ''}`}
               data-testid="button-view-expense"
             >
               {t('transactions.expense')}
