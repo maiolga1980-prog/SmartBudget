@@ -1,0 +1,114 @@
+🔹 שלב 1 – פתיחת פרויקט ב־Firebase
+
+לכי ל־Firebase Console
+.
+
+לחצי על Add project → תני שם לפרויקט (למשל: smart-budget).
+
+סיימי את ההגדרה (אפשר לדלג על Google Analytics בשלב זה אם לא צריך).
+
+🔹 שלב 2 – הוספת אפליקציה
+
+בתוך הפרויקט, לחצי Add app ובחרי Web app (</>).
+
+תני שם לאפליקציה (למשל smart-budget-web).
+
+Firebase ייתן לך קטע קוד (JavaScript SDK) – תשמרי אותו, תכף נכניס אותו ב־Replit.
+
+🔹 שלב 3 – יצירת Database
+
+בתפריט צדדי ב־Firebase לחצי Build → Firestore Database.
+
+לחצי Create database → בחרי Start in test mode (בשלב ראשון).
+
+מצב "test" אומר שכל אחד יכול לקרוא/לכתוב – זה טוב רק לפיתוח!
+אחר כך נחליף ל־Rules מאובטחים.
+
+בחרי מיקום (עדיף קרוב ללקוחות שלך – למשל US/Canada).
+
+נוצר לך מסד נתונים ריק.
+
+🔹 שלב 4 – התקנת Firebase ב־Replit
+
+בפרויקט שלך ב־Replit:
+
+פתחי את Shell או Package Manager.
+
+התקיני את ספריית Firebase:
+
+npm install firebase
+
+🔹 שלב 5 – חיבור קוד האפליקציה ל־Firebase
+
+בתוך הקוד (למשל בקובץ index.js או app.js), הוסיפי את קטע החיבור ש־Firebase נתן לך (נראה בערך ככה):
+
+// Import
+import { initializeApp } from "firebase/app";
+import { getFirestore, collection, addDoc, getDocs } from "firebase/firestore";
+
+// קוד קונפיגורציה שהעתקת מ-Firebase Console
+const firebaseConfig = {
+  apiKey: "XXXX",
+  authDomain: "smart-budget.firebaseapp.com",
+  projectId: "smart-budget",
+  storageBucket: "smart-budget.appspot.com",
+  messagingSenderId: "XXXX",
+  appId: "XXXX"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// פונקציה להוספת נתונים (דוגמה)
+async function addClientData(name, email) {
+  try {
+    const docRef = await addDoc(collection(db, "clients"), {
+      name: name,
+      email: email,
+      createdAt: new Date()
+    });
+    console.log("Document written with ID: ", docRef.id);
+  } catch (e) {
+    console.error("Error adding document: ", e);
+  }
+}
+
+// פונקציה לקריאת נתונים
+async function getClients() {
+  const querySnapshot = await getDocs(collection(db, "clients"));
+  querySnapshot.forEach((doc) => {
+    console.log(doc.id, " => ", doc.data());
+  });
+}
+
+// דוגמאות שימוש:
+addClientData("Olga", "olga@example.com");
+getClients();
+
+🔹 שלב 6 – בדיקה
+
+תריצי את הקוד ב־Replit.
+
+כשתקראי לפונקציה addClientData("שם", "מייל") – זה יופיע אוטומטית ב־Firebase תחת clients.
+
+תוכלי לראות את הנתונים ב־Firestore Console.
+
+🔒 שלב 7 – אבטחה (חשוב מאוד)
+
+בשלב הראשוני השארנו את Firestore ב־test mode.
+כשתתחילי לשמור נתוני לקוחות אמיתיים:
+
+לכי ל־Firestore → Rules.
+
+שימי חוקים שדורשים התחברות (Authentication).
+למשל:
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /clients/{docId} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
