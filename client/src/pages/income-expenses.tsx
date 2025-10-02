@@ -392,40 +392,42 @@ export default function IncomeExpenses() {
 
         {/* Type Selector Dialog */}
         {showTypeSelector && (
-          <Card className="mb-4 sm:mb-6" data-testid="card-type-selector">
-            <CardHeader className="p-4 sm:p-6">
-              <CardTitle className="text-lg sm:text-xl">{t('transactions.select_transaction_type')}</CardTitle>
-            </CardHeader>
-            <CardContent className="p-4 sm:p-6 pt-0">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
-                <Button
-                  onClick={() => handleTypeSelection('income')}
-                  className="h-24 sm:h-32 flex flex-col items-center justify-center gap-2 sm:gap-3 bg-green-500 hover:bg-green-600 text-white"
-                  data-testid="button-select-income"
-                >
-                  <ArrowUpRight className="w-10 h-10 sm:w-12 sm:h-12" />
-                  <span className="text-lg sm:text-xl font-bold">{t('transactions.add_income')}</span>
-                </Button>
-                <Button
-                  onClick={() => handleTypeSelection('expense')}
-                  className="h-24 sm:h-32 flex flex-col items-center justify-center gap-2 sm:gap-3 bg-red-500 hover:bg-red-600 text-white"
-                  data-testid="button-select-expense"
-                >
-                  <ArrowDownRight className="w-10 h-10 sm:w-12 sm:h-12" />
-                  <span className="text-lg sm:text-xl font-bold">{t('transactions.add_expense')}</span>
-                </Button>
-              </div>
-              <div className="mt-3 sm:mt-4 flex justify-end">
-                <Button
-                  onClick={() => setShowTypeSelector(false)}
-                  variant="outline"
-                  data-testid="button-cancel-type-selector"
-                >
-                  {t('actions.cancel')}
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4" data-testid="overlay-type-selector">
+            <Card className="w-full max-w-md shadow-2xl border-2" data-testid="card-type-selector">
+              <CardHeader className="p-4 sm:p-6 bg-gradient-to-r from-orange-50 to-amber-50 dark:from-orange-950 dark:to-amber-950">
+                <CardTitle className="text-lg sm:text-xl text-center">{t('transactions.select_transaction_type')}</CardTitle>
+              </CardHeader>
+              <CardContent className="p-4 sm:p-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+                  <Button
+                    onClick={() => handleTypeSelection('income')}
+                    className="h-24 sm:h-32 flex flex-col items-center justify-center gap-2 sm:gap-3 bg-green-500 hover:bg-green-600 text-white shadow-lg"
+                    data-testid="button-select-income"
+                  >
+                    <ArrowUpRight className="w-10 h-10 sm:w-12 sm:h-12" />
+                    <span className="text-lg sm:text-xl font-bold">{t('transactions.add_income')}</span>
+                  </Button>
+                  <Button
+                    onClick={() => handleTypeSelection('expense')}
+                    className="h-24 sm:h-32 flex flex-col items-center justify-center gap-2 sm:gap-3 bg-red-500 hover:bg-red-600 text-white shadow-lg"
+                    data-testid="button-select-expense"
+                  >
+                    <ArrowDownRight className="w-10 h-10 sm:w-12 sm:h-12" />
+                    <span className="text-lg sm:text-xl font-bold">{t('transactions.add_expense')}</span>
+                  </Button>
+                </div>
+                <div className="mt-3 sm:mt-4 flex justify-end">
+                  <Button
+                    onClick={() => setShowTypeSelector(false)}
+                    variant="outline"
+                    data-testid="button-cancel-type-selector"
+                  >
+                    {t('actions.cancel')}
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
         )}
 
         {/* Add Transaction Form */}
