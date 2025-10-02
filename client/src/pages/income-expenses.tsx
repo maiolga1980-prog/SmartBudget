@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useGenderedTranslation } from "@/hooks/use-gendered-translation";
@@ -58,6 +58,16 @@ export default function IncomeExpenses() {
   const [selectedView, setSelectedView] = useState<'all' | 'income' | 'expense'>('all');
   const [preselectedType, setPreselectedType] = useState<'income' | 'expense' | null>(null);
   const [showTypeSelector, setShowTypeSelector] = useState(false);
+  const formRef = useRef<HTMLDivElement>(null);
+
+  // Auto-scroll to form when it opens
+  useEffect(() => {
+    if (showForm && formRef.current) {
+      setTimeout(() => {
+        formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    }
+  }, [showForm]);
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('he-IL', {
@@ -432,21 +442,23 @@ export default function IncomeExpenses() {
 
         {/* Add Transaction Form */}
         {showForm && (
-          <Card className="mb-6" data-testid="card-transaction-form">
-            <CardHeader>
-              <CardTitle>
-                {editingTransaction ? t('actions.edit') : t('transactions.new_transaction')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <TransactionForm
-                transaction={editingTransaction}
-                onSuccess={handleFormClose}
-                onCancel={handleFormClose}
-                initialType={preselectedType}
-              />
-            </CardContent>
-          </Card>
+          <div ref={formRef}>
+            <Card className="mb-6" data-testid="card-transaction-form">
+              <CardHeader>
+                <CardTitle>
+                  {editingTransaction ? t('actions.edit') : t('transactions.new_transaction')}
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <TransactionForm
+                  transaction={editingTransaction}
+                  onSuccess={handleFormClose}
+                  onCancel={handleFormClose}
+                  initialType={preselectedType}
+                />
+              </CardContent>
+            </Card>
+          </div>
         )}
 
 
