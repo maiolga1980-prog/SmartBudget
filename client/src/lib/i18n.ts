@@ -197,7 +197,11 @@ const he = {
     "streak_motivation_3": "אתה בדרך הנכונה להגשמת החלומות!",
     "streak_motivation_4": "המשך לבנות את העתיד שלך צעד אחר צעד!",
     "streak_motivation_5": "עקביות היא המפתח להצלחה - אתה עושה נהדר!",
-    "days": "ימים"
+    "days": "ימים",
+    "section_wishes": "משאלות",
+    "section_financial": "יעדים פיננסיים",
+    "goal_wishes": "משאלות",
+    "add_wish_button": "הוסף משאלה"
   },
   "calculator": {
     "title": "מחשבון תכנון ההשקעות הכללי שלך",
@@ -787,7 +791,11 @@ const en = {
     "streak_motivation_3": "You're on the right path to achieving your dreams!",
     "streak_motivation_4": "Keep building your future step by step!",
     "streak_motivation_5": "Consistency is the key to success - you're doing great!",
-    "days": "days"
+    "days": "days",
+    "section_wishes": "Wishes",
+    "section_financial": "Financial Goals",
+    "goal_wishes": "Wishes",
+    "add_wish_button": "Add Wish"
   },
   "calculator": {
     "title": "Savings Calculator",
@@ -1361,7 +1369,11 @@ const ru = {
     "streak_motivation_3": "Вы на правильном пути к достижению мечт!",
     "streak_motivation_4": "Продолжайте строить свое будущее шаг за шагом!",
     "streak_motivation_5": "Последовательность - ключ к успеху - у вас отлично получается!",
-    "days": "дней"
+    "days": "дней",
+    "section_wishes": "Желания",
+    "section_financial": "Финансовые цели",
+    "goal_wishes": "Желания",
+    "add_wish_button": "Добавить желание"
   },
   "calculator": {
     "title": "Калькулятор сбережений",
