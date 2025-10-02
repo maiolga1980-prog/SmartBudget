@@ -17,7 +17,6 @@ type SavingsFormData = {
   description?: string;
   type: string;
   currentAmount: string;
-  targetAmount: string;
   interestRate?: string;
 };
 
@@ -34,7 +33,6 @@ export function AddSavingsDialog({ trigger }: AddSavingsDialogProps) {
     description: z.string().optional(),
     type: z.string().min(1, t('validation.type_required')),
     currentAmount: z.string().min(0),
-    targetAmount: z.string().min(1, t('validation.target_amount_required')),
     interestRate: z.string().optional(),
   });
   const [isOpen, setIsOpen] = useState(false);
@@ -85,7 +83,6 @@ export function AddSavingsDialog({ trigger }: AddSavingsDialogProps) {
       description: "",
       type: "",
       currentAmount: "0",
-      targetAmount: "",
       interestRate: "0",
     },
   });
@@ -230,35 +227,19 @@ export function AddSavingsDialog({ trigger }: AddSavingsDialogProps) {
                 )}
               />
 
-              <div className="grid grid-cols-2 gap-4">
-                <FormField
-                  control={form.control}
-                  name="currentAmount"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>{t('savings.current_amount')}</FormLabel>
-                      <FormControl>
-                        <Input type="number" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="targetAmount"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>{t('savings.target_amount')} *</FormLabel>
-                      <FormControl>
-                        <Input type="number" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
+              <FormField
+                control={form.control}
+                name="currentAmount"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('savings.current_amount')}</FormLabel>
+                    <FormControl>
+                      <Input type="number" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
               <FormField
                 control={form.control}

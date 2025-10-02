@@ -10,6 +10,7 @@ The application follows a clean architecture pattern with separate client and se
 - Fixed language mixing issue on Goals page - added missing translation keys (section_wishes, section_financial, goal_wishes, add_wish_button) for Hebrew, English, and Russian
 - Enhanced transaction creation UX: clicking the + button now shows a type selector dialog with clear "Add Income" (green) and "Add Expense" (red) buttons before opening the form
 - Improved user flow - no need to select transaction type after opening the form, selection happens upfront
+- Removed "Target Amount" field from savings form - simplified savings creation to focus on current value tracking
 
 **September 24, 2025**: Major pricing and terminology updates
 - Updated pricing structure: Monthly $13.9, Yearly $99 (consistent across all languages)
