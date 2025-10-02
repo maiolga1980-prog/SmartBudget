@@ -240,42 +240,6 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" data-testid="form-transaction">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <div>
-          <Label htmlFor="description" className="block text-sm font-medium text-foreground mb-2">
-            {t('transactions.description')}
-          </Label>
-          <Input
-            id="description"
-            {...register("description", { required: t('messages.required_field') })}
-            placeholder={t('transactions.description')}
-            data-testid="input-transaction-description"
-          />
-          {errors.description && (
-            <p className="text-sm text-destructive mt-1">{String(errors.description.message)}</p>
-          )}
-        </div>
-
-        <div>
-          <Label htmlFor="amount" className="block text-sm font-medium text-foreground mb-2">
-            {t('transactions.amount')}
-          </Label>
-          <Input
-            id="amount"
-            type="number"
-            step="0.01"
-            min="0"
-            {...register("amount", { 
-              required: t('messages.required_field'),
-              min: { value: 0.01, message: "Amount must be greater than 0" }
-            })}
-            placeholder="0.00"
-            data-testid="input-transaction-amount"
-          />
-          {errors.amount && (
-            <p className="text-sm text-destructive mt-1">{String(errors.amount.message)}</p>
-          )}
-        </div>
-
-        <div>
           <Label htmlFor="category" className="block text-sm font-medium text-foreground mb-2">
             {t('transactions.category')}
           </Label>
@@ -325,6 +289,42 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
         </div>
 
         <div>
+          <Label htmlFor="description" className="block text-sm font-medium text-foreground mb-2">
+            {t('transactions.description')}
+          </Label>
+          <Input
+            id="description"
+            {...register("description", { required: t('messages.required_field') })}
+            placeholder={t('transactions.description')}
+            data-testid="input-transaction-description"
+          />
+          {errors.description && (
+            <p className="text-sm text-destructive mt-1">{String(errors.description.message)}</p>
+          )}
+        </div>
+
+        <div>
+          <Label htmlFor="amount" className="block text-sm font-medium text-foreground mb-2">
+            {t('transactions.amount')}
+          </Label>
+          <Input
+            id="amount"
+            type="number"
+            step="0.01"
+            min="0"
+            {...register("amount", { 
+              required: t('messages.required_field'),
+              min: { value: 0.01, message: "Amount must be greater than 0" }
+            })}
+            placeholder="0.00"
+            data-testid="input-transaction-amount"
+          />
+          {errors.amount && (
+            <p className="text-sm text-destructive mt-1">{String(errors.amount.message)}</p>
+          )}
+        </div>
+
+        <div>
           <Label className="block text-sm font-medium text-foreground mb-2">
             {t('transactions.type')} {!watchedType && "*"}
           </Label>
@@ -367,6 +367,28 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
             <p className="text-sm text-destructive mt-1">{String(errors.type.message)}</p>
           )}
         </div>
+      </div>
+
+      {/* Save button - closer to the fields */}
+      <div className="flex items-center gap-4">
+        <Button
+          type="submit"
+          disabled={isSubmitting}
+          data-testid="button-save-transaction"
+          className="h-11"
+        >
+          {isSubmitting && <Loader2 className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2 animate-spin" />}
+          {t('transactions.save_transaction')}
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          onClick={onCancel}
+          data-testid="button-cancel-transaction"
+          className="h-11"
+        >
+          {t('actions.cancel')}
+        </Button>
       </div>
 
       {/* File Upload Section */}
@@ -430,25 +452,6 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
             </div>
           </div>
         )}
-      </div>
-
-      <div className="flex items-center space-x-4 rtl:space-x-reverse">
-        <Button
-          type="submit"
-          disabled={isSubmitting}
-          data-testid="button-save-transaction"
-        >
-          {isSubmitting && <Loader2 className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2 animate-spin" />}
-          {t('transactions.save_transaction')}
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          onClick={onCancel}
-          data-testid="button-cancel-transaction"
-        >
-          {t('actions.cancel')}
-        </Button>
       </div>
     </form>
   );
