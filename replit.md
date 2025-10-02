@@ -6,7 +6,14 @@ The application follows a clean architecture pattern with separate client and se
 
 # Recent Changes
 
-**October 2, 2025**: UX improvements and translation fixes
+**October 2, 2025**: Mobile responsiveness and UX improvements
+- **Mobile-First Responsive Design**: Completely optimized all pages for mobile devices
+  - Sidebar hidden on mobile (<768px), replaced with bottom navigation tabs
+  - Responsive typography: headers scale from text-2xl (mobile) to text-3xl (desktop)
+  - Card grids adapt: single column on mobile, multi-column on larger screens
+  - Touch-friendly spacing and padding throughout (p-3 sm:p-4 lg:p-8 pattern)
+  - Icon sizes responsive: w-5 h-5 sm:w-6 sm:h-6 for proper mobile visibility
+- **Toast Notification Fix**: Changed z-index from z-[100] to z-[9999] so success messages appear clearly above header and navigation on mobile
 - Fixed language mixing issue on Goals page - added missing translation keys (section_wishes, section_financial, goal_wishes, add_wish_button) for Hebrew, English, and Russian
 - Enhanced transaction creation UX: clicking the + button now shows a type selector dialog with clear "Add Income" (green) and "Add Expense" (red) buttons before opening the form
 - Improved user flow - no need to select transaction type after opening the form, selection happens upfront
