@@ -62,8 +62,44 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
 
 
   const watchedType = watch("type");
+  const watchedCategory = watch("category");
 
   const filteredCategories = categories?.filter(cat => cat.type === watchedType) || [];
+
+  // Subcategories mapping
+  const getSubcategoriesForCategory = (categoryName: string): string[] => {
+    const subcategoriesMap: { [key: string]: string[] } = {
+      // הוצאות
+      "מזון ומשקאות": ["supermarket", "grocery_store", "bakery", "butcher", "vegetables_fruits"],
+      "תחבורה": ["public_transport", "taxi_uber", "train", "parking"],
+      "בידור ופנאי": ["cinema", "theater", "concert", "sports_event", "streaming"],
+      "בריאות ותרופות": ["pharmacy", "doctor", "dentist", "lab_tests", "medical_equipment"],
+      "קניות ביגוד": ["clothing", "shoes", "accessories", "children_clothing"],
+      "חשבונות (חשמל, מים, גז)": ["electricity", "water", "gas", "municipal_tax"],
+      "חינוך וילדים": ["kindergarten", "school", "tutoring", "books", "activities"],
+      "ביטוחים": ["health_insurance", "car_insurance", "home_insurance", "life_insurance"],
+      "משכנתא/שכירות": ["rent", "mortgage", "vaad_bayit", "maintenance"],
+      "תקשורת (טלפון, אינטרנט)": ["mobile", "internet", "landline", "tv_cable"],
+      "חיות מחמד": ["vet", "pet_food", "pet_grooming", "pet_accessories"],
+      "בית קפה ומסעדות": ["cafe", "restaurant", "fast_food", "delivery", "bakery_cafe"],
+      "טיפוח ויופי": ["hairdresser", "cosmetics", "spa", "nails"],
+      "ספורט וכושר": ["gym", "personal_training", "sports_equipment", "swimming_pool"],
+      "תחביבים": ["art_supplies", "music", "photography", "crafts"],
+      "מתנות לאחרים": ["birthday", "wedding", "holiday", "general_gift"],
+      "טיולים ונופש": ["hotel", "flight", "attraction", "tour"],
+      "דלק וחניה": ["gas_station", "parking_lot", "car_wash"],
+      "תחזוקת רכב": ["garage", "spare_parts", "oil_change", "tire_change"],
+      
+      // הכנסות
+      "משכורת": ["monthly_salary", "bonus", "overtime"],
+      "פרילנס/עבודה עצמאית": ["project", "hourly_work", "consulting"],
+      "השקעות ודיבידנדים": ["stocks", "bonds", "dividends", "interest"],
+      "מכירות מוצרים": ["online_sale", "marketplace", "store"],
+    };
+    return subcategoriesMap[categoryName] || [];
+  };
+
+  const subcategoriesForSelectedCategory = getSubcategoriesForCategory(watchedCategory || "");
 
   const getCategoryTranslationKey = (categoryName: string) => {
     const nameToKeyMap: { [key: string]: string } = {
@@ -308,12 +344,43 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
           <Label htmlFor="subcategory" className="block text-sm font-medium text-foreground mb-2">
             {t('transactions.subcategory')}
           </Label>
-          <Input
-            id="subcategory"
-            {...register("subcategory")}
-            placeholder={t('transactions.subcategory_placeholder')}
-            data-testid="input-transaction-subcategory"
-          />
+          {!watchedCategory && (
+            <p className="text-sm text-muted-foreground mb-2">
+              {t('transactions.select_category_first')}
+            </p>
+          )}
+          <Select
+            value={watch("subcategory") || ""}
+            onValueChange={(value) => setValue("subcategory", value)}
+            disabled={!watchedCategory || subcategoriesForSelectedCategory.length === 0}
+            data-testid="select-transaction-subcategory"
+          >
+            <SelectTrigger className={`${!watchedCategory || subcategoriesForSelectedCategory.length === 0
+              ? 'bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 cursor-not-allowed'
+              : 'bg-white dark:bg-gray-800 hover:border-blue-400'
+            }`}>
+              <SelectValue 
+                placeholder={
+                  !watchedCategory 
+                    ? t('transactions.select_category_first') 
+                    : subcategoriesForSelectedCategory.length === 0
+                    ? t('transactions.no_subcategories')
+                    : t('transactions.subcategory')
+                } 
+              />
+            </SelectTrigger>
+            <SelectContent className="bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 shadow-xl z-50 max-h-80 overflow-y-auto">
+              {subcategoriesForSelectedCategory.map((subcat) => (
+                <SelectItem 
+                  key={subcat} 
+                  value={subcat}
+                  className="text-gray-900 dark:text-gray-100 hover:bg-blue-100 dark:hover:bg-blue-900 cursor-pointer py-2 px-4"
+                >
+                  {t(`subcategories.${subcat}`)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
 
         <div>
