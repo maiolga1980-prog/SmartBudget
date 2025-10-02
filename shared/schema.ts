@@ -9,7 +9,6 @@ export const transactions = pgTable("transactions", {
   description: text("description").notNull(),
   amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
   category: text("category").notNull(),
-  subcategory: text("subcategory"),
   type: text("type", { enum: ["income", "expense"] }).notNull(),
   date: timestamp("date").notNull().defaultNow(),
   attachments: text("attachments").array(),
