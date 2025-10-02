@@ -44,10 +44,10 @@ interface CalculationResult {
 
 export default function Calculator() {
   const { t, i18n } = useTranslation();
-  const [initialInvestment, setInitialInvestment] = useState(10000);
-  const [monthlyInvestment, setMonthlyInvestment] = useState(1000);
-  const [annualReturn, setAnnualReturn] = useState(7);
-  const [periodYears, setPeriodYears] = useState(10);
+  const [initialInvestment, setInitialInvestment] = useState<number | string>(10000);
+  const [monthlyInvestment, setMonthlyInvestment] = useState<number | string>(1000);
+  const [annualReturn, setAnnualReturn] = useState<number | string>(7);
+  const [periodYears, setPeriodYears] = useState<number | string>(10);
   const [compoundFrequency, setCompoundFrequency] = useState(12);
   const [result, setResult] = useState<CalculationResult | null>(null);
 
@@ -68,10 +68,10 @@ export default function Calculator() {
 
   const calculateCompoundInterest = () => {
     // Input validation and normalization
-    const principal = Math.max(0, initialInvestment || 0);
-    const monthlyContribution = Math.max(0, monthlyInvestment || 0);
-    const annualRate = Math.min(Math.max(0, annualReturn || 0), 100) / 100; // Clamp between 0-100%
-    const years = Math.max(1, periodYears || 1);
+    const principal = Math.max(0, Number(initialInvestment) || 0);
+    const monthlyContribution = Math.max(0, Number(monthlyInvestment) || 0);
+    const annualRate = Math.min(Math.max(0, Number(annualReturn) || 0), 100) / 100; // Clamp between 0-100%
+    const years = Math.max(1, Number(periodYears) || 1);
 
     // Monthly calculations (always use monthly compounding for accuracy)
     const monthlyRate = annualRate / 12;
@@ -196,8 +196,8 @@ SmartBudget - Investment Calculation Report
 ==========================================
 
 Input Parameters:
-- Initial Investment: ${formatCurrency(initialInvestment)}
-- Monthly Investment: ${formatCurrency(monthlyInvestment)}
+- Initial Investment: ${formatCurrency(Number(initialInvestment) || 0)}
+- Monthly Investment: ${formatCurrency(Number(monthlyInvestment) || 0)}
 - Annual Return: ${annualReturn}%
 - Period: ${periodYears} years
 - Compound Frequency: ${compoundFrequency === 12 ? 'Monthly' : compoundFrequency === 4 ? 'Quarterly' : 'Annually'}
@@ -287,7 +287,11 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
                     min="0"
                     step="100"
                     value={initialInvestment}
-                    onChange={(e) => setInitialInvestment(Number(e.target.value))}
+                    onChange={(e) => {
+                      const val = e.target.value === '' ? '' : e.target.value;
+                      setInitialInvestment(val);
+                    }}
+                    onFocus={(e) => e.target.select()}
                     className="text-lg"
                     data-testid="input-initial-investment"
                   />
@@ -303,7 +307,11 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
                     min="0"
                     step="50"
                     value={monthlyInvestment}
-                    onChange={(e) => setMonthlyInvestment(Number(e.target.value))}
+                    onChange={(e) => {
+                      const val = e.target.value === '' ? '' : e.target.value;
+                      setMonthlyInvestment(val);
+                    }}
+                    onFocus={(e) => e.target.select()}
                     className="text-lg"
                     data-testid="input-monthly-investment"
                   />
@@ -321,7 +329,11 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
                       max="100"
                       step="0.1"
                       value={annualReturn}
-                      onChange={(e) => setAnnualReturn(Number(e.target.value))}
+                      onChange={(e) => {
+                        const val = e.target.value === '' ? '' : e.target.value;
+                        setAnnualReturn(val);
+                      }}
+                      onFocus={(e) => e.target.select()}
                       className="text-lg pr-8"
                       data-testid="input-annual-return"
                     />
@@ -341,7 +353,11 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
                     min="1"
                     max="50"
                     value={periodYears}
-                    onChange={(e) => setPeriodYears(Number(e.target.value))}
+                    onChange={(e) => {
+                      const val = e.target.value === '' ? '' : e.target.value;
+                      setPeriodYears(val);
+                    }}
+                    onFocus={(e) => e.target.select()}
                     className="text-lg"
                     data-testid="input-period-years"
                   />
