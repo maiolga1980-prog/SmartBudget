@@ -737,10 +737,10 @@ export default function IncomeExpenses() {
             <DropdownMenuTrigger asChild>
               <Button
                 size="icon"
-                className="h-14 w-14 rounded-full bg-primary hover:bg-primary/90 text-white shadow-lg hover:shadow-xl transition-all duration-200 border-0"
+                className="h-14 w-14 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white shadow-2xl hover:shadow-3xl transition-all duration-200 border-4 border-white dark:border-gray-800"
                 data-testid="button-floating-add"
               >
-                <Plus className="w-6 h-6" />
+                <Plus className="w-7 h-7 font-bold" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="w-48" data-testid="menu-quick-add">
