@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Wallet, LogIn, UserPlus } from "lucide-react";
+import { Wallet, LogIn, UserPlus, Eye, EyeOff } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -28,6 +28,9 @@ export default function AuthPage() {
   const { t } = useTranslation();
   const { user, loginMutation, registerMutation } = useAuth();
   const [activeTab, setActiveTab] = useState("login");
+  const [showLoginPassword, setShowLoginPassword] = useState(false);
+  const [showRegisterPassword, setShowRegisterPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const loginForm = useForm<LoginFormData>({
     resolver: zodResolver(insertUserSchema),
@@ -130,13 +133,29 @@ export default function AuthPage() {
                           <FormItem>
                             <FormLabel>{t('auth_password')}</FormLabel>
                             <FormControl>
-                              <Input
-                                {...field}
-                                type="password"
-                                placeholder={t('auth_password_placeholder')}
-                                data-testid="input-login-password"
-                                disabled={loginMutation.isPending}
-                              />
+                              <div className="relative">
+                                <Input
+                                  {...field}
+                                  type={showLoginPassword ? "text" : "password"}
+                                  placeholder={t('auth_password_placeholder')}
+                                  data-testid="input-login-password"
+                                  disabled={loginMutation.isPending}
+                                />
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="icon"
+                                  className="absolute left-0 top-0 h-full px-3 py-2 hover:bg-transparent rtl:left-auto rtl:right-0"
+                                  onClick={() => setShowLoginPassword(!showLoginPassword)}
+                                  data-testid="button-toggle-login-password"
+                                >
+                                  {showLoginPassword ? (
+                                    <EyeOff className="h-4 w-4 text-muted-foreground" />
+                                  ) : (
+                                    <Eye className="h-4 w-4 text-muted-foreground" />
+                                  )}
+                                </Button>
+                              </div>
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -183,13 +202,29 @@ export default function AuthPage() {
                           <FormItem>
                             <FormLabel>{t('auth_password')}</FormLabel>
                             <FormControl>
-                              <Input
-                                {...field}
-                                type="password"
-                                placeholder={t('auth_password_placeholder')}
-                                data-testid="input-register-password"
-                                disabled={registerMutation.isPending}
-                              />
+                              <div className="relative">
+                                <Input
+                                  {...field}
+                                  type={showRegisterPassword ? "text" : "password"}
+                                  placeholder={t('auth_password_placeholder')}
+                                  data-testid="input-register-password"
+                                  disabled={registerMutation.isPending}
+                                />
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="icon"
+                                  className="absolute left-0 top-0 h-full px-3 py-2 hover:bg-transparent rtl:left-auto rtl:right-0"
+                                  onClick={() => setShowRegisterPassword(!showRegisterPassword)}
+                                  data-testid="button-toggle-register-password"
+                                >
+                                  {showRegisterPassword ? (
+                                    <EyeOff className="h-4 w-4 text-muted-foreground" />
+                                  ) : (
+                                    <Eye className="h-4 w-4 text-muted-foreground" />
+                                  )}
+                                </Button>
+                              </div>
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -202,13 +237,29 @@ export default function AuthPage() {
                           <FormItem>
                             <FormLabel>{t('auth_confirm_password')}</FormLabel>
                             <FormControl>
-                              <Input
-                                {...field}
-                                type="password"
-                                placeholder={t('auth_confirm_password_placeholder')}
-                                data-testid="input-register-confirm-password"
-                                disabled={registerMutation.isPending}
-                              />
+                              <div className="relative">
+                                <Input
+                                  {...field}
+                                  type={showConfirmPassword ? "text" : "password"}
+                                  placeholder={t('auth_confirm_password_placeholder')}
+                                  data-testid="input-register-confirm-password"
+                                  disabled={registerMutation.isPending}
+                                />
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="icon"
+                                  className="absolute left-0 top-0 h-full px-3 py-2 hover:bg-transparent rtl:left-auto rtl:right-0"
+                                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                  data-testid="button-toggle-confirm-password"
+                                >
+                                  {showConfirmPassword ? (
+                                    <EyeOff className="h-4 w-4 text-muted-foreground" />
+                                  ) : (
+                                    <Eye className="h-4 w-4 text-muted-foreground" />
+                                  )}
+                                </Button>
+                              </div>
                             </FormControl>
                             <FormMessage />
                           </FormItem>

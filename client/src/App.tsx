@@ -8,12 +8,13 @@ import { AppSidebar } from "@/components/app-sidebar";
 import { MobileTabs } from "@/components/mobile-tabs";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { GenderSelector } from "@/components/gender-selector";
-import { Wallet } from "lucide-react";
+import { Wallet, LogOut } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import "@/lib/i18n";
-import { AuthProvider } from "@/hooks/use-auth";
+import { AuthProvider, useAuth } from "@/hooks/use-auth";
 import { useVersionCheck } from "@/hooks/use-version-check";
 import { useEffect } from "react";
+import { Button } from "@/components/ui/button";
 
 // Pages
 import Dashboard from "@/pages/dashboard";
@@ -43,6 +44,26 @@ function Router() {
       <Route path="/auth" component={AuthPage} />
       <Route component={NotFound} />
     </Switch>
+  );
+}
+
+function LogoutButton() {
+  const { t } = useTranslation();
+  const { user, logoutMutation } = useAuth();
+
+  if (!user) return null;
+
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      onClick={() => logoutMutation.mutate()}
+      disabled={logoutMutation.isPending}
+      data-testid="button-logout"
+      className="hover:bg-destructive/10 hover:text-destructive"
+    >
+      <LogOut className="h-4 w-4 sm:h-5 sm:w-5" />
+    </Button>
   );
 }
 
@@ -100,10 +121,11 @@ function App() {
                       </h1>
                     </div>
 
-                    {/* Language Switcher and Gender Selector - responsive gap */}
+                    {/* Language Switcher, Gender Selector, and Logout - responsive gap */}
                     <div className="flex items-center gap-2 sm:gap-3 relative z-10">
                       <LanguageSwitcher />
                       <GenderSelector />
+                      <LogoutButton />
                     </div>
                   </div>
                 </div>
