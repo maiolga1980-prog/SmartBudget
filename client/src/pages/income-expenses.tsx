@@ -28,6 +28,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import {
   Table,
   TableBody,
   TableCell,
@@ -734,15 +739,23 @@ export default function IncomeExpenses() {
         {/* Floating Action Button for Quick Add */}
         <div className="fixed bottom-6 left-6 rtl:left-auto rtl:right-6 z-50">
           <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                size="icon"
-                className="h-14 w-14 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white shadow-2xl hover:shadow-3xl transition-all duration-200 border-4 border-white dark:border-gray-800"
-                data-testid="button-floating-add"
-              >
-                <Plus className="w-7 h-7 font-bold" />
-              </Button>
-            </DropdownMenuTrigger>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    size="icon"
+                    className="h-14 w-14 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white shadow-2xl hover:shadow-3xl transition-all duration-200 border-4 border-white dark:border-gray-800"
+                    data-testid="button-floating-add"
+                    aria-label={t('transactions.add_new_transaction')}
+                  >
+                    <Plus className="w-7 h-7 font-bold" />
+                  </Button>
+                </DropdownMenuTrigger>
+              </TooltipTrigger>
+              <TooltipContent side="right" className="bg-primary text-primary-foreground font-semibold text-base px-4 py-2">
+                <p>{t('transactions.add_new_transaction')}</p>
+              </TooltipContent>
+            </Tooltip>
             <DropdownMenuContent 
               align="start" 
               className="w-64 p-2 bg-white dark:bg-gray-900 border-2 border-primary shadow-2xl" 
