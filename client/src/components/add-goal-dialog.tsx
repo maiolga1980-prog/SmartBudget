@@ -184,25 +184,37 @@ export function AddGoalDialog({ trigger, existingGoal, open: externalOpen, onOpe
             <FormField
               control={form.control}
               name="type"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-base font-semibold text-foreground">{t('goal_form.goal_type')} *</FormLabel>
-                  <Select onValueChange={field.onChange} value={field.value}>
-                    <FormControl>
-                      <SelectTrigger className="h-12 border-2 focus:border-primary transition-colors">
-                        <SelectValue placeholder={t('goal_form.select_type')}>
-                          {field.value === 'financial' ? t('subscription.financial_type') : field.value === 'wish' ? t('subscription.wish_type') : t('goal_form.select_type')}
-                        </SelectValue>
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      <SelectItem value="financial">{t('subscription.financial_type')}</SelectItem>
-                      <SelectItem value="wish">{t('subscription.wish_type')}</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
+              render={({ field }) => {
+                const getTypeLabel = (value: string | undefined) => {
+                  if (value === 'financial') return t('subscription.financial_type');
+                  if (value === 'wish') return t('subscription.wish_type');
+                  return '';
+                };
+                
+                return (
+                  <FormItem>
+                    <FormLabel className="text-base font-semibold text-foreground">{t('goal_form.goal_type')} *</FormLabel>
+                    <Select onValueChange={field.onChange} value={field.value || undefined}>
+                      <FormControl>
+                        <SelectTrigger className="h-12 border-2 focus:border-primary transition-colors bg-white dark:bg-gray-900">
+                          <SelectValue placeholder={t('goal_form.select_type')} className="text-foreground font-medium">
+                            {getTypeLabel(field.value) || t('goal_form.select_type')}
+                          </SelectValue>
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent className="bg-white dark:bg-gray-900">
+                        <SelectItem value="financial" className="cursor-pointer hover:bg-primary/10">
+                          <span className="font-medium text-blue-600 dark:text-blue-400">💼 {t('subscription.financial_type')}</span>
+                        </SelectItem>
+                        <SelectItem value="wish" className="cursor-pointer hover:bg-primary/10">
+                          <span className="font-medium text-pink-600 dark:text-pink-400">✨ {t('subscription.wish_type')}</span>
+                        </SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                );
+              }}
             />
 
             <FormField
