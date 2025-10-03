@@ -52,6 +52,7 @@ export const categories = pgTable("categories", {
 
 export const investments = pgTable("investments", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(),
   name: text("name").notNull(),
   description: text("description"),
   accountType: text("account_type", { enum: ["short_term", "long_term"] }).notNull(),
@@ -98,6 +99,7 @@ export const insertCategorySchema = createInsertSchema(categories).omit({
 
 export const insertInvestmentSchema = createInsertSchema(investments).omit({
   id: true,
+  userId: true,
   createdAt: true,
 });
 
