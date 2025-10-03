@@ -264,16 +264,16 @@ function SidebarTrigger({
     <Button
       data-sidebar="trigger"
       data-slot="sidebar-trigger"
-      variant="outline"
+      variant="default"
       size="icon"
-      className={cn("h-7 w-7 border-2", className)}
+      className={cn("h-8 w-8 bg-primary text-primary-foreground hover:bg-primary/90 border-2 border-primary-foreground/20", className)}
       onClick={(event) => {
         onClick?.(event)
         toggleSidebar()
       }}
       {...props}
     >
-      <PanelLeftIcon />
+      <PanelLeftIcon className="h-4 w-4" />
       <span className="sr-only">Toggle Sidebar</span>
     </Button>
   )
