@@ -455,7 +455,7 @@ export default function Savings() {
 
       {/* Delete Confirmation Dialog */}
       <AlertDialog open={!!deletingInvestmentId} onOpenChange={(open) => !open && setDeletingInvestmentId(null)}>
-        <AlertDialogContent>
+        <AlertDialogContent className="bg-white dark:bg-gray-900">
           <AlertDialogHeader>
             <AlertDialogTitle>{t('common.confirm_delete')}</AlertDialogTitle>
             <AlertDialogDescription>
@@ -463,13 +463,18 @@ export default function Savings() {
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel data-testid="button-cancel-delete">{t('common.cancel')}</AlertDialogCancel>
+            <AlertDialogCancel data-testid="button-cancel-delete" onClick={() => setDeletingInvestmentId(null)}>
+              {t('common.cancel')}
+            </AlertDialogCancel>
             <AlertDialogAction
               data-testid="button-confirm-delete"
               onClick={() => {
                 if (deletingInvestmentId) {
-                  deleteInvestment.mutate(deletingInvestmentId);
-                  setDeletingInvestmentId(null);
+                  deleteInvestment.mutate(deletingInvestmentId, {
+                    onSuccess: () => {
+                      setDeletingInvestmentId(null);
+                    },
+                  });
                 }
               }}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
