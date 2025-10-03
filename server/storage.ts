@@ -435,7 +435,7 @@ export class DatabaseStorage implements IStorage {
       { name: "קניות ביגוד", type: "expense" as const, color: "#8b5cf6" },
       { name: "בידור ופנאי", type: "expense" as const, color: "#eab308" },
       { name: "חינוך וילדים", type: "expense" as const, color: "#f59e0b" },
-      { name: "ימי הולדת ומתנות", type: "expense" as const, color: "#ec4899" },
+      { name: "ימי הולדת ואירועים משפחתיים", type: "expense" as const, color: "#ec4899" },
       
       // הכנסות
       { name: "משכורת", type: "income" as const, color: "#10b981" },

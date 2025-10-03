@@ -71,7 +71,7 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
   const getCategoryGroup = (categoryName: string): string => {
     const basicExpenses = ["מזון ומשקאות", "תחבורה", "בריאות ותרופות"];
     const householdExpenses = ["חשבונות (חשמל, מים, גז)", "משכנתא/שכירות", "תקשורת (טלפון, אינטרנט)", "ביטוחים"];
-    const personalExpenses = ["קניות ביגוד", "בידור ופנאי", "חינוך וילדים", "ימי הולדת ומתנות"];
+    const personalExpenses = ["קניות ביגוד", "בידור ופנאי", "חינוך וילדים", "ימי הולדת ואירועים משפחתיים"];
     
     if (basicExpenses.includes(categoryName)) return "basic";
     if (householdExpenses.includes(categoryName)) return "household";
@@ -106,7 +106,7 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
       "ספורט וכושר": ["gym", "personal_training", "sports_equipment", "swimming_pool"],
       "תחביבים": ["art_supplies", "music", "photography", "crafts"],
       "מתנות לאחרים": ["birthday", "wedding", "holiday", "general_gift"],
-      "ימי הולדת ומתנות": ["birthday_party", "birthday_gift", "gift_wrapping", "flowers", "cake"],
+      "ימי הולדת ואירועים משפחתיים": ["birthday_party", "wedding_event", "bar_mitzvah", "brit_milah", "engagement", "anniversary", "family_celebration", "gift_wrapping", "flowers", "cake"],
       "טיולים ונופש": ["hotel", "flight", "attraction", "tour"],
       "דלק וחניה": ["gas_station", "parking_lot", "car_wash"],
       "תחזוקת רכב": ["garage", "spare_parts", "oil_change", "tire_change"],
@@ -140,7 +140,7 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
       "ספורט וכושר": "sports_fitness",
       "תחביבים": "hobbies",
       "מתנות לאחרים": "gifts_others",
-      "ימי הולדת ומתנות": "birthdays_gifts",
+      "ימי הולדת ואירועים משפחתיים": "birthdays_family_events",
       "טיולים ונופש": "travel_vacation",
       "דלק וחניה": "fuel_parking",
       "תחזוקת רכב": "car_maintenance",
@@ -197,7 +197,7 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
       "ספורט וכושר": Dumbbell,
       "תחביבים": Paintbrush,
       "מתנות לאחרים": Gift,
-      "ימי הולדת ומתנות": Gift,
+      "ימי הולדת ואירועים משפחתיים": Gift,
       "טיולים ונופש": Plane,
       "דלק וחניה": Fuel,
       "תחזוקת רכב": Wrench,
