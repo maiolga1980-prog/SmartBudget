@@ -10,9 +10,10 @@ import { type Goal } from "@shared/schema";
 interface GoalCardProps {
   goal: Goal;
   index: number;
+  onEdit?: () => void;
 }
 
-export function GoalCard({ goal, index }: GoalCardProps) {
+export function GoalCard({ goal, index, onEdit }: GoalCardProps) {
   const { t } = useTranslation();
   const updateGoal = useUpdateGoal();
 
@@ -116,8 +117,9 @@ export function GoalCard({ goal, index }: GoalCardProps) {
   };
 
   const handleEdit = () => {
-    // This would typically open an edit modal
-    console.log('Edit goal:', goal.id);
+    if (onEdit) {
+      onEdit();
+    }
   };
 
   return (

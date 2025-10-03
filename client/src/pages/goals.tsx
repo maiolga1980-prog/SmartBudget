@@ -24,6 +24,8 @@ export default function Goals() {
   const { data: goals, isLoading } = useGoals();
   const createGoal = useCreateGoal();
   const { checkLimit } = usePremiumLimits();
+  const [editingGoal, setEditingGoal] = useState<any>(null);
+  const [editDialogOpen, setEditDialogOpen] = useState(false);
 
   // Smart default tab selection: start with wishes, fallback to financial if no wishes, then all
   const getDefaultTab = () => {
@@ -39,6 +41,11 @@ export default function Goals() {
   const [activeTab, setActiveTab] = useState(getDefaultTab());
   
   // No forced language change - respect user's choice
+
+  const handleEditGoal = (goal: any) => {
+    setEditingGoal(goal);
+    setEditDialogOpen(true);
+  };
 
   const handleSelectPopularGoal = (popularGoal: PopularGoal) => {
     const currentLang = i18n.language as 'he' | 'en' | 'ru';
@@ -261,7 +268,7 @@ export default function Goals() {
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {wishes.map((goal, index) => (
-                    <GoalCard key={goal.id} goal={goal} index={index} />
+                    <GoalCard key={goal.id} goal={goal} index={index} onEdit={() => handleEditGoal(goal)} />
                   ))}
                 </div>
               </div>
@@ -295,7 +302,7 @@ export default function Goals() {
                 </div>
               ) : (
                 financialGoals.map((goal, index) => (
-                  <GoalCard key={goal.id} goal={goal} index={index} />
+                  <GoalCard key={goal.id} goal={goal} index={index} onEdit={() => handleEditGoal(goal)} />
                 ))
               )}
             </div>
@@ -321,7 +328,7 @@ export default function Goals() {
                     </h4>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                       {wishes.map((goal, index) => (
-                        <GoalCard key={goal.id} goal={goal} index={index} />
+                        <GoalCard key={goal.id} goal={goal} index={index} onEdit={() => handleEditGoal(goal)} />
                       ))}
                     </div>
                   </div>
@@ -357,7 +364,7 @@ export default function Goals() {
                     </div>
                   ) : (
                     financialGoals.map((goal, index) => (
-                      <GoalCard key={goal.id} goal={goal} index={index} />
+                      <GoalCard key={goal.id} goal={goal} index={index} onEdit={() => handleEditGoal(goal)} />
                     ))
                   )}
                 </div>
@@ -366,6 +373,13 @@ export default function Goals() {
           </TabsContent>
         </Tabs>
       </div>
+      
+      {/* Edit Goal Dialog */}
+      <AddGoalDialog 
+        open={editDialogOpen}
+        onOpenChange={setEditDialogOpen}
+        existingGoal={editingGoal}
+      />
     </div>
   );
 }
