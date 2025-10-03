@@ -71,9 +71,9 @@ export interface IStorage {
   deleteGoal(id: string): Promise<boolean>;
 
   // Investments
-  getInvestments(): Promise<Investment[]>;
+  getInvestments(userId: string): Promise<Investment[]>;
   getInvestment(id: string): Promise<Investment | undefined>;
-  createInvestment(investment: InsertInvestment): Promise<Investment>;
+  createInvestment(investment: InsertInvestment & { userId: string }): Promise<Investment>;
   updateInvestment(id: string, investment: Partial<InsertInvestment>): Promise<Investment | undefined>;
   deleteInvestment(id: string): Promise<boolean>;
 
@@ -338,16 +338,8 @@ export class DatabaseStorage implements IStorage {
   }
 
   // Investments
-  async getInvestments(): Promise<Investment[]> {
-    const existingInvestments = await db.select().from(investments).orderBy(desc(investments.createdAt));
-    
-    // If no investments exist, initialize with demo data
-    if (existingInvestments.length === 0) {
-      await this.initializeDemoInvestments();
-      return db.select().from(investments).orderBy(desc(investments.createdAt));
-    }
-    
-    return existingInvestments;
+  async getInvestments(userId: string): Promise<Investment[]> {
+    return db.select().from(investments).where(eq(investments.userId, userId)).orderBy(desc(investments.createdAt));
   }
 
   async getInvestment(id: string): Promise<Investment | undefined> {
@@ -355,7 +347,7 @@ export class DatabaseStorage implements IStorage {
     return investment || undefined;
   }
 
-  async createInvestment(insertInvestment: InsertInvestment): Promise<Investment> {
+  async createInvestment(insertInvestment: InsertInvestment & { userId: string }): Promise<Investment> {
     const [investment] = await db
       .insert(investments)
       .values({
@@ -880,17 +872,19 @@ export class MemStorage implements IStorage {
   }
 
   // Investments
-  async getInvestments(): Promise<Investment[]> {
-    return Array.from(this.investments.values()).sort((a, b) => 
-      new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-    );
+  async getInvestments(userId: string): Promise<Investment[]> {
+    return Array.from(this.investments.values())
+      .filter(investment => investment.userId === userId)
+      .sort((a, b) => 
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      );
   }
 
   async getInvestment(id: string): Promise<Investment | undefined> {
     return this.investments.get(id);
   }
 
-  async createInvestment(insertInvestment: InsertInvestment): Promise<Investment> {
+  async createInvestment(insertInvestment: InsertInvestment & { userId: string }): Promise<Investment> {
     const id = randomUUID();
     const investment: Investment = {
       ...insertInvestment,

@@ -540,9 +540,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Investments
-  app.get("/api/investments", async (_req, res) => {
+  app.get("/api/investments", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
     try {
-      const investments = await storage.getInvestments();
+      const investments = await storage.getInvestments(req.user.id);
       res.json(investments);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch investments" });
@@ -550,9 +554,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   app.post("/api/investments", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
     try {
       const validatedData = insertInvestmentSchema.parse(req.body);
-      const investment = await storage.createInvestment(validatedData);
+      const investment = await storage.createInvestment({
+        ...validatedData,
+        userId: req.user.id
+      });
       res.json(investment);
     } catch (error) {
       if (error instanceof z.ZodError) {
