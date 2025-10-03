@@ -721,6 +721,11 @@ const he = {
       "remaining_uses": "נותרו {{remaining}} שימושים"
     }
   },
+  "common": {
+    "confirm_delete": "אישור מחיקה",
+    "cancel": "ביטול",
+    "delete": "מחק"
+  },
   "validation": {
     "name_required": "נדרש שם לחיסכון",
     "type_required": "בחר סוג חיסכון",
@@ -1419,6 +1424,11 @@ const en = {
       "upgrade_to_continue": "Upgrade to Premium to continue",
       "remaining_uses": "{{remaining}} uses left"
     }
+  },
+  "common": {
+    "confirm_delete": "Confirm Delete",
+    "cancel": "Cancel",
+    "delete": "Delete"
   },
   "validation": {
     "name_required": "Savings name is required",
@@ -2119,6 +2129,11 @@ const ru = {
       "upgrade_to_continue": "Обновитесь до Premium для продолжения",
       "remaining_uses": "Осталось {{remaining}} использований"
     }
+  },
+  "common": {
+    "confirm_delete": "Подтверждение удаления",
+    "cancel": "Отмена",
+    "delete": "Удалить"
   },
   "validation": {
     "name_required": "Требуется название сбережения",
