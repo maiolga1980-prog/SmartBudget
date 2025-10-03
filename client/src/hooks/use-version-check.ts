@@ -25,11 +25,8 @@ export function useVersionCheck() {
           // Logout
           await fetch('/api/logout', { method: 'POST' });
           
-          // Clear any cached data
-          localStorage.clear();
-          
-          // Redirect to login
-          setLocation('/login');
+          // Redirect to login page
+          setLocation('/auth');
           
           // Reload the page to get the new version
           window.location.reload();
