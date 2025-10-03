@@ -557,6 +557,7 @@ export default function IncomeExpenses() {
               const IconComponent = getCategoryIcon(category);
               const totalAmount = getCategoryTotal(categoryTransactions);
               const isIncome = categoryTransactions[0]?.type === 'income';
+              const latestDate = categoryTransactions[0]?.date;
               
               return (
                 <Card key={category} className="overflow-hidden" data-testid={`card-category-${category}`}>
@@ -577,7 +578,7 @@ export default function IncomeExpenses() {
                             {t(`categories.${getCategoryTranslationKey(category)}`)}
                           </h3>
                           <p className="text-sm text-muted-foreground">
-                            {categoryTransactions.length} עסקאות
+                            {formatDate(latestDate)}
                           </p>
                         </div>
                       </div>
