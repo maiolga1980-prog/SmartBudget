@@ -58,6 +58,7 @@ export default function IncomeExpenses() {
   const [selectedView, setSelectedView] = useState<'all' | 'income' | 'expense'>('all');
   const [preselectedType, setPreselectedType] = useState<'income' | 'expense' | null>(null);
   const [showTypeSelector, setShowTypeSelector] = useState(false);
+  const [openDialogId, setOpenDialogId] = useState<string | null>(null);
   const formRef = useRef<HTMLDivElement>(null);
 
   // Auto-scroll to form when it opens
@@ -229,6 +230,7 @@ export default function IncomeExpenses() {
   };
 
   const handleEdit = (transaction: any) => {
+    setOpenDialogId(null); // Close any open dialog first
     setEditingTransaction(transaction);
     setShowForm(true);
   };
@@ -625,7 +627,7 @@ export default function IncomeExpenses() {
                               >
                                 <Edit className="w-3 h-3" />
                               </Button>
-                              <AlertDialog>
+                              <AlertDialog open={openDialogId === transaction.id} onOpenChange={(open) => setOpenDialogId(open ? transaction.id : null)}>
                                 <AlertDialogTrigger asChild>
                                   <Button
                                     variant="ghost"
@@ -645,16 +647,14 @@ export default function IncomeExpenses() {
                                   </AlertDialogHeader>
                                   <AlertDialogFooter className="flex-col sm:flex-row gap-2">
                                     <AlertDialogCancel className="mt-0">{t('actions.cancel')}</AlertDialogCancel>
-                                    <AlertDialogCancel
-                                      onClick={() => {
-                                        handleEdit(transaction);
-                                      }}
+                                    <Button
+                                      onClick={() => handleEdit(transaction)}
                                       className="bg-blue-600 text-white hover:bg-blue-700 mt-0"
                                       data-testid={`dialog-edit-${transaction.id}`}
                                     >
                                       <Edit className="w-4 h-4 ml-2 rtl:ml-0 rtl:mr-2" />
                                       {t('actions.edit')}
-                                    </AlertDialogCancel>
+                                    </Button>
                                     <AlertDialogAction
                                       onClick={() => handleDelete(transaction.id)}
                                       className="bg-destructive text-destructive-foreground hover:bg-destructive/90 mt-0"
