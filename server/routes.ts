@@ -559,6 +559,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
 
     try {
+      console.log("Received investment data:", req.body);
       const validatedData = insertInvestmentSchema.parse(req.body);
       const investment = await storage.createInvestment({
         ...validatedData,
@@ -567,8 +568,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(investment);
     } catch (error) {
       if (error instanceof z.ZodError) {
+        console.error("Investment validation error:", error.errors);
         res.status(400).json({ message: "Invalid investment data", errors: error.errors });
       } else {
+        console.error("Investment creation error:", error);
         res.status(500).json({ message: "Failed to create investment" });
       }
     }
