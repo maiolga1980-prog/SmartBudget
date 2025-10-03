@@ -643,12 +643,23 @@ export default function IncomeExpenses() {
                                       האם אתה בטוח שברצונך למחוק את העסקה הזו? פעולה זו לא ניתנת לביטול.
                                     </AlertDialogDescription>
                                   </AlertDialogHeader>
-                                  <AlertDialogFooter>
-                                    <AlertDialogCancel>ביטול</AlertDialogCancel>
+                                  <AlertDialogFooter className="flex-col sm:flex-row gap-2">
+                                    <AlertDialogCancel className="mt-0">ביטול</AlertDialogCancel>
+                                    <AlertDialogAction
+                                      onClick={(e) => {
+                                        e.preventDefault();
+                                        handleEdit(transaction);
+                                      }}
+                                      className="bg-blue-600 text-white hover:bg-blue-700 mt-0"
+                                    >
+                                      <Edit className="w-4 h-4 ml-2 rtl:ml-0 rtl:mr-2" />
+                                      ערוך
+                                    </AlertDialogAction>
                                     <AlertDialogAction
                                       onClick={() => handleDelete(transaction.id)}
-                                      className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                                      className="bg-destructive text-destructive-foreground hover:bg-destructive/90 mt-0"
                                     >
+                                      <Trash2 className="w-4 h-4 ml-2 rtl:ml-0 rtl:mr-2" />
                                       מחק
                                     </AlertDialogAction>
                                   </AlertDialogFooter>
