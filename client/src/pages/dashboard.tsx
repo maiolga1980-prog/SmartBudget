@@ -36,6 +36,59 @@ export default function Dashboard() {
     }).format(amount);
   };
 
+  const getCategoryTranslationKey = (categoryName: string) => {
+    const nameToKeyMap: { [key: string]: string } = {
+      "מזון ומשקאות": "food_drinks",
+      "תחבורה": "transportation",
+      "בידור ופנאי": "entertainment",
+      "בריאות ותרופות": "health",
+      "קניות ביגוד": "shopping",
+      "חשבונות (חשמל, מים, גז)": "utilities",
+      "חינוך וילדים": "education",
+      "ביטוחים": "insurance",
+      "משכנתא/שכירות": "mortgage_rent",
+      "תקשורת (טלפון, אינטרנט)": "communication",
+      "חיות מחמד": "pets",
+      "בית קפה ומסעדות": "cafe_restaurants",
+      "טיפוח ויופי": "beauty_care",
+      "ספורט וכושר": "sports_fitness",
+      "תחביבים": "hobbies",
+      "מתנות לאחרים": "gifts_others",
+      "טיולים ונופש": "travel_vacation",
+      "דלק וחניה": "fuel_parking",
+      "תחזוקת רכב": "car_maintenance",
+      "הלוואות והחזרים": "loans_repayments",
+      "תרומות וצדקה": "donations_charity",
+      "ויטמינים ותוספי תזונה": "vitamins_supplements",
+      "רכישת סחורה": "business_inventory",
+      "הוצאות שיווק ופרסום": "marketing",
+      "הוצאות משרד": "office_expenses",
+      "הוצאות תחבורה עסקית": "business_transport",
+      "עמלות ועלויות": "fees_costs",
+      "משכורת": "salary",
+      "פרילנס/עבודה עצמאית": "freelance",
+      "השקעות ודיבידנדים": "investments",
+      "קצבאות וביטוח לאומי": "benefits",
+      "מתנות ומענקים": "gifts",
+      "הכנסות משכירות": "rental_income",
+      "מכירת חפצים": "selling_items",
+      "מענק ממשלתי": "government_grant",
+      "פיצויים ביטוח": "insurance_compensation",
+      "החזרי מס": "tax_refunds",
+      "הכנסות פסיביות": "passive_income",
+      "שכר הרצאות/הדרכות": "lecture_income",
+      "מכירות באינטרנט": "online_sales",
+      "הכנסות קריפטו": "crypto_income",
+      "הכנסות מהימורים/לוטו": "gambling_lottery",
+      "מכירות מוצרים": "product_sales",
+      "שירותי ליווי מקצועי": "consulting",
+      "רווחי מסחר": "trading_profits",
+      "עמלות ומתווכות": "commissions",
+      "הכנסות אחרות": "other_income"
+    };
+    return nameToKeyMap[categoryName] || categoryName;
+  };
+
   const expenseCategories = (summary as any)?.expensesByCategory || {};
   const recentTransactions = (summary as any)?.recentTransactions || [];
 
@@ -161,7 +214,7 @@ export default function Dashboard() {
                     <div key={category} className="flex items-center justify-between" data-testid={`item-expense-category-${index}`}>
                       <div className="flex items-center space-x-3 rtl:space-x-reverse">
                         <div className={`w-4 h-4 rounded-full bg-chart-${(index % 5) + 1}`}></div>
-                        <span className="text-sm text-foreground">{category}</span>
+                        <span className="text-sm text-foreground">{t(`categories.${getCategoryTranslationKey(category)}`)}</span>
                       </div>
                       <span className="text-sm font-medium text-foreground">
                         {formatCurrency(amount as number)}
