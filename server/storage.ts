@@ -440,33 +440,6 @@ export class DatabaseStorage implements IStorage {
     await db.insert(categories).values(defaultCategories);
   }
 
-  // Initialize demo investments for new database
-  private async initializeDemoInvestments() {
-    const demoInvestments = [
-      {
-        name: "קרן חיסכון בנק",
-        description: "חיסכון לטווח קצר עם תשואה נמוכה",
-        accountType: "short_term" as const,
-        initialAmount: "50000",
-        currentAmount: "52000",
-        targetAmount: "60000",
-        annualReturn: "4.0",
-        investmentDate: new Date('2024-01-01'),
-      },
-      {
-        name: "קרן מניות לטווח ארוך",
-        description: "השקעה בקרן מניות לטווח ארוך",
-        accountType: "long_term" as const,
-        initialAmount: "100000",
-        currentAmount: "118500",
-        targetAmount: "150000",
-        annualReturn: "12.5",
-        investmentDate: new Date('2023-06-01'),
-      },
-    ];
-
-    await db.insert(investments).values(demoInvestments);
-  }
 
   // Usage limit checks
   async checkTransactionLimit(userId: string): Promise<boolean> {
@@ -545,9 +518,8 @@ export class MemStorage implements IStorage {
     this.investments = new Map();
     this.wishListItems = new Map();
 
-    // Initialize with default categories and demo investments
+    // Initialize with default categories
     this.initializeDefaultCategories();
-    this.initializeDemoInvestments();
   }
 
   private initializeDefaultCategories() {
@@ -622,61 +594,6 @@ export class MemStorage implements IStorage {
     });
   }
 
-  private initializeDemoInvestments() {
-    const demoInvestments: InsertInvestment[] = [
-      {
-        name: "Bank Savings Account",
-        description: "Short term savings account with low returns",
-        accountType: "short_term",
-        initialAmount: "50000",
-        currentAmount: "52000",
-        targetAmount: "60000",
-        annualReturn: "4.0",
-        investmentDate: new Date('2024-01-01'),
-      },
-      {
-        name: "Long Term Equity Fund",
-        description: "Long term equity fund investment",
-        accountType: "long_term",
-        initialAmount: "100000",
-        currentAmount: "118500",
-        targetAmount: "150000",
-        annualReturn: "12.5",
-        investmentDate: new Date('2023-06-01'),
-      },
-      {
-        name: "Aggressive Stock Portfolio",
-        description: "High return stock portfolio with selected growth stocks",
-        accountType: "long_term",
-        initialAmount: "75000",
-        currentAmount: "69000",
-        targetAmount: "100000",
-        annualReturn: "2.8",
-        investmentDate: new Date('2024-03-01'),
-      },
-      {
-        name: "Short Term Bank Deposit",
-        description: "Short term deposit with favorable terms",
-        accountType: "short_term",
-        initialAmount: "30000",
-        currentAmount: "31800",
-        targetAmount: "35000",
-        annualReturn: "6.2",
-        investmentDate: new Date('2024-06-01'),
-      },
-    ];
-
-    demoInvestments.forEach(investment => {
-      const id = randomUUID();
-      this.investments.set(id, { 
-        ...investment, 
-        id, 
-        createdAt: new Date(),
-        description: investment.description || null,
-        targetAmount: investment.targetAmount || null
-      });
-    });
-  }
 
   // Users
   async getUser(id: string): Promise<User | undefined> {
@@ -740,17 +657,19 @@ export class MemStorage implements IStorage {
   }
 
   // Transactions
-  async getTransactions(): Promise<Transaction[]> {
-    return Array.from(this.transactions.values()).sort((a, b) => 
-      new Date(b.date).getTime() - new Date(a.date).getTime()
-    );
+  async getTransactions(userId: string): Promise<Transaction[]> {
+    return Array.from(this.transactions.values())
+      .filter(t => t.userId === userId)
+      .sort((a, b) => 
+        new Date(b.date).getTime() - new Date(a.date).getTime()
+      );
   }
 
   async getTransaction(id: string): Promise<Transaction | undefined> {
     return this.transactions.get(id);
   }
 
-  async createTransaction(insertTransaction: InsertTransaction): Promise<Transaction> {
+  async createTransaction(insertTransaction: InsertTransaction & { userId: string }): Promise<Transaction> {
     const id = randomUUID();
     const transaction: Transaction = {
       ...insertTransaction,
@@ -830,22 +749,25 @@ export class MemStorage implements IStorage {
   }
 
   // Goals
-  async getGoals(): Promise<Goal[]> {
-    return Array.from(this.goals.values()).sort((a, b) => 
-      new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-    );
+  async getGoals(userId: string): Promise<Goal[]> {
+    return Array.from(this.goals.values())
+      .filter(g => g.userId === userId)
+      .sort((a, b) => 
+        new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+      );
   }
 
   async getGoal(id: string): Promise<Goal | undefined> {
     return this.goals.get(id);
   }
 
-  async createGoal(insertGoal: InsertGoal): Promise<Goal> {
+  async createGoal(insertGoal: InsertGoal & { userId: string }): Promise<Goal> {
     const id = randomUUID();
     const goal: Goal = {
       ...insertGoal,
       id,
       createdAt: new Date(),
+      type: insertGoal.type || "financial",
       description: insertGoal.description || null,
       currentAmount: insertGoal.currentAmount || "0",
       priority: insertGoal.priority || "medium",

@@ -143,7 +143,16 @@ export function AddSavingsDialog({ trigger, open, onOpenChange, existingInvestme
     setSelectedType(typeId);
     const selectedSavingsType = savingsTypes.find(t => t.id === typeId);
     if (selectedSavingsType && !isEditing) {
-      form.setValue("accountType", typeId);
+      // Map UI types to database schema types (short_term or long_term)
+      const accountTypeMapping: Record<string, "short_term" | "long_term"> = {
+        "portfolio": "long_term",
+        "bank_savings": "short_term",
+        "managed_portfolio": "long_term",
+        "pension": "long_term",
+        "short_term": "short_term"
+      };
+      
+      form.setValue("accountType", accountTypeMapping[typeId] || "short_term");
       form.setValue("name", selectedSavingsType.name);
       form.setValue("description", selectedSavingsType.description);
     }
