@@ -6,13 +6,14 @@ The application follows a clean architecture pattern with separate client and se
 
 # Recent Changes
 
-**October 2, 2025**: Mobile responsiveness, UX improvements, and subcategory feature
-- **Subcategory Feature**: Added optional subcategory field to transactions
-  - Added subcategory column to transactions schema
-  - Subcategory input field in transaction form (5-field layout)
-  - Subcategory displays inline within description as "description - subcategory"
-  - Multi-language support: translations for Hebrew, English, and Russian
-  - Date formatting now adapts to user's language (he-IL, en-US, ru-RU)
+**October 3, 2025**: Transaction description suggestions feature
+- **Description Suggestions**: Replaced subcategory field with smart description suggestions
+  - Removed subcategory column from transactions schema
+  - Description field now shows suggested options based on selected category
+  - Suggestions displayed as clickable badges below description input
+  - Users can click suggestions to auto-fill description or type custom text
+  - Multi-language support: all suggestions translated to Hebrew, English, and Russian
+  - Date formatting adapts to user's language (he-IL, en-US, ru-RU)
 - **Mobile-First Responsive Design**: Completely optimized all pages for mobile devices
   - Sidebar hidden on mobile (<768px), replaced with bottom navigation tabs
   - Responsive typography: headers scale from text-2xl (mobile) to text-3xl (desktop)
