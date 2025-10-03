@@ -187,10 +187,12 @@ export function AddGoalDialog({ trigger, existingGoal, open: externalOpen, onOpe
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="text-base font-semibold text-foreground">{t('goal_form.goal_type')} *</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
                       <SelectTrigger className="h-12 border-2 focus:border-primary transition-colors">
-                        <SelectValue placeholder={t('goal_form.select_type')} />
+                        <SelectValue placeholder={t('goal_form.select_type')}>
+                          {field.value === 'financial' ? t('subscription.financial_type') : field.value === 'wish' ? t('subscription.wish_type') : t('goal_form.select_type')}
+                        </SelectValue>
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
