@@ -598,9 +598,6 @@ export default function IncomeExpenses() {
                             <div className="flex items-center space-x-2 rtl:space-x-reverse mb-1">
                               <p className="text-sm font-medium text-foreground">
                                 {transaction.description}
-                                {transaction.subcategory && (
-                                  <span className="text-muted-foreground"> - {transaction.subcategory}</span>
-                                )}
                               </p>
                               {transaction.attachments && transaction.attachments.length > 0 && (
                                 <Paperclip className="w-3 h-3 text-muted-foreground" />
