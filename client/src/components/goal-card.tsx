@@ -1,7 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { useTranslation } from "react-i18next";
+import { useGenderedTranslation } from "@/hooks/use-gendered-translation";
 import { useUpdateGoal } from "@/hooks/use-financial-data";
 import { Edit, Car, Plane, Laptop, Target, ExternalLink } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
@@ -14,7 +14,7 @@ interface GoalCardProps {
 }
 
 export function GoalCard({ goal, index, onEdit }: GoalCardProps) {
-  const { t } = useTranslation();
+  const { t } = useGenderedTranslation();
   const updateGoal = useUpdateGoal();
 
   const formatCurrency = (amount: number | string) => {
