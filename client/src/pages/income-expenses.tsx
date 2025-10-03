@@ -46,14 +46,6 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
 
 export default function IncomeExpenses() {
   const { t, i18n } = useGenderedTranslation();
@@ -633,8 +625,8 @@ export default function IncomeExpenses() {
                               >
                                 <Edit className="w-3 h-3" />
                               </Button>
-                              <Dialog>
-                                <DialogTrigger asChild>
+                              <AlertDialog>
+                                <AlertDialogTrigger asChild>
                                   <Button
                                     variant="ghost"
                                     size="sm"
@@ -643,37 +635,37 @@ export default function IncomeExpenses() {
                                   >
                                     <Trash2 className="w-3 h-3 text-destructive" />
                                   </Button>
-                                </DialogTrigger>
-                                <DialogContent>
-                                  <DialogHeader>
-                                    <DialogTitle>{t('transactions.transaction_actions')}</DialogTitle>
-                                    <DialogDescription>
+                                </AlertDialogTrigger>
+                                <AlertDialogContent>
+                                  <AlertDialogHeader>
+                                    <AlertDialogTitle>{t('transactions.transaction_actions')}</AlertDialogTitle>
+                                    <AlertDialogDescription>
                                       {t('transactions.choose_action')}
-                                    </DialogDescription>
-                                  </DialogHeader>
-                                  <div className="flex flex-col sm:flex-row gap-3 mt-4">
-                                    <Button
+                                    </AlertDialogDescription>
+                                  </AlertDialogHeader>
+                                  <AlertDialogFooter className="flex-col sm:flex-row gap-2">
+                                    <AlertDialogCancel className="mt-0">{t('actions.cancel')}</AlertDialogCancel>
+                                    <AlertDialogCancel
                                       onClick={() => {
                                         handleEdit(transaction);
                                       }}
-                                      className="bg-blue-600 text-white hover:bg-blue-700 flex-1"
+                                      className="bg-blue-600 text-white hover:bg-blue-700 mt-0"
                                       data-testid={`dialog-edit-${transaction.id}`}
                                     >
                                       <Edit className="w-4 h-4 ml-2 rtl:ml-0 rtl:mr-2" />
                                       {t('actions.edit')}
-                                    </Button>
-                                    <Button
+                                    </AlertDialogCancel>
+                                    <AlertDialogAction
                                       onClick={() => handleDelete(transaction.id)}
-                                      variant="destructive"
-                                      className="flex-1"
+                                      className="bg-destructive text-destructive-foreground hover:bg-destructive/90 mt-0"
                                       data-testid={`dialog-delete-${transaction.id}`}
                                     >
                                       <Trash2 className="w-4 h-4 ml-2 rtl:ml-0 rtl:mr-2" />
                                       {t('actions.delete')}
-                                    </Button>
-                                  </div>
-                                </DialogContent>
-                              </Dialog>
+                                    </AlertDialogAction>
+                                  </AlertDialogFooter>
+                                </AlertDialogContent>
+                              </AlertDialog>
                             </div>
                           </div>
                         </div>
