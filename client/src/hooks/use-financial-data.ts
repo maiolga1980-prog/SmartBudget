@@ -269,7 +269,8 @@ export function useDeleteInvestment() {
       return response.json();
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/investments"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/investments"], refetchType: 'active' });
+      queryClient.refetchQueries({ queryKey: ["/api/investments"] });
       toast({
         title: "Success",
         description: "Investment deleted successfully",
