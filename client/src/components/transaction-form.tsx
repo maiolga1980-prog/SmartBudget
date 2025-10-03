@@ -50,7 +50,6 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
       description: transaction?.description || "",
       amount: transaction?.amount || "",
       category: transaction?.category || "",
-      subcategory: transaction?.subcategory || "",
       type: transaction?.type || initialType || "",
     },
   });
@@ -332,55 +331,31 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
           <Input
             id="description"
             {...register("description", { required: t('messages.required_field') })}
-            placeholder={t('transactions.description')}
+            placeholder={t('transactions.description_placeholder')}
             data-testid="input-transaction-description"
           />
+          {watchedCategory && subcategoriesForSelectedCategory.length > 0 && (
+            <div className="mt-2">
+              <p className="text-xs text-muted-foreground mb-1.5">{t('transactions.suggested_descriptions')}:</p>
+              <div className="flex flex-wrap gap-1.5">
+                {subcategoriesForSelectedCategory.map((suggestion) => (
+                  <Button
+                    key={suggestion}
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="h-7 text-xs hover-elevate"
+                    onClick={() => setValue("description", t(`subcategories.${suggestion}`))}
+                  >
+                    {t(`subcategories.${suggestion}`)}
+                  </Button>
+                ))}
+              </div>
+            </div>
+          )}
           {errors.description && (
             <p className="text-sm text-destructive mt-1">{String(errors.description.message)}</p>
           )}
-        </div>
-
-        <div>
-          <Label htmlFor="subcategory" className="block text-sm font-medium text-foreground mb-2">
-            {t('transactions.subcategory')}
-          </Label>
-          {!watchedCategory && (
-            <p className="text-sm text-muted-foreground mb-2">
-              {t('transactions.select_category_first')}
-            </p>
-          )}
-          <Select
-            value={watch("subcategory") || ""}
-            onValueChange={(value) => setValue("subcategory", value)}
-            disabled={!watchedCategory || subcategoriesForSelectedCategory.length === 0}
-            data-testid="select-transaction-subcategory"
-          >
-            <SelectTrigger className={`${!watchedCategory || subcategoriesForSelectedCategory.length === 0
-              ? 'bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 cursor-not-allowed'
-              : 'bg-white dark:bg-gray-800 hover:border-blue-400'
-            }`}>
-              <SelectValue 
-                placeholder={
-                  !watchedCategory 
-                    ? t('transactions.select_category_first') 
-                    : subcategoriesForSelectedCategory.length === 0
-                    ? t('transactions.no_subcategories')
-                    : t('transactions.subcategory')
-                } 
-              />
-            </SelectTrigger>
-            <SelectContent className="bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 shadow-xl z-50 max-h-80 overflow-y-auto">
-              {subcategoriesForSelectedCategory.map((subcat) => (
-                <SelectItem 
-                  key={subcat} 
-                  value={subcat}
-                  className="text-gray-900 dark:text-gray-100 hover:bg-blue-100 dark:hover:bg-blue-900 cursor-pointer py-2 px-4"
-                >
-                  {t(`subcategories.${subcat}`)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
         </div>
 
         <div>
