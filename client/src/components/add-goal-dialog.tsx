@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useTranslation } from "react-i18next";
+import { useGenderedTranslation } from "@/hooks/use-gendered-translation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -12,9 +12,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { ObjectUploader } from "@/components/ObjectUploader";
-import { useCreateGoal, useUpdateGoal } from "@/hooks/use-financial-data";
+import { useCreateGoal, useUpdateGoal, useDeleteGoal } from "@/hooks/use-financial-data";
 import { insertGoalSchema, type Goal } from "@shared/schema";
-import { Plus, Calendar as CalendarIcon } from "lucide-react";
+import { Plus, Calendar as CalendarIcon, Trash2 } from "lucide-react";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
 
@@ -32,14 +33,26 @@ interface AddGoalDialogProps {
 }
 
 export function AddGoalDialog({ trigger, existingGoal, open: externalOpen, onOpenChange: externalOnOpenChange }: AddGoalDialogProps) {
-  const { t } = useTranslation();
+  const { t } = useGenderedTranslation();
   const [internalOpen, setInternalOpen] = useState(false);
   const createGoal = useCreateGoal();
   const updateGoal = useUpdateGoal();
+  const deleteGoal = useDeleteGoal();
   
   const isOpen = externalOpen !== undefined ? externalOpen : internalOpen;
   const setIsOpen = externalOnOpenChange || setInternalOpen;
   const isEditing = !!existingGoal;
+
+  const handleDelete = async () => {
+    if (!existingGoal) return;
+    
+    try {
+      await deleteGoal.mutateAsync(existingGoal.id);
+      setIsOpen(false);
+    } catch (error) {
+      console.error("Error deleting goal:", error);
+    }
+  };
 
   const form = useForm<GoalFormData>({
     resolver: zodResolver(goalFormSchema),
@@ -338,11 +351,44 @@ export function AddGoalDialog({ trigger, existingGoal, open: externalOpen, onOpe
             />
 
             <div className="flex gap-3 pt-6 border-t border-border/20">
+              {isEditing && (
+                <AlertDialog>
+                  <AlertDialogTrigger asChild>
+                    <Button
+                      type="button"
+                      variant="destructive"
+                      className="h-12"
+                      data-testid="button-delete-goal"
+                    >
+                      <Trash2 className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
+                      {t('goal_form.delete', 'מחק')}
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent className="bg-white dark:bg-gray-900">
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>{t('goal_form.delete_confirm_title', 'האם למחוק יעד זה?')}</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        {t('goal_form.delete_confirm_desc', 'פעולה זו תמחק את היעד לצמיתות ולא ניתן יהיה לשחזר אותו.')}
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>{t('goal_form.cancel')}</AlertDialogCancel>
+                      <AlertDialogAction
+                        onClick={handleDelete}
+                        disabled={deleteGoal.isPending}
+                        className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                      >
+                        {deleteGoal.isPending ? t('goal_form.deleting', 'מוחק...') : t('goal_form.delete', 'מחק')}
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
+              )}
               <Button
                 type="button"
                 variant="outline"
                 onClick={() => setIsOpen(false)}
-                className="flex-1 h-12 border-2 hover:border-primary transition-colors"
+                className={cn("h-12 border-2 hover:border-primary transition-colors", isEditing ? "flex-1" : "flex-1")}
               >
                 {t('goal_form.cancel')}
               </Button>

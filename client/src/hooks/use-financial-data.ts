@@ -207,6 +207,32 @@ export function useUpdateGoal() {
   });
 }
 
+export function useDeleteGoal() {
+  const queryClient = useQueryClient();
+  const { toast } = useToast();
+
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const response = await apiRequest("DELETE", `/api/goals/${id}`);
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/goals"] });
+      toast({
+        title: "הצלחה",
+        description: "היעד נמחק בהצלחה",
+      });
+    },
+    onError: () => {
+      toast({
+        title: "שגיאה",
+        description: "נכשל במחיקת היעד",
+        variant: "destructive",
+      });
+    },
+  });
+}
+
 export function useCreateInvestment() {
   const queryClient = useQueryClient();
   const { toast } = useToast();
