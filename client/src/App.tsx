@@ -55,12 +55,12 @@ function LogoutButton() {
 
   return (
     <Button
-      variant="ghost"
+      variant="outline"
       size="icon"
       onClick={() => logoutMutation.mutate()}
       disabled={logoutMutation.isPending}
       data-testid="button-logout"
-      className="hover:bg-destructive/10 hover:text-destructive"
+      className="hover:bg-destructive/10 hover:text-destructive border-2"
     >
       <LogOut className="h-4 w-4 sm:h-5 sm:w-5" />
     </Button>
