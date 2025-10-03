@@ -470,9 +470,9 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
                   <Button
                     key={suggestion}
                     type="button"
-                    variant="outline"
+                    variant="secondary"
                     size="sm"
-                    className="h-7 text-xs hover-elevate"
+                    className="h-7 text-xs hover-elevate bg-blue-100 dark:bg-blue-900 text-blue-900 dark:text-blue-100 border border-blue-300 dark:border-blue-700 hover:bg-blue-200 dark:hover:bg-blue-800"
                     onClick={() => setValue("description", t(`subcategories.${suggestion}`))}
                   >
                     {t(`subcategories.${suggestion}`)}
