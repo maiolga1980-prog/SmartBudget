@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -12,8 +12,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { ObjectUploader } from "@/components/ObjectUploader";
-import { useCreateGoal } from "@/hooks/use-financial-data";
-import { insertGoalSchema } from "@shared/schema";
+import { useCreateGoal, useUpdateGoal } from "@/hooks/use-financial-data";
+import { insertGoalSchema, type Goal } from "@shared/schema";
 import { Plus, Calendar as CalendarIcon } from "lucide-react";
 import { format } from "date-fns";
 import { cn } from "@/lib/utils";
@@ -26,12 +26,20 @@ type GoalFormData = z.infer<typeof goalFormSchema>;
 
 interface AddGoalDialogProps {
   trigger?: React.ReactNode;
+  existingGoal?: Goal | null;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }
 
-export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
+export function AddGoalDialog({ trigger, existingGoal, open: externalOpen, onOpenChange: externalOnOpenChange }: AddGoalDialogProps) {
   const { t } = useTranslation();
-  const [isOpen, setIsOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
   const createGoal = useCreateGoal();
+  const updateGoal = useUpdateGoal();
+  
+  const isOpen = externalOpen !== undefined ? externalOpen : internalOpen;
+  const setIsOpen = externalOnOpenChange || setInternalOpen;
+  const isEditing = !!existingGoal;
 
   const form = useForm<GoalFormData>({
     resolver: zodResolver(goalFormSchema),
@@ -49,6 +57,37 @@ export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
     },
   });
 
+  useEffect(() => {
+    if (existingGoal && isOpen) {
+      form.reset({
+        name: existingGoal.name || "",
+        description: existingGoal.description || "",
+        type: existingGoal.type || "financial",
+        targetAmount: existingGoal.targetAmount || "",
+        currentAmount: existingGoal.currentAmount || "0",
+        priority: existingGoal.priority || "medium",
+        category: existingGoal.category || "general",
+        imageUrl: existingGoal.imageUrl || null,
+        linkUrl: existingGoal.linkUrl || null,
+        linkTitle: existingGoal.linkTitle || null,
+        targetDate: existingGoal.targetDate ? new Date(existingGoal.targetDate) : undefined,
+      });
+    } else if (!isOpen) {
+      form.reset({
+        name: "",
+        description: "",
+        type: "financial",
+        targetAmount: "",
+        currentAmount: "0",
+        priority: "medium",
+        category: "general",
+        imageUrl: null,
+        linkUrl: null,
+        linkTitle: null,
+      });
+    }
+  }, [existingGoal, isOpen, form]);
+
   const watchedType = form.watch("type");
 
   const onSubmit = async (data: GoalFormData) => {
@@ -60,11 +99,19 @@ export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
         targetDate: data.targetDate || undefined,
       };
 
-      await createGoal.mutateAsync(submitData);
+      if (isEditing && existingGoal) {
+        await updateGoal.mutateAsync({
+          id: existingGoal.id,
+          data: submitData,
+        });
+      } else {
+        await createGoal.mutateAsync(submitData);
+      }
+      
       form.reset();
       setIsOpen(false);
     } catch (error) {
-      console.error("Error creating goal:", error);
+      console.error("Error saving goal:", error);
     }
   };
 
@@ -94,10 +141,10 @@ export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700 shadow-2xl">
         <DialogHeader className="text-center pb-6">
           <DialogTitle className="text-2xl font-bold bg-gradient-to-r from-primary to-primary/80 bg-clip-text text-transparent">
-            {t('goal_form.new_goal')}
+            {isEditing ? t('goal_form.edit_goal', 'עריכת יעד') : t('goal_form.new_goal')}
           </DialogTitle>
           <DialogDescription className="text-muted-foreground">
-            {t('goal_form.form_description')}
+            {isEditing ? t('goal_form.edit_description', 'ערוך את פרטי היעד') : t('goal_form.form_description')}
           </DialogDescription>
         </DialogHeader>
 
@@ -301,10 +348,15 @@ export function AddGoalDialog({ trigger }: AddGoalDialogProps) {
               </Button>
               <Button
                 type="submit"
-                disabled={createGoal.isPending}
+                disabled={createGoal.isPending || updateGoal.isPending}
                 className="flex-1 h-12 bg-gradient-to-r from-primary to-primary/90 hover:from-primary/90 hover:to-primary shadow-lg transition-all duration-200"
               >
-                {createGoal.isPending ? t('goal_form.creating') : t('goal_form.create_goal')}
+                {(createGoal.isPending || updateGoal.isPending) 
+                  ? t('goal_form.saving', 'שומר...') 
+                  : isEditing 
+                    ? t('goal_form.save_changes', 'שמור שינויים')
+                    : t('goal_form.create_goal')
+                }
               </Button>
             </div>
           </form>
