@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -11,32 +11,46 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card, CardContent } from "@/components/ui/card";
 import { Plus, PiggyBank, TrendingUp, Building2, Coins, CreditCard, Home } from "lucide-react";
+import { useCreateInvestment, useUpdateInvestment } from "@/hooks/use-financial-data";
+import type { Investment } from "@shared/schema";
 
 type SavingsFormData = {
   name: string;
   description?: string;
-  type: string;
+  accountType: string;
   currentAmount: string;
-  interestRate?: string;
+  initialAmount: string;
+  annualReturn: string;
 };
 
 interface AddSavingsDialogProps {
   trigger?: React.ReactNode;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+  existingInvestment?: Investment;
 }
 
-export function AddSavingsDialog({ trigger }: AddSavingsDialogProps) {
+export function AddSavingsDialog({ trigger, open, onOpenChange, existingInvestment }: AddSavingsDialogProps) {
   const { t } = useTranslation();
+  const createInvestment = useCreateInvestment();
+  const updateInvestment = useUpdateInvestment();
+  const isEditing = !!existingInvestment;
   
   // Create schema with translated validation messages
   const savingsFormSchema = z.object({
     name: z.string().min(1, t('validation.name_required')),
     description: z.string().optional(),
-    type: z.string().min(1, t('validation.type_required')),
-    currentAmount: z.string().min(0),
-    interestRate: z.string().optional(),
+    accountType: z.string().min(1, t('validation.type_required')),
+    currentAmount: z.string().min(1),
+    initialAmount: z.string().min(1),
+    annualReturn: z.string().min(0),
   });
-  const [isOpen, setIsOpen] = useState(false);
+  
+  const [internalOpen, setInternalOpen] = useState(false);
   const [selectedType, setSelectedType] = useState<string>("");
+  
+  const isOpen = open !== undefined ? open : internalOpen;
+  const setIsOpen = onOpenChange || setInternalOpen;
 
   const savingsTypes = [
     {
@@ -79,36 +93,57 @@ export function AddSavingsDialog({ trigger }: AddSavingsDialogProps) {
   const form = useForm<SavingsFormData>({
     resolver: zodResolver(savingsFormSchema),
     defaultValues: {
-      name: "",
-      description: "",
-      type: "",
-      currentAmount: "0",
-      interestRate: "0",
+      name: existingInvestment?.name || "",
+      description: existingInvestment?.description || "",
+      accountType: existingInvestment?.accountType || "",
+      currentAmount: existingInvestment?.currentAmount || "0",
+      initialAmount: existingInvestment?.initialAmount || "0",
+      annualReturn: existingInvestment?.annualReturn || "0",
     },
   });
 
+  useEffect(() => {
+    if (existingInvestment) {
+      setSelectedType(existingInvestment.accountType);
+      form.reset({
+        name: existingInvestment.name,
+        description: existingInvestment.description || "",
+        accountType: existingInvestment.accountType,
+        currentAmount: existingInvestment.currentAmount,
+        initialAmount: existingInvestment.initialAmount,
+        annualReturn: existingInvestment.annualReturn,
+      });
+    }
+  }, [existingInvestment, form]);
+
   const onSubmit = async (data: SavingsFormData) => {
-    try {
-      // Here you would typically call an API to create the savings goal
-      console.log("Creating savings goal:", data);
-      
-      form.reset();
-      setSelectedType("");
-      setIsOpen(false);
-      
-      // Show success message or refresh data
-      alert(t('savings.savings_created_success'));
-    } catch (error) {
-      console.error("Error creating savings goal:", error);
-      alert(t('savings.savings_created_error'));
+    if (isEditing && existingInvestment) {
+      updateInvestment.mutate(
+        { id: existingInvestment.id, data },
+        {
+          onSuccess: () => {
+            form.reset();
+            setSelectedType("");
+            setIsOpen(false);
+          },
+        }
+      );
+    } else {
+      createInvestment.mutate(data, {
+        onSuccess: () => {
+          form.reset();
+          setSelectedType("");
+          setIsOpen(false);
+        },
+      });
     }
   };
 
   const handleTypeSelect = (typeId: string) => {
     setSelectedType(typeId);
     const selectedSavingsType = savingsTypes.find(t => t.id === typeId);
-    if (selectedSavingsType) {
-      form.setValue("type", typeId);
+    if (selectedSavingsType && !isEditing) {
+      form.setValue("accountType", typeId);
       form.setValue("name", selectedSavingsType.name);
       form.setValue("description", selectedSavingsType.description);
     }
@@ -116,26 +151,28 @@ export function AddSavingsDialog({ trigger }: AddSavingsDialogProps) {
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger asChild>
-        {trigger || (
-          <Button 
-            size="lg"
-            data-testid="button-add-savings"
-            className="h-12 px-6 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
-          >
-            <Plus className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
-            <span className="text-base">{t('savings.add_new_savings')}</span>
-          </Button>
-        )}
-      </DialogTrigger>
+      {!isEditing && (
+        <DialogTrigger asChild>
+          {trigger || (
+            <Button 
+              size="lg"
+              data-testid="button-add-savings"
+              className="h-12 px-6 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white font-semibold shadow-lg hover:shadow-xl transition-all duration-200"
+            >
+              <Plus className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
+              <span className="text-base">{t('savings.add_new_savings')}</span>
+            </Button>
+          )}
+        </DialogTrigger>
+      )}
       <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-700 shadow-2xl">
         <DialogHeader className="text-center pb-6">
           <DialogTitle className="text-2xl font-bold bg-gradient-to-r from-green-500 to-emerald-600 bg-clip-text text-transparent">
-            {t('savings.add_new_savings')}
+            {isEditing ? t('savings.edit_investment') : t('savings.add_new_savings')}
           </DialogTitle>
         </DialogHeader>
 
-        {!selectedType ? (
+        {!selectedType && !isEditing ? (
           // Type Selection Step
           <div className="space-y-6">
             <div className="text-center">
@@ -234,7 +271,7 @@ export function AddSavingsDialog({ trigger }: AddSavingsDialogProps) {
                   <FormItem>
                     <FormLabel>{t('savings.current_amount')}</FormLabel>
                     <FormControl>
-                      <Input type="number" {...field} />
+                      <Input type="number" {...field} data-testid="input-current-amount" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -243,12 +280,26 @@ export function AddSavingsDialog({ trigger }: AddSavingsDialogProps) {
 
               <FormField
                 control={form.control}
-                name="interestRate"
+                name="initialAmount"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{t('savings.interest_rate')} (%)</FormLabel>
+                    <FormLabel>{t('savings.initial_amount')}</FormLabel>
                     <FormControl>
-                      <Input type="number" step="0.1" {...field} />
+                      <Input type="number" {...field} data-testid="input-initial-amount" />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="annualReturn"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('savings.annual_return')} (%)</FormLabel>
+                    <FormControl>
+                      <Input type="number" step="0.1" {...field} data-testid="input-annual-return" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -270,8 +321,10 @@ export function AddSavingsDialog({ trigger }: AddSavingsDialogProps) {
                 <Button
                   type="submit"
                   className="flex-1 h-12 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700"
+                  data-testid="button-save-investment"
+                  disabled={createInvestment.isPending || updateInvestment.isPending}
                 >
-                  {t('savings.create_savings')}
+                  {isEditing ? t('common.save') : t('savings.create_savings')}
                 </Button>
               </div>
             </form>

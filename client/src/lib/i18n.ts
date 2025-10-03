@@ -126,6 +126,9 @@ const he = {
     "create_savings": "צור חיסכון",
     "savings_created_success": "חיסכון נוצר בהצלחה!",
     "savings_created_error": "שגיאה ביצירת החיסכון",
+    "edit_investment": "ערוך השקעה",
+    "initial_amount": "סכום התחלתי",
+    "delete_investment_confirmation": "האם אתה בטוח שברצונך למחוק השקעה זו? פעולה זו אינה ניתנת לביטול.",
     "contact_via_email": "צור קשר במייל",
     "contact_via_whatsapp": "צור קשר בווצאפ",
     "get_professional_advice": "קבל קבלי ליווי מקצועי להשקעות שלך",
@@ -843,7 +846,10 @@ const en = {
     "back": "Back",
     "create_savings": "Create Savings",
     "savings_created_success": "Savings created successfully!",
-    "savings_created_error": "Error creating savings"
+    "savings_created_error": "Error creating savings",
+    "edit_investment": "Edit Investment",
+    "initial_amount": "Initial Amount",
+    "delete_investment_confirmation": "Are you sure you want to delete this investment? This action cannot be undone."
   },
   "goals": {
     "title": "Goals & Wishlist",
@@ -1534,6 +1540,9 @@ const ru = {
     "create_savings": "Создать сбережение",
     "savings_created_success": "Сбережение успешно создано!",
     "savings_created_error": "Ошибка создания сбережения",
+    "edit_investment": "Редактировать инвестицию",
+    "initial_amount": "Начальная сумма",
+    "delete_investment_confirmation": "Вы уверены, что хотите удалить эту инвестицию? Это действие нельзя отменить.",
     "contact_via_email": "Связаться по email",
     "contact_via_whatsapp": "Связаться через WhatsApp",
     "get_professional_advice": "Получите профессиональную консультацию по инвестициям",

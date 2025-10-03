@@ -2,15 +2,26 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
 import i18n from "@/lib/i18n";
-import { useSavingsGoals, useInvestments } from "@/hooks/use-financial-data";
+import { useSavingsGoals, useInvestments, useUpdateInvestment, useDeleteInvestment } from "@/hooks/use-financial-data";
 import { useExpertContact } from "@/hooks/use-expert-contact";
 import { Skeleton } from "@/components/ui/skeleton";
-import { PiggyBank, TrendingUp, TrendingDown, Trophy, Plus, BarChart3, AlertTriangle, CheckCircle, Mail, MessageCircle, DollarSign } from "lucide-react";
+import { PiggyBank, TrendingUp, TrendingDown, Trophy, Plus, BarChart3, AlertTriangle, CheckCircle, Mail, MessageCircle, DollarSign, Edit, Trash2 } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { AddSavingsDialog } from "@/components/add-savings-dialog";
 import { PremiumGate, usePremiumLimits } from "@/components/premium-gate";
 import { CompactUpgradeButton } from "@/components/upgrade-button";
+import { useState } from "react";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 export default function Savings() {
   const { t } = useTranslation();
@@ -18,6 +29,9 @@ export default function Savings() {
   const { data: investments, isLoading: loadingInvestments } = useInvestments();
   const { checkLimit } = usePremiumLimits();
   const { contactViaEmail, contactViaWhatsApp } = useExpertContact();
+  const deleteInvestment = useDeleteInvestment();
+  const [editingInvestment, setEditingInvestment] = useState<any>(null);
+  const [deletingInvestmentId, setDeletingInvestmentId] = useState<string | null>(null);
 
   const formatCurrency = (amount: number | string) => {
     const numAmount = typeof amount === 'string' ? parseFloat(amount) : amount;
@@ -293,6 +307,26 @@ export default function Savings() {
                             </span>
                           </div>
                         </div>
+                        <div className="flex items-center gap-2">
+                          <Button
+                            size="icon"
+                            variant="outline"
+                            className="h-8 w-8 shrink-0 border-2"
+                            onClick={() => setEditingInvestment(investment)}
+                            data-testid={`button-edit-investment-${index}`}
+                          >
+                            <Edit className="w-4 h-4" />
+                          </Button>
+                          <Button
+                            size="icon"
+                            variant="outline"
+                            className="h-8 w-8 shrink-0 border-2 hover:bg-destructive hover:text-destructive-foreground"
+                            onClick={() => setDeletingInvestmentId(investment.id)}
+                            data-testid={`button-delete-investment-${index}`}
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        </div>
                       </div>
                       
                       {/* Current Value Only */}
@@ -409,6 +443,42 @@ export default function Savings() {
           <CompactUpgradeButton />
         </div>
       </div>
+
+      {/* Edit Investment Dialog */}
+      {editingInvestment && (
+        <AddSavingsDialog
+          open={!!editingInvestment}
+          onOpenChange={(open) => !open && setEditingInvestment(null)}
+          existingInvestment={editingInvestment}
+        />
+      )}
+
+      {/* Delete Confirmation Dialog */}
+      <AlertDialog open={!!deletingInvestmentId} onOpenChange={(open) => !open && setDeletingInvestmentId(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t('common.confirm_delete')}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {t('savings.delete_investment_confirmation')}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel data-testid="button-cancel-delete">{t('common.cancel')}</AlertDialogCancel>
+            <AlertDialogAction
+              data-testid="button-confirm-delete"
+              onClick={() => {
+                if (deletingInvestmentId) {
+                  deleteInvestment.mutate(deletingInvestmentId);
+                  setDeletingInvestmentId(null);
+                }
+              }}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            >
+              {t('common.delete')}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
