@@ -219,14 +219,14 @@ export function useDeleteGoal() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/goals"] });
       toast({
-        title: "הצלחה",
-        description: "היעד נמחק בהצלחה",
+        title: "Success",
+        description: "Goal deleted successfully",
       });
     },
     onError: () => {
       toast({
-        title: "שגיאה",
-        description: "נכשל במחיקת היעד",
+        title: "Error",
+        description: "Failed to delete goal",
         variant: "destructive",
       });
     },
