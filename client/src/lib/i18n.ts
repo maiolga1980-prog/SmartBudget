@@ -65,7 +65,9 @@ const he = {
     "need_help_managing": "זקוק זקוקה לעזרה בניהול התקציב?",
     "expert_help_text": "קבל קבלי ליווי מקצועי לניהול כספים חכם והגדלת החיסכון",
     "contact_financial_expert": "פנה פני למומחה כלכלי",
-    "professional_advice": "ליווי מקצועי לניהול התקציב המשפחתי"
+    "professional_advice": "ליווי מקצועי לניהול התקציב המשפחתי",
+    "transaction_actions": "פעולות עסקה",
+    "choose_action": "בחר פעולה שברצונך לבצע"
   },
   "savings": {
     "title": "חסכונות",
@@ -769,7 +771,9 @@ const en = {
     "need_help_managing": "Need help managing your budget?",
     "expert_help_text": "Get professional advice for smart money management and increased savings",
     "contact_financial_expert": "Contact Financial Expert",
-    "professional_advice": "Professional advice for family budget management"
+    "professional_advice": "Professional advice for family budget management",
+    "transaction_actions": "Transaction Actions",
+    "choose_action": "Choose an action to perform"
   },
   "savings": {
     "title": "Savings",
@@ -1446,7 +1450,9 @@ const ru = {
     "need_help_managing": "Нужна помощь в управлении бюджетом?",
     "expert_help_text": "Получите профессиональную консультацию по умному управлению деньгами и увеличению сбережений",
     "contact_financial_expert": "Связаться с финансовой экспертом",
-    "professional_advice": "Профессиональная консультация по управлению семейным бюджетом"
+    "professional_advice": "Профессиональная консультация по управлению семейным бюджетом",
+    "transaction_actions": "Действия с транзакцией",
+    "choose_action": "Выберите действие"
   },
   "savings": {
     "title": "Сбережения",
