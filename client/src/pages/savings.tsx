@@ -172,119 +172,15 @@ export default function Savings() {
           </CardHeader>
           <CardContent>
             <div className="space-y-6">
-              {!investments || investments.length === 0 ? (
-                // Demo investment data with enhanced styling and color coding
-                <div className="space-y-4">
-                  {[
-                    {
-                      id: '1',
-                      name: t('savings.bank_savings_account'),
-                      type: t('savings.short_term'),
-                      currentValue: 52000,
-                      targetValue: 60000,
-                      annualReturn: 4.0,
-                      description: t('savings.short_term_savings_desc'),
-                      timeFrame: 'short'
-                    },
-                    {
-                      id: '2', 
-                      name: t('savings.long_term_equity_fund'),
-                      type: t('savings.long_term'),
-                      currentValue: 148500,
-                      targetValue: 150000,
-                      annualReturn: 12.5,
-                      description: t('savings.long_term_equity_desc'),
-                      timeFrame: 'long'
-                    },
-                    {
-                      id: '3',
-                      name: t('savings.aggressive_stock_portfolio'),
-                      type: t('savings.long_term'), 
-                      currentValue: 85000,
-                      targetValue: 100000,
-                      annualReturn: 8.2,
-                      description: t('savings.aggressive_stock_desc'),
-                      timeFrame: 'long'
-                    },
-                    {
-                      id: '4',
-                      name: t('savings.conservative_bonds'),
-                      type: t('savings.medium_term'),
-                      currentValue: 25000,
-                      targetValue: 30000,
-                      annualReturn: 3.5,
-                      description: t('savings.conservative_bonds_desc'),
-                      timeFrame: 'short'
-                    },
-                    {
-                      id: '5',
-                      name: t('savings.tech_growth_fund'),
-                      type: t('savings.long_term'),
-                      currentValue: 195000,
-                      targetValue: 200000,
-                      annualReturn: 15.8,
-                      description: t('savings.tech_growth_desc'),
-                      timeFrame: 'long'
-                    }
-                  ].map((investment, index) => {
-                    const progress = investment.targetValue > 0 ? (investment.currentValue / investment.targetValue) * 100 : 0;
-                    const performance = getPerformanceStatus(investment.annualReturn);
-                    const PerformanceIcon = performance.icon;
-                    
-                    // Calculate profit/loss from initial investment (demo data - using 90% of current as initial)
-                    const initialInvestment = investment.currentValue * 0.9; // Simplified for demo
-                    const profitLoss = investment.currentValue - initialInvestment;
-                    const profitLossPercent = initialInvestment > 0 ? ((profitLoss / initialInvestment) * 100) : 0;
-
-                    return (
-                      <div key={investment.id} className="border border-border rounded-lg p-4" data-testid={`item-investment-${index}`}>
-                        <div className="flex items-start justify-between mb-4">
-                          <div className="flex-1">
-                            <div className="flex items-center gap-2 mb-2">
-                              <h4 className="font-semibold text-foreground">{investment.name}</h4>
-                              <Badge 
-                                variant={investment.timeFrame === 'long' ? 'default' : investment.timeFrame === 'short' ? 'secondary' : 'outline'}
-                                data-testid={`badge-investment-type-${index}`}
-                              >
-                                {investment.type}
-                              </Badge>
-                            </div>
-                            <p className="text-sm text-muted-foreground mb-2">{investment.description}</p>
-                            <div className="flex items-center gap-2">
-                              <Badge variant={performance.color === 'green' ? 'default' : performance.color === 'red' ? 'destructive' : 'secondary'}>
-                                <PerformanceIcon className="w-3 h-3 mr-1 rtl:mr-0 rtl:ml-1" />
-                                {investment.annualReturn}% {t('savings.annual_return')}
-                              </Badge>
-                              <span className="text-xs text-muted-foreground">
-                                {t(`savings.${performance.status}`)}
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                        
-                        {/* Current Value Only */}
-                        <div className="text-center mt-4">
-                          <div className="text-muted-foreground text-sm mb-1">{t('savings.current_value')}</div>
-                          <div className="font-bold text-2xl">{formatCurrency(investment.currentValue)}</div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              ) : (
+              {investments && investments.length > 0 ? (
                 // Display real investment data
                 investments.map((investment, index) => {
                   const currentAmount = parseFloat(investment.currentAmount);
                   const initialAmount = parseFloat(investment.initialAmount);
                   const targetAmount = parseFloat(investment.targetAmount || "0");
-                  const progress = targetAmount > 0 ? (currentAmount / targetAmount) * 100 : 0;
                   const annualReturn = parseFloat(investment.annualReturn);
                   const performance = getPerformanceStatus(annualReturn);
                   const PerformanceIcon = performance.icon;
-                  
-                  // Calculate actual profit/loss from real data
-                  const profitLoss = currentAmount - initialAmount;
-                  const profitLossPercent = initialAmount > 0 ? ((profitLoss / initialAmount) * 100) : 0;
 
                   return (
                     <div key={investment.id} className="border border-border rounded-lg p-4" data-testid={`item-real-investment-${index}`}>
@@ -337,6 +233,11 @@ export default function Savings() {
                     </div>
                   );
                 })
+              ) : (
+                <div className="text-center py-8">
+                  <BarChart3 className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+                  <p className="text-muted-foreground">{t('savings.no_investments_yet')}</p>
+                </div>
               )}
             </div>
             
