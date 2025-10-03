@@ -420,17 +420,22 @@ export class DatabaseStorage implements IStorage {
   // Initialize default categories for new database
   private async initializeDefaultCategories() {
     const defaultCategories = [
-      // הוצאות משפחתיות בסיסיות
+      // הוצאות בסיסיות
       { name: "מזון ומשקאות", type: "expense" as const, color: "#ef4444" },
       { name: "תחבורה", type: "expense" as const, color: "#f97316" },
-      { name: "בידור ופנאי", type: "expense" as const, color: "#eab308" },
       { name: "בריאות ותרופות", type: "expense" as const, color: "#22c55e" },
-      { name: "קניות ביגוד", type: "expense" as const, color: "#8b5cf6" },
+      
+      // הוצאות משק בית
       { name: "חשבונות (חשמל, מים, גז)", type: "expense" as const, color: "#06b6d4" },
-      { name: "חינוך וילדים", type: "expense" as const, color: "#f59e0b" },
-      { name: "ביטוחים", type: "expense" as const, color: "#6b7280" },
       { name: "משכנתא/שכירות", type: "expense" as const, color: "#dc2626" },
       { name: "תקשורת (טלפון, אינטרנט)", type: "expense" as const, color: "#7c3aed" },
+      { name: "ביטוחים", type: "expense" as const, color: "#6b7280" },
+      
+      // הוצאות אישיות ומשפחה
+      { name: "קניות ביגוד", type: "expense" as const, color: "#8b5cf6" },
+      { name: "בידור ופנאי", type: "expense" as const, color: "#eab308" },
+      { name: "חינוך וילדים", type: "expense" as const, color: "#f59e0b" },
+      { name: "ימי הולדת ומתנות", type: "expense" as const, color: "#ec4899" },
       
       // הכנסות
       { name: "משכורת", type: "income" as const, color: "#10b981" },

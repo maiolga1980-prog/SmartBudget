@@ -383,6 +383,12 @@ const he = {
     "add": "הוסף",
     "all": "הכל"
   },
+  "category_groups": {
+    "basic_expenses": "הוצאות בסיסיות",
+    "household_expenses": "הוצאות משק בית",
+    "personal_expenses": "הוצאות אישיות ומשפחה",
+    "other_expenses": "הוצאות אחרות"
+  },
   "categories": {
     "food_drinks": "מזון ומשקאות",
     "transportation": "תחבורה", 
@@ -394,6 +400,7 @@ const he = {
     "insurance": "ביטוחים",
     "mortgage_rent": "משכנתא/שכירות",
     "communication": "תקשורת (טלפון, אינטרנט)",
+    "birthdays_gifts": "ימי הולדת ומתנות",
     "pets": "חיות מחמד",
     "cafe_restaurants": "בית קפה ומסעדות",
     "beauty_care": "טיפוח ויופי",
@@ -502,6 +509,11 @@ const he = {
     "wedding": "חתונה",
     "holiday": "חג",
     "general_gift": "מתנה כללית",
+    "birthday_party": "מסיבת יום הולדת",
+    "birthday_gift": "מתנת יום הולדת",
+    "gift_wrapping": "אריזת מתנה",
+    "flowers": "פרחים",
+    "cake": "עוגה",
     "hotel": "מלון",
     "flight": "טיסה",
     "attraction": "אטרקציה",
@@ -1076,6 +1088,12 @@ const en = {
     "add": "Add",
     "all": "All"
   },
+  "category_groups": {
+    "basic_expenses": "Basic Expenses",
+    "household_expenses": "Household Expenses",
+    "personal_expenses": "Personal & Family Expenses",
+    "other_expenses": "Other Expenses"
+  },
   "categories": {
     "food_drinks": "Food & Drinks",
     "transportation": "Transportation",
@@ -1087,6 +1105,7 @@ const en = {
     "insurance": "Insurance",
     "mortgage_rent": "Mortgage/Rent",
     "communication": "Communication (Phone, Internet)",
+    "birthdays_gifts": "Birthdays & Gifts",
     "pets": "Pets",
     "cafe_restaurants": "Cafes & Restaurants",
     "beauty_care": "Beauty & Care",
@@ -1195,6 +1214,11 @@ const en = {
     "wedding": "Wedding",
     "holiday": "Holiday",
     "general_gift": "General Gift",
+    "birthday_party": "Birthday Party",
+    "birthday_gift": "Birthday Gift",
+    "gift_wrapping": "Gift Wrapping",
+    "flowers": "Flowers",
+    "cake": "Cake",
     "hotel": "Hotel",
     "flight": "Flight",
     "attraction": "Attraction",
@@ -1755,6 +1779,12 @@ const ru = {
     "add": "Добавить",
     "all": "Все"
   },
+  "category_groups": {
+    "basic_expenses": "Основные Расходы",
+    "household_expenses": "Домашние Расходы",
+    "personal_expenses": "Личные и Семейные Расходы",
+    "other_expenses": "Другие Расходы"
+  },
   "categories": {
     "food_drinks": "Еда и напитки",
     "transportation": "Транспорт",
@@ -1766,6 +1796,7 @@ const ru = {
     "insurance": "Страхование",
     "mortgage_rent": "Ипотека/Аренда",
     "communication": "Связь (телефон, интернет)",
+    "birthdays_gifts": "Дни рождения и подарки",
     "pets": "Домашние животные",
     "cafe_restaurants": "Кафе и рестораны",
     "beauty_care": "Красота и уход",
@@ -1874,6 +1905,11 @@ const ru = {
     "wedding": "Свадьба",
     "holiday": "Праздник",
     "general_gift": "Общий подарок",
+    "birthday_party": "Вечеринка по случаю дня рождения",
+    "birthday_gift": "Подарок на день рождения",
+    "gift_wrapping": "Упаковка подарка",
+    "flowers": "Цветы",
+    "cake": "Торт",
     "hotel": "Отель",
     "flight": "Авиабилет",
     "attraction": "Достопримечательность",
