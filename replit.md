@@ -6,6 +6,16 @@ The application follows a clean architecture pattern with separate client and se
 
 # Recent Changes
 
+**October 3, 2025**: Auto-logout on republish + various fixes
+- **Auto-logout on republish**: Added automatic version checking system
+  - Server generates unique version on every start/republish
+  - Client checks version every 2 minutes
+  - Automatic logout and page reload when new version detected
+  - Ensures all users are on latest version after republish
+- **Edit dialog fix**: Fixed edit button in transaction action dialog to properly close dialog and open edit form
+- **Category translation fix**: Dashboard now properly translates category names based on selected language
+- **Alert dialog styling**: Changed dialog background to white (non-transparent) for better visibility
+
 **October 3, 2025**: Transaction description suggestions feature
 - **Description Suggestions**: Replaced subcategory field with smart description suggestions
   - Removed subcategory column from transactions schema

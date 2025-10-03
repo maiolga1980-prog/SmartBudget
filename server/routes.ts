@@ -15,6 +15,10 @@ import dotenv from "dotenv";
 dotenv.config();
 console.log('✅ Environment variables loaded from .env');
 
+// App version based on server start time - changes on every republish/restart
+const APP_VERSION = Date.now().toString();
+console.log(`📦 App version: ${APP_VERSION}`);
+
 // Initialize Stripe with proper environment variable handling
 const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
 
@@ -38,6 +42,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Health check endpoint
   app.get("/api", (req, res) => {
     res.json({ status: "ok", message: "SmartBudget API is running" });
+  });
+
+  // App version endpoint - for client version checking
+  app.get("/api/version", (req, res) => {
+    res.json({ version: APP_VERSION });
   });
 
   // Setup authentication

@@ -12,6 +12,7 @@ import { Wallet } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import "@/lib/i18n";
 import { AuthProvider } from "@/hooks/use-auth";
+import { useVersionCheck } from "@/hooks/use-version-check";
 import { useEffect } from "react";
 
 // Pages
@@ -45,6 +46,9 @@ function Router() {
 
 function App() {
   const { t, i18n } = useTranslation();
+  
+  // Check app version and logout if changed (on republish)
+  useVersionCheck();
 
   // Set document attributes based on current language
   useEffect(() => {
