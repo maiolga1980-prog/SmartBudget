@@ -46,6 +46,14 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 export default function IncomeExpenses() {
   const { t, i18n } = useGenderedTranslation();
@@ -625,46 +633,47 @@ export default function IncomeExpenses() {
                               >
                                 <Edit className="w-3 h-3" />
                               </Button>
-                              <AlertDialog>
-                                <AlertDialogTrigger asChild>
+                              <Dialog>
+                                <DialogTrigger asChild>
                                   <Button
                                     variant="ghost"
                                     size="sm"
                                     className="h-8 w-8 p-0"
-                                    data-testid={`button-delete-${transaction.id}`}
+                                    data-testid={`button-actions-${transaction.id}`}
                                   >
                                     <Trash2 className="w-3 h-3 text-destructive" />
                                   </Button>
-                                </AlertDialogTrigger>
-                                <AlertDialogContent>
-                                  <AlertDialogHeader>
-                                    <AlertDialogTitle>{t('transactions.transaction_actions')}</AlertDialogTitle>
-                                    <AlertDialogDescription>
+                                </DialogTrigger>
+                                <DialogContent>
+                                  <DialogHeader>
+                                    <DialogTitle>{t('transactions.transaction_actions')}</DialogTitle>
+                                    <DialogDescription>
                                       {t('transactions.choose_action')}
-                                    </AlertDialogDescription>
-                                  </AlertDialogHeader>
-                                  <AlertDialogFooter className="flex-col sm:flex-row gap-2">
-                                    <AlertDialogCancel className="mt-0">{t('common.cancel')}</AlertDialogCancel>
-                                    <AlertDialogAction
-                                      onClick={(e) => {
-                                        e.preventDefault();
+                                    </DialogDescription>
+                                  </DialogHeader>
+                                  <div className="flex flex-col sm:flex-row gap-3 mt-4">
+                                    <Button
+                                      onClick={() => {
                                         handleEdit(transaction);
                                       }}
-                                      className="bg-blue-600 text-white hover:bg-blue-700 mt-0"
+                                      className="bg-blue-600 text-white hover:bg-blue-700 flex-1"
+                                      data-testid={`dialog-edit-${transaction.id}`}
                                     >
                                       <Edit className="w-4 h-4 ml-2 rtl:ml-0 rtl:mr-2" />
-                                      {t('common.edit')}
-                                    </AlertDialogAction>
-                                    <AlertDialogAction
+                                      {t('actions.edit')}
+                                    </Button>
+                                    <Button
                                       onClick={() => handleDelete(transaction.id)}
-                                      className="bg-destructive text-destructive-foreground hover:bg-destructive/90 mt-0"
+                                      variant="destructive"
+                                      className="flex-1"
+                                      data-testid={`dialog-delete-${transaction.id}`}
                                     >
                                       <Trash2 className="w-4 h-4 ml-2 rtl:ml-0 rtl:mr-2" />
-                                      {t('common.delete')}
-                                    </AlertDialogAction>
-                                  </AlertDialogFooter>
-                                </AlertDialogContent>
-                              </AlertDialog>
+                                      {t('actions.delete')}
+                                    </Button>
+                                  </div>
+                                </DialogContent>
+                              </Dialog>
                             </div>
                           </div>
                         </div>
