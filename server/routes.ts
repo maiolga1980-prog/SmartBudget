@@ -560,7 +560,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
     try {
       console.log("Received investment data:", req.body);
-      const validatedData = insertInvestmentSchema.parse(req.body);
+      const validatedData = insertInvestmentSchema.parse({
+        ...req.body,
+        investmentDate: new Date()
+      });
       const investment = await storage.createInvestment({
         ...validatedData,
         userId: req.user.id

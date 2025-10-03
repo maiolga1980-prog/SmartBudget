@@ -213,10 +213,7 @@ export function useCreateInvestment() {
 
   return useMutation({
     mutationFn: async (data: any) => {
-      const response = await apiRequest("POST", "/api/investments", {
-        ...data,
-        investmentDate: new Date(),
-      });
+      const response = await apiRequest("POST", "/api/investments", data);
       return response.json();
     },
     onSuccess: () => {
