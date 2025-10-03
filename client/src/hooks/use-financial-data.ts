@@ -268,9 +268,16 @@ export function useDeleteInvestment() {
       const response = await apiRequest("DELETE", `/api/investments/${id}`);
       return response.json();
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/investments"], refetchType: 'active' });
-      queryClient.refetchQueries({ queryKey: ["/api/investments"] });
+    onSuccess: (_, deletedId) => {
+      // Optimistically update the cache by removing the deleted investment
+      queryClient.setQueryData(["/api/investments"], (old: any) => {
+        if (!old) return old;
+        return old.filter((investment: any) => investment.id !== deletedId);
+      });
+      
+      // Also invalidate to ensure consistency
+      queryClient.invalidateQueries({ queryKey: ["/api/investments"] });
+      
       toast({
         title: "Success",
         description: "Investment deleted successfully",
