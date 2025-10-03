@@ -215,7 +215,7 @@ export function useCreateInvestment() {
     mutationFn: async (data: any) => {
       const response = await apiRequest("POST", "/api/investments", {
         ...data,
-        investmentDate: new Date().toISOString(),
+        investmentDate: new Date(),
       });
       return response.json();
     },
