@@ -6,6 +6,20 @@ The application follows a clean architecture pattern with separate client and se
 
 # Recent Changes
 
+**October 3, 2025**: Password visibility toggle + Logout button + Admin route
+- **Password Visibility Toggle**: Added eye icon to all password fields in auth page
+  - Toggle between showing/hiding password text
+  - Works in login, registration, and confirm password fields
+  - Supports RTL layout (Hebrew) - button positioned correctly
+- **Logout Button**: Added logout button in header
+  - Icon-based button positioned next to language switcher and gender selector
+  - Only visible when user is logged in
+  - Responsive design for mobile and desktop
+- **Admin Route**: Added `/admin` route to view registered users
+  - Shows total users, active subscribers, and new users today
+  - Displays user details including subscription status and creation date
+  - Protected route requiring authentication
+
 **October 3, 2025**: Auto-logout on republish + various fixes
 - **Auto-logout on republish**: Added automatic version checking system
   - Server generates unique version on every start/republish
