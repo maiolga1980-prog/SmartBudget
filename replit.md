@@ -6,7 +6,11 @@ The application follows a clean architecture pattern with separate client and se
 
 # Recent Changes
 
-**October 4, 2025**: Fixed dark mode text visibility + Coupon input + $ symbol
+**October 4, 2025**: Fixed dark mode text visibility + Toast notifications + Coupon input + $ symbol
+- **Toast Notification Fix**: Changed error toast to white background with red text (instead of dark red background)
+  - Error messages now display on white background with red text for better visibility
+  - Toast close button properly styled with red color
+  - Works correctly in both light and dark modes
 - **Dark Mode Text Fix**: Fixed text color in dropdowns and calendar to be visible in dark mode
   - Priority selector now shows white text on dark background
   - Category input properly styled
