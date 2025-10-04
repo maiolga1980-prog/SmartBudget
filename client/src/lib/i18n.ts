@@ -599,7 +599,9 @@ const he = {
     "username_already_exists": "החשבון כבר קיים! נא להתחבר להתחברי במקום להירשם",
     "invalid_credentials": "שם משתמש או סיסמה שגויים",
     "login_error": "שגיאה בהתחברות. נא לנסות שוב",
-    "registration_error": "שגיאה ביצירת החשבון. נא לנסות שוב"
+    "registration_error": "שגיאה ביצירת החשבון. נא לנסות שוב",
+    "no_account_yet": "אין לך חשבון עדיין?",
+    "click_register_tab": "לחץ לחצי על כפתור 'הרשמה' למעלה כדי ליצור חשבון חדש"
   },
 
   "upgrade": {
@@ -1351,7 +1353,9 @@ const en = {
     "username_already_exists": "Account already exists! Please login instead of registering",
     "invalid_credentials": "Invalid username or password",
     "login_error": "Login error. Please try again",
-    "registration_error": "Error creating account. Please try again"
+    "registration_error": "Error creating account. Please try again",
+    "no_account_yet": "Don't have an account yet?",
+    "click_register_tab": "Click the 'Register' button above to create a new account"
   },
 
   "upgrade": {
@@ -2089,7 +2093,9 @@ const ru = {
     "username_already_exists": "Аккаунт уже существует! Пожалуйста, войдите вместо регистрации",
     "invalid_credentials": "Неверное имя пользователя или пароль",
     "login_error": "Ошибка входа. Попробуйте еще раз",
-    "registration_error": "Ошибка создания аккаунта. Попробуйте еще раз"
+    "registration_error": "Ошибка создания аккаунта. Попробуйте еще раз",
+    "no_account_yet": "У вас еще нет аккаунта?",
+    "click_register_tab": "Нажмите кнопку 'Регистрация' выше, чтобы создать новый аккаунт"
   },
 
   "upgrade": {
