@@ -6,10 +6,15 @@ The application follows a clean architecture pattern with separate client and se
 
 # Recent Changes
 
-**October 4, 2025**: Removed FREEMONTH coupon promotion from Premium Gate
-- Removed the automatic FREEMONTH coupon promotion card from Premium Gate modal
-- Coupon functionality still available through manual entry in subscription page
-- Translation keys remain in premium_gate namespace for future use
+**October 4, 2025**: Added coupon input field to Premium Gate + $ symbol in pricing
+- **Coupon Input Field**: Added text input for entering coupon codes in Premium Gate modal
+  - Input field with Tag icon positioned before action buttons
+  - Placeholder text: "Enter coupon code" (translated to all 3 languages)
+  - Automatic uppercase conversion of entered codes
+- **Price Display**: Added $ symbol before all prices in Premium Gate
+  - Monthly plan: $13.9 per month
+  - Yearly plan: $99 per year
+  - Shows strikethrough original prices with $ symbol
 
 **October 3, 2025**: Password visibility toggle + Logout button + Admin route
 - **Password Visibility Toggle**: Added eye icon to all password fields in auth page

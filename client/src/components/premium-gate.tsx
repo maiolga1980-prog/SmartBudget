@@ -10,7 +10,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Crown, Check, CreditCard, X } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Crown, Check, CreditCard, X, Tag } from "lucide-react";
 import { Link } from "wouter";
 import { PRICING_BY_LANG } from "@/data/pricing";
 import { formatCurrency } from "@/utils/currency";
@@ -34,6 +35,7 @@ export function PremiumGate({
 }: PremiumGateProps) {
   const { t, i18n } = useGenderedTranslation();
   const [showUpgradeModal, setShowUpgradeModal] = useState(isBlocked);
+  const [couponCode, setCouponCode] = useState("");
   
   // Get pricing based on current language
   const currentLang = (i18n.language as 'he' | 'en' | 'ru') || 'he';
@@ -134,10 +136,10 @@ export function PremiumGate({
                   <div className="mt-3 pt-3 border-t">
                     <div className="flex items-baseline gap-2">
                       <span className="text-2xl font-bold text-blue-800 dark:text-blue-300">
-                        {formatCurrency(pricing.MONTHLY_PRICE, currentLang)}
+                        ${formatCurrency(pricing.MONTHLY_PRICE, currentLang)}
                       </span>
                       <span className="text-sm text-muted-foreground line-through">
-                        {formatCurrency(pricing.MONTHLY_PRICE * 2, currentLang)}
+                        ${formatCurrency(pricing.MONTHLY_PRICE * 2, currentLang)}
                       </span>
                       <span className="text-xs">{t('premium_gate.per_month')}</span>
                     </div>
@@ -173,16 +175,29 @@ export function PremiumGate({
                   <div className="mt-3 pt-3 border-t">
                     <div className="flex items-baseline gap-2">
                       <span className="text-2xl font-bold text-purple-800 dark:text-purple-300">
-                        {formatCurrency(pricing.YEARLY_PRICE, currentLang)}
+                        ${formatCurrency(pricing.YEARLY_PRICE, currentLang)}
                       </span>
                       <span className="text-sm text-muted-foreground line-through">
-                        {formatCurrency(pricing.ORIGINAL_YEARLY_PRICE, currentLang)}
+                        ${formatCurrency(pricing.ORIGINAL_YEARLY_PRICE, currentLang)}
                       </span>
                       <span className="text-xs">{t('premium_gate.per_year')}</span>
                     </div>
                   </div>
                 </CardContent>
               </Card>
+            </div>
+
+            {/* Coupon Input */}
+            <div className="flex gap-2 items-center">
+              <Tag className="w-5 h-5 text-gray-500" />
+              <Input
+                type="text"
+                placeholder={t('premium_gate.coupon_hint')}
+                value={couponCode}
+                onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
+                className="flex-1"
+                data-testid="input-coupon-code"
+              />
             </div>
 
             {/* Action Buttons */}
@@ -206,13 +221,6 @@ export function PremiumGate({
               >
                 {t('premium_gate.continue_later')}
               </Button>
-            </div>
-
-            {/* Coupon Hint */}
-            <div className="text-center">
-              <p className="text-sm text-gray-600 dark:text-gray-400 font-medium">
-                {t('premium_gate.coupon_hint')}
-              </p>
             </div>
           </div>
         </DialogContent>
