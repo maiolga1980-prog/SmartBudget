@@ -6,11 +6,22 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { Check, Crown, CreditCard } from "lucide-react";
+import { Check, Crown, CreditCard, AlertTriangle } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { PRICING_BY_LANG, CURRENCY_BY_LANG, type SupportedLanguage } from "@/data/pricing";
 import { formatCurrency, getPricingForLanguage } from "@/utils/currency";
+import { 
+  AlertDialog, 
+  AlertDialogAction, 
+  AlertDialogCancel, 
+  AlertDialogContent, 
+  AlertDialogDescription, 
+  AlertDialogFooter, 
+  AlertDialogHeader, 
+  AlertDialogTitle, 
+  AlertDialogTrigger 
+} from "@/components/ui/alert-dialog";
 
 // Load Stripe - temporarily disabled until environment variables are properly configured
 // In production, this should come from process.env.VITE_STRIPE_PUBLIC_KEY
@@ -125,11 +136,28 @@ export default function Subscription() {
   const { t, i18n } = useGenderedTranslation();
   const [selectedPlan, setSelectedPlan] = useState<SubscriptionPlan | null>(null);
   const [clientSecret, setClientSecret] = useState("");
+  const [subscriptionStatus, setSubscriptionStatus] = useState<string>("");
+  const [isCanceling, setIsCanceling] = useState(false);
   const { toast } = useToast();
 
   // Get language-specific pricing
   const currentLang = i18n.language as SupportedLanguage;
   const pricing = getPricingForLanguage(currentLang);
+
+  // Fetch subscription status
+  useEffect(() => {
+    const fetchSubscriptionStatus = async () => {
+      try {
+        const response = await apiRequest("GET", "/api/subscription/status");
+        const data = await response.json();
+        setSubscriptionStatus(data.subscriptionStatus || "inactive");
+      } catch (error) {
+        console.error("Error fetching subscription status:", error);
+      }
+    };
+
+    fetchSubscriptionStatus();
+  }, []);
 
   const plans: SubscriptionPlan[] = [
     {
@@ -249,6 +277,28 @@ export default function Subscription() {
     }
   };
 
+  const handleCancelSubscription = async () => {
+    setIsCanceling(true);
+    try {
+      const response = await apiRequest("POST", "/api/cancel-subscription");
+      const data = await response.json();
+      
+      setSubscriptionStatus('canceled');
+      toast({
+        title: t('subscription.cancel_success_title'),
+        description: t('subscription.cancel_success_message'),
+      });
+    } catch (error: any) {
+      toast({
+        title: t('subscription.error_title'),
+        description: error.message || t('subscription.error_message'),
+        variant: "destructive",
+      });
+    } finally {
+      setIsCanceling(false);
+    }
+  };
+
   if (selectedPlan && clientSecret) {
     return (
       <div className="container max-w-4xl mx-auto py-8 px-4">
@@ -294,6 +344,65 @@ export default function Subscription() {
           {t('subscription.cancel_anytime')}
         </p>
       </div>
+
+      {/* Active Subscription Section */}
+      {subscriptionStatus === 'active' && (
+        <Card className="mb-8 max-w-2xl mx-auto border-green-500/20 bg-green-500/5">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-green-600">
+              <Crown className="h-5 w-5" />
+              {t('subscription.active_subscription_title')}
+            </CardTitle>
+            <CardDescription>
+              {t('subscription.active_subscription_description')}
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button 
+                  variant="destructive" 
+                  className="w-full sm:w-auto"
+                  disabled={isCanceling}
+                  data-testid="button-cancel-subscription"
+                >
+                  {isCanceling ? (
+                    <div className="flex items-center gap-2">
+                      <div className="animate-spin w-4 h-4 border-2 border-white border-t-transparent rounded-full" />
+                      {t('subscription.canceling')}
+                    </div>
+                  ) : (
+                    <>
+                      <AlertTriangle className="h-4 w-4 mr-2" />
+                      {t('subscription.cancel_subscription')}
+                    </>
+                  )}
+                </Button>
+              </AlertDialogTrigger>
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>{t('subscription.cancel_confirm_title')}</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    {t('subscription.cancel_confirm_description')}
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel data-testid="button-cancel-dialog-close">
+                    {t('subscription.keep_subscription')}
+                  </AlertDialogCancel>
+                  <AlertDialogAction 
+                    onClick={handleCancelSubscription}
+                    className="bg-destructive hover:bg-destructive/90"
+                    data-testid="button-confirm-cancel"
+                  >
+                    {t('subscription.yes_cancel')}
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          </CardContent>
+        </Card>
+      )}
 
       <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
         {plans.map((plan) => (
