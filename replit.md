@@ -6,12 +6,12 @@ The application follows a clean architecture pattern with separate client and se
 
 # Recent Changes
 
-**October 4, 2025**: Fixed authentication error messages + Dark mode + Toast notifications + Coupon input
-- **Authentication Error Messages Fix**: Fixed error messages to display in Hebrew/Russian/English
-  - Login errors now show translated messages based on user's language
-  - Registration errors properly translated with clear messaging
-  - "Username already exists" error now shows helpful message: "החשבון כבר קיים! נא להתחבר במקום להירשם"
-  - Invalid credentials error properly translated
+**October 4, 2025**: Improved authentication error messages with actionable guidance
+- **Enhanced Auth Error Messages**: All authentication errors now provide clear, actionable guidance
+  - **Account exists error**: "החשבון כבר קיים במערכת! לחצי על 'התחברות' למעלה והזיני את הסיסמה שלך. לא זוכרת את הסיסמה? פני אלינו לעזרה"
+  - **Invalid credentials**: "שם משתמש או סיסמה שגויים. אם לא זוכרת את הסיסמה, פני אלינו לאיפוס"
+  - All messages fully translated to Hebrew, English, and Russian
+  - Clear instructions for users who forgot their password
   - All auth errors display on white background with red text for better visibility
 
 **October 4, 2025**: Fixed dark mode text visibility + Toast notifications + Coupon input + $ symbol
