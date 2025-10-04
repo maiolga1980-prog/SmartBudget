@@ -207,6 +207,13 @@ export function PremiumGate({
                 {t('premium_gate.continue_later')}
               </Button>
             </div>
+
+            {/* Coupon Hint */}
+            <div className="text-center">
+              <p className="text-sm text-gray-600 dark:text-gray-400 font-medium">
+                {t('premium_gate.coupon_hint')}
+              </p>
+            </div>
           </div>
         </DialogContent>
       </Dialog>

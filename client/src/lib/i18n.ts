@@ -724,6 +724,7 @@ const he = {
     "promo_title": "🎁 מבצע מיוחד! חודש ראשון חינם",
     "promo_description": "השתמש/י בקוד FREEMONTH וקבל/י חודש ראשון ללא עלות",
     "use_coupon": "השתמש/י בקוד",
+    "coupon_hint": "💡 רמז: שאל/י אותנו על קוד קופון מיוחד!",
     "features": {
       "transactions": "הכנסות והוצאות",
       "savings_goals": "יעדי חיסכון", 
@@ -1455,6 +1456,7 @@ const en = {
     "promo_title": "🎁 Special Offer! First Month Free",
     "promo_description": "Use code FREEMONTH and get your first month at no cost",
     "use_coupon": "Use Code",
+    "coupon_hint": "💡 Hint: Ask us about a special coupon code!",
     "features": {
       "transactions": "Income & Expenses",
       "savings_goals": "Savings Goals", 
@@ -2187,6 +2189,7 @@ const ru = {
     "promo_title": "🎁 Специальное предложение! Первый месяц бесплатно",
     "promo_description": "Используйте код FREEMONTH и получите первый месяц бесплатно",
     "use_coupon": "Использовать код",
+    "coupon_hint": "💡 Подсказка: Спросите нас о специальном коде купона!",
     "features": {
       "transactions": "Доходы и расходы",
       "savings_goals": "Цели сбережений", 
