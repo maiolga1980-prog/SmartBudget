@@ -107,6 +107,30 @@ export function PremiumGate({
               </CardContent>
             </Card>
 
+            {/* FREEMONTH Coupon Promotion */}
+            <Card className="bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/30 dark:to-emerald-900/30 border-4 border-green-500 dark:border-green-400 shadow-xl">
+              <CardContent className="p-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex-1">
+                    <h3 className="text-lg font-bold text-green-900 dark:text-green-100 mb-1">
+                      {t('premium_gate.promo_title')}
+                    </h3>
+                    <p className="text-sm text-green-800 dark:text-green-200 font-medium">
+                      {t('premium_gate.promo_description')}
+                    </p>
+                  </div>
+                  <Badge className="bg-green-600 text-white hover:bg-green-700 text-base px-4 py-2 font-bold">
+                    FREEMONTH
+                  </Badge>
+                </div>
+                <div className="mt-3 pt-3 border-t border-green-300 dark:border-green-700">
+                  <p className="text-xs text-green-700 dark:text-green-300 font-medium">
+                    {t('premium_gate.use_coupon')}
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+
             {/* Premium Benefits */}
             <div className="grid md:grid-cols-2 gap-4">
               <Card className="bg-blue-50 dark:bg-blue-900/50 border-4 border-blue-500 dark:border-blue-400 shadow-xl">
