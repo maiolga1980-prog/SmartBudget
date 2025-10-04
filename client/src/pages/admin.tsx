@@ -1,10 +1,13 @@
 import { useTranslation } from "react-i18next";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Users, CreditCard, UserCheck } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Users, CreditCard, UserCheck, Trash2 } from "lucide-react";
 import { format } from "date-fns";
 import { he } from "date-fns/locale";
+import { apiRequest, queryClient } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
 
 interface User {
   id: string;
@@ -17,10 +20,38 @@ interface User {
 
 export default function Admin() {
   const { t, i18n } = useTranslation();
+  const { toast } = useToast();
   
   const { data: users, isLoading } = useQuery<User[]>({
     queryKey: ['/api/admin/users'],
     staleTime: 30000, // Cache for 30 seconds
+  });
+
+  const deleteUserMutation = useMutation({
+    mutationFn: async (userId: string) => {
+      const response = await fetch(`/api/admin/users/${userId}`, {
+        method: 'DELETE',
+        credentials: 'include',
+      });
+      if (!response.ok) {
+        throw new Error('Failed to delete user');
+      }
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/admin/users'] });
+      toast({
+        title: "המשתמש נמחק בהצלחה",
+        description: "המשתמש הוסר מהמערכת",
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        variant: "destructive",
+        title: "שגיאה במחיקת משתמש",
+        description: error.message || "אירעה שגיאה במחיקת המשתמש",
+      });
+    },
   });
 
   const getStatusColor = (status?: string) => {
@@ -169,6 +200,21 @@ export default function Admin() {
                         Stripe ID
                       </Badge>
                     )}
+
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => {
+                        if (window.confirm(`האם את בטוחה שברצונך למחוק את ${user.username}?`)) {
+                          deleteUserMutation.mutate(user.id);
+                        }
+                      }}
+                      disabled={deleteUserMutation.isPending}
+                      data-testid={`button-delete-${user.id}`}
+                      className="text-red-600 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </Button>
                   </div>
                 </div>
               ))}

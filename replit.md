@@ -6,7 +6,13 @@ The application follows a clean architecture pattern with separate client and se
 
 # Recent Changes
 
-**October 4, 2025**: Improved authentication error messages with actionable guidance
+**October 4, 2025**: Added user management system + Improved auth error messages
+- **User Management in Admin Panel**: Added ability to delete users from `/admin` page
+  - Delete button appears next to each user in the admin panel
+  - Confirmation dialog before deletion to prevent accidents
+  - Deletes all user data (transactions, goals, savings, investments, wishlist)
+  - Works in both Development and Production environments
+  - Useful for fixing registration issues and managing test accounts
 - **Enhanced Auth Error Messages**: All authentication errors now provide clear, actionable guidance
   - **Account exists error**: "החשבון כבר קיים במערכת! לחצי על 'התחברות' למעלה והזיני את הסיסמה שלך. לא זוכרת את הסיסמה? פני אלינו לעזרה"
   - **Invalid credentials**: "שם משתמש או סיסמה שגויים. אם לא זוכרת את הסיסמה, פני אלינו לאיפוס"

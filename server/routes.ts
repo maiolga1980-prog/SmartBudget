@@ -838,23 +838,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const user = req.user as any;
       
-      // Update user subscription status to canceled using direct DB access
-      const { db, users, eq } = await import('./db');
-      await db
-        .update(users)
-        .set({ 
-          subscriptionStatus: 'canceled',
-          subscriptionEndDate: new Date()
-        })
-        .where(eq(users.id, user.id));
-
       // If user has Stripe subscription, cancel it
       if (stripe && user.stripeSubscriptionId) {
         try {
           await stripe.subscriptions.cancel(user.stripeSubscriptionId);
         } catch (stripeError) {
           console.error("Error canceling Stripe subscription:", stripeError);
-          // Continue even if Stripe cancellation fails
         }
       }
 
@@ -881,6 +870,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res
         .status(500)
         .json({ message: "Error fetching users: " + error.message });
+    }
+  });
+
+  // Admin: Delete user (authenticated)
+  app.delete("/api/admin/users/:id", async (req, res) => {
+    if (!req.isAuthenticated()) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    try {
+      const { id } = req.params;
+      const success = await storage.deleteUser(id);
+      if (success) {
+        res.json({ message: "User deleted successfully" });
+      } else {
+        res.status(404).json({ message: "User not found" });
+      }
+    } catch (error: any) {
+      res
+        .status(500)
+        .json({ message: "Error deleting user: " + error.message });
     }
   });
 

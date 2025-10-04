@@ -35,6 +35,7 @@ export interface IStorage {
   getUserByUsername(username: string): Promise<User | undefined>;
   getAllUsers(): Promise<User[]>;
   createUser(user: InsertUser): Promise<User>;
+  deleteUser(userId: string): Promise<boolean>;
   updateStripeCustomerId(userId: string, stripeCustomerId: string): Promise<User | undefined>;
   updateUserStripeInfo(userId: string, stripeInfo: { stripeCustomerId: string; stripeSubscriptionId: string; subscriptionStatus?: string }): Promise<User | undefined>;
   
@@ -130,6 +131,16 @@ export class DatabaseStorage implements IStorage {
       })
       .returning();
     return user;
+  }
+
+  async deleteUser(userId: string): Promise<boolean> {
+    await db.delete(transactions).where(eq(transactions.userId, userId));
+    await db.delete(savingsGoals).where(eq(savingsGoals.userId, userId));
+    await db.delete(goals).where(eq(goals.userId, userId));
+    await db.delete(investments).where(eq(investments.userId, userId));
+    await db.delete(wishList).where(eq(wishList.userId, userId));
+    const result = await db.delete(users).where(eq(users.id, userId));
+    return result.rowCount ? result.rowCount > 0 : false;
   }
 
   async updateStripeCustomerId(userId: string, stripeCustomerId: string): Promise<User | undefined> {
@@ -631,6 +642,35 @@ export class MemStorage implements IStorage {
     };
     this.users.set(id, user);
     return user;
+  }
+
+  async deleteUser(userId: string): Promise<boolean> {
+    for (const [id, transaction] of this.transactions.entries()) {
+      if (transaction.userId === userId) {
+        this.transactions.delete(id);
+      }
+    }
+    for (const [id, goal] of this.savingsGoals.entries()) {
+      if (goal.userId === userId) {
+        this.savingsGoals.delete(id);
+      }
+    }
+    for (const [id, goal] of this.goals.entries()) {
+      if (goal.userId === userId) {
+        this.goals.delete(id);
+      }
+    }
+    for (const [id, investment] of this.investments.entries()) {
+      if (investment.userId === userId) {
+        this.investments.delete(id);
+      }
+    }
+    for (const [id, item] of this.wishListItems.entries()) {
+      if (item.userId === userId) {
+        this.wishListItems.delete(id);
+      }
+    }
+    return this.users.delete(userId);
   }
 
   async updateStripeCustomerId(userId: string, stripeCustomerId: string): Promise<User | undefined> {
