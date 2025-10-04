@@ -6,14 +6,10 @@ The application follows a clean architecture pattern with separate client and se
 
 # Recent Changes
 
-**October 4, 2025**: FREEMONTH coupon promotion in Premium Gate
-- **Coupon Promotion Card**: Added prominent FREEMONTH coupon promotion to Premium Gate modal
-  - Displayed when users hit free plan limits (e.g., 5/5 goals)
-  - Bold green card with gradient background highlighting the special offer
-  - Shows "🎁 Special Offer! First Month Free" title in all three languages
-  - Displays FREEMONTH code prominently as a badge
-  - Added translation keys to premium_gate namespace: promo_title, promo_description, use_coupon
-  - Positioned between Current Plan Status and Premium Benefits sections for maximum visibility
+**October 4, 2025**: Removed FREEMONTH coupon promotion from Premium Gate
+- Removed the automatic FREEMONTH coupon promotion card from Premium Gate modal
+- Coupon functionality still available through manual entry in subscription page
+- Translation keys remain in premium_gate namespace for future use
 
 **October 3, 2025**: Password visibility toggle + Logout button + Admin route
 - **Password Visibility Toggle**: Added eye icon to all password fields in auth page
