@@ -10,10 +10,11 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { Crown, Check, CreditCard, X } from "lucide-react";
+import { Crown, Check, CreditCard, X, Gift } from "lucide-react";
 import { Link } from "wouter";
 import { PRICING_BY_LANG } from "@/data/pricing";
 import { formatCurrency } from "@/utils/currency";
+import { useToast } from "@/hooks/use-toast";
 
 interface PremiumGateProps {
   isBlocked: boolean;
@@ -34,6 +35,7 @@ export function PremiumGate({
 }: PremiumGateProps) {
   const { t, i18n } = useGenderedTranslation();
   const [showUpgradeModal, setShowUpgradeModal] = useState(isBlocked);
+  const { toast } = useToast();
   
   // Get pricing based on current language
   const currentLang = (i18n.language as 'he' | 'en' | 'ru') || 'he';
@@ -42,6 +44,16 @@ export function PremiumGate({
   const closeModal = () => {
     setShowUpgradeModal(false);
     onClose?.();
+  };
+
+  const handleApplyFreemonth = () => {
+    // Navigate to subscription page with coupon pre-filled
+    window.location.href = '/subscription?coupon=FREEMONTH';
+    
+    toast({
+      title: t('subscription.coupon_applied_successfully', { code: 'FREEMONTH' }),
+      description: t('subscription.promo_hint_desc'),
+    });
   };
 
   if (!isBlocked) {
@@ -187,6 +199,35 @@ export function PremiumGate({
                 </CardContent>
               </Card>
             </div>
+
+            {/* FREEMONTH Promotion Card */}
+            <Card className="bg-gradient-to-r from-purple-100 to-pink-100 dark:from-purple-900/30 dark:to-pink-900/30 border-2 border-purple-300 dark:border-purple-600">
+              <CardContent className="p-4">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-start gap-3 flex-1">
+                    <div className="bg-white dark:bg-gray-800 p-2 rounded-lg">
+                      <Gift className="w-5 h-5 text-purple-600" />
+                    </div>
+                    <div className="flex-1">
+                      <h4 className="font-bold text-purple-900 dark:text-purple-200 mb-1">
+                        {t('subscription.promo_hint_title')}
+                      </h4>
+                      <p className="text-sm text-purple-800 dark:text-purple-300">
+                        {t('subscription.promo_hint_desc')}
+                      </p>
+                    </div>
+                  </div>
+                  <Button
+                    onClick={handleApplyFreemonth}
+                    size="sm"
+                    className="bg-purple-600 hover:bg-purple-700 text-white shrink-0"
+                    data-testid="button-apply-freemonth-promo"
+                  >
+                    {t('subscription.use_code')}
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
 
             {/* Action Buttons */}
             <div className="flex gap-3">
