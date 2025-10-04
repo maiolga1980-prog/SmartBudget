@@ -6,7 +6,12 @@ The application follows a clean architecture pattern with separate client and se
 
 # Recent Changes
 
-**October 4, 2025**: Added coupon input field to Premium Gate + $ symbol in pricing
+**October 4, 2025**: Fixed dark mode text visibility + Coupon input + $ symbol
+- **Dark Mode Text Fix**: Fixed text color in dropdowns and calendar to be visible in dark mode
+  - Priority selector now shows white text on dark background
+  - Category input properly styled
+  - Calendar component (date picker) displays white text for month/year and dates
+  - All SelectContent components properly styled with bg-white dark:bg-gray-900 and text-foreground
 - **Coupon Input Field**: Added text input for entering coupon codes in Premium Gate modal
   - Input field with Tag icon positioned before action buttons
   - Placeholder text: "Enter coupon code" (translated to all 3 languages)

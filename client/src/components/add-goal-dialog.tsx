@@ -288,10 +288,10 @@ export function AddGoalDialog({ trigger, existingGoal, open: externalOpen, onOpe
                           <SelectValue placeholder={t('goal_form.select_priority')} />
                         </SelectTrigger>
                       </FormControl>
-                      <SelectContent>
-                        <SelectItem value="high">{t('goals.high_priority')}</SelectItem>
-                        <SelectItem value="medium">{t('goals.medium_priority')}</SelectItem>
-                        <SelectItem value="low">{t('goals.low_priority')}</SelectItem>
+                      <SelectContent className="bg-white dark:bg-gray-900">
+                        <SelectItem value="high" className="text-foreground">{t('goals.high_priority')}</SelectItem>
+                        <SelectItem value="medium" className="text-foreground">{t('goals.medium_priority')}</SelectItem>
+                        <SelectItem value="low" className="text-foreground">{t('goals.low_priority')}</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
@@ -339,7 +339,7 @@ export function AddGoalDialog({ trigger, existingGoal, open: externalOpen, onOpe
                         </Button>
                       </FormControl>
                     </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0" align="start">
+                    <PopoverContent className="w-auto p-0 bg-white dark:bg-gray-900 text-foreground" align="start">
                       <Calendar
                         mode="single"
                         selected={field.value}
@@ -348,6 +348,7 @@ export function AddGoalDialog({ trigger, existingGoal, open: externalOpen, onOpe
                           date < new Date()
                         }
                         initialFocus
+                        className="text-foreground"
                       />
                     </PopoverContent>
                   </Popover>
