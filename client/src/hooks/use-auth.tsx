@@ -42,9 +42,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       queryClient.setQueryData(["/api/user"], user);
     },
     onError: (error: Error) => {
+      const errorMessage = error.message.toLowerCase().includes("invalid") || error.message.toLowerCase().includes("no similar account")
+        ? t('auth.invalid_credentials')
+        : t('auth.login_error');
+      
       toast({
-        title: "Login failed",
-        description: error.message,
+        title: t('auth.login_failed'),
+        description: errorMessage,
         variant: "destructive",
       });
     },
@@ -65,9 +69,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
     },
     onError: (error: Error) => {
+      const errorMessage = error.message.toLowerCase().includes("already exists") || error.message.toLowerCase().includes("username already exists")
+        ? t('auth.username_already_exists')
+        : t('auth.registration_error');
+      
       toast({
-        title: "Registration failed",
-        description: error.message,
+        title: t('auth.registration_failed'),
+        description: errorMessage,
         variant: "destructive",
       });
     },

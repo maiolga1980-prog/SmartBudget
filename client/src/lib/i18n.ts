@@ -593,7 +593,13 @@ const he = {
 
   "auth": {
     "welcome_title": "🎉 ברוכים הבאים!",
-    "welcome_message": "שלום {{username}}! נרשמת בהצלחה ל-SmartBudget. בואו נתחיל לנהל את הכספים שלך!"
+    "welcome_message": "שלום {{username}}! נרשמת בהצלחה ל-SmartBudget. בואו נתחיל לנהל את הכספים שלך!",
+    "login_failed": "ההתחברות נכשלה",
+    "registration_failed": "ההרשמה נכשלה",
+    "username_already_exists": "החשבון כבר קיים! נא להתחבר להתחברי במקום להירשם",
+    "invalid_credentials": "שם משתמש או סיסמה שגויים",
+    "login_error": "שגיאה בהתחברות. נא לנסות שוב",
+    "registration_error": "שגיאה ביצירת החשבון. נא לנסות שוב"
   },
 
   "upgrade": {
@@ -1339,7 +1345,13 @@ const en = {
 
   "auth": {
     "welcome_title": "🎉 Welcome!",
-    "welcome_message": "Hello {{username}}! You've successfully registered for SmartBudget. Let's start managing your finances!"
+    "welcome_message": "Hello {{username}}! You've successfully registered for SmartBudget. Let's start managing your finances!",
+    "login_failed": "Login Failed",
+    "registration_failed": "Registration Failed",
+    "username_already_exists": "Account already exists! Please login instead of registering",
+    "invalid_credentials": "Invalid username or password",
+    "login_error": "Login error. Please try again",
+    "registration_error": "Error creating account. Please try again"
   },
 
   "upgrade": {
@@ -2071,7 +2083,13 @@ const ru = {
 
   "auth": {
     "welcome_title": "🎉 Добро пожаловать!",
-    "welcome_message": "Привет {{username}}! Вы успешно зарегистрировались в SmartBudget. Начнем управлять вашими финансами!"
+    "welcome_message": "Привет {{username}}! Вы успешно зарегистрировались в SmartBudget. Начнем управлять вашими финансами!",
+    "login_failed": "Ошибка входа",
+    "registration_failed": "Ошибка регистрации",
+    "username_already_exists": "Аккаунт уже существует! Пожалуйста, войдите вместо регистрации",
+    "invalid_credentials": "Неверное имя пользователя или пароль",
+    "login_error": "Ошибка входа. Попробуйте еще раз",
+    "registration_error": "Ошибка создания аккаунта. Попробуйте еще раз"
   },
 
   "upgrade": {
