@@ -49,6 +49,8 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
       popular: false,
       icon: Zap,
       description: t('subscription.monthly_description'),
+      badge: t('subscription.first_month_free_badge'),
+      freeTrial: true,
       features: [
         t('subscription.feature_budget_tracking'),
         t('subscription.feature_investment_tracking'),
