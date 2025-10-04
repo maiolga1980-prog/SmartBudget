@@ -721,6 +721,9 @@ const he = {
     "per_year": "לשנה",
     "upgrade_now": "שדרג שדרגי עכשיו",
     "continue_later": "המשך המשיכי מאוחר יותר",
+    "promo_title": "🎁 מבצע מיוחד! חודש ראשון חינם",
+    "promo_description": "השתמש/י בקוד FREEMONTH וקבל/י חודש ראשון ללא עלות",
+    "use_coupon": "השתמש/י בקוד",
     "features": {
       "transactions": "הכנסות והוצאות",
       "savings_goals": "יעדי חיסכון", 
@@ -1449,6 +1452,9 @@ const en = {
     "per_year": "per year",
     "upgrade_now": "Upgrade Now",
     "continue_later": "Continue Later",
+    "promo_title": "🎁 Special Offer! First Month Free",
+    "promo_description": "Use code FREEMONTH and get your first month at no cost",
+    "use_coupon": "Use Code",
     "features": {
       "transactions": "Income & Expenses",
       "savings_goals": "Savings Goals", 
@@ -2178,6 +2184,9 @@ const ru = {
     "per_year": "в год",
     "upgrade_now": "Обновить сейчас",
     "continue_later": "Продолжить позже",
+    "promo_title": "🎁 Специальное предложение! Первый месяц бесплатно",
+    "promo_description": "Используйте код FREEMONTH и получите первый месяц бесплатно",
+    "use_coupon": "Использовать код",
     "features": {
       "transactions": "Доходы и расходы",
       "savings_goals": "Цели сбережений", 
