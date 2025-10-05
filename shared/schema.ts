@@ -48,6 +48,7 @@ export const categories = pgTable("categories", {
   name: text("name").notNull(),
   type: text("type", { enum: ["income", "expense"] }).notNull(),
   color: text("color").notNull().default("#3b82f6"),
+  categoryGroup: text("category_group"),
 });
 
 export const investments = pgTable("investments", {
