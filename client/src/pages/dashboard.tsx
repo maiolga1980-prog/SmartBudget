@@ -54,6 +54,7 @@ export default function Dashboard() {
       "ספורט וכושר": "sports_fitness",
       "תחביבים": "hobbies",
       "מתנות לאחרים": "gifts_others",
+      "ימי הולדת ואירועים משפחתיים": "birthdays_family_events",
       "טיולים ונופש": "travel_vacation",
       "דלק וחניה": "fuel_parking",
       "תחזוקת רכב": "car_maintenance",
