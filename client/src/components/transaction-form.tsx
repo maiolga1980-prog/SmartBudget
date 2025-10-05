@@ -56,9 +56,10 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
     },
   });
 
-  // Register the type field for validation
+  // Register the type and category fields for validation
   useEffect(() => {
     register("type", { required: t('messages.required_field') });
+    register("category", { required: t('messages.required_field') });
   }, [register, t]);
 
 
