@@ -68,8 +68,9 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
   const filteredCategories = categories?.filter(cat => cat.type === watchedType) || [];
 
   // Group categories by categoryGroup field from database
+  const defaultGroup = watchedType === 'expense' ? 'אחר' : '🎁 אחר';
   const groupedCategories = filteredCategories.reduce((acc, category) => {
-    const group = category.categoryGroup || 'אחר';
+    const group = category.categoryGroup || defaultGroup;
     if (!acc[group]) acc[group] = [];
     acc[group].push(category);
     return acc;
