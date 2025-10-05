@@ -90,9 +90,31 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
     return indexA - indexB;
   });
 
+  // Popular categories for quick access
+  const popularExpenseCategories = [
+    "מזון ומשקאות",
+    "בית קפה ומסעדות", 
+    "דלק וחניה",
+    "תחבורה",
+    "חשבונות (חשמל, מים, גז)",
+    "קניות ביגוד",
+    "בריאות ותרופות"
+  ];
+
+  const popularIncomeCategories = [
+    "משכורת",
+    "פרילנס/עבודה עצמאית",
+    "מכירות מוצרים"
+  ];
+
+  const popularCategories = watchedType === 'expense' 
+    ? filteredCategories.filter(cat => popularExpenseCategories.includes(cat.name))
+    : filteredCategories.filter(cat => popularIncomeCategories.includes(cat.name));
+
   // Translate category group names
   const translateGroupName = (groupName: string) => {
     const groupTranslations: { [key: string]: string } = {
+      "⭐ נפוצות": t('category_groups.popular'),
       "🏠 בית ומשק בית": t('category_groups.household'),
       "🚗 תחבורה": t('category_groups.transportation'),
       "🍽️ מזון ומסעדות": t('category_groups.food_restaurants'),
@@ -347,6 +369,33 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
               />
             </SelectTrigger>
             <SelectContent className="bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 shadow-xl z-50 max-h-80 overflow-y-auto">
+              {/* Popular Categories First */}
+              {popularCategories.length > 0 && (
+                <SelectGroup>
+                  <SelectLabel className="text-xs font-semibold text-primary px-2 py-1.5">
+                    {translateGroupName("⭐ נפוצות")}
+                  </SelectLabel>
+                  {popularCategories.map((category) => {
+                    const IconComponent = getCategoryIcon(category.name);
+                    const translationKey = getCategoryTranslationKey(category.name);
+                    const displayName = t(`categories.${translationKey}`);
+                    return (
+                      <SelectItem 
+                        key={category.id} 
+                        value={category.name}
+                        className="text-gray-900 dark:text-gray-100 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-900 dark:hover:text-blue-100 cursor-pointer py-3 px-4 border-b border-gray-100 dark:border-gray-700 last:border-b-0 font-medium"
+                      >
+                        <div className="flex items-center space-x-3 rtl:space-x-reverse">
+                          <IconComponent className="w-5 h-5 text-gray-600 dark:text-gray-300" />
+                          <span>{displayName}</span>
+                        </div>
+                      </SelectItem>
+                    );
+                  })}
+                </SelectGroup>
+              )}
+
+              {/* All Other Groups */}
               {sortedGroupNames.map((groupName) => (
                 <SelectGroup key={groupName}>
                   <SelectLabel className="text-xs font-semibold text-primary px-2 py-1.5">
