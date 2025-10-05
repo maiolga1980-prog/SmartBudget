@@ -381,7 +381,7 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
                     const displayName = t(`categories.${translationKey}`);
                     return (
                       <SelectItem 
-                        key={category.id} 
+                        key={`popular-${category.id}`} 
                         value={category.name}
                         className="text-gray-900 dark:text-gray-100 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-900 dark:hover:text-blue-100 cursor-pointer py-3 px-4 border-b border-gray-100 dark:border-gray-700 last:border-b-0 font-medium"
                       >
