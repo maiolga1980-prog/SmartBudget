@@ -362,7 +362,7 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
           )}
           <Select
             value={watch("category")}
-            onValueChange={(value) => setValue("category", value)}
+            onValueChange={(value) => setValue("category", value, { shouldValidate: true })}
             disabled={!watchedType}
             data-testid="select-transaction-category"
           >
