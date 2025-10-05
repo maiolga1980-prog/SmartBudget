@@ -3,7 +3,7 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Users, CreditCard, UserCheck, Trash2 } from "lucide-react";
+import { Users, CreditCard, UserCheck, Trash2, RefreshCw } from "lucide-react";
 import { format } from "date-fns";
 import { he } from "date-fns/locale";
 import { apiRequest, queryClient } from "@/lib/queryClient";
@@ -25,6 +25,36 @@ export default function Admin() {
   const { data: users, isLoading } = useQuery<User[]>({
     queryKey: ['/api/admin/users'],
     staleTime: 30000, // Cache for 30 seconds
+  });
+
+  const syncCategoriesMutation = useMutation({
+    mutationFn: async () => {
+      const response = await fetch('/api/sync-categories', {
+        method: 'POST',
+        credentials: 'include',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+      if (!response.ok) {
+        throw new Error('Failed to sync categories');
+      }
+      return response.json();
+    },
+    onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ['/api/categories'] });
+      toast({
+        title: "✅ הקטגוריות עודכנו בהצלחה!",
+        description: `נוספו ${data.addedCount} קטגוריות חדשות. סה"כ ${data.totalCategories} קטגוריות.`,
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        variant: "destructive",
+        title: "שגיאה בעדכון קטגוריות",
+        description: error.message || "אירעה שגיאה בסנכרון הקטגוריות",
+      });
+    },
   });
 
   const deleteUserMutation = useMutation({
@@ -109,6 +139,38 @@ export default function Admin() {
         <Users className="h-8 w-8 text-primary" />
         <h1 className="text-3xl font-bold" data-testid="text-admin-title">ניהול משתמשים</h1>
       </div>
+
+      {/* Sync Categories Button */}
+      <Card className="mb-6 bg-blue-50 dark:bg-blue-950/30 border-blue-200 dark:border-blue-800">
+        <CardContent className="pt-6">
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <h3 className="font-semibold text-lg mb-1">עדכון קטגוריות</h3>
+              <p className="text-sm text-muted-foreground">
+                הוסיפי את כל הקטגוריות החדשות כולל דלק וחניה, טיפוח ויופי, חיות מחמד ועוד...
+              </p>
+            </div>
+            <Button
+              onClick={() => syncCategoriesMutation.mutate()}
+              disabled={syncCategoriesMutation.isPending}
+              className="gap-2"
+              data-testid="button-sync-categories"
+            >
+              {syncCategoriesMutation.isPending ? (
+                <>
+                  <RefreshCw className="h-4 w-4 animate-spin" />
+                  מעדכן...
+                </>
+              ) : (
+                <>
+                  <RefreshCw className="h-4 w-4" />
+                  הוסיפי קטגוריות
+                </>
+              )}
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Statistics Cards */}
       <div className="grid md:grid-cols-3 gap-6 mb-8">
