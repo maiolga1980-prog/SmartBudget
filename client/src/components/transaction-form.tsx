@@ -67,24 +67,27 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
 
   const filteredCategories = categories?.filter(cat => cat.type === watchedType) || [];
 
-  // Group expense categories by type
-  const getCategoryGroup = (categoryName: string): string => {
-    const basicExpenses = ["מזון ומשקאות", "תחבורה", "בריאות ותרופות"];
-    const householdExpenses = ["חשבונות (חשמל, מים, גז)", "משכנתא/שכירות", "תקשורת (טלפון, אינטרנט)", "ביטוחים"];
-    const personalExpenses = ["קניות ביגוד", "בידור ופנאי", "חינוך וילדים", "ימי הולדת ואירועים משפחתיים"];
-    
-    if (basicExpenses.includes(categoryName)) return "basic";
-    if (householdExpenses.includes(categoryName)) return "household";
-    if (personalExpenses.includes(categoryName)) return "personal";
-    return "other";
-  };
-
+  // Group categories by categoryGroup field from database
   const groupedCategories = filteredCategories.reduce((acc, category) => {
-    const group = getCategoryGroup(category.name);
+    const group = category.categoryGroup || 'אחר';
     if (!acc[group]) acc[group] = [];
     acc[group].push(category);
     return acc;
   }, {} as Record<string, typeof filteredCategories>);
+
+  // Get sorted group names for consistent display order
+  const groupOrder = watchedType === 'expense' 
+    ? ["🏠 בית ומשק בית", "🚗 תחבורה", "🍽️ מזון ומסעדות", "👗 קניות והופעה", "🏥 בריאות", "🎉 בילויים ופנאי", "💰 פיננסים", "💼 עסק ומקצוע", "אחר"]
+    : ["💼 עבודה ועסק", "💰 השקעות", "🎁 אחר"];
+  
+  const sortedGroupNames = Object.keys(groupedCategories).sort((a, b) => {
+    const indexA = groupOrder.indexOf(a);
+    const indexB = groupOrder.indexOf(b);
+    if (indexA === -1 && indexB === -1) return a.localeCompare(b);
+    if (indexA === -1) return 1;
+    if (indexB === -1) return -1;
+    return indexA - indexB;
+  });
 
   // Subcategories mapping
   const getSubcategoriesForCategory = (categoryName: string): string[] => {
@@ -324,127 +327,30 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
               />
             </SelectTrigger>
             <SelectContent className="bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 shadow-xl z-50 max-h-80 overflow-y-auto">
-              {watchedType === 'expense' ? (
-                <>
-                  {groupedCategories.basic && groupedCategories.basic.length > 0 && (
-                    <SelectGroup>
-                      <SelectLabel className="text-xs font-semibold text-primary px-2 py-1.5">
-                        {t('category_groups.basic_expenses')}
-                      </SelectLabel>
-                      {groupedCategories.basic.map((category) => {
-                        const IconComponent = getCategoryIcon(category.name);
-                        const translationKey = getCategoryTranslationKey(category.name);
-                        const displayName = t(`categories.${translationKey}`);
-                        return (
-                          <SelectItem 
-                            key={category.id} 
-                            value={category.name}
-                            className="text-gray-900 dark:text-gray-100 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-900 dark:hover:text-blue-100 cursor-pointer py-3 px-4 border-b border-gray-100 dark:border-gray-700 last:border-b-0 font-medium"
-                          >
-                            <div className="flex items-center space-x-3 rtl:space-x-reverse">
-                              <IconComponent className="w-5 h-5 text-gray-600 dark:text-gray-300" />
-                              <span>{displayName}</span>
-                            </div>
-                          </SelectItem>
-                        );
-                      })}
-                    </SelectGroup>
-                  )}
-                  
-                  {groupedCategories.household && groupedCategories.household.length > 0 && (
-                    <SelectGroup>
-                      <SelectLabel className="text-xs font-semibold text-primary px-2 py-1.5">
-                        {t('category_groups.household_expenses')}
-                      </SelectLabel>
-                      {groupedCategories.household.map((category) => {
-                        const IconComponent = getCategoryIcon(category.name);
-                        const translationKey = getCategoryTranslationKey(category.name);
-                        const displayName = t(`categories.${translationKey}`);
-                        return (
-                          <SelectItem 
-                            key={category.id} 
-                            value={category.name}
-                            className="text-gray-900 dark:text-gray-100 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-900 dark:hover:text-blue-100 cursor-pointer py-3 px-4 border-b border-gray-100 dark:border-gray-700 last:border-b-0 font-medium"
-                          >
-                            <div className="flex items-center space-x-3 rtl:space-x-reverse">
-                              <IconComponent className="w-5 h-5 text-gray-600 dark:text-gray-300" />
-                              <span>{displayName}</span>
-                            </div>
-                          </SelectItem>
-                        );
-                      })}
-                    </SelectGroup>
-                  )}
-                  
-                  {groupedCategories.personal && groupedCategories.personal.length > 0 && (
-                    <SelectGroup>
-                      <SelectLabel className="text-xs font-semibold text-primary px-2 py-1.5">
-                        {t('category_groups.personal_expenses')}
-                      </SelectLabel>
-                      {groupedCategories.personal.map((category) => {
-                        const IconComponent = getCategoryIcon(category.name);
-                        const translationKey = getCategoryTranslationKey(category.name);
-                        const displayName = t(`categories.${translationKey}`);
-                        return (
-                          <SelectItem 
-                            key={category.id} 
-                            value={category.name}
-                            className="text-gray-900 dark:text-gray-100 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-900 dark:hover:text-blue-100 cursor-pointer py-3 px-4 border-b border-gray-100 dark:border-gray-700 last:border-b-0 font-medium"
-                          >
-                            <div className="flex items-center space-x-3 rtl:space-x-reverse">
-                              <IconComponent className="w-5 h-5 text-gray-600 dark:text-gray-300" />
-                              <span>{displayName}</span>
-                            </div>
-                          </SelectItem>
-                        );
-                      })}
-                    </SelectGroup>
-                  )}
-                  
-                  {groupedCategories.other && groupedCategories.other.length > 0 && (
-                    <SelectGroup>
-                      <SelectLabel className="text-xs font-semibold text-primary px-2 py-1.5">
-                        {t('category_groups.other_expenses')}
-                      </SelectLabel>
-                      {groupedCategories.other.map((category) => {
-                        const IconComponent = getCategoryIcon(category.name);
-                        const translationKey = getCategoryTranslationKey(category.name);
-                        const displayName = t(`categories.${translationKey}`);
-                        return (
-                          <SelectItem 
-                            key={category.id} 
-                            value={category.name}
-                            className="text-gray-900 dark:text-gray-100 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-900 dark:hover:text-blue-100 cursor-pointer py-3 px-4 border-b border-gray-100 dark:border-gray-700 last:border-b-0 font-medium"
-                          >
-                            <div className="flex items-center space-x-3 rtl:space-x-reverse">
-                              <IconComponent className="w-5 h-5 text-gray-600 dark:text-gray-300" />
-                              <span>{displayName}</span>
-                            </div>
-                          </SelectItem>
-                        );
-                      })}
-                    </SelectGroup>
-                  )}
-                </>
-              ) : (
-                filteredCategories.map((category) => {
-                  const IconComponent = getCategoryIcon(category.name);
-                  const translationKey = getCategoryTranslationKey(category.name);
-                  const displayName = t(`categories.${translationKey}`);
-                  return (
-                    <SelectItem 
-                      key={category.id} 
-                      value={category.name}
-                      className="text-gray-900 dark:text-gray-100 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-900 dark:hover:text-blue-100 cursor-pointer py-3 px-4 border-b border-gray-100 dark:border-gray-700 last:border-b-0 font-medium"
-                    >
-                      <div className="flex items-center space-x-3 rtl:space-x-reverse">
-                        <IconComponent className="w-5 h-5 text-gray-600 dark:text-gray-300" />
-                        <span>{displayName}</span>
-                      </div>
-                    </SelectItem>
-                  );
-                })
-              )}
+              {sortedGroupNames.map((groupName) => (
+                <SelectGroup key={groupName}>
+                  <SelectLabel className="text-xs font-semibold text-primary px-2 py-1.5">
+                    {groupName}
+                  </SelectLabel>
+                  {groupedCategories[groupName].map((category) => {
+                    const IconComponent = getCategoryIcon(category.name);
+                    const translationKey = getCategoryTranslationKey(category.name);
+                    const displayName = t(`categories.${translationKey}`);
+                    return (
+                      <SelectItem 
+                        key={category.id} 
+                        value={category.name}
+                        className="text-gray-900 dark:text-gray-100 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-900 dark:hover:text-blue-100 cursor-pointer py-3 px-4 border-b border-gray-100 dark:border-gray-700 last:border-b-0 font-medium"
+                      >
+                        <div className="flex items-center space-x-3 rtl:space-x-reverse">
+                          <IconComponent className="w-5 h-5 text-gray-600 dark:text-gray-300" />
+                          <span>{displayName}</span>
+                        </div>
+                      </SelectItem>
+                    );
+                  })}
+                </SelectGroup>
+              ))}
             </SelectContent>
           </Select>
           {errors.category && (
