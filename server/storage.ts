@@ -423,29 +423,65 @@ export class DatabaseStorage implements IStorage {
   // Initialize default categories for new database
   private async initializeDefaultCategories() {
     const defaultCategories = [
-      // הוצאות בסיסיות
+      // הוצאות משפחתיות בסיסיות
       { name: "מזון ומשקאות", type: "expense" as const, color: "#ef4444" },
       { name: "תחבורה", type: "expense" as const, color: "#f97316" },
+      { name: "בידור ופנאי", type: "expense" as const, color: "#eab308" },
       { name: "בריאות ותרופות", type: "expense" as const, color: "#22c55e" },
-      
-      // הוצאות משק בית
+      { name: "קניות ביגוד", type: "expense" as const, color: "#8b5cf6" },
       { name: "חשבונות (חשמל, מים, גז)", type: "expense" as const, color: "#06b6d4" },
+      { name: "חינוך וילדים", type: "expense" as const, color: "#f59e0b" },
+      { name: "ביטוחים", type: "expense" as const, color: "#6b7280" },
       { name: "משכנתא/שכירות", type: "expense" as const, color: "#dc2626" },
       { name: "תקשורת (טלפון, אינטרנט)", type: "expense" as const, color: "#7c3aed" },
-      { name: "ביטוחים", type: "expense" as const, color: "#6b7280" },
       
-      // הוצאות אישיות ומשפחה
-      { name: "קניות ביגוד", type: "expense" as const, color: "#8b5cf6" },
-      { name: "בידור ופנאי", type: "expense" as const, color: "#eab308" },
-      { name: "חינוך וילדים", type: "expense" as const, color: "#f59e0b" },
+      // הוצאות חיים נוספות
+      { name: "חיות מחמד", type: "expense" as const, color: "#fb7185" },
+      { name: "בית קפה ומסעדות", type: "expense" as const, color: "#fbbf24" },
+      { name: "טיפוח ויופי", type: "expense" as const, color: "#a78bfa" },
+      { name: "ספורט וכושר", type: "expense" as const, color: "#34d399" },
+      { name: "תחביבים", type: "expense" as const, color: "#60a5fa" },
+      { name: "מתנות לאחרים", type: "expense" as const, color: "#f472b6" },
       { name: "ימי הולדת ואירועים משפחתיים", type: "expense" as const, color: "#ec4899" },
+      { name: "טיולים ונופש", type: "expense" as const, color: "#38bdf8" },
+      { name: "דלק וחניה", type: "expense" as const, color: "#fb923c" },
+      { name: "תחזוקת רכב", type: "expense" as const, color: "#94a3b8" },
+      { name: "הלוואות והחזרים", type: "expense" as const, color: "#ef4444" },
+      { name: "תרומות וצדקה", type: "expense" as const, color: "#10b981" },
+      { name: "ויטמינים ותוספי תזונה", type: "expense" as const, color: "#22c55e" },
       
-      // הכנסות
+      // הוצאות סחירה ועסק
+      { name: "רכישת סחורה", type: "expense" as const, color: "#be185d" },
+      { name: "הוצאות שיווק ופרסום", type: "expense" as const, color: "#0369a1" },
+      { name: "הוצאות משרד", type: "expense" as const, color: "#059669" },
+      { name: "הוצאות תחבורה עסקית", type: "expense" as const, color: "#b45309" },
+      { name: "עמלות ועלויות", type: "expense" as const, color: "#7e22ce" },
+      
+      // הכנסות משפחתיות בסיסיות
       { name: "משכורת", type: "income" as const, color: "#10b981" },
       { name: "פרילנס/עבודה עצמאית", type: "income" as const, color: "#3b82f6" },
       { name: "השקעות ודיבידנדים", type: "income" as const, color: "#6366f1" },
       { name: "קצבאות וביטוח לאומי", type: "income" as const, color: "#84cc16" },
       { name: "מתנות ומענקים", type: "income" as const, color: "#f59e0b" },
+      
+      // הכנסות נוספות
+      { name: "הכנסות משכירות", type: "income" as const, color: "#059669" },
+      { name: "מכירת חפצים", type: "income" as const, color: "#0891b2" },
+      { name: "מענק ממשלתי", type: "income" as const, color: "#84cc16" },
+      { name: "פיצויים ביטוח", type: "income" as const, color: "#22c55e" },
+      { name: "החזרי מס", type: "income" as const, color: "#10b981" },
+      { name: "הכנסות פסיביות", type: "income" as const, color: "#6366f1" },
+      { name: "שכר הרצאות/הדרכות", type: "income" as const, color: "#8b5cf6" },
+      { name: "מכירות באינטרנט", type: "income" as const, color: "#0ea5e9" },
+      { name: "הכנסות קריפטו", type: "income" as const, color: "#f59e0b" },
+      { name: "הכנסות מהימורים/לוטו", type: "income" as const, color: "#ef4444" },
+      
+      // הכנסות מסחירה ועסק
+      { name: "מכירות מוצרים", type: "income" as const, color: "#059669" },
+      { name: "שירותי ליווי מקצועי", type: "income" as const, color: "#0891b2" },
+      { name: "רווחי מסחר", type: "income" as const, color: "#7c2d12" },
+      { name: "עמלות ומתווכות", type: "income" as const, color: "#be123c" },
+      { name: "הכנסות אחרות", type: "income" as const, color: "#65a30d" },
     ];
 
     await db.insert(categories).values(defaultCategories);
