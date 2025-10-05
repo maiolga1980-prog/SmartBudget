@@ -544,8 +544,13 @@ export class DatabaseStorage implements IStorage {
     const [user] = await db.select().from(users).where(eq(users.id, userId));
     if (!user) return false;
     
-    // Premium users have no limits
-    if (user.subscriptionStatus === 'active') return true;
+    // Check if user is premium or on trial
+    const now = new Date();
+    const isOnTrial = user.trialEndDate && new Date(user.trialEndDate) > now;
+    const isPremium = user.subscriptionStatus === 'active' || isOnTrial;
+    
+    // Premium users and trial users have no limits
+    if (isPremium) return true;
     
     // Free users limited to 10 transactions
     return (user.transactionCount || 0) < 10;
@@ -555,8 +560,13 @@ export class DatabaseStorage implements IStorage {
     const [user] = await db.select().from(users).where(eq(users.id, userId));
     if (!user) return false;
     
-    // Premium users have no limits
-    if (user.subscriptionStatus === 'active') return true;
+    // Check if user is premium or on trial
+    const now = new Date();
+    const isOnTrial = user.trialEndDate && new Date(user.trialEndDate) > now;
+    const isPremium = user.subscriptionStatus === 'active' || isOnTrial;
+    
+    // Premium users and trial users have no limits
+    if (isPremium) return true;
     
     // Free users limited to 2 savings goals
     return (user.savingsGoalCount || 0) < 2;
@@ -566,8 +576,13 @@ export class DatabaseStorage implements IStorage {
     const [user] = await db.select().from(users).where(eq(users.id, userId));
     if (!user) return false;
     
-    // Premium users have no limits
-    if (user.subscriptionStatus === 'active') return true;
+    // Check if user is premium or on trial
+    const now = new Date();
+    const isOnTrial = user.trialEndDate && new Date(user.trialEndDate) > now;
+    const isPremium = user.subscriptionStatus === 'active' || isOnTrial;
+    
+    // Premium users and trial users have no limits
+    if (isPremium) return true;
     
     // Free users limited to 5 goals
     return (user.goalCount || 0) < 5;
@@ -577,8 +592,13 @@ export class DatabaseStorage implements IStorage {
     const [user] = await db.select().from(users).where(eq(users.id, userId));
     if (!user) return false;
     
-    // Premium users have no limits
-    if (user.subscriptionStatus === 'active') return true;
+    // Check if user is premium or on trial
+    const now = new Date();
+    const isOnTrial = user.trialEndDate && new Date(user.trialEndDate) > now;
+    const isPremium = user.subscriptionStatus === 'active' || isOnTrial;
+    
+    // Premium users and trial users have no limits
+    if (isPremium) return true;
     
     // Free users limited to 3 calculator uses
     return (user.calculatorUsageCount || 0) < 3;
