@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Wallet, LogIn, UserPlus, Eye, EyeOff } from "lucide-react";
+import { Wallet, LogIn, UserPlus, Eye, EyeOff, Mail } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -13,6 +13,15 @@ import { insertUserSchema } from "@shared/schema";
 import { z } from "zod";
 import { Redirect } from "wouter";
 import { useTranslation } from "react-i18next";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 
 type LoginFormData = z.infer<typeof insertUserSchema>;
 type RegisterFormData = LoginFormData & { confirmPassword: string };
@@ -31,6 +40,7 @@ export default function AuthPage() {
   const [showLoginPassword, setShowLoginPassword] = useState(false);
   const [showRegisterPassword, setShowRegisterPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [showForgotPasswordDialog, setShowForgotPasswordDialog] = useState(false);
 
   const loginForm = useForm<LoginFormData>({
     resolver: zodResolver(insertUserSchema),
@@ -169,6 +179,17 @@ export default function AuthPage() {
                       >
                         {loginMutation.isPending ? t('auth_logging_in') : t('auth_login')}
                       </Button>
+                      <div className="text-center mt-2">
+                        <Button
+                          type="button"
+                          variant="link"
+                          className="text-sm text-primary hover:underline"
+                          onClick={() => setShowForgotPasswordDialog(true)}
+                          data-testid="button-forgot-password"
+                        >
+                          {t('auth_forgot_password')}
+                        </Button>
+                      </div>
                     </form>
                   </Form>
                 </TabsContent>
@@ -315,6 +336,30 @@ export default function AuthPage() {
           </div>
         </div>
       </div>
+
+      <AlertDialog open={showForgotPasswordDialog} onOpenChange={setShowForgotPasswordDialog}>
+        <AlertDialogContent className="bg-white dark:bg-gray-900">
+          <AlertDialogHeader>
+            <AlertDialogTitle className="text-foreground">{t('auth_forgot_password_title')}</AlertDialogTitle>
+            <AlertDialogDescription className="text-muted-foreground">
+              {t('auth_forgot_password_message')}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogAction
+              onClick={() => {
+                window.location.href = 'mailto:finolga10@gmail.com?subject=Password Reset Request';
+                setShowForgotPasswordDialog(false);
+              }}
+              className="bg-primary hover:bg-primary/90"
+              data-testid="button-contact-email"
+            >
+              <Mail className="w-4 h-4 mr-2" />
+              {t('auth_contact_admin')}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   );
 }
