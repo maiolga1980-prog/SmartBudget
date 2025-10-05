@@ -182,7 +182,7 @@ export default function AuthPage() {
                       <div className="text-center mt-2">
                         <Button
                           type="button"
-                          variant="link"
+                          variant="ghost"
                           className="text-sm text-primary hover:underline"
                           onClick={() => setShowForgotPasswordDialog(true)}
                           data-testid="button-forgot-password"

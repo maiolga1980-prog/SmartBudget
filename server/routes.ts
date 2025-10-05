@@ -157,6 +157,70 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Sync missing categories - adds new categories that don't exist yet
+  app.post("/api/sync-categories", async (req, res) => {
+    if (!req.isAuthenticated()) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    try {
+      const newCategories = [
+        { name: "חיות מחמד", type: "expense" as const, color: "#fb7185" },
+        { name: "בית קפה ומסעדות", type: "expense" as const, color: "#fbbf24" },
+        { name: "טיפוח ויופי", type: "expense" as const, color: "#a78bfa" },
+        { name: "ספורט וכושר", type: "expense" as const, color: "#34d399" },
+        { name: "תחביבים", type: "expense" as const, color: "#60a5fa" },
+        { name: "מתנות לאחרים", type: "expense" as const, color: "#f472b6" },
+        { name: "טיולים ונופש", type: "expense" as const, color: "#38bdf8" },
+        { name: "דלק וחניה", type: "expense" as const, color: "#fb923c" },
+        { name: "תחזוקת רכב", type: "expense" as const, color: "#94a3b8" },
+        { name: "הלוואות והחזרים", type: "expense" as const, color: "#ef4444" },
+        { name: "תרומות וצדקה", type: "expense" as const, color: "#10b981" },
+        { name: "ויטמינים ותוספי תזונה", type: "expense" as const, color: "#22c55e" },
+        { name: "רכישת סחורה", type: "expense" as const, color: "#be185d" },
+        { name: "הוצאות שיווק ופרסום", type: "expense" as const, color: "#0369a1" },
+        { name: "הוצאות משרד", type: "expense" as const, color: "#059669" },
+        { name: "הוצאות תחבורה עסקית", type: "expense" as const, color: "#b45309" },
+        { name: "עמלות ועלויות", type: "expense" as const, color: "#7e22ce" },
+        { name: "הכנסות משכירות", type: "income" as const, color: "#059669" },
+        { name: "מכירת חפצים", type: "income" as const, color: "#0891b2" },
+        { name: "מענק ממשלתי", type: "income" as const, color: "#84cc16" },
+        { name: "פיצויים ביטוח", type: "income" as const, color: "#22c55e" },
+        { name: "החזרי מס", type: "income" as const, color: "#10b981" },
+        { name: "הכנסות פסיביות", type: "income" as const, color: "#6366f1" },
+        { name: "שכר הרצאות/הדרכות", type: "income" as const, color: "#8b5cf6" },
+        { name: "מכירות באינטרנט", type: "income" as const, color: "#0ea5e9" },
+        { name: "הכנסות קריפטו", type: "income" as const, color: "#f59e0b" },
+        { name: "הכנסות מהימורים/לוטו", type: "income" as const, color: "#ef4444" },
+        { name: "מכירות מוצרים", type: "income" as const, color: "#059669" },
+        { name: "שירותי ליווי מקצועי", type: "income" as const, color: "#0891b2" },
+        { name: "רווחי מסחר", type: "income" as const, color: "#7c2d12" },
+        { name: "עמלות ומתווכות", type: "income" as const, color: "#be123c" },
+        { name: "הכנסות אחרות", type: "income" as const, color: "#65a30d" }
+      ];
+
+      const existingCategories = await storage.getCategories();
+      const existingNames = new Set(existingCategories.map(c => c.name));
+      
+      let addedCount = 0;
+      for (const category of newCategories) {
+        if (!existingNames.has(category.name)) {
+          await storage.createCategory(category);
+          addedCount++;
+        }
+      }
+
+      res.json({ 
+        message: `Successfully synced categories. Added ${addedCount} new categories.`,
+        addedCount,
+        totalCategories: existingCategories.length + addedCount
+      });
+    } catch (error) {
+      console.error("Error syncing categories:", error);
+      res.status(500).json({ message: "Failed to sync categories" });
+    }
+  });
+
   app.post("/api/categories", async (req, res) => {
     try {
       const validatedData = insertCategorySchema.parse(req.body);
