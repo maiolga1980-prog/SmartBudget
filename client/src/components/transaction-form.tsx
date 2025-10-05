@@ -67,9 +67,33 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
 
   const filteredCategories = categories?.filter(cat => cat.type === watchedType) || [];
 
-  // Group categories by categoryGroup field from database
+  // Popular categories for quick access
+  const popularExpenseCategories = [
+    "מזון ומשקאות",
+    "בית קפה ומסעדות", 
+    "דלק וחניה",
+    "תחבורה",
+    "חשבונות (חשמל, מים, גז)",
+    "קניות ביגוד",
+    "בריאות ותרופות"
+  ];
+
+  const popularIncomeCategories = [
+    "משכורת",
+    "פרילנס/עבודה עצמאית",
+    "מכירות מוצרים"
+  ];
+
+  const popularCategoryNames = watchedType === 'expense' ? popularExpenseCategories : popularIncomeCategories;
+  
+  const popularCategories = filteredCategories.filter(cat => popularCategoryNames.includes(cat.name));
+  
+  // Remove popular categories from their original groups to avoid duplicates
+  const nonPopularCategories = filteredCategories.filter(cat => !popularCategoryNames.includes(cat.name));
+
+  // Group categories by categoryGroup field from database (excluding popular ones to avoid duplicates)
   const defaultGroup = watchedType === 'expense' ? 'אחר' : '🎁 אחר';
-  const groupedCategories = filteredCategories.reduce((acc, category) => {
+  const groupedCategories = nonPopularCategories.reduce((acc, category) => {
     const group = category.categoryGroup || defaultGroup;
     if (!acc[group]) acc[group] = [];
     acc[group].push(category);
@@ -89,27 +113,6 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
     if (indexB === -1) return -1;
     return indexA - indexB;
   });
-
-  // Popular categories for quick access
-  const popularExpenseCategories = [
-    "מזון ומשקאות",
-    "בית קפה ומסעדות", 
-    "דלק וחניה",
-    "תחבורה",
-    "חשבונות (חשמל, מים, גז)",
-    "קניות ביגוד",
-    "בריאות ותרופות"
-  ];
-
-  const popularIncomeCategories = [
-    "משכורת",
-    "פרילנס/עבודה עצמאית",
-    "מכירות מוצרים"
-  ];
-
-  const popularCategories = watchedType === 'expense' 
-    ? filteredCategories.filter(cat => popularExpenseCategories.includes(cat.name))
-    : filteredCategories.filter(cat => popularIncomeCategories.includes(cat.name));
 
   // Translate category group names
   const translateGroupName = (groupName: string) => {
