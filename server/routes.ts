@@ -1074,6 +1074,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Repair user counters (data integrity)
+  app.post("/api/admin/repair-counters", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    try {
+      const { userId } = req.body;
+      // If userId provided, repair only that user, otherwise repair current user
+      await storage.repairUserCounters(userId || req.user.id);
+      res.json({ success: true, message: "Counters repaired successfully" });
+    } catch (error: any) {
+      res.status(500).json({ message: "Error repairing counters: " + error.message });
+    }
+  });
+
 
   // Update subscription status (webhook simulation for demo)
   app.post("/api/subscription/update-status", async (req, res) => {

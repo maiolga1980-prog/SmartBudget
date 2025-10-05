@@ -212,8 +212,25 @@ export class DatabaseStorage implements IStorage {
   }
 
   async deleteTransaction(id: string): Promise<boolean> {
+    // Get transaction to find userId before deleting
+    const [transaction] = await db.select().from(transactions).where(eq(transactions.id, id));
+    if (!transaction) return false;
+    
+    // Delete transaction
     const result = await db.delete(transactions).where(eq(transactions.id, id));
-    return (result.rowCount ?? 0) > 0;
+    const deleted = (result.rowCount ?? 0) > 0;
+    
+    // Decrement counter only if deletion was successful
+    if (deleted) {
+      await db
+        .update(users)
+        .set({ 
+          transactionCount: sql`GREATEST(${users.transactionCount} - 1, 0)`
+        })
+        .where(eq(users.id, transaction.userId));
+    }
+    
+    return deleted;
   }
 
   // Categories
@@ -288,8 +305,25 @@ export class DatabaseStorage implements IStorage {
   }
 
   async deleteSavingsGoal(id: string): Promise<boolean> {
+    // Get savings goal to find userId before deleting
+    const [goal] = await db.select().from(savingsGoals).where(eq(savingsGoals.id, id));
+    if (!goal) return false;
+    
+    // Delete savings goal
     const result = await db.delete(savingsGoals).where(eq(savingsGoals.id, id));
-    return (result.rowCount ?? 0) > 0;
+    const deleted = (result.rowCount ?? 0) > 0;
+    
+    // Decrement counter only if deletion was successful
+    if (deleted) {
+      await db
+        .update(users)
+        .set({ 
+          savingsGoalCount: sql`GREATEST(${users.savingsGoalCount} - 1, 0)`
+        })
+        .where(eq(users.id, goal.userId));
+    }
+    
+    return deleted;
   }
 
   // Goals
@@ -344,8 +378,25 @@ export class DatabaseStorage implements IStorage {
   }
 
   async deleteGoal(id: string): Promise<boolean> {
+    // Get goal to find userId before deleting
+    const [goal] = await db.select().from(goals).where(eq(goals.id, id));
+    if (!goal) return false;
+    
+    // Delete goal
     const result = await db.delete(goals).where(eq(goals.id, id));
-    return (result.rowCount ?? 0) > 0;
+    const deleted = (result.rowCount ?? 0) > 0;
+    
+    // Decrement counter only if deletion was successful
+    if (deleted) {
+      await db
+        .update(users)
+        .set({ 
+          goalCount: sql`GREATEST(${users.goalCount} - 1, 0)`
+        })
+        .where(eq(users.id, goal.userId));
+    }
+    
+    return deleted;
   }
 
   // Investments
@@ -531,6 +582,46 @@ export class DatabaseStorage implements IStorage {
     
     // Free users limited to 3 calculator uses
     return (user.calculatorUsageCount || 0) < 3;
+  }
+
+  // Data integrity repair function
+  async repairUserCounters(userId?: string): Promise<void> {
+    const userList = userId 
+      ? [await db.select().from(users).where(eq(users.id, userId)).then(r => r[0])]
+      : await db.select().from(users);
+    
+    for (const user of userList) {
+      if (!user) continue;
+      
+      // Count actual records for this user
+      const transactionCount = await db
+        .select({ count: sql<number>`count(*)` })
+        .from(transactions)
+        .where(eq(transactions.userId, user.id))
+        .then(r => Number(r[0]?.count || 0));
+      
+      const savingsGoalCount = await db
+        .select({ count: sql<number>`count(*)` })
+        .from(savingsGoals)
+        .where(eq(savingsGoals.userId, user.id))
+        .then(r => Number(r[0]?.count || 0));
+      
+      const goalCount = await db
+        .select({ count: sql<number>`count(*)` })
+        .from(goals)
+        .where(eq(goals.userId, user.id))
+        .then(r => Number(r[0]?.count || 0));
+      
+      // Update user with actual counts
+      await db
+        .update(users)
+        .set({
+          transactionCount,
+          savingsGoalCount,
+          goalCount,
+        })
+        .where(eq(users.id, user.id));
+    }
   }
 
   async incrementCalculatorUsage(userId: string): Promise<void> {
