@@ -90,6 +90,25 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
     return indexA - indexB;
   });
 
+  // Translate category group names
+  const translateGroupName = (groupName: string) => {
+    const groupTranslations: { [key: string]: string } = {
+      "🏠 בית ומשק בית": t('category_groups.household'),
+      "🚗 תחבורה": t('category_groups.transportation'),
+      "🍽️ מזון ומסעדות": t('category_groups.food_restaurants'),
+      "👗 קניות והופעה": t('category_groups.shopping_appearance'),
+      "🏥 בריאות": t('category_groups.health'),
+      "🎉 בילויים ופנאי": t('category_groups.entertainment'),
+      "💰 פיננסים": t('category_groups.finance'),
+      "💼 עסק ומקצוע": t('category_groups.business'),
+      "אחר": t('category_groups.other'),
+      "💼 עבודה ועסק": t('category_groups.work_business'),
+      "💰 השקעות": t('category_groups.investments'),
+      "🎁 אחר": t('category_groups.other_income')
+    };
+    return groupTranslations[groupName] || groupName;
+  };
+
   // Subcategories mapping
   const getSubcategoriesForCategory = (categoryName: string): string[] => {
     const subcategoriesMap: { [key: string]: string[] } = {
@@ -331,7 +350,7 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
               {sortedGroupNames.map((groupName) => (
                 <SelectGroup key={groupName}>
                   <SelectLabel className="text-xs font-semibold text-primary px-2 py-1.5">
-                    {groupName}
+                    {translateGroupName(groupName)}
                   </SelectLabel>
                   {groupedCategories[groupName].map((category) => {
                     const IconComponent = getCategoryIcon(category.name);

@@ -400,7 +400,19 @@ const he = {
     "basic_expenses": "הוצאות בסיסיות",
     "household_expenses": "הוצאות משק בית",
     "personal_expenses": "הוצאות אישיות ומשפחה",
-    "other_expenses": "הוצאות אחרות"
+    "other_expenses": "הוצאות אחרות",
+    "household": "🏠 בית ומשק בית",
+    "transportation": "🚗 תחבורה",
+    "food_restaurants": "🍽️ מזון ומסעדות",
+    "shopping_appearance": "👗 קניות והופעה",
+    "health": "🏥 בריאות",
+    "entertainment": "🎉 בילויים ופנאי",
+    "finance": "💰 פיננסים",
+    "business": "💼 עסק ומקצוע",
+    "other": "אחר",
+    "work_business": "💼 עבודה ועסק",
+    "investments": "💰 השקעות",
+    "other_income": "🎁 אחר"
   },
   "categories": {
     "food_drinks": "מזון ומשקאות",
@@ -1158,7 +1170,19 @@ const en = {
     "basic_expenses": "Basic Expenses",
     "household_expenses": "Household Expenses",
     "personal_expenses": "Personal & Family Expenses",
-    "other_expenses": "Other Expenses"
+    "other_expenses": "Other Expenses",
+    "household": "🏠 Home & Household",
+    "transportation": "🚗 Transportation",
+    "food_restaurants": "🍽️ Food & Restaurants",
+    "shopping_appearance": "👗 Shopping & Appearance",
+    "health": "🏥 Health",
+    "entertainment": "🎉 Entertainment & Leisure",
+    "finance": "💰 Finance",
+    "business": "💼 Business & Professional",
+    "other": "Other",
+    "work_business": "💼 Work & Business",
+    "investments": "💰 Investments",
+    "other_income": "🎁 Other"
   },
   "categories": {
     "food_drinks": "Food & Drinks",
@@ -1902,7 +1926,19 @@ const ru = {
     "basic_expenses": "Основные Расходы",
     "household_expenses": "Домашние Расходы",
     "personal_expenses": "Личные и Семейные Расходы",
-    "other_expenses": "Другие Расходы"
+    "other_expenses": "Другие Расходы",
+    "household": "🏠 Дом и Домашнее Хозяйство",
+    "transportation": "🚗 Транспорт",
+    "food_restaurants": "🍽️ Еда и Рестораны",
+    "shopping_appearance": "👗 Покупки и Внешний Вид",
+    "health": "🏥 Здоровье",
+    "entertainment": "🎉 Развлечения и Досуг",
+    "finance": "💰 Финансы",
+    "business": "💼 Бизнес и Профессия",
+    "other": "Другое",
+    "work_business": "💼 Работа и Бизнес",
+    "investments": "💰 Инвестиции",
+    "other_income": "🎁 Другое"
   },
   "categories": {
     "food_drinks": "Еда и напитки",
