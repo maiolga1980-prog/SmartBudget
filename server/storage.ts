@@ -773,27 +773,27 @@ export class MemStorage implements IStorage {
   }
 
   async deleteUser(userId: string): Promise<boolean> {
-    for (const [id, transaction] of this.transactions.entries()) {
+    for (const [id, transaction] of Array.from(this.transactions.entries())) {
       if (transaction.userId === userId) {
         this.transactions.delete(id);
       }
     }
-    for (const [id, goal] of this.savingsGoals.entries()) {
+    for (const [id, goal] of Array.from(this.savingsGoals.entries())) {
       if (goal.userId === userId) {
         this.savingsGoals.delete(id);
       }
     }
-    for (const [id, goal] of this.goals.entries()) {
+    for (const [id, goal] of Array.from(this.goals.entries())) {
       if (goal.userId === userId) {
         this.goals.delete(id);
       }
     }
-    for (const [id, investment] of this.investments.entries()) {
+    for (const [id, investment] of Array.from(this.investments.entries())) {
       if (investment.userId === userId) {
         this.investments.delete(id);
       }
     }
-    for (const [id, item] of this.wishListItems.entries()) {
+    for (const [id, item] of Array.from(this.wishListItems.entries())) {
       if (item.userId === userId) {
         this.wishListItems.delete(id);
       }
@@ -938,12 +938,14 @@ export class MemStorage implements IStorage {
       createdAt: new Date(),
       type: insertGoal.type || "financial",
       description: insertGoal.description || null,
+      targetAmount: insertGoal.targetAmount || null,
       currentAmount: insertGoal.currentAmount || "0",
       priority: insertGoal.priority || "medium",
       targetDate: insertGoal.targetDate || null,
       imageUrl: insertGoal.imageUrl || null,
       linkUrl: insertGoal.linkUrl || null,
       linkTitle: insertGoal.linkTitle || null,
+      completed: insertGoal.completed || "false",
     };
     this.goals.set(id, goal);
     return goal;
