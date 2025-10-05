@@ -74,6 +74,9 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
     "דלק וחניה",
     "תחבורה",
     "חשבונות (חשמל, מים, גז)",
+    "משכנתא/שכירות",
+    "תקשורת (טלפון, אינטרנט)",
+    "ביטוחים",
     "קניות ביגוד",
     "בריאות ותרופות"
   ];
