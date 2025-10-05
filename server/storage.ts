@@ -636,7 +636,8 @@ export class MemStorage implements IStorage {
       this.categories.set(id, { 
         ...category, 
         id,
-        color: category.color || "#3b82f6"
+        color: category.color || "#3b82f6",
+        categoryGroup: null
       });
     });
   }
@@ -780,7 +781,8 @@ export class MemStorage implements IStorage {
     const category: Category = { 
       ...insertCategory, 
       id,
-      color: insertCategory.color || "#3b82f6"
+      color: insertCategory.color || "#3b82f6",
+      categoryGroup: insertCategory.categoryGroup || null
     };
     this.categories.set(id, category);
     return category;
