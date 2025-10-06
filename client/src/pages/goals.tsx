@@ -222,11 +222,11 @@ export default function Goals() {
                 </PremiumGate>
                 
                 <DropdownMenuItem 
-                  onClick={() => {
-                    setDropdownOpen(false);
-                  }}
                   className="p-0"
                   data-testid="menu-choose-popular-goal-wrapper"
+                  onSelect={(e) => {
+                    e.preventDefault();
+                  }}
                 >
                   <GoalSelector 
                     onSelectGoal={(goal) => {
