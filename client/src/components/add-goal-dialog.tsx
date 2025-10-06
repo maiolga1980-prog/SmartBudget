@@ -288,10 +288,10 @@ export function AddGoalDialog({ trigger, existingGoal, open: externalOpen, onOpe
                           <SelectValue placeholder={t('goal_form.select_priority')} />
                         </SelectTrigger>
                       </FormControl>
-                      <SelectContent className="bg-white dark:bg-gray-900">
-                        <SelectItem value="high" className="text-foreground">{t('goals.high_priority')}</SelectItem>
-                        <SelectItem value="medium" className="text-foreground">{t('goals.medium_priority')}</SelectItem>
-                        <SelectItem value="low" className="text-foreground">{t('goals.low_priority')}</SelectItem>
+                      <SelectContent className="bg-white dark:bg-gray-900 max-w-none w-auto">
+                        <SelectItem value="high" className="text-foreground whitespace-nowrap">{t('goals.high_priority')}</SelectItem>
+                        <SelectItem value="medium" className="text-foreground whitespace-nowrap">{t('goals.medium_priority')}</SelectItem>
+                        <SelectItem value="low" className="text-foreground whitespace-nowrap">{t('goals.low_priority')}</SelectItem>
                       </SelectContent>
                     </Select>
                     <FormMessage />
