@@ -395,12 +395,14 @@ export default function Goals() {
         open={editDialogOpen}
         onOpenChange={setEditDialogOpen}
         existingGoal={editingGoal}
+        trigger={<></>}
       />
       
       {/* Add Goal Dialog */}
       <AddGoalDialog 
         open={showAddGoalDialog}
         onOpenChange={setShowAddGoalDialog}
+        trigger={<></>}
       />
     </div>
   );
