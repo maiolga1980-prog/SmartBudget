@@ -8,6 +8,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 // PremiumGate removed - now using UsageLimitWarning and useCanCreateFeature
 import { UsageLimitWarning, useCanCreateFeature } from "@/components/usage-limit-warning";
 import { useExpertContact } from "@/hooks/use-expert-contact";
+import { useToast } from "@/hooks/use-toast";
 import { CompactUpgradeButton } from "@/components/upgrade-button";
 import { 
   Plus, Edit, Trash2, Paperclip, MessageCircle, Mail,
@@ -19,7 +20,7 @@ import {
   Coffee, Scissors, Dumbbell, Paintbrush, Plane, 
   Fuel, Wrench, Pill, PawPrint, Coins, HousePlus, 
   Calculator, Presentation, Globe, Bitcoin, 
-  Dice6, ShoppingCart, FileImage, Stethoscope, ArrowUpRight, ArrowDownRight
+  Dice6, ShoppingCart, FileImage, Stethoscope, ArrowUpRight, ArrowDownRight, Share2
 } from "lucide-react";
 import {
   DropdownMenu,
@@ -58,6 +59,7 @@ export default function IncomeExpenses() {
   const deleteTransaction = useDeleteTransaction();
   const { canCreate, shouldShowUpgrade } = useCanCreateFeature('transactions');
   const { contactViaEmail, contactViaWhatsApp } = useExpertContact();
+  const { toast } = useToast();
   const [showForm, setShowForm] = useState(false);
   const [editingTransaction, setEditingTransaction] = useState<any>(null);
   const [selectedView, setSelectedView] = useState<'all' | 'income' | 'expense'>('all');
@@ -88,6 +90,47 @@ export default function IncomeExpenses() {
       document.body.removeChild(link);
     } catch (error) {
       console.error('Error downloading attachment:', error);
+    }
+  };
+
+  // Share attachment function
+  const shareAttachment = async (attachment: any) => {
+    try {
+      const attachmentData = typeof attachment === 'string' ? JSON.parse(attachment) : attachment;
+      
+      // Convert base64 to blob
+      const base64Data = attachmentData.data.split(',')[1];
+      const byteCharacters = atob(base64Data);
+      const byteNumbers = new Array(byteCharacters.length);
+      for (let i = 0; i < byteCharacters.length; i++) {
+        byteNumbers[i] = byteCharacters.charCodeAt(i);
+      }
+      const byteArray = new Uint8Array(byteNumbers);
+      const blob = new Blob([byteArray], { type: attachmentData.type });
+      const file = new File([blob], attachmentData.name, { type: attachmentData.type });
+
+      // Check if Web Share API is supported
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({
+          files: [file],
+          title: attachmentData.name,
+          text: t('transactions.share_attachment_text')
+        });
+      } else {
+        // Fallback: copy data URL to clipboard
+        await navigator.clipboard.writeText(attachmentData.data);
+        toast({
+          title: t('transactions.link_copied'),
+          description: t('transactions.link_copied_description'),
+        });
+      }
+    } catch (error) {
+      console.error('Error sharing attachment:', error);
+      toast({
+        variant: "destructive",
+        title: t('messages.error'),
+        description: t('transactions.share_error'),
+      });
     }
   };
 
@@ -803,16 +846,26 @@ export default function IncomeExpenses() {
                                 </p>
                               </div>
                             </div>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              onClick={() => downloadAttachment(attachment)}
-                              className="shrink-0"
-                              data-testid={`button-download-${index}`}
-                            >
-                              <ArrowDownRight className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
-                              {t('transactions.download')}
-                            </Button>
+                            <div className="flex gap-2 shrink-0">
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => shareAttachment(attachment)}
+                                data-testid={`button-share-${index}`}
+                              >
+                                <Share2 className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
+                                {t('transactions.share')}
+                              </Button>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => downloadAttachment(attachment)}
+                                data-testid={`button-download-${index}`}
+                              >
+                                <ArrowDownRight className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
+                                {t('transactions.download')}
+                              </Button>
+                            </div>
                           </div>
                           
                           {/* Image Preview */}

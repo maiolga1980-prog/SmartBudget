@@ -71,7 +71,12 @@ const he = {
     "choose_action": "בחר פעולה שברצונך לבצע",
     "attached_files": "קבצים מצורפים",
     "view_download_files": "צפה/י והורד/י את הקבצים המצורפים",
-    "download": "הורד"
+    "download": "הורד",
+    "share": "שתף",
+    "share_attachment_text": "קובץ מצורף מ-SmartBudget",
+    "link_copied": "הקישור הועתק",
+    "link_copied_description": "קישור הקובץ הועתק ללוח. אפשר להדביק אותו איפה שרוצה",
+    "share_error": "שגיאה בשיתוף הקובץ"
   },
   "savings": {
     "title": "חסכונות",
@@ -859,7 +864,12 @@ const en = {
     "choose_action": "Choose an action to perform",
     "attached_files": "Attached Files",
     "view_download_files": "View and download attached files",
-    "download": "Download"
+    "download": "Download",
+    "share": "Share",
+    "share_attachment_text": "Attached file from SmartBudget",
+    "link_copied": "Link Copied",
+    "link_copied_description": "File link copied to clipboard. You can paste it anywhere",
+    "share_error": "Error sharing file"
   },
   "savings": {
     "title": "Savings",
@@ -1620,7 +1630,12 @@ const ru = {
     "choose_action": "Выберите действие",
     "attached_files": "Прикрепленные файлы",
     "view_download_files": "Просмотр и загрузка прикрепленных файлов",
-    "download": "Скачать"
+    "download": "Скачать",
+    "share": "Поделиться",
+    "share_attachment_text": "Прикрепленный файл из SmartBudget",
+    "link_copied": "Ссылка скопирована",
+    "link_copied_description": "Ссылка на файл скопирована в буфер обмена. Можно вставить её где угодно",
+    "share_error": "Ошибка при отправке файла"
   },
   "savings": {
     "title": "Сбережения",
