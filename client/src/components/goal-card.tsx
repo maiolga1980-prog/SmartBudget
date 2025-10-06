@@ -2,10 +2,22 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useGenderedTranslation } from "@/hooks/use-gendered-translation";
-import { useUpdateGoal } from "@/hooks/use-financial-data";
-import { Edit, Car, Plane, Laptop, Target, ExternalLink } from "lucide-react";
+import { useUpdateGoal, useDeleteGoal } from "@/hooks/use-financial-data";
+import { Edit, Car, Plane, Laptop, Target, ExternalLink, Trash2 } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { type Goal } from "@shared/schema";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { useState } from "react";
 
 interface GoalCardProps {
   goal: Goal;
@@ -16,6 +28,8 @@ interface GoalCardProps {
 export function GoalCard({ goal, index, onEdit }: GoalCardProps) {
   const { t } = useGenderedTranslation();
   const updateGoal = useUpdateGoal();
+  const deleteGoal = useDeleteGoal();
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
 
   const formatCurrency = (amount: number | string) => {
     const numAmount = typeof amount === 'string' ? parseFloat(amount) : amount;
@@ -122,6 +136,11 @@ export function GoalCard({ goal, index, onEdit }: GoalCardProps) {
     }
   };
 
+  const handleDelete = () => {
+    deleteGoal.mutate(goal.id);
+    setShowDeleteDialog(false);
+  };
+
   return (
     <Card className="relative hover-elevate transition-all duration-300 border-0 shadow-lg hover:shadow-xl bg-gradient-to-br from-card to-card/90" data-testid={`card-goal-${index}`}>
       <CardContent className="p-6">
@@ -140,11 +159,11 @@ export function GoalCard({ goal, index, onEdit }: GoalCardProps) {
             </div>
           </div>
 
-          <h3 className="text-xl font-bold text-foreground text-center mb-3 leading-tight">
+          <h3 className="text-xl font-bold text-foreground text-center mb-3 leading-tight break-words hyphens-auto px-2">
             {goal.name}
           </h3>
           
-          <p className="text-sm text-muted-foreground text-center mb-4">
+          <p className="text-sm text-muted-foreground text-center mb-4 break-words px-2">
             {goal.description}
           </p>
 
@@ -262,6 +281,34 @@ export function GoalCard({ goal, index, onEdit }: GoalCardProps) {
                 >
                   <Edit className="w-4 h-4" />
                 </Button>
+                <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
+                  <AlertDialogTrigger asChild>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      data-testid={`button-delete-wish-${index}`}
+                    >
+                      <Trash2 className="w-4 h-4 text-destructive" />
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent className="bg-white dark:bg-gray-900">
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>{t('goal_form.delete_confirm_title')}</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        {t('goal_form.delete_confirm_desc')}
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>{t('goal_form.cancel')}</AlertDialogCancel>
+                      <AlertDialogAction
+                        onClick={handleDelete}
+                        className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                      >
+                        {t('goal_form.delete')}
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
               </>
             ) : (
               <>
@@ -281,6 +328,34 @@ export function GoalCard({ goal, index, onEdit }: GoalCardProps) {
                 >
                   <Edit className="w-4 h-4" />
                 </Button>
+                <AlertDialog open={showDeleteDialog} onOpenChange={setShowDeleteDialog}>
+                  <AlertDialogTrigger asChild>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      data-testid={`button-delete-goal-${index}`}
+                    >
+                      <Trash2 className="w-4 h-4 text-destructive" />
+                    </Button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent className="bg-white dark:bg-gray-900">
+                    <AlertDialogHeader>
+                      <AlertDialogTitle>{t('goal_form.delete_confirm_title')}</AlertDialogTitle>
+                      <AlertDialogDescription>
+                        {t('goal_form.delete_confirm_desc')}
+                      </AlertDialogDescription>
+                    </AlertDialogHeader>
+                    <AlertDialogFooter>
+                      <AlertDialogCancel>{t('goal_form.cancel')}</AlertDialogCancel>
+                      <AlertDialogAction
+                        onClick={handleDelete}
+                        className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                      >
+                        {t('goal_form.delete')}
+                      </AlertDialogAction>
+                    </AlertDialogFooter>
+                  </AlertDialogContent>
+                </AlertDialog>
               </>
             )}
           </div>
