@@ -68,7 +68,10 @@ const he = {
     "contact_financial_expert": "פנה/י למומחה כלכלי",
     "professional_advice": "ליווי מקצועי לניהול התקציב המשפחתי",
     "transaction_actions": "פעולות עסקה",
-    "choose_action": "בחר פעולה שברצונך לבצע"
+    "choose_action": "בחר פעולה שברצונך לבצע",
+    "attached_files": "קבצים מצורפים",
+    "view_download_files": "צפה/י והורד/י את הקבצים המצורפים",
+    "download": "הורד"
   },
   "savings": {
     "title": "חסכונות",
@@ -394,7 +397,8 @@ const he = {
     "save": "שמור",
     "cancel": "בטל",
     "add": "הוסף",
-    "all": "הכל"
+    "all": "הכל",
+    "close": "סגור"
   },
   "category_groups": {
     "basic_expenses": "הוצאות בסיסיות",
@@ -852,7 +856,10 @@ const en = {
     "contact_financial_expert": "Contact Financial Expert",
     "professional_advice": "Professional advice for family budget management",
     "transaction_actions": "Transaction Actions",
-    "choose_action": "Choose an action to perform"
+    "choose_action": "Choose an action to perform",
+    "attached_files": "Attached Files",
+    "view_download_files": "View and download attached files",
+    "download": "Download"
   },
   "savings": {
     "title": "Savings",
@@ -1165,7 +1172,8 @@ const en = {
     "save": "Save",
     "cancel": "Cancel",
     "add": "Add",
-    "all": "All"
+    "all": "All",
+    "close": "Close"
   },
   "category_groups": {
     "basic_expenses": "Basic Expenses",
@@ -1609,7 +1617,10 @@ const ru = {
     "contact_financial_expert": "Связаться с финансовой экспертом",
     "professional_advice": "Профессиональная консультация по управлению семейным бюджетом",
     "transaction_actions": "Действия с транзакцией",
-    "choose_action": "Выберите действие"
+    "choose_action": "Выберите действие",
+    "attached_files": "Прикрепленные файлы",
+    "view_download_files": "Просмотр и загрузка прикрепленных файлов",
+    "download": "Скачать"
   },
   "savings": {
     "title": "Сбережения",
@@ -1922,7 +1933,8 @@ const ru = {
     "save": "Сохранить",
     "cancel": "Отмена",
     "add": "Добавить",
-    "all": "Все"
+    "all": "Все",
+    "close": "Закрыть"
   },
   "category_groups": {
     "basic_expenses": "Основные Расходы",

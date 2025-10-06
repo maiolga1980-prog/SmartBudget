@@ -64,6 +64,7 @@ export default function IncomeExpenses() {
   const [preselectedType, setPreselectedType] = useState<'income' | 'expense' | null>(null);
   const [showTypeSelector, setShowTypeSelector] = useState(false);
   const [openDialogId, setOpenDialogId] = useState<string | null>(null);
+  const [viewAttachmentsId, setViewAttachmentsId] = useState<string | null>(null);
   const formRef = useRef<HTMLDivElement>(null);
 
   // Auto-scroll to form when it opens
@@ -74,6 +75,21 @@ export default function IncomeExpenses() {
       }, 100);
     }
   }, [showForm]);
+
+  // Download attachment function
+  const downloadAttachment = (attachment: any) => {
+    try {
+      const attachmentData = typeof attachment === 'string' ? JSON.parse(attachment) : attachment;
+      const link = document.createElement('a');
+      link.href = attachmentData.data;
+      link.download = attachmentData.name || 'attachment';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } catch (error) {
+      console.error('Error downloading attachment:', error);
+    }
+  };
 
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('he-IL', {
@@ -608,7 +624,15 @@ export default function IncomeExpenses() {
                                 {transaction.description}
                               </p>
                               {transaction.attachments && transaction.attachments.length > 0 && (
-                                <Paperclip className="w-3 h-3 text-muted-foreground" />
+                                <Button
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() => setViewAttachmentsId(transaction.id)}
+                                  className="h-5 w-5 p-0"
+                                  data-testid={`button-view-attachments-${transaction.id}`}
+                                >
+                                  <Paperclip className="w-3 h-3 text-blue-600 dark:text-blue-400" />
+                                </Button>
                               )}
                             </div>
                             <p className="text-xs text-muted-foreground">
@@ -736,6 +760,90 @@ export default function IncomeExpenses() {
           </CardContent>
         </Card>
         
+        {/* Attachments Viewer Dialog */}
+        {viewAttachmentsId && (() => {
+          const transaction = transactions?.find(t => t.id === viewAttachmentsId);
+          if (!transaction || !transaction.attachments || transaction.attachments.length === 0) return null;
+          
+          return (
+            <AlertDialog open={!!viewAttachmentsId} onOpenChange={() => setViewAttachmentsId(null)}>
+              <AlertDialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
+                <AlertDialogHeader>
+                  <AlertDialogTitle className="text-xl font-bold text-foreground">
+                    {t('transactions.attached_files')} - {transaction.description}
+                  </AlertDialogTitle>
+                  <AlertDialogDescription>
+                    {t('transactions.view_download_files')}
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                
+                <div className="space-y-4 py-4">
+                  {transaction.attachments.map((attachment: string, index: number) => {
+                    try {
+                      const attachmentData = JSON.parse(attachment);
+                      const isImage = attachmentData.type?.startsWith('image/');
+                      
+                      return (
+                        <div key={index} className="border rounded-lg p-4 bg-muted/30 hover:bg-muted/50 transition-colors">
+                          <div className="flex items-start justify-between mb-3">
+                            <div className="flex items-center space-x-3 rtl:space-x-reverse flex-1">
+                              <div className="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
+                                {isImage ? (
+                                  <FileImage className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+                                ) : (
+                                  <Receipt className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+                                )}
+                              </div>
+                              <div className="flex-1 min-w-0">
+                                <p className="text-sm font-medium text-foreground truncate">
+                                  {attachmentData.name}
+                                </p>
+                                <p className="text-xs text-muted-foreground">
+                                  {(attachmentData.size / 1024 / 1024).toFixed(2)} MB
+                                </p>
+                              </div>
+                            </div>
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              onClick={() => downloadAttachment(attachment)}
+                              className="shrink-0"
+                              data-testid={`button-download-${index}`}
+                            >
+                              <ArrowDownRight className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
+                              {t('transactions.download')}
+                            </Button>
+                          </div>
+                          
+                          {/* Image Preview */}
+                          {isImage && (
+                            <div className="mt-3 rounded-lg overflow-hidden border bg-white dark:bg-gray-800">
+                              <img 
+                                src={attachmentData.data} 
+                                alt={attachmentData.name}
+                                className="w-full h-auto max-h-96 object-contain"
+                              />
+                            </div>
+                          )}
+                        </div>
+                      );
+                    } catch (error) {
+                      console.error('Error parsing attachment:', error);
+                      return null;
+                    }
+                  })}
+                </div>
+                
+                <AlertDialogFooter>
+                  <AlertDialogCancel data-testid="button-close-attachments">
+                    {t('actions.close')}
+                  </AlertDialogCancel>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
+          );
+        })()}
+
         {/* Floating Action Button for Quick Add */}
         <div className="fixed bottom-6 left-6 rtl:left-auto rtl:right-6 z-50">
           <DropdownMenu>
