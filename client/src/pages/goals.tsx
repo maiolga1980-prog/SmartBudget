@@ -26,6 +26,8 @@ export default function Goals() {
   const { checkLimit } = usePremiumLimits();
   const [editingGoal, setEditingGoal] = useState<any>(null);
   const [editDialogOpen, setEditDialogOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [showAddGoalDialog, setShowAddGoalDialog] = useState(false);
 
   // Smart default tab selection: start with wishes, fallback to financial if no wishes, then all
   const getDefaultTab = () => {
@@ -176,7 +178,7 @@ export default function Goals() {
             </TabsList>
             
             {/* Action Dropdown Menu */}
-            <DropdownMenu>
+            <DropdownMenu open={dropdownOpen} onOpenChange={setDropdownOpen}>
               <DropdownMenuTrigger asChild>
                 <Button 
                   variant="default" 
@@ -190,8 +192,8 @@ export default function Goals() {
               <DropdownMenuContent align="end" className="w-64 border-2 border-gray-300 dark:border-gray-600 shadow-xl bg-white dark:bg-gray-900">
                 <DropdownMenuItem 
                   onClick={() => {
+                    setDropdownOpen(false);
                     setActiveTab("wishes");
-                    // Trigger wish dialog if WishList component has one
                   }}
                   className="flex items-center gap-3 p-3 font-medium text-gray-900 dark:text-gray-100 hover:bg-pink-50 dark:hover:bg-pink-900/20"
                   data-testid="menu-add-wish"
@@ -206,25 +208,39 @@ export default function Goals() {
                   limit={checkLimit('goals', 0).limit || 5}
                   featureName={t('goals.feature_name')}
                 >
-                  <DropdownMenuItem asChild>
-                    <AddGoalDialog trigger={
-                      <div className="flex items-center gap-3 w-full p-3 text-sm font-medium cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900/20 text-gray-900 dark:text-gray-100 rounded-sm" data-testid="menu-add-goal">
-                        <Plus className="w-5 h-5 text-blue-500" />
-                        <span className="font-semibold">{t('goals.add_goal', 'Add Goal')}</span>
-                      </div>
-                    } />
+                  <DropdownMenuItem 
+                    onClick={() => {
+                      setDropdownOpen(false);
+                      setTimeout(() => setShowAddGoalDialog(true), 100);
+                    }}
+                    className="flex items-center gap-3 p-3 font-medium text-gray-900 dark:text-gray-100 hover:bg-blue-50 dark:hover:bg-blue-900/20"
+                    data-testid="menu-add-goal"
+                  >
+                    <Plus className="w-5 h-5 text-blue-500" />
+                    <span className="text-sm font-semibold">{t('goals.add_goal', 'Add Goal')}</span>
                   </DropdownMenuItem>
                 </PremiumGate>
                 
-                <GoalSelector 
-                  onSelectGoal={handleSelectPopularGoal}
-                  trigger={
-                    <DropdownMenuItem className="flex items-center gap-3 p-3 font-medium text-gray-900 dark:text-gray-100 hover:bg-green-50 dark:hover:bg-green-900/20" data-testid="menu-choose-popular-goal">
-                      <Target className="w-5 h-5 text-green-500" />
-                      <span className="text-sm font-semibold">{t('goals.choose_popular_goal_button', 'Choose Popular Goal')}</span>
-                    </DropdownMenuItem>
-                  }
-                />
+                <DropdownMenuItem 
+                  onClick={() => {
+                    setDropdownOpen(false);
+                  }}
+                  className="p-0"
+                  data-testid="menu-choose-popular-goal-wrapper"
+                >
+                  <GoalSelector 
+                    onSelectGoal={(goal) => {
+                      handleSelectPopularGoal(goal);
+                      setDropdownOpen(false);
+                    }}
+                    trigger={
+                      <div className="flex items-center gap-3 p-3 font-medium text-gray-900 dark:text-gray-100 hover:bg-green-50 dark:hover:bg-green-900/20 w-full" data-testid="menu-choose-popular-goal">
+                        <Target className="w-5 h-5 text-green-500" />
+                        <span className="text-sm font-semibold">{t('goals.choose_popular_goal_button', 'Choose Popular Goal')}</span>
+                      </div>
+                    }
+                  />
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
@@ -379,6 +395,12 @@ export default function Goals() {
         open={editDialogOpen}
         onOpenChange={setEditDialogOpen}
         existingGoal={editingGoal}
+      />
+      
+      {/* Add Goal Dialog */}
+      <AddGoalDialog 
+        open={showAddGoalDialog}
+        onOpenChange={setShowAddGoalDialog}
       />
     </div>
   );
