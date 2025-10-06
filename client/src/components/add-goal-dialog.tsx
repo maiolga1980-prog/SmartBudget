@@ -41,10 +41,11 @@ export function AddGoalDialog({ trigger, existingGoal, open: externalOpen, onOpe
   
   const isOpen = externalOpen !== undefined ? externalOpen : internalOpen;
   const setIsOpen = externalOnOpenChange || setInternalOpen;
-  const isEditing = !!existingGoal;
+  // Only treat as editing if it's a real existing goal (not a template)
+  const isEditing = !!existingGoal && !existingGoal.id?.startsWith('temp-');
 
   const handleDelete = async () => {
-    if (!existingGoal) return;
+    if (!existingGoal || existingGoal.id?.startsWith('temp-')) return;
     
     try {
       await deleteGoal.mutateAsync(existingGoal.id);
@@ -112,7 +113,10 @@ export function AddGoalDialog({ trigger, existingGoal, open: externalOpen, onOpe
         targetDate: data.targetDate || undefined,
       };
 
-      if (isEditing && existingGoal) {
+      // Check if this is a real existing goal (not a template from popular goals)
+      const isRealEdit = isEditing && existingGoal && !existingGoal.id.startsWith('temp-');
+      
+      if (isRealEdit) {
         await updateGoal.mutateAsync({
           id: existingGoal.id,
           data: submitData,

@@ -53,6 +53,7 @@ export default function Goals() {
     const currentLang = i18n.language as 'he' | 'en' | 'ru';
     
     const goalData = {
+      id: `temp-${Date.now()}`,
       name: popularGoal.name[currentLang],
       description: popularGoal.description[currentLang],
       targetAmount: popularGoal.suggestedAmount.toString(),
@@ -62,10 +63,14 @@ export default function Goals() {
       imageUrl: popularGoal.imageUrl || null,
       linkUrl: popularGoal.linkUrl || null,
       linkTitle: popularGoal.linkTitle?.[currentLang] || null,
+      type: 'financial' as const,
+      completed: 'false',
+      userId: '',
     };
 
-    console.log('Creating goal with data:', goalData);
-    createGoal.mutate(goalData);
+    // Open dialog with pre-filled data instead of creating immediately
+    setEditingGoal(goalData);
+    setEditDialogOpen(true);
   };
 
   if (isLoading) {
