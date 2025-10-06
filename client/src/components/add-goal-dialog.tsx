@@ -100,7 +100,8 @@ export function AddGoalDialog({ trigger, existingGoal, open: externalOpen, onOpe
         linkTitle: null,
       });
     }
-  }, [existingGoal, isOpen, form]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [existingGoal, isOpen]);
 
   const watchedType = form.watch("type");
 
