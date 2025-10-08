@@ -272,40 +272,6 @@ export default function IncomeExpenses() {
     });
   };
 
-  // Get yearly chart data
-  const getYearlyChartData = () => {
-    if (!transactions || transactions.length === 0) return [];
-    
-    const currentYear = new Date().getFullYear();
-    const yearStart = startOfYear(new Date(currentYear, 0, 1));
-    const yearEnd = endOfYear(new Date(currentYear, 11, 31));
-    
-    const months = eachMonthOfInterval({ start: yearStart, end: yearEnd });
-    const locale = i18n.language === 'he' ? he : i18n.language === 'ru' ? ru : enUS;
-    
-    return months.map(month => {
-      const monthTransactions = transactions.filter(t => {
-        const transactionDate = new Date(t.date);
-        return transactionDate.getMonth() === month.getMonth() && 
-               transactionDate.getFullYear() === month.getFullYear();
-      });
-      
-      const income = monthTransactions
-        .filter(t => t.type === 'income')
-        .reduce((sum, t) => sum + parseFloat(t.amount), 0);
-      
-      const expenses = monthTransactions
-        .filter(t => t.type === 'expense')
-        .reduce((sum, t) => sum + parseFloat(t.amount), 0);
-      
-      return {
-        month: format(month, 'MMM', { locale }),
-        income,
-        expenses,
-      };
-    });
-  };
-
   const getCategoryTranslationKey = (categoryName: string) => {
     const nameToKeyMap: { [key: string]: string } = {
       "מזון ומשקאות": "food_drinks",
@@ -696,28 +662,6 @@ export default function IncomeExpenses() {
             </Button>
           </div>
         </div>
-
-        {/* Yearly Chart */}
-        {transactions && transactions.length > 0 && (
-          <Card className="mb-6">
-            <CardHeader>
-              <CardTitle>{t('transactions.yearly_overview')}</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={getYearlyChartData()}>
-                  <CartesianGrid strokeDasharray="3 3" />
-                  <XAxis dataKey="month" />
-                  <YAxis />
-                  <ChartTooltip />
-                  <Legend />
-                  <Bar dataKey="income" fill="#10b981" name={t('transactions.income')} />
-                  <Bar dataKey="expenses" fill="#ef4444" name={t('transactions.expense')} />
-                </BarChart>
-              </ResponsiveContainer>
-            </CardContent>
-          </Card>
-        )}
 
         {/* View Selection */}
         <div className="flex justify-center mb-4 sm:mb-6">

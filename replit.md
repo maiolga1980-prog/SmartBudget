@@ -6,7 +6,7 @@ The application follows a clean architecture pattern with separate client and se
 
 # Recent Changes
 
-**October 8, 2025**: Added monthly filtering, CSV export, and yearly chart to Transactions page
+**October 8, 2025**: Added monthly filtering, CSV export, yearly chart, and UI improvements
 - **Monthly Filter**: Added month selector dropdown to filter transactions by specific month
   - Select from "All Months" or specific month/year combinations
   - Uses date-fns with proper locale support (Hebrew, English, Russian)
@@ -14,13 +14,18 @@ The application follows a clean architecture pattern with separate client and se
 - **CSV Export**: Added export button to download monthly transaction data
   - Exports filtered transactions based on selected month
   - CSV format includes: Date, Type, Category, Description, Amount
-  - Filename format: `transactions_[month]_[year].csv` or `transactions_all.csv`
+  - Filename format: `SmartBudget_[month].csv` or `SmartBudget_all.csv`
   - All text properly translated based on user's language
-- **Yearly Chart**: Added bar chart visualization for annual income/expense overview
+- **Yearly Chart**: Added bar chart visualization for annual income/expense overview **on Dashboard page**
   - Shows monthly income and expenses as grouped bars
   - Uses Recharts library with responsive container
   - Automatically aggregates data by month across all transactions
   - Chart displays in user's selected language with month names properly translated
+  - **Relocated from Transactions page to Dashboard for better visibility**
+- **Dropdown Menu Fix**: Fixed text overflow in floating action button dropdown
+  - Increased menu width from 64 to 80 (w-80)
+  - Added whitespace-nowrap to prevent text wrapping
+  - Added shrink-0 to icon containers
 - **Translation Keys**: Added keys for select_month, all_months, export_data, yearly_overview, monthly_trend, and month names
 
 **October 4, 2025**: Added user management system + Improved auth error messages

@@ -1,14 +1,18 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useTranslation } from "react-i18next";
-import { useDashboardSummary } from "@/hooks/use-financial-data";
+import { useDashboardSummary, useTransactions } from "@/hooks/use-financial-data";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Wallet, TrendingUp, TrendingDown, Target, Paperclip } from "lucide-react";
 import { CompactUpgradeButton } from "@/components/upgrade-button";
 import { useLocation } from "wouter";
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip as ChartTooltip, Legend, ResponsiveContainer } from "recharts";
+import { format, startOfYear, endOfYear, eachMonthOfInterval } from "date-fns";
+import { he, ru, enUS } from "date-fns/locale";
 
 export default function Dashboard() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { data: summary, isLoading } = useDashboardSummary();
+  const { data: transactions } = useTransactions();
   const [, setLocation] = useLocation();
 
   if (isLoading) {
@@ -92,6 +96,40 @@ export default function Dashboard() {
 
   const expenseCategories = (summary as any)?.expensesByCategory || {};
   const recentTransactions = (summary as any)?.recentTransactions || [];
+
+  // Get yearly chart data
+  const getYearlyChartData = () => {
+    if (!transactions || transactions.length === 0) return [];
+    
+    const currentYear = new Date().getFullYear();
+    const yearStart = startOfYear(new Date(currentYear, 0, 1));
+    const yearEnd = endOfYear(new Date(currentYear, 11, 31));
+    
+    const months = eachMonthOfInterval({ start: yearStart, end: yearEnd });
+    const locale = i18n.language === 'he' ? he : i18n.language === 'ru' ? ru : enUS;
+    
+    return months.map(month => {
+      const monthTransactions = transactions.filter(t => {
+        const transactionDate = new Date(t.date);
+        return transactionDate.getMonth() === month.getMonth() && 
+               transactionDate.getFullYear() === month.getFullYear();
+      });
+      
+      const income = monthTransactions
+        .filter(t => t.type === 'income')
+        .reduce((sum, t) => sum + parseFloat(t.amount), 0);
+      
+      const expenses = monthTransactions
+        .filter(t => t.type === 'expense')
+        .reduce((sum, t) => sum + parseFloat(t.amount), 0);
+      
+      return {
+        month: format(month, 'MMM', { locale }),
+        income,
+        expenses,
+      };
+    });
+  };
 
   return (
     <div className="p-3 sm:p-4 lg:p-8 fade-in" data-testid="page-dashboard">
@@ -196,6 +234,28 @@ export default function Dashboard() {
             </CardContent>
           </Card>
         </div>
+
+        {/* Yearly Chart */}
+        {transactions && transactions.length > 0 && (
+          <Card className="mb-6">
+            <CardHeader>
+              <CardTitle>{t('transactions.yearly_overview')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ResponsiveContainer width="100%" height={300}>
+                <BarChart data={getYearlyChartData()}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="month" />
+                  <YAxis />
+                  <ChartTooltip />
+                  <Legend />
+                  <Bar dataKey="income" fill="#10b981" name={t('transactions.income')} />
+                  <Bar dataKey="expenses" fill="#ef4444" name={t('transactions.expense')} />
+                </BarChart>
+              </ResponsiveContainer>
+            </CardContent>
+          </Card>
+        )}
 
         {/* Charts and Recent Activity */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
