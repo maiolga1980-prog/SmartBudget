@@ -1105,7 +1105,7 @@ export default function IncomeExpenses() {
             </Tooltip>
             <DropdownMenuContent 
               align="start" 
-              className="w-64 p-2 bg-white dark:bg-gray-900 border-2 border-primary shadow-2xl" 
+              className="w-80 p-2 bg-white dark:bg-gray-900 border-2 border-primary shadow-2xl" 
               data-testid="menu-quick-add"
             >
               <DropdownMenuItem
@@ -1116,10 +1116,10 @@ export default function IncomeExpenses() {
                 className="flex items-center gap-3 py-4 px-4 mb-1 rounded-lg bg-gradient-to-r from-green-50 to-green-100 dark:from-green-900/30 dark:to-green-800/30 border-2 border-green-300 dark:border-green-600 hover:border-green-500 dark:hover:border-green-400 hover:shadow-lg transition-all cursor-pointer"
                 data-testid="menu-add-income"
               >
-                <div className="flex items-center justify-center w-10 h-10 rounded-full bg-green-500 dark:bg-green-600">
+                <div className="flex items-center justify-center w-10 h-10 rounded-full bg-green-500 dark:bg-green-600 shrink-0">
                   <ArrowUpRight className="w-6 h-6 text-white font-bold" />
                 </div>
-                <span className="text-lg font-bold text-green-700 dark:text-green-300">{t('transactions.add_income')}</span>
+                <span className="text-lg font-bold text-green-700 dark:text-green-300 whitespace-nowrap">{t('transactions.add_income')}</span>
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() => {
@@ -1129,10 +1129,10 @@ export default function IncomeExpenses() {
                 className="flex items-center gap-3 py-4 px-4 mb-1 rounded-lg bg-gradient-to-r from-red-50 to-red-100 dark:from-red-900/30 dark:to-red-800/30 border-2 border-red-300 dark:border-red-600 hover:border-red-500 dark:hover:border-red-400 hover:shadow-lg transition-all cursor-pointer"
                 data-testid="menu-add-expense"
               >
-                <div className="flex items-center justify-center w-10 h-10 rounded-full bg-red-500 dark:bg-red-600">
+                <div className="flex items-center justify-center w-10 h-10 rounded-full bg-red-500 dark:bg-red-600 shrink-0">
                   <ArrowDownRight className="w-6 h-6 text-white font-bold" />
                 </div>
-                <span className="text-lg font-bold text-red-700 dark:text-red-300">{t('transactions.add_expense')}</span>
+                <span className="text-lg font-bold text-red-700 dark:text-red-300 whitespace-nowrap">{t('transactions.add_expense')}</span>
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() => {
@@ -1142,10 +1142,10 @@ export default function IncomeExpenses() {
                 className="flex items-center gap-3 py-4 px-4 rounded-lg bg-gradient-to-r from-blue-50 to-blue-100 dark:from-blue-900/30 dark:to-blue-800/30 border-2 border-blue-300 dark:border-blue-600 hover:border-blue-500 dark:hover:border-blue-400 hover:shadow-lg transition-all cursor-pointer"
                 data-testid="menu-add-general"
               >
-                <div className="flex items-center justify-center w-10 h-10 rounded-full bg-blue-500 dark:bg-blue-600">
+                <div className="flex items-center justify-center w-10 h-10 rounded-full bg-blue-500 dark:bg-blue-600 shrink-0">
                   <Plus className="w-6 h-6 text-white font-bold" />
                 </div>
-                <span className="text-lg font-bold text-blue-700 dark:text-blue-300">{t('transactions.add_transaction')}</span>
+                <span className="text-lg font-bold text-blue-700 dark:text-blue-300 whitespace-nowrap">{t('transactions.add_transaction')}</span>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
