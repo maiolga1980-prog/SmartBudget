@@ -575,19 +575,19 @@ export default function IncomeExpenses() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
                   <Button
                     onClick={() => handleTypeSelection('income')}
-                    className="h-24 sm:h-32 flex flex-col items-center justify-center gap-2 sm:gap-3 bg-green-500 hover:bg-green-600 text-white shadow-lg"
+                    className="h-24 sm:h-32 flex flex-col items-center justify-center gap-2 sm:gap-3 bg-green-500 hover:bg-green-600 text-white shadow-lg px-4 overflow-visible"
                     data-testid="button-select-income"
                   >
-                    <ArrowUpRight className="w-10 h-10 sm:w-12 sm:h-12" />
-                    <span className="text-lg sm:text-xl font-bold">{t('transactions.add_income')}</span>
+                    <ArrowUpRight className="w-10 h-10 sm:w-12 sm:h-12 shrink-0" />
+                    <span className="text-lg sm:text-xl font-bold whitespace-normal text-center">{t('transactions.add_income')}</span>
                   </Button>
                   <Button
                     onClick={() => handleTypeSelection('expense')}
-                    className="h-24 sm:h-32 flex flex-col items-center justify-center gap-2 sm:gap-3 bg-red-500 hover:bg-red-600 text-white shadow-lg"
+                    className="h-24 sm:h-32 flex flex-col items-center justify-center gap-2 sm:gap-3 bg-red-500 hover:bg-red-600 text-white shadow-lg px-4 overflow-visible"
                     data-testid="button-select-expense"
                   >
-                    <ArrowDownRight className="w-10 h-10 sm:w-12 sm:h-12" />
-                    <span className="text-lg sm:text-xl font-bold">{t('transactions.add_expense')}</span>
+                    <ArrowDownRight className="w-10 h-10 sm:w-12 sm:h-12 shrink-0" />
+                    <span className="text-lg sm:text-xl font-bold whitespace-normal text-center">{t('transactions.add_expense')}</span>
                   </Button>
                 </div>
                 <div className="mt-3 sm:mt-4 flex justify-end">
