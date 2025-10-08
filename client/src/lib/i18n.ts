@@ -76,7 +76,14 @@ const he = {
     "share_attachment_text": "קובץ מצורף מ-SmartBudget",
     "link_copied": "הקישור הועתק",
     "link_copied_description": "קישור הקובץ הועתק ללוח. אפשר להדביק אותו איפה שרוצה",
-    "share_error": "שגיאה בשיתוף הקובץ"
+    "share_error": "שגיאה בשיתוף הקובץ",
+    "select_month": "בחר חודש",
+    "all_months": "כל החודשים",
+    "export_data": "ייצוא נתונים",
+    "export_month_data": "ייצא נתוני חודש",
+    "yearly_overview": "סקירה שנתית",
+    "monthly_income_expenses": "הכנסות והוצאות חודשיות",
+    "month": "חודש"
   },
   "savings": {
     "title": "חסכונות",
@@ -869,7 +876,14 @@ const en = {
     "share_attachment_text": "Attached file from SmartBudget",
     "link_copied": "Link Copied",
     "link_copied_description": "File link copied to clipboard. You can paste it anywhere",
-    "share_error": "Error sharing file"
+    "share_error": "Error sharing file",
+    "select_month": "Select Month",
+    "all_months": "All Months",
+    "export_data": "Export Data",
+    "export_month_data": "Export Month Data",
+    "yearly_overview": "Yearly Overview",
+    "monthly_income_expenses": "Monthly Income & Expenses",
+    "month": "Month"
   },
   "savings": {
     "title": "Savings",
@@ -1635,7 +1649,14 @@ const ru = {
     "share_attachment_text": "Прикрепленный файл из SmartBudget",
     "link_copied": "Ссылка скопирована",
     "link_copied_description": "Ссылка на файл скопирована в буфер обмена. Можно вставить её где угодно",
-    "share_error": "Ошибка при отправке файла"
+    "share_error": "Ошибка при отправке файла",
+    "select_month": "Выбрать месяц",
+    "all_months": "Все месяцы",
+    "export_data": "Экспорт данных",
+    "export_month_data": "Экспорт данных за месяц",
+    "yearly_overview": "Годовой обзор",
+    "monthly_income_expenses": "Ежемесячные доходы и расходы",
+    "month": "Месяц"
   },
   "savings": {
     "title": "Сбережения",

@@ -20,8 +20,12 @@ import {
   Coffee, Scissors, Dumbbell, Paintbrush, Plane, 
   Fuel, Wrench, Pill, PawPrint, Coins, HousePlus, 
   Calculator, Presentation, Globe, Bitcoin, 
-  Dice6, ShoppingCart, FileImage, Stethoscope, ArrowUpRight, ArrowDownRight, Share2
+  Dice6, ShoppingCart, FileImage, Stethoscope, ArrowUpRight, ArrowDownRight, Share2, Download, Calendar as CalendarIcon
 } from "lucide-react";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { format, startOfMonth, endOfMonth, startOfYear, endOfYear, eachMonthOfInterval } from "date-fns";
+import { he, enUS, ru } from 'date-fns/locale';
+import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip as ChartTooltip, Legend, ResponsiveContainer } from "recharts";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -67,6 +71,7 @@ export default function IncomeExpenses() {
   const [showTypeSelector, setShowTypeSelector] = useState(false);
   const [openDialogId, setOpenDialogId] = useState<string | null>(null);
   const [viewAttachmentsId, setViewAttachmentsId] = useState<string | null>(null);
+  const [selectedMonth, setSelectedMonth] = useState<string>('all');
   const formRef = useRef<HTMLDivElement>(null);
 
   // Auto-scroll to form when it opens
@@ -175,6 +180,131 @@ export default function IncomeExpenses() {
   };
 
   const overview = calculateOverview();
+
+  // Filter transactions by selected month
+  const getFilteredTransactions = () => {
+    if (!transactions) return [];
+    
+    let filtered = transactions;
+    
+    // Filter by month if selected
+    if (selectedMonth !== 'all') {
+      const [year, month] = selectedMonth.split('-');
+      filtered = filtered.filter(t => {
+        const transactionDate = new Date(t.date);
+        return transactionDate.getFullYear() === parseInt(year) && 
+               transactionDate.getMonth() === parseInt(month) - 1;
+      });
+    }
+    
+    // Filter by type
+    if (selectedView !== 'all') {
+      filtered = filtered.filter(t => t.type === selectedView);
+    }
+    
+    return filtered;
+  };
+
+  // Get available months from transactions
+  const getAvailableMonths = () => {
+    if (!transactions || transactions.length === 0) return [];
+    
+    const months = new Set<string>();
+    transactions.forEach(t => {
+      const date = new Date(t.date);
+      const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+      months.add(monthKey);
+    });
+    
+    return Array.from(months).sort().reverse();
+  };
+
+  // Export transactions to CSV
+  const exportToCSV = () => {
+    const dataToExport = getFilteredTransactions();
+    
+    if (dataToExport.length === 0) {
+      toast({
+        variant: "destructive",
+        title: t('messages.error'),
+        description: t('transactions.no_transactions'),
+      });
+      return;
+    }
+    
+    // CSV headers
+    const headers = [
+      t('transactions.date'),
+      t('transactions.type'),
+      t('transactions.category'),
+      t('transactions.description'),
+      t('transactions.amount')
+    ].join(',');
+    
+    // CSV rows
+    const rows = dataToExport.map(transaction => {
+      const categoryKey = getCategoryTranslationKey(transaction.category);
+      return [
+        formatDate(transaction.date),
+        t(`transactions.${transaction.type}`),
+        t(`categories.${categoryKey}`),
+        `"${transaction.description || ''}"`,
+        transaction.amount
+      ].join(',');
+    });
+    
+    const csvContent = [headers, ...rows].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    
+    const monthLabel = selectedMonth === 'all' ? 'all' : selectedMonth;
+    link.setAttribute('href', url);
+    link.setAttribute('download', `SmartBudget_${monthLabel}.csv`);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    
+    toast({
+      title: t('messages.success'),
+      description: t('transactions.export_month_data'),
+    });
+  };
+
+  // Get yearly chart data
+  const getYearlyChartData = () => {
+    if (!transactions || transactions.length === 0) return [];
+    
+    const currentYear = new Date().getFullYear();
+    const yearStart = startOfYear(new Date(currentYear, 0, 1));
+    const yearEnd = endOfYear(new Date(currentYear, 11, 31));
+    
+    const months = eachMonthOfInterval({ start: yearStart, end: yearEnd });
+    const locale = i18n.language === 'he' ? he : i18n.language === 'ru' ? ru : enUS;
+    
+    return months.map(month => {
+      const monthTransactions = transactions.filter(t => {
+        const transactionDate = new Date(t.date);
+        return transactionDate.getMonth() === month.getMonth() && 
+               transactionDate.getFullYear() === month.getFullYear();
+      });
+      
+      const income = monthTransactions
+        .filter(t => t.type === 'income')
+        .reduce((sum, t) => sum + parseFloat(t.amount), 0);
+      
+      const expenses = monthTransactions
+        .filter(t => t.type === 'expense')
+        .reduce((sum, t) => sum + parseFloat(t.amount), 0);
+      
+      return {
+        month: format(month, 'MMM', { locale }),
+        income,
+        expenses,
+      };
+    });
+  };
 
   const getCategoryTranslationKey = (categoryName: string) => {
     const nameToKeyMap: { [key: string]: string } = {
@@ -343,11 +473,8 @@ export default function IncomeExpenses() {
     return grouped;
   };
 
-  // Filter transactions based on selected view
-  const filteredTransactions = transactions?.filter(txn => {
-    if (selectedView === 'all') return true;
-    return txn.type === selectedView;
-  }) || [];
+  // Filter transactions based on selected view and month
+  const filteredTransactions = getFilteredTransactions();
 
   const groupedTransactions = groupTransactionsByCategory(filteredTransactions);
 
@@ -532,6 +659,65 @@ export default function IncomeExpenses() {
           </div>
         )}
 
+
+        {/* Month Selector and Export */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 w-full sm:w-auto">
+            <div className="flex items-center gap-2 w-full sm:w-auto">
+              <CalendarIcon className="w-5 h-5 text-muted-foreground" />
+              <Select value={selectedMonth} onValueChange={setSelectedMonth}>
+                <SelectTrigger className="w-full sm:w-[200px]" data-testid="select-month">
+                  <SelectValue placeholder={t('transactions.select_month')} />
+                </SelectTrigger>
+                <SelectContent className="bg-white dark:bg-gray-900">
+                  <SelectItem value="all">{t('transactions.all_months')}</SelectItem>
+                  {getAvailableMonths().map(month => {
+                    const [year, monthNum] = month.split('-');
+                    const date = new Date(parseInt(year), parseInt(monthNum) - 1);
+                    const locale = i18n.language === 'he' ? he : i18n.language === 'ru' ? ru : enUS;
+                    const monthLabel = format(date, 'MMMM yyyy', { locale });
+                    return (
+                      <SelectItem key={month} value={month}>
+                        {monthLabel}
+                      </SelectItem>
+                    );
+                  })}
+                </SelectContent>
+              </Select>
+            </div>
+            <Button
+              onClick={exportToCSV}
+              variant="outline"
+              className="w-full sm:w-auto"
+              data-testid="button-export"
+            >
+              <Download className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
+              {t('transactions.export_data')}
+            </Button>
+          </div>
+        </div>
+
+        {/* Yearly Chart */}
+        {transactions && transactions.length > 0 && (
+          <Card className="mb-6">
+            <CardHeader>
+              <CardTitle>{t('transactions.yearly_overview')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ResponsiveContainer width="100%" height={300}>
+                <BarChart data={getYearlyChartData()}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="month" />
+                  <YAxis />
+                  <ChartTooltip />
+                  <Legend />
+                  <Bar dataKey="income" fill="#10b981" name={t('transactions.income')} />
+                  <Bar dataKey="expenses" fill="#ef4444" name={t('transactions.expense')} />
+                </BarChart>
+              </ResponsiveContainer>
+            </CardContent>
+          </Card>
+        )}
 
         {/* View Selection */}
         <div className="flex justify-center mb-4 sm:mb-6">
