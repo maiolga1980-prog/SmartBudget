@@ -6,6 +6,23 @@ The application follows a clean architecture pattern with separate client and se
 
 # Recent Changes
 
+**October 8, 2025**: Added monthly filtering, CSV export, and yearly chart to Transactions page
+- **Monthly Filter**: Added month selector dropdown to filter transactions by specific month
+  - Select from "All Months" or specific month/year combinations
+  - Uses date-fns with proper locale support (Hebrew, English, Russian)
+  - Filter applies to both transaction list and export functionality
+- **CSV Export**: Added export button to download monthly transaction data
+  - Exports filtered transactions based on selected month
+  - CSV format includes: Date, Type, Category, Description, Amount
+  - Filename format: `transactions_[month]_[year].csv` or `transactions_all.csv`
+  - All text properly translated based on user's language
+- **Yearly Chart**: Added bar chart visualization for annual income/expense overview
+  - Shows monthly income and expenses as grouped bars
+  - Uses Recharts library with responsive container
+  - Automatically aggregates data by month across all transactions
+  - Chart displays in user's selected language with month names properly translated
+- **Translation Keys**: Added keys for select_month, all_months, export_data, yearly_overview, monthly_trend, and month names
+
 **October 4, 2025**: Added user management system + Improved auth error messages
 - **User Management in Admin Panel**: Added ability to delete users from `/admin` page
   - Delete button appears next to each user in the admin panel
