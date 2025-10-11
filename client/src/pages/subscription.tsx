@@ -62,11 +62,12 @@ const SubscribeForm = ({ selectedPlan }: { selectedPlan: SubscriptionPlan }) => 
     setIsLoading(true);
 
     try {
-      const { error } = await stripe.confirmPayment({
+      const { error, paymentIntent } = await stripe.confirmPayment({
         elements,
         confirmParams: {
-          return_url: window.location.origin + '/subscription/success',
+          return_url: `${window.location.origin}/subscription?payment=success`,
         },
+        redirect: 'if_required',
       });
 
       if (error) {
@@ -75,11 +76,25 @@ const SubscribeForm = ({ selectedPlan }: { selectedPlan: SubscriptionPlan }) => 
           description: error.message,
           variant: "destructive",
         });
-      } else {
-        toast({
-          title: t('subscription.payment_successful'),
-          description: t('subscription.welcome_message'),
-        });
+      } else if (paymentIntent && paymentIntent.status === 'succeeded') {
+        // Payment successful - update user subscription status
+        try {
+          await apiRequest("POST", "/api/payment-success", {
+            paymentIntentId: paymentIntent.id
+          });
+          
+          toast({
+            title: t('subscription.payment_successful'),
+            description: t('subscription.welcome_message'),
+          });
+          
+          // Reload page to show active subscription
+          setTimeout(() => {
+            window.location.href = '/';
+          }, 2000);
+        } catch (apiError) {
+          console.error('Error updating subscription:', apiError);
+        }
       }
     } catch (error: any) {
       toast({

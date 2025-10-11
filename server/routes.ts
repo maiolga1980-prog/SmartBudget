@@ -894,6 +894,48 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Payment success - update subscription status
+  app.post("/api/payment-success", async (req, res) => {
+    if (!req.isAuthenticated()) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    try {
+      const { paymentIntentId } = req.body;
+      const user = req.user as any;
+
+      if (!stripe) {
+        return res.status(503).json({ message: "Payment service unavailable" });
+      }
+
+      // Verify payment intent with Stripe
+      const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId);
+
+      if (paymentIntent.status === 'succeeded') {
+        // Update user subscription status
+        await storage.updateUserStripeInfo(user.id, {
+          stripeCustomerId: paymentIntent.customer as string || '',
+          stripeSubscriptionId: paymentIntent.id,
+          subscriptionStatus: 'active'
+        });
+
+        res.json({ 
+          success: true, 
+          message: "Subscription activated successfully" 
+        });
+      } else {
+        res.status(400).json({ 
+          success: false, 
+          message: "Payment not completed" 
+        });
+      }
+    } catch (error: any) {
+      res.status(500).json({ 
+        message: "Error processing payment: " + error.message 
+      });
+    }
+  });
+
   // Get subscription status
   app.get("/api/subscription/status", async (req, res) => {
     if (!req.isAuthenticated()) {
