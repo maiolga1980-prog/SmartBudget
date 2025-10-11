@@ -314,19 +314,21 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
                 </div>
               ) : (
                 <div className="space-y-3">
-                  <div className="flex gap-2">
+                  <div className="flex flex-col sm:flex-row gap-2">
                     <Input
                       placeholder={t('subscription.enter_coupon_code')}
                       value={couponCode}
                       onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
                       className="flex-1"
                       onKeyDown={(e) => e.key === 'Enter' && handleValidateCoupon()}
+                      data-testid="input-coupon-code"
                     />
                     <Button
                       onClick={handleValidateCoupon}
                       disabled={!couponCode.trim() || couponLoading}
                       variant="outline"
-                      className="bg-amber-500 hover:bg-amber-600 text-white border-amber-500 hover:border-amber-600"
+                      className="bg-amber-500 hover:bg-amber-600 text-white border-amber-500 hover:border-amber-600 shrink-0"
+                      data-testid="button-apply-coupon"
                     >
                       {couponLoading ? t('subscription.checking_coupon') : t('subscription.apply_coupon')}
                     </Button>
