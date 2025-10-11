@@ -80,11 +80,15 @@ export const insertTransactionSchema = createInsertSchema(transactions).omit({
   userId: true,
   date: true,
 }).extend({
-  date: z.union([z.string(), z.date()]).optional().transform((val) => {
-    if (!val) return new Date();
-    if (typeof val === 'string') return new Date(val);
-    return val;
-  }),
+  date: z.preprocess(
+    (val) => {
+      if (!val) return new Date();
+      if (typeof val === 'string') return new Date(val);
+      if (val instanceof Date) return val;
+      return new Date();
+    },
+    z.date()
+  ),
 });
 
 export const insertSavingsGoalSchema = createInsertSchema(savingsGoals).omit({
@@ -100,11 +104,15 @@ export const insertGoalSchema = createInsertSchema(goals).omit({
 }).extend({
   targetAmount: z.string().optional().transform((val) => val || undefined),
   currentAmount: z.string().optional().transform((val) => val || "0"),
-  targetDate: z.union([z.string(), z.date()]).optional().transform((val) => {
-    if (!val) return undefined;
-    if (typeof val === 'string') return new Date(val);
-    return val;
-  }),
+  targetDate: z.preprocess(
+    (val) => {
+      if (!val) return undefined;
+      if (typeof val === 'string') return new Date(val);
+      if (val instanceof Date) return val;
+      return undefined;
+    },
+    z.date().optional()
+  ),
 });
 
 export const insertCategorySchema = createInsertSchema(categories).omit({
