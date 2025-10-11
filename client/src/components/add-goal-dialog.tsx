@@ -111,7 +111,7 @@ export function AddGoalDialog({ trigger, existingGoal, open: externalOpen, onOpe
         ...data,
         targetAmount: data.type === "wish" ? undefined : (data.targetAmount?.toString() || "0"),
         currentAmount: data.type === "wish" ? "0" : (data.currentAmount?.toString() || "0"),
-        targetDate: data.targetDate || undefined,
+        targetDate: data.targetDate ? data.targetDate.toISOString() : undefined,
       };
 
       // Check if this is a real existing goal (not a template from popular goals)
