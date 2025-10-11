@@ -6,6 +6,24 @@ SmartBudget is a full-stack personal finance management application built with R
 
 Preferred communication style: Simple, everyday language.
 
+# Recent Changes
+
+**October 11, 2025**: Complete payment system integration and testing
+- **Stripe Integration**: Successfully configured and tested Stripe payment system
+  - Configured TEST API keys (STRIPE_SECRET_KEY, VITE_STRIPE_PUBLIC_KEY) via Replit Secrets
+  - Fixed payment confirmation flow with `redirect: 'if_required'`
+  - Created `/api/payment-success` endpoint to handle successful payments
+  - Payment successfully updates user subscription status to 'active'
+  - Automatic redirect to dashboard after successful payment
+  - Tested end-to-end payment flow with Stripe test card (4242 4242 4242 4242)
+  - Full subscription activation working correctly
+- **Translation Keys Fix**: Fixed missing translation keys in subscription/upgrade modal
+  - Added all missing keys to subscription section: enter_coupon_code, have_coupon_code, promo_hint_title, promo_hint_desc, use_code, order_summary, yearly_savings, checking_coupon, apply_coupon, coupon_applied
+  - Added feature description keys: first_month_free_badge, feature_unlimited_limits, feature_all_powerful, feature_dedicated_support
+  - All keys properly translated in Hebrew, English, and Russian
+  - Fixed mobile display showing raw translation keys (subscription.xxx) instead of translated text
+  - Coupon input, promo hints, and order summary now display correctly in all languages
+
 # System Architecture
 
 ## Frontend Architecture
