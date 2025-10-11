@@ -318,6 +318,7 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
       const formattedData = {
         ...data,
         amount: data.amount.toString(),
+        date: data.date ? (data.date instanceof Date ? data.date.toISOString() : data.date) : new Date().toISOString(),
         attachments: attachmentData.map(att => JSON.stringify(att)),
       };
 

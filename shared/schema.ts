@@ -78,6 +78,13 @@ export const wishList = pgTable("wish_list", {
 export const insertTransactionSchema = createInsertSchema(transactions).omit({
   id: true,
   userId: true,
+  date: true,
+}).extend({
+  date: z.union([z.string(), z.date()]).optional().transform((val) => {
+    if (!val) return new Date();
+    if (typeof val === 'string') return new Date(val);
+    return val;
+  }),
 });
 
 export const insertSavingsGoalSchema = createInsertSchema(savingsGoals).omit({
@@ -89,6 +96,7 @@ export const insertGoalSchema = createInsertSchema(goals).omit({
   id: true,
   userId: true,
   createdAt: true,
+  targetDate: true,
 }).extend({
   targetAmount: z.string().optional().transform((val) => val || undefined),
   currentAmount: z.string().optional().transform((val) => val || "0"),
