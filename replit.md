@@ -6,6 +6,14 @@ The application follows a clean architecture pattern with separate client and se
 
 # Recent Changes
 
+**October 11, 2025**: Fixed subscription modal translation keys for mobile display
+- **Translation Keys Fix**: Fixed missing translation keys in subscription/upgrade modal
+  - Added all missing keys to subscription section: enter_coupon_code, have_coupon_code, promo_hint_title, promo_hint_desc, use_code, order_summary, yearly_savings, checking_coupon, apply_coupon, coupon_applied
+  - Added feature description keys: first_month_free_badge, feature_unlimited_limits, feature_all_powerful, feature_dedicated_support
+  - All keys properly translated in Hebrew, English, and Russian
+  - Fixed mobile display showing raw translation keys (subscription.xxx) instead of translated text
+  - Coupon input, promo hints, and order summary now display correctly in all languages
+
 **October 8, 2025**: Added monthly filtering, CSV export, yearly chart, and UI improvements
 - **Monthly Filter**: Added month selector dropdown to filter transactions by specific month
   - Select from "All Months" or specific month/year combinations
