@@ -193,16 +193,40 @@ export function PremiumGate({
             </div>
 
             {/* Coupon Input */}
-            <div className="flex gap-2 items-center">
-              <Tag className="w-5 h-5 text-gray-500" />
-              <Input
-                type="text"
-                placeholder={t('premium_gate.coupon_hint')}
-                value={couponCode}
-                onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                className="flex-1"
-                data-testid="input-coupon-code"
-              />
+            <div className="space-y-2">
+              <div className="flex flex-col sm:flex-row gap-2 items-stretch sm:items-center">
+                <Tag className="w-5 h-5 text-gray-500 shrink-0" />
+                <Input
+                  type="text"
+                  placeholder={t('premium_gate.coupon_hint')}
+                  value={couponCode}
+                  onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && couponCode.trim()) {
+                      // Just show the code was entered - actual validation happens on payment page
+                      alert(`✅ Coupon code: ${couponCode}`);
+                    }
+                  }}
+                  className="flex-1"
+                  data-testid="input-coupon-code"
+                />
+                <Button
+                  variant="outline"
+                  className="bg-amber-500 hover:bg-amber-600 text-white border-amber-500 hover:border-amber-600 shrink-0"
+                  onClick={() => {
+                    if (couponCode.trim()) {
+                      alert(`✅ קוד קופון: ${couponCode}\n\nהקוד ישמר ויוחל בתשלום!`);
+                    }
+                  }}
+                  disabled={!couponCode.trim()}
+                  data-testid="button-apply-coupon"
+                >
+                  {t('subscription.apply_coupon')}
+                </Button>
+              </div>
+              <p className="text-xs text-muted-foreground px-7">
+                💡 {t('premium_gate.coupon_hint_text', { default: 'הזן קופון ולחץ "החל קופון" או Enter' })}
+              </p>
             </div>
 
             {/* Action Buttons */}
