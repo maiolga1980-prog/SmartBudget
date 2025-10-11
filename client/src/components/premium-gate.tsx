@@ -13,8 +13,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Crown, Check, CreditCard, X, Tag } from "lucide-react";
 import { Link } from "wouter";
-import { PRICING_BY_LANG } from "@/data/pricing";
-import { formatCurrency } from "@/utils/currency";
+import { formatCurrency, getPricingForLanguage, type SupportedLanguage } from "@/utils/currency";
 
 interface PremiumGateProps {
   isBlocked: boolean;
@@ -38,8 +37,14 @@ export function PremiumGate({
   const [couponCode, setCouponCode] = useState("");
   
   // Get pricing based on current language
-  const currentLang = (i18n.language as 'he' | 'en' | 'ru') || 'he';
-  const pricing = PRICING_BY_LANG[currentLang];
+  const currentLang = (i18n.language || 'he') as SupportedLanguage;
+  const pricing = getPricingForLanguage(currentLang) || {
+    MONTHLY_PRICE: 35,
+    YEARLY_PRICE: 350,
+    ORIGINAL_YEARLY_PRICE: 700,
+    DISCOUNT_PERCENT: 50,
+    YEARLY_SAVINGS: 350
+  };
 
   const closeModal = () => {
     setShowUpgradeModal(false);
