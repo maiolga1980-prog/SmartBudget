@@ -912,16 +912,44 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId);
 
       if (paymentIntent.status === 'succeeded') {
-        // Update user subscription status
+        // Update user subscription status in database
         await storage.updateUserStripeInfo(user.id, {
           stripeCustomerId: paymentIntent.customer as string || '',
           stripeSubscriptionId: paymentIntent.id,
           subscriptionStatus: 'active'
         });
 
+        // Get updated user data from database
+        const updatedUser = await storage.getUser(user.id);
+        
+        if (updatedUser) {
+          // Update session with new user data
+          req.login({
+            id: updatedUser.id,
+            username: updatedUser.username,
+            email: updatedUser.email,
+            subscriptionStatus: updatedUser.subscriptionStatus,
+            trialStartDate: updatedUser.trialStartDate || null,
+            trialEndDate: updatedUser.trialEndDate || null,
+            createdAt: updatedUser.createdAt,
+          }, (err) => {
+            if (err) {
+              console.error('Error updating session:', err);
+            }
+          });
+        }
+
         res.json({ 
           success: true, 
-          message: "Subscription activated successfully" 
+          message: "Subscription activated successfully",
+          user: {
+            id: updatedUser?.id,
+            username: updatedUser?.username,
+            email: updatedUser?.email,
+            subscriptionStatus: updatedUser?.subscriptionStatus,
+            trialStartDate: updatedUser?.trialStartDate || null,
+            trialEndDate: updatedUser?.trialEndDate || null,
+          }
         });
       } else {
         res.status(400).json({ 

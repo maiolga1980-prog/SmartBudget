@@ -6,11 +6,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
-import { Check, Crown, CreditCard, AlertTriangle } from "lucide-react";
-import { apiRequest } from "@/lib/queryClient";
+import { Input } from "@/components/ui/input";
+import { Check, Crown, CreditCard, AlertTriangle, Tag, X } from "lucide-react";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { PRICING_BY_LANG, CURRENCY_BY_LANG, type SupportedLanguage } from "@/data/pricing";
 import { formatCurrency, getPricingForLanguage } from "@/utils/currency";
+import { useLocation } from "wouter";
 import { 
   AlertDialog, 
   AlertDialogAction, 
@@ -51,6 +53,7 @@ const SubscribeForm = ({ selectedPlan }: { selectedPlan: SubscriptionPlan }) => 
   const { toast } = useToast();
   const { t, i18n } = useGenderedTranslation();
   const [isLoading, setIsLoading] = useState(false);
+  const [, setLocation] = useLocation();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -83,15 +86,20 @@ const SubscribeForm = ({ selectedPlan }: { selectedPlan: SubscriptionPlan }) => 
             paymentIntentId: paymentIntent.id
           });
           
+          // Invalidate user cache to refresh subscription status everywhere
+          await queryClient.invalidateQueries({ queryKey: ['/api/user'] });
+          await queryClient.invalidateQueries({ queryKey: ['/api/usage-limits'] });
+          await queryClient.invalidateQueries({ queryKey: ['/api/subscription/status'] });
+          
           toast({
             title: t('subscription.payment_successful'),
             description: t('subscription.welcome_message'),
           });
           
-          // Reload page to show active subscription
+          // Navigate to home page to show updated subscription status
           setTimeout(() => {
-            window.location.href = '/';
-          }, 2000);
+            setLocation('/');
+          }, 1500);
         } catch (apiError) {
           console.error('Error updating subscription:', apiError);
         }
@@ -153,6 +161,9 @@ export default function Subscription() {
   const [clientSecret, setClientSecret] = useState("");
   const [subscriptionStatus, setSubscriptionStatus] = useState<string>("");
   const [isCanceling, setIsCanceling] = useState(false);
+  const [couponCode, setCouponCode] = useState("");
+  const [appliedCoupon, setAppliedCoupon] = useState<any>(null);
+  const [couponLoading, setCouponLoading] = useState(false);
   const { toast } = useToast();
 
   // Get language-specific pricing
@@ -254,6 +265,34 @@ export default function Subscription() {
     }
   }, [t, plans]);
 
+  const handleValidateCoupon = async () => {
+    if (!couponCode.trim()) return;
+    
+    setCouponLoading(true);
+    try {
+      const response = await apiRequest("POST", "/api/validate-coupon", {
+        code: couponCode.trim().toUpperCase()
+      });
+
+      if (response.ok) {
+        const couponData = await response.json();
+        setAppliedCoupon(couponData);
+        toast({
+          title: t('subscription.coupon_applied_success'),
+          description: couponData.description,
+        });
+      }
+    } catch (error: any) {
+      toast({
+        title: t('subscription.invalid_coupon_code'),
+        description: error.message || t('subscription.coupon_invalid_expired'),
+        variant: "destructive",
+      });
+    } finally {
+      setCouponLoading(false);
+    }
+  };
+
   const handlePlanSelect = async (plan: SubscriptionPlan) => {
     if (!stripePromise) {
       toast({
@@ -269,7 +308,8 @@ export default function Subscription() {
     try {
       const response = await apiRequest("POST", "/api/create-subscription", { 
         planId: plan.id,
-        interval: plan.interval
+        interval: plan.interval,
+        couponCode: appliedCoupon?.code || null
       });
       const data = await response.json();
       
@@ -418,6 +458,63 @@ export default function Subscription() {
           </CardContent>
         </Card>
       )}
+
+      {/* Coupon Section */}
+      <Card className="mb-8 max-w-2xl mx-auto bg-gradient-to-r from-yellow-50 to-amber-50 dark:from-yellow-950/20 dark:to-amber-950/20 border-yellow-200 dark:border-yellow-800">
+        <CardContent className="p-6">
+          <div className="flex items-center gap-2 mb-4">
+            <Tag className="w-5 h-5 text-amber-600" />
+            <h3 className="text-lg font-semibold text-amber-800 dark:text-amber-200">
+              {t('subscription.have_coupon_code')}
+            </h3>
+          </div>
+          
+          {appliedCoupon ? (
+            <div className="bg-green-100 dark:bg-green-900/20 border border-green-300 dark:border-green-700 rounded-lg p-4 flex items-center justify-between">
+              <div>
+                <p className="font-semibold text-green-800 dark:text-green-200">
+                  ✅ {t('subscription.coupon_applied_successfully', { code: appliedCoupon.code })}
+                </p>
+                <p className="text-sm text-green-600 dark:text-green-300">
+                  {appliedCoupon.description}
+                </p>
+              </div>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setAppliedCoupon(null);
+                  setCouponCode("");
+                }}
+                className="text-green-700 hover:text-green-800 dark:text-green-300 dark:hover:text-green-200"
+                data-testid="button-remove-coupon"
+              >
+                <X className="w-4 h-4" />
+              </Button>
+            </div>
+          ) : (
+            <div className="flex flex-col sm:flex-row gap-2">
+              <Input
+                placeholder={t('subscription.enter_coupon_code')}
+                value={couponCode}
+                onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
+                className="flex-1"
+                onKeyDown={(e) => e.key === 'Enter' && handleValidateCoupon()}
+                data-testid="input-coupon-code"
+              />
+              <Button
+                onClick={handleValidateCoupon}
+                disabled={!couponCode.trim() || couponLoading}
+                variant="outline"
+                className="bg-amber-500 hover:bg-amber-600 text-white border-amber-500 hover:border-amber-600 shrink-0"
+                data-testid="button-apply-coupon"
+              >
+                {couponLoading ? t('subscription.checking_coupon') : t('subscription.apply_coupon')}
+              </Button>
+            </div>
+          )}
+        </CardContent>
+      </Card>
 
       <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
         {plans.map((plan) => (

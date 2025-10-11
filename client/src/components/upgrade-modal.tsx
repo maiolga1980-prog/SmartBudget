@@ -8,7 +8,7 @@ import { Separator } from "@/components/ui/separator";
 import { Check, X, Star, Sparkles, Crown, Zap, Tag, CreditCard, Shield } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
-import { apiRequest } from "@/lib/queryClient";
+import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
 import { PRICING_BY_LANG } from "@/data/pricing";
