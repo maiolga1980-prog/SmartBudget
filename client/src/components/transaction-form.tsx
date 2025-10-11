@@ -14,7 +14,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { useCreateTransaction, useUpdateTransaction, useCategories } from "@/hooks/use-financial-data";
 import { 
-  Loader2, Upload, File, X,
+  Loader2, Upload, File, X, CalendarIcon,
   Utensils, Car, Gamepad2, Heart, ShoppingBag, 
   Zap, GraduationCap, Shield, Home, Smartphone,
   Package, Megaphone, Building, Truck, Receipt,
@@ -26,6 +26,11 @@ import {
   Dice6, ShoppingCart, FileImage, Stethoscope
 } from "lucide-react";
 import { useForm } from "react-hook-form";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
+import { format } from "date-fns";
+import { he, enUS, ru } from 'date-fns/locale';
+import { cn } from "@/lib/utils";
 
 interface TransactionFormProps {
   transaction?: any;
@@ -53,13 +58,15 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
       amount: transaction?.amount || "",
       category: transaction?.category || "",
       type: transaction?.type || initialType || "",
+      date: transaction?.date ? new Date(transaction.date) : new Date(),
     },
   });
 
-  // Register the type and category fields for validation
+  // Register the type, category, and date fields for validation
   useEffect(() => {
     register("type", { required: t('messages.required_field') });
     register("category", { required: t('messages.required_field') });
+    register("date", { required: t('messages.required_field') });
   }, [register, t]);
 
 
@@ -486,6 +493,46 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
           />
           {errors.amount && (
             <p className="text-sm text-destructive mt-1">{String(errors.amount.message)}</p>
+          )}
+        </div>
+
+        <div>
+          <Label className="block text-sm font-medium text-foreground mb-2">
+            {t('transactions.date')}
+          </Label>
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button
+                type="button"
+                variant="outline"
+                className={cn(
+                  "w-full justify-start text-right font-normal border-2 shadow-md hover:border-blue-400",
+                  !watch("date") && "text-muted-foreground"
+                )}
+                data-testid="button-select-date"
+              >
+                <CalendarIcon className="ml-2 h-4 w-4 rtl:ml-0 rtl:mr-2" />
+                {watch("date") ? (
+                  format(new Date(watch("date")), "PPP", { 
+                    locale: t('language') === 'he' ? he : t('language') === 'ru' ? ru : enUS 
+                  })
+                ) : (
+                  <span>{t('transactions.select_date')}</span>
+                )}
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent className="w-auto p-0 bg-white dark:bg-gray-900 text-foreground" align="start">
+              <Calendar
+                mode="single"
+                selected={watch("date") ? new Date(watch("date")) : undefined}
+                onSelect={(date) => date && setValue("date", date, { shouldValidate: true })}
+                initialFocus
+                locale={t('language') === 'he' ? he : t('language') === 'ru' ? ru : enUS}
+              />
+            </PopoverContent>
+          </Popover>
+          {errors.date && (
+            <p className="text-sm text-destructive mt-1">{String(errors.date.message)}</p>
           )}
         </div>
 
