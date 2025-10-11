@@ -710,8 +710,8 @@ const he = {
     "save_30_percent": "חסוך $40 (30%)",
     "save_money": "חוסך/ת כסף!",
     "get_started": "התחל התחילי עכשיו",
-    "wish_type": "משאלה",
-    "financial_type": "מטרה כספית",
+    "wish_type": "משאלה אישית",
+    "financial_type": "יעד פיננסי",
     "wish_completed": "הושגה ✓",
     "mark_completed": "סמן/י כהושגה",
     "wish_card_title": "משאלת חלומות",
@@ -1512,7 +1512,11 @@ const en = {
     "expert_description": "Professional advice from experienced financial consultant",
     "multilingual_title": "Multi-lingual",
     "multilingual_description": "Full support for Hebrew, English, and Russian",
-    "yearly_subscription": "Yearly subscription {{price}}"
+    "yearly_subscription": "Yearly subscription {{price}}",
+    "wish_type": "Personal Wish",
+    "financial_type": "Financial Goal",
+    "wish_completed": "Achieved ✓",
+    "mark_completed": "Mark as Achieved"
   },
   
   "premium_gate": {
@@ -2286,7 +2290,11 @@ const ru = {
     "expert_description": "Профессиональные консультации от опытного финансового консультанта",
     "multilingual_title": "Многоязычность",
     "multilingual_description": "Полная поддержка иврита, английского и русского языков",
-    "yearly_subscription": "Годовая подписка {{price}}"
+    "yearly_subscription": "Годовая подписка {{price}}",
+    "wish_type": "Личное желание",
+    "financial_type": "Финансовая цель",
+    "wish_completed": "Достигнуто ✓",
+    "mark_completed": "Отметить как выполненное"
   },
   
   "premium_gate": {
