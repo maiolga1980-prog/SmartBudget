@@ -87,15 +87,20 @@ const SubscribeForm = ({ selectedPlan }: { selectedPlan: SubscriptionPlan }) => 
           });
           
           if (response.ok) {
+            const data = await response.json();
+            
+            // Update query cache directly with new user data instead of invalidating
+            if (data.user) {
+              queryClient.setQueryData(['/api/user'], data.user);
+            }
+            
             toast({
               title: t('subscription.payment_successful'),
               description: t('subscription.welcome_message'),
             });
             
-            // Wait a bit before invalidating to ensure session is saved
+            // Invalidate only usage limits and subscription status, keep user data
             setTimeout(async () => {
-              // Invalidate user cache to refresh subscription status everywhere
-              await queryClient.invalidateQueries({ queryKey: ['/api/user'] });
               await queryClient.invalidateQueries({ queryKey: ['/api/usage-limits'] });
               await queryClient.invalidateQueries({ queryKey: ['/api/subscription/status'] });
               
