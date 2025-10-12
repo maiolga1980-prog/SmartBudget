@@ -923,19 +923,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
         const updatedUser = await storage.getUser(user.id);
         
         if (updatedUser) {
-          // Update session with new user data
-          req.login({
-            id: updatedUser.id,
-            username: updatedUser.username,
-            email: updatedUser.email,
-            subscriptionStatus: updatedUser.subscriptionStatus,
-            trialStartDate: updatedUser.trialStartDate || null,
-            trialEndDate: updatedUser.trialEndDate || null,
-            createdAt: updatedUser.createdAt,
-          }, (err) => {
-            if (err) {
-              console.error('Error updating session:', err);
-            }
+          // Update session with new user data - wrap in promise to wait for completion
+          await new Promise<void>((resolve, reject) => {
+            req.login({
+              id: updatedUser.id,
+              username: updatedUser.username,
+              email: updatedUser.email,
+              subscriptionStatus: updatedUser.subscriptionStatus,
+              trialStartDate: updatedUser.trialStartDate || null,
+              trialEndDate: updatedUser.trialEndDate || null,
+              createdAt: updatedUser.createdAt,
+            }, (err) => {
+              if (err) {
+                console.error('Error updating session:', err);
+                reject(err);
+              } else {
+                resolve();
+              }
+            });
           });
         }
 
