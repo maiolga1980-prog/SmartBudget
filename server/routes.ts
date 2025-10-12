@@ -923,19 +923,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
         const updatedUser = await storage.getUser(user.id);
         
         if (updatedUser) {
-          // Update session with new user data - wrap in promise to wait for completion
+          // Update the current session user data directly without logging out
+          (req.user as any) = {
+            id: updatedUser.id,
+            username: updatedUser.username,
+            email: updatedUser.email,
+            subscriptionStatus: updatedUser.subscriptionStatus,
+            trialStartDate: updatedUser.trialStartDate || null,
+            trialEndDate: updatedUser.trialEndDate || null,
+            createdAt: updatedUser.createdAt,
+          };
+          
+          // Save the updated session
           await new Promise<void>((resolve, reject) => {
-            req.login({
-              id: updatedUser.id,
-              username: updatedUser.username,
-              email: updatedUser.email,
-              subscriptionStatus: updatedUser.subscriptionStatus,
-              trialStartDate: updatedUser.trialStartDate || null,
-              trialEndDate: updatedUser.trialEndDate || null,
-              createdAt: updatedUser.createdAt,
-            }, (err) => {
+            req.session.save((err) => {
               if (err) {
-                console.error('Error updating session:', err);
+                console.error('Error saving session:', err);
                 reject(err);
               } else {
                 resolve();
