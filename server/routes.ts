@@ -922,8 +922,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
         // Get updated user data from database
         const updatedUser = await storage.getUser(user.id);
 
-        // No need to update session - Passport's deserializeUser will fetch
-        // the updated data from database automatically on next request
+        if (updatedUser && req.user) {
+          // Force update the session user data to prevent logout
+          // This updates req.user directly which Passport checks
+          Object.assign(req.user, {
+            subscriptionStatus: updatedUser.subscriptionStatus,
+            trialStartDate: updatedUser.trialStartDate || null,
+            trialEndDate: updatedUser.trialEndDate || null,
+          });
+        }
         
         res.json({ 
           success: true, 
