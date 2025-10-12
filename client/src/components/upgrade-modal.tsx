@@ -313,73 +313,24 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
                   </Button>
                 </div>
               ) : (
-                <div className="space-y-3">
-                  <div className="flex flex-col sm:flex-row gap-2">
-                    <Input
-                      placeholder={t('subscription.enter_coupon_code')}
-                      value={couponCode}
-                      onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                      className="flex-1"
-                      onKeyDown={(e) => e.key === 'Enter' && handleValidateCoupon()}
-                      data-testid="input-coupon-code"
-                    />
-                    <Button
-                      onClick={handleValidateCoupon}
-                      disabled={!couponCode.trim() || couponLoading}
-                      variant="outline"
-                      className="bg-amber-500 hover:bg-amber-600 text-white border-amber-500 hover:border-amber-600 shrink-0"
-                      data-testid="button-apply-coupon"
-                    >
-                      {couponLoading ? t('subscription.checking_coupon') : t('subscription.apply_coupon')}
-                    </Button>
-                  </div>
-                  
-                  {/* Promo hint for FREEMONTH */}
-                  <div className="bg-gradient-to-r from-purple-100 to-pink-100 dark:from-purple-900/30 dark:to-pink-900/30 border-2 border-purple-300 dark:border-purple-700 rounded-lg p-3 flex items-center gap-3">
-                    <div className="flex-shrink-0 w-10 h-10 bg-purple-500 dark:bg-purple-600 rounded-full flex items-center justify-center">
-                      <Sparkles className="w-5 h-5 text-white" />
-                    </div>
-                    <div className="flex-1">
-                      <p className="font-bold text-purple-800 dark:text-purple-200 text-sm">
-                        {t('subscription.promo_hint_title')}
-                      </p>
-                      <p className="text-purple-600 dark:text-purple-300 text-xs">
-                        {t('subscription.promo_hint_desc')}
-                      </p>
-                    </div>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={async () => {
-                        setCouponCode('FREEMONTH');
-                        setCouponLoading(true);
-                        try {
-                          const response: any = await apiRequest("POST", "/api/validate-coupon", {
-                            code: 'FREEMONTH'
-                          });
-                          
-                          if (response && response.code) {
-                            setAppliedCoupon(response);
-                            toast({
-                              title: t('subscription.coupon_applied_successfully', { code: response.code }),
-                              description: response.description,
-                            });
-                          }
-                        } catch (error: any) {
-                          toast({
-                            title: t('subscription.invalid_coupon'),
-                            description: error.message,
-                            variant: "destructive",
-                          });
-                        } finally {
-                          setCouponLoading(false);
-                        }
-                      }}
-                      className="bg-purple-500 hover:bg-purple-600 text-white border-purple-500 hover:border-purple-600 font-bold"
-                    >
-                      {t('subscription.use_code')}
-                    </Button>
-                  </div>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <Input
+                    placeholder={t('subscription.enter_coupon_code')}
+                    value={couponCode}
+                    onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
+                    className="flex-1"
+                    onKeyDown={(e) => e.key === 'Enter' && handleValidateCoupon()}
+                    data-testid="input-coupon-code"
+                  />
+                  <Button
+                    onClick={handleValidateCoupon}
+                    disabled={!couponCode.trim() || couponLoading}
+                    variant="outline"
+                    className="bg-amber-500 hover:bg-amber-600 text-white border-amber-500 hover:border-amber-600 shrink-0"
+                    data-testid="button-apply-coupon"
+                  >
+                    {couponLoading ? t('subscription.checking_coupon') : t('subscription.apply_coupon')}
+                  </Button>
                 </div>
               )}
               
