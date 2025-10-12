@@ -82,24 +82,27 @@ const SubscribeForm = ({ selectedPlan }: { selectedPlan: SubscriptionPlan }) => 
       } else if (paymentIntent && paymentIntent.status === 'succeeded') {
         // Payment successful - update user subscription status
         try {
-          await apiRequest("POST", "/api/payment-success", {
+          const response = await apiRequest("POST", "/api/payment-success", {
             paymentIntentId: paymentIntent.id
           });
           
-          // Invalidate user cache to refresh subscription status everywhere
-          await queryClient.invalidateQueries({ queryKey: ['/api/user'] });
-          await queryClient.invalidateQueries({ queryKey: ['/api/usage-limits'] });
-          await queryClient.invalidateQueries({ queryKey: ['/api/subscription/status'] });
-          
-          toast({
-            title: t('subscription.payment_successful'),
-            description: t('subscription.welcome_message'),
-          });
-          
-          // Navigate to home page to show updated subscription status
-          setTimeout(() => {
-            setLocation('/');
-          }, 1500);
+          if (response.ok) {
+            toast({
+              title: t('subscription.payment_successful'),
+              description: t('subscription.welcome_message'),
+            });
+            
+            // Wait a bit before invalidating to ensure session is saved
+            setTimeout(async () => {
+              // Invalidate user cache to refresh subscription status everywhere
+              await queryClient.invalidateQueries({ queryKey: ['/api/user'] });
+              await queryClient.invalidateQueries({ queryKey: ['/api/usage-limits'] });
+              await queryClient.invalidateQueries({ queryKey: ['/api/subscription/status'] });
+              
+              // Navigate to home page to show updated subscription status
+              setLocation('/');
+            }, 500);
+          }
         } catch (apiError) {
           console.error('Error updating subscription:', apiError);
         }
