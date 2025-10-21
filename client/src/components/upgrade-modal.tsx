@@ -261,7 +261,9 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
                   {currentPlan.savings && (
                     <div className="bg-green-500 text-white px-4 py-2 rounded-full text-base font-bold inline-block flex items-center gap-2">
                       <Sparkles className="w-4 h-4" />
-                      {t('subscription.savings_amount', { amount: currentPlan.savings, percent: currentPlan.savingsPercent })}
+                      {lang === 'he' ? `חסכון ${currentPlan.savings} (${currentPlan.savingsPercent})` : 
+                       lang === 'ru' ? `Экономия ${currentPlan.savings} (${currentPlan.savingsPercent})` : 
+                       `Save ${currentPlan.savings} (${currentPlan.savingsPercent})`}
                     </div>
                   )}
                 </div>
@@ -383,7 +385,9 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
                 <div className="text-center bg-white dark:bg-card p-3 rounded-lg border-2 border-green-200 dark:border-green-800">
                   <p className="text-green-600 font-bold text-lg flex items-center justify-center gap-2">
                     <Sparkles className="w-5 h-5" />
-                    {t('subscription.yearly_savings', { amount: currentPlan.savings })}
+                    {lang === 'he' ? `חסכון שנתי: ${currentPlan.savings}` : 
+                     lang === 'ru' ? `Годовая экономия: ${currentPlan.savings}` : 
+                     `Annual savings: ${currentPlan.savings}`}
                   </p>
                 </div>
               )}
