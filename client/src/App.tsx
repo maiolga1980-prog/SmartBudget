@@ -8,7 +8,7 @@ import { AppSidebar } from "@/components/app-sidebar";
 import { MobileTabs } from "@/components/mobile-tabs";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { GenderSelector } from "@/components/gender-selector";
-import { Wallet, LogOut } from "lucide-react";
+import { Wallet, LogOut, Share2, Download } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import "@/lib/i18n";
 import { AuthProvider, useAuth } from "@/hooks/use-auth";
@@ -44,6 +44,73 @@ function Router() {
       <Route path="/auth" component={AuthPage} />
       <Route component={NotFound} />
     </Switch>
+  );
+}
+
+function ShareButton() {
+  const { t } = useTranslation();
+  const { user } = useAuth();
+
+  if (!user) return null;
+
+  const handleShare = async () => {
+    const shareData = {
+      title: 'SmartBudget',
+      text: t('share_app_text') || 'Smart personal budget management - Track your finances easily!',
+      url: window.location.origin
+    };
+
+    try {
+      if (navigator.share) {
+        // Use native share on mobile
+        await navigator.share(shareData);
+      } else {
+        // Fallback: copy to clipboard
+        await navigator.clipboard.writeText(window.location.origin);
+        alert(t('link_copied') || 'Link copied to clipboard!');
+      }
+    } catch (error) {
+      // User cancelled or error occurred
+      console.log('Share cancelled or error:', error);
+    }
+  };
+
+  return (
+    <Button
+      variant="outline"
+      size="icon"
+      onClick={handleShare}
+      data-testid="button-share"
+      title={t('share') || 'Share'}
+      className="border-2"
+    >
+      <Share2 className="h-4 w-4 sm:h-5 sm:w-5" />
+    </Button>
+  );
+}
+
+function DownloadButton() {
+  const { t } = useTranslation();
+  const { user } = useAuth();
+
+  if (!user) return null;
+
+  const handleDownload = () => {
+    // Get current page URL for download/print
+    window.print();
+  };
+
+  return (
+    <Button
+      variant="outline"
+      size="icon"
+      onClick={handleDownload}
+      data-testid="button-download"
+      title={t('download') || 'Download'}
+      className="border-2"
+    >
+      <Download className="h-4 w-4 sm:h-5 sm:w-5" />
+    </Button>
   );
 }
 
@@ -121,8 +188,10 @@ function App() {
                       </h1>
                     </div>
 
-                    {/* Language Switcher, Gender Selector, and Logout - responsive gap */}
+                    {/* Action Buttons - responsive gap */}
                     <div className="flex items-center gap-2 sm:gap-3 relative z-10">
+                      <ShareButton />
+                      <DownloadButton />
                       <LanguageSwitcher />
                       <GenderSelector />
                       <LogoutButton />

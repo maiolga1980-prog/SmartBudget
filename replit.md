@@ -30,6 +30,12 @@ Preferred communication style: Simple, everyday language.
   - Removed browser language auto-detection to ensure consistent experience
   - Users can still switch to Hebrew or Russian manually via language switcher
   - Language preference is saved in localStorage for subsequent visits
+- **Share & Download Buttons**: Added native share and download functionality
+  - Share button in header uses Web Share API for native mobile sharing
+  - Download button triggers browser print/save-as-PDF functionality
+  - Fallback to clipboard copy when native share is unavailable
+  - Works independently of browser toolbar visibility
+  - Full translation support in all three languages
 
 **October 11, 2025**: Complete payment system integration and testing
 - **Stripe Integration**: Successfully configured and tested Stripe payment system
