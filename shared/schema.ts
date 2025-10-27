@@ -156,6 +156,7 @@ export const users = pgTable("users", {
   username: text("username").notNull().unique(),
   password: text("password").notNull(),
   email: text("email"),
+  isAdmin: integer("is_admin").default(0).notNull(), // 0 = regular user, 1 = admin
   stripeCustomerId: text("stripe_customer_id"),
   stripeSubscriptionId: text("stripe_subscription_id"),
   subscriptionStatus: text("subscription_status", { 
@@ -193,6 +194,7 @@ export const publicUserSchema = z.object({
   id: z.string(),
   username: z.string(),
   email: z.string().nullable(),
+  isAdmin: z.number().nullable().optional(),
   subscriptionStatus: z.enum(["active", "inactive", "canceled", "past_due"]).nullable(),
   trialStartDate: z.date().nullable().optional(),
   trialEndDate: z.date().nullable().optional(),

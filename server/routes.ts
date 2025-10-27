@@ -1005,10 +1005,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Admin: Get users list (authenticated)
+  // Admin: Get users list (authenticated + admin only)
   app.get("/api/admin/users", async (req, res) => {
     if (!req.isAuthenticated()) {
       return res.status(401).json({ message: "Authentication required" });
+    }
+
+    const currentUser = req.user as any;
+    if (!currentUser?.isAdmin) {
+      return res.status(403).json({ message: "Admin access required" });
     }
 
     try {
@@ -1021,10 +1026,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Admin: Delete user (authenticated)
+  // Admin: Delete user (authenticated + admin only)
   app.delete("/api/admin/users/:id", async (req, res) => {
     if (!req.isAuthenticated()) {
       return res.status(401).json({ message: "Authentication required" });
+    }
+
+    const currentUser = req.user as any;
+    if (!currentUser?.isAdmin) {
+      return res.status(403).json({ message: "Admin access required" });
     }
 
     try {
