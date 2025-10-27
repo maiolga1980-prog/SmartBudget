@@ -18,13 +18,18 @@ Preferred communication style: Simple, everyday language.
   - Full translation support in Hebrew, English, and Russian
   - Shield icon indicator on password field
 - **Favicon & SEO Enhancement**: Added SmartBudget logo as site favicon
-  - Custom logo favicon visible in browser tabs and bookmarks
+  - Custom logo favicon with solid orange background (no white edges)
   - Multi-size support for different devices (16x16, 32x32, 180x180)
   - Apple touch icon for iOS home screen
-  - Complete SEO meta tags (title, description, keywords, author)
+  - Complete SEO meta tags in English (title, description, keywords, author)
   - Open Graph tags for Facebook/LinkedIn sharing
   - Twitter Card tags for Twitter sharing
   - Enhanced site discoverability and professional appearance
+- **Language Default Changed**: Set English as default language
+  - Application now opens in English by default instead of Hebrew
+  - Removed browser language auto-detection to ensure consistent experience
+  - Users can still switch to Hebrew or Russian manually via language switcher
+  - Language preference is saved in localStorage for subsequent visits
 
 **October 11, 2025**: Complete payment system integration and testing
 - **Stripe Integration**: Successfully configured and tested Stripe payment system

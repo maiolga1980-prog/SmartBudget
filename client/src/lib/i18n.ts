@@ -2426,6 +2426,7 @@ i18next
   .use(initReactI18next)
   .init({
     compatibilityJSON: 'v4',
+    lng: 'en', // Default language is English
     fallbackLng: 'en', // English as fallback
     resources: {
       he: { translation: he },
@@ -2435,7 +2436,7 @@ i18next
     debug: false,
     interpolation: { escapeValue: false },
     detection: {
-      order: ['localStorage', 'navigator', 'htmlTag'],
+      order: ['localStorage', 'htmlTag'], // Removed 'navigator' to prevent browser language detection
       caches: ['localStorage'],
     },
   });
