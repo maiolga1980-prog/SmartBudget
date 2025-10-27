@@ -8,6 +8,24 @@ Preferred communication style: Simple, everyday language.
 
 # Recent Changes
 
+**October 27, 2025**: Password security enhancement and branding
+- **Password Security System**: Implemented comprehensive password strength validation
+  - Real-time visual feedback with check/X icons showing requirement status
+  - Requirements: min 8 chars, uppercase, lowercase, number, special character
+  - Client-side validation with live UI updates as user types
+  - Server-side validation with detailed error messages
+  - Scrypt hashing with unique salt per password for maximum security
+  - Full translation support in Hebrew, English, and Russian
+  - Shield icon indicator on password field
+- **Favicon & SEO Enhancement**: Added SmartBudget logo as site favicon
+  - Custom logo favicon visible in browser tabs and bookmarks
+  - Multi-size support for different devices (16x16, 32x32, 180x180)
+  - Apple touch icon for iOS home screen
+  - Complete SEO meta tags (title, description, keywords, author)
+  - Open Graph tags for Facebook/LinkedIn sharing
+  - Twitter Card tags for Twitter sharing
+  - Enhanced site discoverability and professional appearance
+
 **October 11, 2025**: Complete payment system integration and testing
 - **Stripe Integration**: Successfully configured and tested Stripe payment system
   - Configured TEST API keys (STRIPE_SECRET_KEY, VITE_STRIPE_PUBLIC_KEY) via Replit Secrets
