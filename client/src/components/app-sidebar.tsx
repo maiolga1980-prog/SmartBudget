@@ -17,10 +17,12 @@ import {
   Calculator,
   CreditCard,
   Crown,
-  Sparkles
+  Sparkles,
+  Users
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useUsageLimits } from "@/hooks/use-usage-limits";
+import { useAuth } from "@/hooks/use-auth";
 import { useState } from "react";
 import { UpgradeModal } from "@/components/upgrade-modal";
 
@@ -28,10 +30,12 @@ export function AppSidebar() {
   const { t } = useTranslation();
   const [location] = useLocation();
   const { data: limits } = useUsageLimits();
+  const { user } = useAuth();
   const [showUpgradeModal, setShowUpgradeModal] = useState(false);
   
   const isPremium = limits?.isPremium || false;
   const isOnTrial = limits?.isOnTrial || false;
+  const isAdmin = user?.isAdmin === 1;
   
   // Calculate days left in trial
   const daysLeft = limits?.trialEndDate 
@@ -71,6 +75,15 @@ export function AppSidebar() {
       icon: CreditCard,
     },
   ];
+
+  // Add admin item only if user is admin
+  if (isAdmin) {
+    items.push({
+      title: t('tabs.admin'),
+      url: "/admin",
+      icon: Users,
+    });
+  }
 
   return (
     <Sidebar data-testid="sidebar-main">
