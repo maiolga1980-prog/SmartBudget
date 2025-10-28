@@ -191,7 +191,6 @@ function App() {
                     {/* Action Buttons - responsive gap */}
                     <div className="flex items-center gap-2 sm:gap-3 relative z-10">
                       <ShareButton />
-                      <DownloadButton />
                       <LanguageSwitcher />
                       <GenderSelector />
                       <LogoutButton />
