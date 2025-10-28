@@ -53,11 +53,11 @@ export function LanguageSwitcher() {
       }}
       data-testid="select-language"
     >
-      <SelectTrigger className="w-[140px] h-9">
-        <div className="flex items-center space-x-2 rtl:space-x-reverse">
+      <SelectTrigger className="w-[75px] h-9 px-2">
+        <div className="flex items-center justify-center gap-1">
           <Globe className="h-4 w-4 text-muted-foreground" />
-          <span className="text-sm font-medium">
-            {currentLanguage?.short || "בחר שפה"}
+          <span className="text-xs font-medium">
+            {currentLanguage?.short || "EN"}
           </span>
         </div>
       </SelectTrigger>
