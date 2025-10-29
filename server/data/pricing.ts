@@ -40,7 +40,7 @@ type CouponBase = {
 };
 
 type FreeCoupon = CouponBase & {
-  type: 'free_month';
+  type: 'free_month' | 'free_year';
 };
 
 type PercentageCoupon = CouponBase & {
@@ -60,6 +60,11 @@ export const VALID_COUPONS: Record<string, Coupon> = {
     type: 'free_month',
     description: 'החודש הראשון עלינו - אחר כך $13.9/חודש',
     eligiblePlans: ['monthly']
+  },
+  'FAMILY': {
+    type: 'free_year',
+    description: '🎁 שנה חינם למשפחה!',
+    eligiblePlans: ['yearly']
   },
   'WELCOME20': {
     type: 'percentage',

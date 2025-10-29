@@ -124,6 +124,7 @@ export function setupAuth(app: Express) {
         return res.status(400).json({ error: "Username already exists" });
       }
 
+      // 7-day free trial is automatically set up by storage.createUser
       const user = await storage.createUser({
         username,
         password: await hashPassword(password),

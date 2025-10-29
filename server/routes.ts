@@ -783,6 +783,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
           active: true,
           applicable_to: ['monthly']
         },
+        'FAMILY': {
+          code: 'FAMILY',
+          type: 'free_year',
+          description: '🎁 Free year for family!',
+          active: true,
+          applicable_to: ['yearly']
+        },
         'WELCOME20': {
           code: 'WELCOME20',
           type: 'percentage',
@@ -856,6 +863,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         if (coupon && coupon.eligiblePlans.includes(interval)) {
           if (coupon.type === 'free_month' && interval === 'monthly') {
             finalPriceInCents = 0; // First month free
+          } else if (coupon.type === 'free_year' && interval === 'yearly') {
+            finalPriceInCents = 0; // First year free (for family)
           } else if (coupon.type === 'percentage' && 'discount' in coupon) {
             finalPriceInCents = Math.round(finalPriceInCents * (1 - coupon.discount / 100));
           } else if (coupon.type === 'fixed' && 'discount' in coupon) {

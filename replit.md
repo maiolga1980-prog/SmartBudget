@@ -8,6 +8,22 @@ Preferred communication style: Simple, everyday language.
 
 # Recent Changes
 
+**October 29, 2025**: New coupon and automatic trial period
+- **FAMILY Coupon**: Added new "FAMILY" coupon code providing 100% free year subscription
+  - Code: FAMILY
+  - Type: free_year (completely free yearly subscription)
+  - Description: "🎁 שנה חינם למשפחה!" (Free year for family)
+  - Only applicable to yearly plans
+  - Designed for family members to receive free year access
+  - Full integration with payment system and subscription logic
+- **Automatic 7-Day Free Trial**: All new users receive automatic trial period
+  - Trial starts immediately upon registration (trialStartDate)
+  - Expires 7 days after registration (trialEndDate)
+  - Configured at database level in storage.createUser
+  - No manual activation required - completely automatic
+  - Users maintain full access during trial period
+  - After trial ends, users must upgrade to continue using premium features
+
 **October 27, 2025**: Password security enhancement and branding
 - **Password Security System**: Implemented comprehensive password strength validation
   - Real-time visual feedback with check/X icons showing requirement status
@@ -85,7 +101,9 @@ Preferred communication style: Simple, everyday language.
 - **Internationalization**: Comprehensive multi-language support including RTL.
 - **Authentication**: Secure user login and registration with enhanced error messages.
 - **Admin Panel**: Basic user management capabilities (e.g., user deletion).
-- **Payment System**: Integration with Stripe for subscription management and coupon application.
+- **Payment System**: Integration with Stripe for subscription management and coupon application
+  - Four active coupons: FREEMONTH (free first month), FAMILY (free year), WELCOME20 (20% off), SAVE10 ($10 off)
+  - Automatic 7-day free trial for all new users upon registration.
 - **Version Control**: Automatic client-side version checking for seamless updates after deployment.
 - **Transaction Features**: Monthly filtering, CSV export, yearly income/expense charts, description suggestions.
 - **Accessibility**: Radix UI for accessible components.
