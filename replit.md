@@ -8,6 +8,14 @@ Preferred communication style: Simple, everyday language.
 
 # Recent Changes
 
+**October 29, 2025**: Icon redesign, new coupon and automatic trial period
+- **New Brain Icon Design**: Updated app icon with smart financial concept
+  - Orange brain symbol representing "Smart" Budget intelligence
+  - White dollar sign ($) on left side - financial focus
+  - White letter B on right side - Budget branding
+  - Clean, professional, minimalist design
+  - Applied to all icon sizes (favicon, 192px, 512px, apple-touch-icon)
+  - Represents the smart financial intelligence core of SmartBudget
 **October 29, 2025**: New coupon and automatic trial period
 - **FAMILY Coupon**: Added new "FAMILY" coupon code providing 100% free year subscription
   - Code: FAMILY
