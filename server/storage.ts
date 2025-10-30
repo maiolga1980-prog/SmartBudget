@@ -13,6 +13,8 @@ import {
   type InsertInvestment,
   type WishListItem,
   type InsertWishListItem,
+  type PasswordResetToken,
+  type InsertPasswordResetToken,
   users,
   transactions,
   savingsGoals,
@@ -20,6 +22,7 @@ import {
   categories,
   investments,
   wishList,
+  passwordResetTokens,
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 import session from "express-session";
@@ -84,6 +87,13 @@ export interface IStorage {
   createWishListItem(item: InsertWishListItem & { userId: string }): Promise<WishListItem>;
   updateWishListItem(id: string, item: Partial<InsertWishListItem>): Promise<WishListItem | undefined>;
   deleteWishListItem(id: string): Promise<boolean>;
+
+  // Password Reset
+  createPasswordResetToken(token: InsertPasswordResetToken): Promise<PasswordResetToken>;
+  getPasswordResetToken(token: string): Promise<PasswordResetToken | undefined>;
+  deletePasswordResetToken(token: string): Promise<boolean>;
+  getUserByEmail(email: string): Promise<User | undefined>;
+  updateUserPassword(userId: string, hashedPassword: string): Promise<User | undefined>;
 }
 
 const MemoryStore = createMemoryStore(session);
@@ -652,6 +662,48 @@ export class DatabaseStorage implements IStorage {
       })
       .where(eq(users.id, userId));
   }
+
+  // Password Reset
+  async createPasswordResetToken(token: InsertPasswordResetToken): Promise<PasswordResetToken> {
+    const [resetToken] = await db
+      .insert(passwordResetTokens)
+      .values(token)
+      .returning();
+    return resetToken;
+  }
+
+  async getPasswordResetToken(token: string): Promise<PasswordResetToken | undefined> {
+    const [resetToken] = await db
+      .select()
+      .from(passwordResetTokens)
+      .where(eq(passwordResetTokens.token, token));
+    return resetToken || undefined;
+  }
+
+  async deletePasswordResetToken(token: string): Promise<boolean> {
+    const result = await db
+      .delete(passwordResetTokens)
+      .where(eq(passwordResetTokens.token, token))
+      .returning();
+    return result.length > 0;
+  }
+
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    const [user] = await db
+      .select()
+      .from(users)
+      .where(eq(users.email, email));
+    return user || undefined;
+  }
+
+  async updateUserPassword(userId: string, hashedPassword: string): Promise<User | undefined> {
+    const [user] = await db
+      .update(users)
+      .set({ password: hashedPassword })
+      .where(eq(users.id, userId))
+      .returning();
+    return user || undefined;
+  }
 }
 
 export class MemStorage implements IStorage {
@@ -777,6 +829,7 @@ export class MemStorage implements IStorage {
       ...insertUser, 
       id,
       email: insertUser.email || null,
+      isAdmin: 0,
       stripeCustomerId: null,
       stripeSubscriptionId: null,
       subscriptionStatus: "inactive",
@@ -1085,6 +1138,44 @@ export class MemStorage implements IStorage {
 
   async incrementCalculatorUsage(userId: string): Promise<void> {
     // No-op in memory storage
+  }
+
+  // Password Reset (Memory storage - simplified implementation)
+  private passwordResetTokens: Map<string, PasswordResetToken> = new Map();
+
+  async createPasswordResetToken(token: InsertPasswordResetToken): Promise<PasswordResetToken> {
+    const id = randomUUID();
+    const resetToken: PasswordResetToken = {
+      ...token,
+      id,
+      createdAt: new Date(),
+    };
+    this.passwordResetTokens.set(token.token, resetToken);
+    return resetToken;
+  }
+
+  async getPasswordResetToken(token: string): Promise<PasswordResetToken | undefined> {
+    return this.passwordResetTokens.get(token);
+  }
+
+  async deletePasswordResetToken(token: string): Promise<boolean> {
+    return this.passwordResetTokens.delete(token);
+  }
+
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    return Array.from(this.users.values()).find(user => user.email === email);
+  }
+
+  async updateUserPassword(userId: string, hashedPassword: string): Promise<User | undefined> {
+    const user = this.users.get(userId);
+    if (!user) return undefined;
+    
+    const updated: User = {
+      ...user,
+      password: hashedPassword,
+    };
+    this.users.set(userId, updated);
+    return updated;
   }
 }
 
