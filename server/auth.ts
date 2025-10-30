@@ -241,8 +241,12 @@ export function setupAuth(app: Express) {
       const resetLink = `${baseUrl}/reset-password?token=${resetToken}`;
 
       // Send email with reset link using Resend
+      console.log(`🔄 Attempting to send password reset email to: ${email}`);
+      console.log(`📧 FROM_EMAIL: ${process.env.FROM_EMAIL}`);
+      console.log(`🔑 RESEND_API_KEY exists: ${!!process.env.RESEND_API_KEY}`);
+      
       try {
-        await resend.emails.send({
+        const emailResult = await resend.emails.send({
           from: process.env.FROM_EMAIL || 'onboarding@resend.dev',
           to: email,
           subject: 'SmartBudget - Password Reset Request',
@@ -335,7 +339,8 @@ export function setupAuth(app: Express) {
           `,
         });
         
-        console.log(`✅ Password reset email sent to: ${email}`);
+        console.log(`✅ Password reset email sent successfully!`);
+        console.log(`📨 Email result:`, JSON.stringify(emailResult, null, 2));
       } catch (emailError) {
         console.error("Failed to send password reset email:", emailError);
         // Don't fail the request if email fails - log for development
