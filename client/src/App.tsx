@@ -26,6 +26,8 @@ import AboutExpert from "@/pages/about-expert";
 import Subscription from "@/pages/subscription";
 import Admin from "@/pages/admin";
 import AuthPage from "@/pages/auth-page";
+import ForgotPassword from "@/pages/forgot-password";
+import ResetPassword from "@/pages/reset-password";
 import NotFound from "@/pages/not-found";
 import { ProtectedRoute } from "@/lib/protected-route";
 
@@ -42,6 +44,8 @@ function Router() {
       <ProtectedRoute path="/about-expert" component={AboutExpert} />
       <ProtectedRoute path="/admin" component={Admin} />
       <Route path="/auth" component={AuthPage} />
+      <Route path="/forgot-password" component={ForgotPassword} />
+      <Route path="/reset-password" component={ResetPassword} />
       <Route component={NotFound} />
     </Switch>
   );

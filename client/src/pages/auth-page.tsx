@@ -11,7 +11,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { insertUserSchema } from "@shared/schema";
 import { z } from "zod";
-import { Redirect } from "wouter";
+import { Redirect, Link } from "wouter";
 import { useTranslation } from "react-i18next";
 import {
   AlertDialog,
@@ -40,7 +40,6 @@ export default function AuthPage() {
   const [showLoginPassword, setShowLoginPassword] = useState(false);
   const [showRegisterPassword, setShowRegisterPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const [showForgotPasswordDialog, setShowForgotPasswordDialog] = useState(false);
 
   const loginForm = useForm<LoginFormData>({
     resolver: zodResolver(insertUserSchema),
@@ -180,15 +179,16 @@ export default function AuthPage() {
                         {loginMutation.isPending ? t('auth_logging_in') : t('auth_login')}
                       </Button>
                       <div className="text-center mt-2">
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          className="text-sm text-primary hover:underline"
-                          onClick={() => setShowForgotPasswordDialog(true)}
-                          data-testid="button-forgot-password"
-                        >
-                          {t('auth_forgot_password')}
-                        </Button>
+                        <Link href="/forgot-password">
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            className="text-sm text-primary hover:underline"
+                            data-testid="button-forgot-password"
+                          >
+                            {t('auth_forgot_password', 'Forgot Password?')}
+                          </Button>
+                        </Link>
                       </div>
                     </form>
                   </Form>

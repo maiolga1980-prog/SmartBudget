@@ -48,21 +48,23 @@ export default function ForgotPassword() {
   const onSubmit = async (data: ForgotPasswordForm) => {
     setIsLoading(true);
     try {
-      const response = await apiRequest<{ message: string; resetLink?: string }>({
+      const response = await apiRequest({
         url: "/api/forgot-password",
         method: "POST",
         data,
       });
 
+      const responseData = await response.json();
+
       setIsSuccess(true);
       toast({
         title: t("password_reset.success_title", "Email Sent"),
-        description: response.message,
+        description: responseData.message,
       });
 
       // Log reset link in development
-      if (response.resetLink) {
-        console.log("🔐 Password Reset Link:", response.resetLink);
+      if (responseData.resetLink) {
+        console.log("🔐 Password Reset Link:", responseData.resetLink);
       }
     } catch (error: any) {
       toast({

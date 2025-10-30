@@ -51,7 +51,7 @@ type ResetPasswordForm = z.infer<typeof resetPasswordSchema>;
 export default function ResetPassword() {
   const { t } = useTranslation();
   const { toast } = useToast();
-  const [, setLocation] = useLocation();
+  const [, navigate] = useLocation();
   const [isLoading, setIsLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [token, setToken] = useState<string | null>(null);
@@ -86,7 +86,7 @@ export default function ResetPassword() {
         description: t("password_reset.invalid_link", "Invalid password reset link"),
         variant: "destructive",
       });
-      setLocation("/login");
+      navigate("/login");
       return;
     }
     
@@ -115,7 +115,7 @@ export default function ResetPassword() {
 
       // Redirect to login after 3 seconds
       setTimeout(() => {
-        setLocation("/login");
+        navigate("/login");
       }, 3000);
     } catch (error: any) {
       toast({
