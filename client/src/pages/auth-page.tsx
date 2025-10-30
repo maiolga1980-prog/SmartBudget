@@ -407,29 +407,6 @@ export default function AuthPage() {
         </div>
       </div>
 
-      <AlertDialog open={showForgotPasswordDialog} onOpenChange={setShowForgotPasswordDialog}>
-        <AlertDialogContent className="bg-white dark:bg-gray-900">
-          <AlertDialogHeader>
-            <AlertDialogTitle className="text-foreground">{t('auth_forgot_password_title')}</AlertDialogTitle>
-            <AlertDialogDescription className="text-muted-foreground">
-              {t('auth_forgot_password_message')}
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogAction
-              onClick={() => {
-                window.location.href = 'mailto:finolga10@gmail.com?subject=Password Reset Request';
-                setShowForgotPasswordDialog(false);
-              }}
-              className="bg-primary hover:bg-primary/90"
-              data-testid="button-contact-email"
-            >
-              <Mail className="w-4 h-4 mr-2" />
-              {t('auth_contact_admin')}
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
     </div>
   );
 }
