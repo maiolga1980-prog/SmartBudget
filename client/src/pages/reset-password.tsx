@@ -91,20 +91,16 @@ export default function ResetPassword() {
     }
     
     setToken(tokenParam);
-  }, [toast, setLocation, t]);
+  }, [toast, navigate, t]);
 
   const onSubmit = async (data: ResetPasswordForm) => {
     if (!token) return;
 
     setIsLoading(true);
     try {
-      await apiRequest({
-        url: "/api/reset-password",
-        method: "POST",
-        data: {
-          token,
-          newPassword: data.newPassword,
-        },
+      await apiRequest("POST", "/api/reset-password", {
+        token,
+        newPassword: data.newPassword,
       });
 
       setIsSuccess(true);
