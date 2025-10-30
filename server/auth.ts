@@ -6,6 +6,7 @@ import { scrypt, randomBytes, timingSafeEqual, randomUUID } from "crypto";
 import { promisify } from "util";
 import { storage } from "./storage";
 import { User as SelectUser, PublicUser } from "@shared/schema";
+import { Resend } from "resend";
 
 declare global {
   namespace Express {
@@ -14,6 +15,9 @@ declare global {
 }
 
 const scryptAsync = promisify(scrypt);
+
+// Initialize Resend
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 async function hashPassword(password: string) {
   const salt = randomBytes(16).toString("hex");
@@ -232,10 +236,111 @@ export function setupAuth(app: Express) {
         expiresAt,
       });
 
-      // TODO: Send email with reset link using Resend
-      // For now, log the reset link to console (development only)
-      const resetLink = `${process.env.REPLIT_DEV_DOMAIN || 'http://localhost:5000'}/reset-password?token=${resetToken}`;
-      console.log(`🔐 Password Reset Link: ${resetLink}`);
+      // Create reset link
+      const baseUrl = process.env.REPLIT_DEV_DOMAIN || 'http://localhost:5000';
+      const resetLink = `${baseUrl}/reset-password?token=${resetToken}`;
+
+      // Send email with reset link using Resend
+      try {
+        await resend.emails.send({
+          from: process.env.FROM_EMAIL || 'onboarding@resend.dev',
+          to: email,
+          subject: 'SmartBudget - Password Reset Request',
+          html: `
+            <!DOCTYPE html>
+            <html>
+            <head>
+              <meta charset="utf-8">
+              <style>
+                body {
+                  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+                  line-height: 1.6;
+                  color: #333;
+                  max-width: 600px;
+                  margin: 0 auto;
+                  padding: 20px;
+                }
+                .container {
+                  background-color: #ffffff;
+                  border-radius: 8px;
+                  padding: 30px;
+                  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                }
+                .header {
+                  text-align: center;
+                  margin-bottom: 30px;
+                }
+                .logo {
+                  font-size: 32px;
+                  color: #f97316;
+                  font-weight: bold;
+                }
+                .button {
+                  display: inline-block;
+                  padding: 12px 30px;
+                  background-color: #f97316;
+                  color: #ffffff !important;
+                  text-decoration: none;
+                  border-radius: 6px;
+                  font-weight: 600;
+                  margin: 20px 0;
+                }
+                .footer {
+                  margin-top: 30px;
+                  padding-top: 20px;
+                  border-top: 1px solid #e5e7eb;
+                  font-size: 14px;
+                  color: #6b7280;
+                  text-align: center;
+                }
+                .warning {
+                  background-color: #fef3c7;
+                  border-left: 4px solid #f59e0b;
+                  padding: 12px;
+                  margin: 20px 0;
+                  border-radius: 4px;
+                }
+              </style>
+            </head>
+            <body>
+              <div class="container">
+                <div class="header">
+                  <div class="logo">🧠 SmartBudget</div>
+                </div>
+                
+                <h2>Password Reset Request</h2>
+                <p>Hi there,</p>
+                <p>We received a request to reset your SmartBudget password. Click the button below to create a new password:</p>
+                
+                <div style="text-align: center;">
+                  <a href="${resetLink}" class="button">Reset Password</a>
+                </div>
+                
+                <div class="warning">
+                  <strong>⏱️ This link expires in 1 hour</strong>
+                </div>
+                
+                <p>If the button doesn't work, copy and paste this link into your browser:</p>
+                <p style="word-break: break-all; color: #3b82f6;">${resetLink}</p>
+                
+                <p><strong>Didn't request this?</strong> You can safely ignore this email. Your password won't change unless you click the link above.</p>
+                
+                <div class="footer">
+                  <p>SmartBudget - Smart Personal Budget Management</p>
+                  <p>This is an automated email, please don't reply to this message.</p>
+                </div>
+              </div>
+            </body>
+            </html>
+          `,
+        });
+        
+        console.log(`✅ Password reset email sent to: ${email}`);
+      } catch (emailError) {
+        console.error("Failed to send password reset email:", emailError);
+        // Don't fail the request if email fails - log for development
+        console.log(`🔐 Password Reset Link (email failed): ${resetLink}`);
+      }
 
       res.status(200).json({ 
         message: "If an account exists with this email, a password reset link has been sent.",
