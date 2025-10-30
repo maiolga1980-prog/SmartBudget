@@ -16,6 +16,7 @@ Preferred communication style: Simple, everyday language.
   - Transparent background for clean appearance
   - Clean, professional, minimalist design
   - Applied to all icon sizes (favicon, 192px, 512px, apple-touch-icon)
+  - Updated in-app header logo from Wallet to Brain icon
   - Represents the smart financial intelligence core of SmartBudget
 **October 29, 2025**: New coupon and automatic trial period
 - **FAMILY Coupon**: Added new "FAMILY" coupon code providing 100% free year subscription

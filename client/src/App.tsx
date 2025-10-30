@@ -8,7 +8,7 @@ import { AppSidebar } from "@/components/app-sidebar";
 import { MobileTabs } from "@/components/mobile-tabs";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { GenderSelector } from "@/components/gender-selector";
-import { Wallet, LogOut, Share2, Download } from "lucide-react";
+import { Brain, LogOut, Share2, Download } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import "@/lib/i18n";
 import { AuthProvider, useAuth } from "@/hooks/use-auth";
@@ -181,7 +181,7 @@ function App() {
                         <SidebarTrigger data-testid="button-sidebar-toggle" />
                       </div>
                       <div className="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 bg-primary text-primary-foreground rounded-lg">
-                        <Wallet className="w-4 h-4 sm:w-5 sm:h-5" />
+                        <Brain className="w-4 h-4 sm:w-5 sm:h-5" />
                       </div>
                       <h1 className="text-lg sm:text-xl font-bold text-foreground" data-testid="text-app-title">
                         {t('app_title')}
