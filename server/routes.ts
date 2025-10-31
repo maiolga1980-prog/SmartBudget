@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertTransactionSchema, insertSavingsGoalSchema, insertGoalSchema, insertCategorySchema, insertInvestmentSchema, insertWishListSchema } from "@shared/schema";
+import { insertTransactionSchema, insertSavingsGoalSchema, insertGoalSchema, insertCategorySchema, insertInvestmentSchema, insertWishListSchema, insertRecurringTransactionSchema } from "@shared/schema";
 import { z } from "zod";
 import {
   ObjectStorageService,
@@ -144,6 +144,110 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ message: "Transaction deleted successfully" });
     } catch (error) {
       res.status(500).json({ message: "Failed to delete transaction" });
+    }
+  });
+
+  // Recurring Transactions
+  app.get("/api/recurring-transactions", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    try {
+      const recurringTransactions = await storage.getRecurringTransactions(req.user.id);
+      res.json(recurringTransactions);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch recurring transactions" });
+    }
+  });
+
+  app.post("/api/recurring-transactions", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    try {
+      const validatedData = insertRecurringTransactionSchema.parse(req.body);
+      const recurringTransaction = await storage.createRecurringTransaction({
+        ...validatedData,
+        userId: req.user.id
+      });
+      res.json(recurringTransaction);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid recurring transaction data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to create recurring transaction" });
+      }
+    }
+  });
+
+  app.patch("/api/recurring-transactions/:id", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    try {
+      const { id } = req.params;
+      const validatedData = insertRecurringTransactionSchema.partial().parse(req.body);
+      
+      // Check ownership before updating
+      const existing = await storage.getRecurringTransaction(id);
+      if (!existing) {
+        return res.status(404).json({ message: "Recurring transaction not found" });
+      }
+      
+      if (existing.userId !== req.user.id) {
+        return res.status(403).json({ message: "Access denied: You can only update your own recurring transactions" });
+      }
+      
+      const updated = await storage.updateRecurringTransaction(id, validatedData);
+      res.json(updated);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid recurring transaction data", errors: error.errors });
+      } else {
+        res.status(500).json({ message: "Failed to update recurring transaction" });
+      }
+    }
+  });
+
+  app.delete("/api/recurring-transactions/:id", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    try {
+      const { id } = req.params;
+      
+      // Check ownership before deleting
+      const existing = await storage.getRecurringTransaction(id);
+      if (!existing) {
+        return res.status(404).json({ message: "Recurring transaction not found" });
+      }
+      
+      if (existing.userId !== req.user.id) {
+        return res.status(403).json({ message: "Access denied: You can only delete your own recurring transactions" });
+      }
+      
+      await storage.deleteRecurringTransaction(id);
+      res.json({ message: "Recurring transaction deleted successfully" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to delete recurring transaction" });
+    }
+  });
+
+  // Process recurring transactions - called automatically or manually
+  app.post("/api/recurring-transactions/process", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    try {
+      await storage.processRecurringTransactions();
+      res.json({ message: "Recurring transactions processed successfully" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to process recurring transactions" });
     }
   });
 
