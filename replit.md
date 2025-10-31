@@ -8,6 +8,24 @@ Preferred communication style: Simple, everyday language.
 
 # Recent Changes
 
+**October 31, 2025**: Recurring transactions system implementation
+- **Recurring Transactions Feature**: Complete system for managing recurring income and expenses
+  - Database table with frequency (weekly/monthly/yearly), fixed/variable amount support
+  - Automatic transaction creation on 1st of each month via process endpoint
+  - Fixed amount transactions: Auto-created with specified amount
+  - Variable amount transactions: Created with $0 and marked for manual entry with reminders
+  - Full CRUD operations (Create, Read, Update, Delete) for recurring transactions
+  - Backend API routes: GET /api/recurring-transactions, POST, PATCH /:id, DELETE /:id
+  - Process endpoint: POST /api/recurring-transactions/process
+  - Integrated into Income & Expenses page (not a separate page)
+  - Visual reminders/alerts for variable transactions needing manual amount entry
+  - Custom React hooks for data fetching and mutations (useRecurringTransactions, useCreateRecurringTransaction, useUpdateRecurringTransaction, useDeleteRecurringTransaction, useProcessRecurringTransactions)
+  - Dialog component for adding/editing recurring transactions
+  - RecurringTransactionsList component displays active recurring transactions with next due dates
+  - Full translation support in Hebrew, English, and Russian
+  - Tracks lastCreated and nextDue dates for each recurring transaction
+  - Active/inactive status management
+
 **October 29, 2025**: Icon redesign, new coupon and automatic trial period
 - **New Brain Icon Design**: Updated app icon with smart financial concept
   - Orange brain symbol representing "Smart" Budget intelligence
@@ -140,6 +158,7 @@ Preferred communication style: Simple, everyday language.
 
 ## Data Models
 - **Transactions**: Income/expense tracking with categories.
+- **Recurring Transactions**: Automated recurring income/expense management with frequency control, fixed/variable amounts, and automatic creation.
 - **Categories**: Customizable transaction categories.
 - **Savings Goals**: Target-based savings with progress monitoring.
 - **Goals**: General financial objectives with priority and deadlines.
@@ -155,7 +174,7 @@ Preferred communication style: Simple, everyday language.
   - Four active coupons: FREEMONTH (free first month), FAMILY (free year), WELCOME20 (20% off), SAVE10 ($10 off)
   - Automatic 7-day free trial for all new users upon registration.
 - **Version Control**: Automatic client-side version checking for seamless updates after deployment.
-- **Transaction Features**: Monthly filtering, CSV export, yearly income/expense charts, description suggestions.
+- **Transaction Features**: Monthly filtering, CSV export, yearly income/expense charts, description suggestions, recurring transactions with automatic processing.
 - **Accessibility**: Radix UI for accessible components.
 
 # External Dependencies
