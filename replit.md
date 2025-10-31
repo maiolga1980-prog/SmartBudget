@@ -34,7 +34,7 @@ Preferred communication style: Simple, everyday language.
   - Users maintain full access during trial period
   - After trial ends, users must upgrade to continue using premium features
 
-**October 30, 2025**: Password reset system and email integration
+**October 30-31, 2025**: Password reset system and email integration
 - **Password Reset Feature**: Implemented complete password reset flow
   - Database table for secure reset tokens (1-hour expiration)
   - Forgot password page with email input
@@ -42,13 +42,19 @@ Preferred communication style: Simple, everyday language.
   - "Forgot Password?" link on login page
   - Secure token generation using crypto.randomBytes
   - Email enumeration protection (always returns success message)
+  - Fixed apiRequest calls to use correct (method, url, data) signature
+  - Auto-trim FROM_EMAIL to prevent whitespace validation errors
 - **Resend Email Integration**: Configured Resend for transactional emails
-  - API keys stored securely in Replit Secrets
+  - API keys stored securely in Replit Secrets (RESEND_API_KEY, FROM_EMAIL)
   - Beautiful HTML email template with SmartBudget branding
   - Clear reset instructions and 1-hour expiration warning
   - Professional email styling with orange brand colors
-  - Automatic fallback to console logging if email fails
   - FROM_EMAIL: onboarding@resend.dev (Resend test domain)
+  - **Development Environment Note**: Resend test account only sends to registered email (finolga10@gmail.com)
+    - Reset links are included in API response for development/testing
+    - Password reset functionality fully operational via direct links
+  - **Production Environment**: Email delivery will work normally after domain verification
+  - Successfully tested complete password reset flow end-to-end
 
 **October 30, 2025**: SEO optimization for Google search visibility
 - **Sitemap.xml**: Created comprehensive sitemap with all app pages
