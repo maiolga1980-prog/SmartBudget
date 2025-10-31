@@ -15,6 +15,8 @@ import {
   type InsertWishListItem,
   type PasswordResetToken,
   type InsertPasswordResetToken,
+  type RecurringTransaction,
+  type InsertRecurringTransaction,
   users,
   transactions,
   savingsGoals,
@@ -23,6 +25,7 @@ import {
   investments,
   wishList,
   passwordResetTokens,
+  recurringTransactions,
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 import session from "express-session";
@@ -94,6 +97,14 @@ export interface IStorage {
   deletePasswordResetToken(token: string): Promise<boolean>;
   getUserByEmail(email: string): Promise<User | undefined>;
   updateUserPassword(userId: string, hashedPassword: string): Promise<User | undefined>;
+
+  // Recurring Transactions
+  getRecurringTransactions(userId: string): Promise<RecurringTransaction[]>;
+  getRecurringTransaction(id: string): Promise<RecurringTransaction | undefined>;
+  createRecurringTransaction(transaction: InsertRecurringTransaction & { userId: string }): Promise<RecurringTransaction>;
+  updateRecurringTransaction(id: string, transaction: Partial<InsertRecurringTransaction>): Promise<RecurringTransaction | undefined>;
+  deleteRecurringTransaction(id: string): Promise<boolean>;
+  processRecurringTransactions(): Promise<void>;
 }
 
 const MemoryStore = createMemoryStore(session);
@@ -704,6 +715,98 @@ export class DatabaseStorage implements IStorage {
       .returning();
     return user || undefined;
   }
+
+  // Recurring Transactions
+  async getRecurringTransactions(userId: string): Promise<RecurringTransaction[]> {
+    return db
+      .select()
+      .from(recurringTransactions)
+      .where(eq(recurringTransactions.userId, userId))
+      .orderBy(desc(recurringTransactions.createdAt));
+  }
+
+  async getRecurringTransaction(id: string): Promise<RecurringTransaction | undefined> {
+    const [transaction] = await db
+      .select()
+      .from(recurringTransactions)
+      .where(eq(recurringTransactions.id, id));
+    return transaction || undefined;
+  }
+
+  async createRecurringTransaction(transaction: InsertRecurringTransaction & { userId: string }): Promise<RecurringTransaction> {
+    const [newTransaction] = await db
+      .insert(recurringTransactions)
+      .values(transaction)
+      .returning();
+    return newTransaction;
+  }
+
+  async updateRecurringTransaction(id: string, updates: Partial<InsertRecurringTransaction>): Promise<RecurringTransaction | undefined> {
+    const [transaction] = await db
+      .update(recurringTransactions)
+      .set(updates)
+      .where(eq(recurringTransactions.id, id))
+      .returning();
+    return transaction || undefined;
+  }
+
+  async deleteRecurringTransaction(id: string): Promise<boolean> {
+    const result = await db
+      .delete(recurringTransactions)
+      .where(eq(recurringTransactions.id, id))
+      .returning();
+    return result.length > 0;
+  }
+
+  async processRecurringTransactions(): Promise<void> {
+    const now = new Date();
+    
+    // Get all active recurring transactions that are due
+    const allRecurringTransactions = await db
+      .select()
+      .from(recurringTransactions)
+      .where(eq(recurringTransactions.isActive, 1));
+
+    for (const recurring of allRecurringTransactions) {
+      // Check if this recurring transaction is due
+      if (recurring.nextDue && new Date(recurring.nextDue) <= now) {
+        // For fixed amounts, create the transaction automatically
+        if (recurring.isFixed === 1) {
+          await db.insert(transactions).values({
+            userId: recurring.userId,
+            description: recurring.description,
+            amount: recurring.amount,
+            category: recurring.category,
+            type: recurring.type,
+            date: now,
+          });
+        }
+        
+        // Calculate next due date based on frequency
+        let nextDue = new Date(recurring.nextDue);
+        switch (recurring.frequency) {
+          case 'weekly':
+            nextDue.setDate(nextDue.getDate() + 7);
+            break;
+          case 'monthly':
+            nextDue.setMonth(nextDue.getMonth() + 1);
+            break;
+          case 'yearly':
+            nextDue.setFullYear(nextDue.getFullYear() + 1);
+            break;
+        }
+        
+        // Update the recurring transaction
+        await db
+          .update(recurringTransactions)
+          .set({ 
+            lastCreated: now,
+            nextDue: nextDue
+          })
+          .where(eq(recurringTransactions.id, recurring.id));
+      }
+    }
+  }
 }
 
 export class MemStorage implements IStorage {
@@ -715,6 +818,7 @@ export class MemStorage implements IStorage {
   private categories: Map<string, Category>;
   private investments: Map<string, Investment>;
   private wishListItems: Map<string, WishListItem>;
+  private recurringTransactionsMap: Map<string, RecurringTransaction>;
 
   constructor() {
     this.sessionStore = new MemoryStore({
@@ -727,6 +831,7 @@ export class MemStorage implements IStorage {
     this.categories = new Map();
     this.investments = new Map();
     this.wishListItems = new Map();
+    this.recurringTransactionsMap = new Map();
 
     // Initialize with default categories
     this.initializeDefaultCategories();
@@ -1176,6 +1281,90 @@ export class MemStorage implements IStorage {
     };
     this.users.set(userId, updated);
     return updated;
+  }
+
+  // Recurring Transactions
+  async getRecurringTransactions(userId: string): Promise<RecurringTransaction[]> {
+    return Array.from(this.recurringTransactionsMap.values())
+      .filter(rt => rt.userId === userId)
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  }
+
+  async getRecurringTransaction(id: string): Promise<RecurringTransaction | undefined> {
+    return this.recurringTransactionsMap.get(id);
+  }
+
+  async createRecurringTransaction(transaction: InsertRecurringTransaction & { userId: string }): Promise<RecurringTransaction> {
+    const id = randomUUID();
+    const newTransaction: RecurringTransaction = {
+      ...transaction,
+      id,
+      lastCreated: null,
+      createdAt: new Date(),
+    };
+    this.recurringTransactionsMap.set(id, newTransaction);
+    return newTransaction;
+  }
+
+  async updateRecurringTransaction(id: string, updates: Partial<InsertRecurringTransaction>): Promise<RecurringTransaction | undefined> {
+    const existing = this.recurringTransactionsMap.get(id);
+    if (!existing) return undefined;
+    
+    const updated: RecurringTransaction = {
+      ...existing,
+      ...updates,
+    };
+    this.recurringTransactionsMap.set(id, updated);
+    return updated;
+  }
+
+  async deleteRecurringTransaction(id: string): Promise<boolean> {
+    return this.recurringTransactionsMap.delete(id);
+  }
+
+  async processRecurringTransactions(): Promise<void> {
+    const now = new Date();
+    
+    for (const [id, recurring] of this.recurringTransactionsMap.entries()) {
+      if (recurring.isActive === 1 && recurring.nextDue && new Date(recurring.nextDue) <= now) {
+        // For fixed amounts, create the transaction automatically
+        if (recurring.isFixed === 1) {
+          const transactionId = randomUUID();
+          const newTransaction: Transaction = {
+            id: transactionId,
+            userId: recurring.userId,
+            description: recurring.description,
+            amount: recurring.amount,
+            category: recurring.category,
+            type: recurring.type,
+            date: now,
+            attachments: null,
+          };
+          this.transactions.set(transactionId, newTransaction);
+        }
+        
+        // Calculate next due date
+        let nextDue = new Date(recurring.nextDue);
+        switch (recurring.frequency) {
+          case 'weekly':
+            nextDue.setDate(nextDue.getDate() + 7);
+            break;
+          case 'monthly':
+            nextDue.setMonth(nextDue.getMonth() + 1);
+            break;
+          case 'yearly':
+            nextDue.setFullYear(nextDue.getFullYear() + 1);
+            break;
+        }
+        
+        const updated: RecurringTransaction = {
+          ...recurring,
+          lastCreated: now,
+          nextDue: nextDue,
+        };
+        this.recurringTransactionsMap.set(id, updated);
+      }
+    }
   }
 }
 

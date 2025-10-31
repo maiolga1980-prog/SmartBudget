@@ -74,6 +74,21 @@ export const wishList = pgTable("wish_list", {
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
+export const recurringTransactions = pgTable("recurring_transactions", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(),
+  description: text("description").notNull(),
+  amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
+  category: text("category").notNull(),
+  type: text("type", { enum: ["income", "expense"] }).notNull(),
+  frequency: text("frequency", { enum: ["weekly", "monthly", "yearly"] }).notNull(),
+  isFixed: integer("is_fixed").notNull().default(1), // 1 = fixed amount, 0 = variable
+  isActive: integer("is_active").notNull().default(1), // 1 = active, 0 = inactive
+  lastCreated: timestamp("last_created"),
+  nextDue: timestamp("next_due").notNull(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
 // Insert schemas
 export const insertTransactionSchema = createInsertSchema(transactions).omit({
   id: true,
@@ -131,6 +146,23 @@ export const insertWishListSchema = createInsertSchema(wishList).omit({
   createdAt: true,
 });
 
+export const insertRecurringTransactionSchema = createInsertSchema(recurringTransactions).omit({
+  id: true,
+  userId: true,
+  createdAt: true,
+  lastCreated: true,
+}).extend({
+  nextDue: z.preprocess(
+    (val) => {
+      if (!val) return new Date();
+      if (typeof val === 'string') return new Date(val);
+      if (val instanceof Date) return val;
+      return new Date();
+    },
+    z.date()
+  ),
+});
+
 // Types
 export type Transaction = typeof transactions.$inferSelect;
 export type InsertTransaction = z.infer<typeof insertTransactionSchema>;
@@ -149,6 +181,9 @@ export type InsertInvestment = z.infer<typeof insertInvestmentSchema>;
 
 export type WishListItem = typeof wishList.$inferSelect;
 export type InsertWishListItem = z.infer<typeof insertWishListSchema>;
+
+export type RecurringTransaction = typeof recurringTransactions.$inferSelect;
+export type InsertRecurringTransaction = z.infer<typeof insertRecurringTransactionSchema>;
 
 // Keep existing users schema with usage tracking
 export const users = pgTable("users", {
