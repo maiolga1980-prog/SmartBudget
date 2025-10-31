@@ -10,6 +10,7 @@ import { UsageLimitWarning, useCanCreateFeature } from "@/components/usage-limit
 import { useExpertContact } from "@/hooks/use-expert-contact";
 import { useToast } from "@/hooks/use-toast";
 import { CompactUpgradeButton } from "@/components/upgrade-button";
+import { RecurringTransactionsList } from "@/components/recurring-transactions-list";
 import { 
   Plus, Edit, Trash2, Paperclip, MessageCircle, Mail,
   Utensils, Car, Gamepad2, Heart, ShoppingBag, 
@@ -694,6 +695,11 @@ export default function IncomeExpenses() {
               {t('transactions.expense')}
             </Button>
           </div>
+        </div>
+
+        {/* Recurring Transactions Section */}
+        <div className="mb-6">
+          <RecurringTransactionsList />
         </div>
 
         {/* Transactions by Categories */}
