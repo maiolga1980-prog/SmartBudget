@@ -107,7 +107,7 @@ export function RecurringTransactionDialog({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-[550px]" data-testid="dialog-recurring-transaction">
+      <DialogContent className="sm:max-w-[550px] bg-white dark:bg-gray-900" data-testid="dialog-recurring-transaction">
         <DialogHeader>
           <DialogTitle>
             {editingTransaction
