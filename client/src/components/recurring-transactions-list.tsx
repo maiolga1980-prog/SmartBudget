@@ -116,6 +116,29 @@ export function RecurringTransactionsList() {
   }
 
   const activeRecurring = recurringTransactions?.filter((rt) => rt.isActive) || [];
+  
+  // Calculate pending recurring transactions (due now or overdue, not yet created this month)
+  const now = new Date();
+  // Use UTC to match timestamps from API
+  const currentMonthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1, 0, 0, 0, 0));
+  const currentMonthEnd = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 0, 23, 59, 59, 999));
+  
+  const pendingRecurring = activeRecurring.filter((rt) => {
+    // Treat entries without nextDue as pending (should be processed)
+    if (!rt.nextDue) return true;
+    
+    const nextDueDate = new Date(rt.nextDue);
+    const lastCreatedDate = rt.lastCreated ? new Date(rt.lastCreated) : null;
+    
+    // Include if:
+    // - nextDue is on or before end of current month (due now or overdue), AND
+    // - Either never created (lastCreated is null) OR last created before current month started
+    return (
+      nextDueDate <= currentMonthEnd &&
+      (!lastCreatedDate || lastCreatedDate < currentMonthStart)
+    );
+  });
+  
   const variableReminders = activeRecurring.filter(
     (rt) => !rt.isFixed && rt.nextDue && new Date(rt.nextDue) <= new Date()
   );
@@ -153,11 +176,11 @@ export function RecurringTransactionsList() {
         </CardHeader>
         <CardContent>
           {/* Pending Recurring Transactions Alert */}
-          {activeRecurring.length > 0 && (
+          {pendingRecurring.length > 0 && (
             <Alert className="mb-4 bg-orange-50 dark:bg-orange-900/20 border-orange-200 dark:border-orange-800">
               <AlertCircle className="h-5 w-5 text-orange-600 dark:text-orange-400" />
               <AlertTitle className="text-orange-900 dark:text-orange-100 font-semibold">
-                {t("transactions.pending_recurring_alert").replace("{count}", String(activeRecurring.length))}
+                {t("transactions.pending_recurring_alert").replace("{count}", String(pendingRecurring.length))}
               </AlertTitle>
               <AlertDescription className="text-orange-700 dark:text-orange-300 mt-2 mb-3">
                 {t("transactions.pending_recurring_description").replace(
