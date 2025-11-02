@@ -40,7 +40,12 @@ UI Preferences: All dialog/modal windows should have white background (bg-white 
 - **Internationalization**: Comprehensive multi-language support including RTL.
 - **Authentication**: Secure user login and registration with enhanced error messages, password strength validation, and a complete password reset flow.
 - **Payment System**: Integration with Stripe for subscription management, coupon application, and automatic 7-day free trial for all new users.
-- **Recurring Transactions**: Implemented a complete system for managing recurring income and expenses, including automatic transaction creation, CRUD operations, and visual reminders for variable transactions.
+- **Recurring Transactions**: Implemented a complete system for managing recurring income and expenses, including:
+  - Inline recurring transaction creation directly from main transaction form via "Make this recurring" checkbox
+  - Automatic generation of 12 future transactions when creating recurring transactions (weekly/monthly/yearly frequencies)
+  - CRUD operations for managing recurring transactions
+  - Visual reminders for variable-amount transactions
+  - Linking between recurring definitions and generated transactions via recurringTransactionId field
 - **SEO Optimization**: sitemap.xml, robots.txt, and enhanced meta tags for improved search visibility.
 - **Version Control**: Automatic client-side version checking for seamless updates.
 - **Transaction Features**: Monthly filtering, CSV export, yearly income/expense charts, description suggestions.
