@@ -822,6 +822,13 @@ export class DatabaseStorage implements IStorage {
       throw new Error("Recurring transaction not found");
     }
     
+    // Use the nextDue date (beginning of month) for the transaction
+    // This ensures recurring transactions are recorded in the correct month
+    const transactionDate = recurring.nextDue ? new Date(recurring.nextDue) : new Date();
+    // Set to first day of the month to ensure consistency
+    transactionDate.setDate(1);
+    transactionDate.setHours(0, 0, 0, 0);
+    
     // Create the transaction (use actual amount for fixed, 0 for variable)
     const [newTransaction] = await db
       .insert(transactions)
@@ -831,7 +838,7 @@ export class DatabaseStorage implements IStorage {
         amount: recurring.isFixed === 1 ? recurring.amount : 0,
         category: recurring.category,
         type: recurring.type,
-        date: now,
+        date: transactionDate,
       })
       .returning();
     
@@ -1430,6 +1437,13 @@ export class MemStorage implements IStorage {
       throw new Error("Recurring transaction not found");
     }
     
+    // Use the nextDue date (beginning of month) for the transaction
+    // This ensures recurring transactions are recorded in the correct month
+    const transactionDate = recurring.nextDue ? new Date(recurring.nextDue) : new Date();
+    // Set to first day of the month to ensure consistency
+    transactionDate.setDate(1);
+    transactionDate.setHours(0, 0, 0, 0);
+    
     // Create the transaction (use actual amount for fixed, 0 for variable)
     const transactionId = randomUUID();
     const newTransaction: Transaction = {
@@ -1439,7 +1453,7 @@ export class MemStorage implements IStorage {
       amount: recurring.isFixed === 1 ? recurring.amount : 0,
       category: recurring.category,
       type: recurring.type,
-      date: now,
+      date: transactionDate,
       attachments: null,
     };
     this.transactions.set(transactionId, newTransaction);

@@ -230,7 +230,7 @@ export function RecurringTransactionDialog({
                   <FormLabel>{t("transactions.is_fixed")}</FormLabel>
                   <Select
                     onValueChange={(value) => field.onChange(value === "true")}
-                    defaultValue={field.value ? "true" : "false"}
+                    value={field.value ? "true" : "false"}
                     data-testid="select-is-fixed"
                   >
                     <FormControl>
