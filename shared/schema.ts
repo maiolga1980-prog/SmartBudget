@@ -12,6 +12,7 @@ export const transactions = pgTable("transactions", {
   type: text("type", { enum: ["income", "expense"] }).notNull(),
   date: timestamp("date").notNull().defaultNow(),
   attachments: text("attachments").array(),
+  recurringTransactionId: varchar("recurring_transaction_id"),
 });
 
 export const savingsGoals = pgTable("savings_goals", {
@@ -104,6 +105,7 @@ export const insertTransactionSchema = createInsertSchema(transactions).omit({
     },
     z.date()
   ),
+  recurringTransactionId: z.string().optional(),
 });
 
 export const insertSavingsGoalSchema = createInsertSchema(savingsGoals).omit({

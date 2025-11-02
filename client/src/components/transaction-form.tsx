@@ -352,6 +352,11 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
           if (!response.ok) {
             throw new Error('Failed to create recurring transaction');
           }
+
+          // Invalidate queries to refresh data
+          const { queryClient } = await import('@/lib/queryClient');
+          queryClient.invalidateQueries({ queryKey: ['/api/transactions'] });
+          queryClient.invalidateQueries({ queryKey: ['/api/recurring-transactions'] });
         } else {
           // Regular transaction
           await createTransaction.mutateAsync(formattedData);

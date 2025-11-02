@@ -92,6 +92,89 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Create recurring transaction with pre-generated transactions
+  app.post("/api/transactions/create-recurring", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    try {
+      const { frequency, isFixed, ...transactionData } = req.body;
+      
+      // Validate frequency
+      const validFrequencies = ['weekly', 'monthly', 'yearly'];
+      if (!validFrequencies.includes(frequency)) {
+        return res.status(400).json({ 
+          message: "Invalid frequency. Must be one of: weekly, monthly, yearly" 
+        });
+      }
+      
+      // Validate transaction data
+      const validatedTransactionData = insertTransactionSchema.parse(transactionData);
+      
+      // Create the recurring transaction
+      const recurringTransaction = await storage.createRecurringTransaction({
+        description: validatedTransactionData.description,
+        amount: validatedTransactionData.amount,
+        category: validatedTransactionData.category,
+        type: validatedTransactionData.type,
+        frequency: frequency,
+        isFixed: isFixed !== undefined ? isFixed : true,
+        userId: req.user.id,
+        nextDue: validatedTransactionData.date.toISOString(),
+      });
+
+      // Calculate 12 transactions based on frequency
+      const transactions = [];
+      let currentDate = new Date(validatedTransactionData.date);
+      
+      for (let i = 0; i < 12; i++) {
+        // Create transaction for this period - convert to proper format
+        const transaction = await storage.createTransaction({
+          description: validatedTransactionData.description,
+          amount: validatedTransactionData.amount.toString(),
+          category: validatedTransactionData.category,
+          type: validatedTransactionData.type,
+          date: currentDate,
+          attachments: validatedTransactionData.attachments,
+          userId: req.user.id,
+          recurringTransactionId: recurringTransaction.id,
+        });
+        transactions.push(transaction);
+        
+        // Calculate next date based on frequency
+        const nextDate = new Date(currentDate);
+        if (frequency === 'weekly') {
+          nextDate.setDate(nextDate.getDate() + 7);
+        } else if (frequency === 'monthly') {
+          nextDate.setMonth(nextDate.getMonth() + 1);
+        } else if (frequency === 'yearly') {
+          nextDate.setFullYear(nextDate.getFullYear() + 1);
+        }
+        currentDate = nextDate;
+      }
+
+      res.json({ 
+        recurringTransaction, 
+        transactions,
+        message: `Created recurring transaction and ${transactions.length} transactions` 
+      });
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        res.status(400).json({ message: "Invalid transaction data", errors: error.errors });
+      } else if ((error as Error).message === 'LIMIT_REACHED') {
+        res.status(403).json({ 
+          message: "Usage limit reached", 
+          code: "LIMIT_REACHED",
+          upgrade: true 
+        });
+      } else {
+        console.error('Error creating recurring transaction:', error);
+        res.status(500).json({ message: "Failed to create recurring transaction" });
+      }
+    }
+  });
+
   app.put("/api/transactions/:id", async (req, res) => {
     if (!req.isAuthenticated() || !req.user?.id) {
       return res.status(401).json({ message: "Authentication required" });
