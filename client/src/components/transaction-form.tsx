@@ -11,6 +11,7 @@ import {
   SelectGroup,
   SelectLabel,
 } from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
 import { useTranslation } from "react-i18next";
 import { useCreateTransaction, useUpdateTransaction, useCategories } from "@/hooks/use-financial-data";
 import { 
@@ -45,6 +46,9 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
   const createTransaction = useCreateTransaction();
   const updateTransaction = useUpdateTransaction();
   const [attachments, setAttachments] = useState<File[]>([]);
+  const [isRecurring, setIsRecurring] = useState(false);
+  const [recurringFrequency, setRecurringFrequency] = useState<"weekly" | "monthly" | "yearly">("monthly");
+  const [isFixedAmount, setIsFixedAmount] = useState(true);
 
   const {
     register,
@@ -323,9 +327,35 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
       };
 
       if (transaction) {
+        // Editing existing transaction - no recurring support for now
         await updateTransaction.mutateAsync({ id: transaction.id, data: formattedData });
       } else {
-        await createTransaction.mutateAsync(formattedData);
+        // Creating new transaction
+        if (isRecurring) {
+          // Create recurring transaction + 12 pre-generated transactions
+          const recurringData = {
+            ...formattedData,
+            frequency: recurringFrequency,
+            isFixed: isFixedAmount,
+          };
+          
+          // Call new endpoint to create recurring transaction + bulk transactions
+          const response = await fetch('/api/transactions/create-recurring', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            credentials: 'include',
+            body: JSON.stringify(recurringData),
+          });
+
+          if (!response.ok) {
+            throw new Error('Failed to create recurring transaction');
+          }
+        } else {
+          // Regular transaction
+          await createTransaction.mutateAsync(formattedData);
+        }
       }
       onSuccess();
     } catch (error) {
@@ -580,6 +610,74 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
             <p className="text-sm text-destructive mt-1">{String(errors.type.message)}</p>
           )}
         </div>
+      </div>
+
+      {/* Recurring Transaction Options */}
+      <div className="space-y-4 border-t pt-4">
+        <div className="flex items-center space-x-3 rtl:space-x-reverse">
+          <Checkbox
+            id="is-recurring"
+            checked={isRecurring}
+            onCheckedChange={(checked) => setIsRecurring(checked as boolean)}
+            data-testid="checkbox-recurring"
+          />
+          <Label htmlFor="is-recurring" className="text-sm font-medium text-foreground cursor-pointer">
+            {t('transactions.make_recurring')}
+          </Label>
+        </div>
+
+        {isRecurring && (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pl-7 rtl:pl-0 rtl:pr-7">
+            <div>
+              <Label htmlFor="frequency" className="block text-sm font-medium text-foreground mb-2">
+                {t('transactions.frequency')}
+              </Label>
+              <Select
+                value={recurringFrequency}
+                onValueChange={(value: "weekly" | "monthly" | "yearly") => setRecurringFrequency(value)}
+                data-testid="select-frequency"
+              >
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent className="bg-white dark:bg-gray-900">
+                  <SelectItem value="weekly" data-testid="option-weekly">
+                    {t('transactions.weekly')}
+                  </SelectItem>
+                  <SelectItem value="monthly" data-testid="option-monthly">
+                    {t('transactions.monthly')}
+                  </SelectItem>
+                  <SelectItem value="yearly" data-testid="option-yearly">
+                    {t('transactions.yearly')}
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div>
+              <Label htmlFor="amount-type" className="block text-sm font-medium text-foreground mb-2">
+                {t('transactions.amount_type')}
+              </Label>
+              <Select
+                value={isFixedAmount ? "true" : "false"}
+                onValueChange={(value) => setIsFixedAmount(value === "true")}
+                data-testid="select-amount-type"
+              >
+                <SelectTrigger>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent className="bg-white dark:bg-gray-900">
+                  <SelectItem value="true" data-testid="option-fixed">
+                    {t('transactions.fixed_amount')}
+                  </SelectItem>
+                  <SelectItem value="false" data-testid="option-variable">
+                    {t('transactions.variable_amount')}
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* Save button - closer to the fields */}

@@ -117,7 +117,9 @@ const he = {
     "processing_recurring": "מעבד עסקאות...",
     "transaction_created": "עסקה נוצרה",
     "transaction_created_from_recurring": "העסקה נוצרה בהצלחה",
-    "create_transaction_for_month": "צור עסקה לחודש"
+    "create_transaction_for_month": "צור עסקה לחודש",
+    "make_recurring": "הפוך לעסקה קבועה",
+    "amount_type": "סוג הסכום"
   },
   "savings": {
     "title": "חסכונות",
@@ -968,7 +970,9 @@ const en = {
     "processing_recurring": "Processing transactions...",
     "transaction_created": "Transaction Created",
     "transaction_created_from_recurring": "Transaction created successfully",
-    "create_transaction_for_month": "Create transaction for month"
+    "create_transaction_for_month": "Create transaction for month",
+    "make_recurring": "Make this recurring",
+    "amount_type": "Amount Type"
   },
   "savings": {
     "title": "Savings",
@@ -1799,7 +1803,9 @@ const ru = {
     "processing_recurring": "Обработка транзакций...",
     "transaction_created": "Транзакция создана",
     "transaction_created_from_recurring": "Транзакция успешно создана",
-    "create_transaction_for_month": "Создать транзакцию за месяц"
+    "create_transaction_for_month": "Создать транзакцию за месяц",
+    "make_recurring": "Сделать периодической",
+    "amount_type": "Тип суммы"
   },
   "savings": {
     "title": "Сбережения",
