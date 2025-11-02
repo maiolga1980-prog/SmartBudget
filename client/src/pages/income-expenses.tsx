@@ -165,18 +165,39 @@ export default function IncomeExpenses() {
   const calculateOverview = () => {
     if (!transactions) return { totalIncome: 0, totalExpenses: 0, netBalance: 0 };
     
-    const totalIncome = transactions
+    // Filter transactions by selected month for income/expenses
+    let monthFilteredTransactions = transactions;
+    if (selectedMonth !== 'all') {
+      const [year, month] = selectedMonth.split('-');
+      monthFilteredTransactions = transactions.filter(t => {
+        const transactionDate = new Date(t.date);
+        return transactionDate.getUTCFullYear() === parseInt(year) && 
+               transactionDate.getUTCMonth() === parseInt(month) - 1;
+      });
+    }
+    
+    // Calculate totals based on filtered transactions
+    const totalIncome = monthFilteredTransactions
       .filter(t => t.type === 'income')
       .reduce((sum, t) => sum + parseFloat(t.amount), 0);
     
-    const totalExpenses = transactions
+    const totalExpenses = monthFilteredTransactions
+      .filter(t => t.type === 'expense')
+      .reduce((sum, t) => sum + parseFloat(t.amount), 0);
+    
+    // Net balance is always calculated from ALL transactions
+    const allIncome = transactions
+      .filter(t => t.type === 'income')
+      .reduce((sum, t) => sum + parseFloat(t.amount), 0);
+    
+    const allExpenses = transactions
       .filter(t => t.type === 'expense')
       .reduce((sum, t) => sum + parseFloat(t.amount), 0);
     
     return {
       totalIncome,
       totalExpenses,
-      netBalance: totalIncome - totalExpenses
+      netBalance: allIncome - allExpenses
     };
   };
 

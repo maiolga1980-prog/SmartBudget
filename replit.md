@@ -48,7 +48,12 @@ UI Preferences: All dialog/modal windows should have white background (bg-white 
   - Linking between recurring definitions and generated transactions via recurringTransactionId field
 - **SEO Optimization**: sitemap.xml, robots.txt, and enhanced meta tags for improved search visibility.
 - **Version Control**: Automatic client-side version checking for seamless updates.
-- **Transaction Features**: Monthly filtering, CSV export, yearly income/expense charts, description suggestions.
+- **Transaction Features**: 
+  - Monthly filtering with accurate UTC-based date handling (prevents timezone-related bugs)
+  - Month filter affects Total Income and Total Expenses display (Net Balance remains global)
+  - CSV export of filtered transactions
+  - Yearly income/expense charts
+  - Description suggestions
 - **Accessibility**: Radix UI for accessible components.
 - **Branding**: Custom favicon and updated app icon with "Smart" Budget intelligence theme.
 
