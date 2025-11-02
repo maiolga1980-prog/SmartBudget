@@ -110,7 +110,11 @@ const he = {
     "process_recurring": "עבד עסקאות קבועות",
     "recurring_processed": "עסקאות קבועות עובדו בהצלחה",
     "create_recurring": "צור עסקה קבועה",
-    "save_recurring": "שמור עסקה קבועה"
+    "save_recurring": "שמור עסקה קבועה",
+    "pending_recurring_alert": "יש לך {count} עסקאות קבועות שממתינות ליצירה",
+    "pending_recurring_description": "לחץ על הכפתור למטה כדי ליצור עסקאות לחודש {month}",
+    "process_recurring_now": "צור עסקאות עכשיו",
+    "processing_recurring": "מעבד עסקאות..."
   },
   "savings": {
     "title": "חסכונות",
@@ -954,7 +958,11 @@ const en = {
     "process_recurring": "Process Recurring Transactions",
     "recurring_processed": "Recurring transactions processed successfully",
     "create_recurring": "Create Recurring Transaction",
-    "save_recurring": "Save Recurring Transaction"
+    "save_recurring": "Save Recurring Transaction",
+    "pending_recurring_alert": "You have {count} recurring transactions pending",
+    "pending_recurring_description": "Click the button below to create transactions for {month}",
+    "process_recurring_now": "Create Transactions Now",
+    "processing_recurring": "Processing transactions..."
   },
   "savings": {
     "title": "Savings",
@@ -1778,7 +1786,11 @@ const ru = {
     "process_recurring": "Обработать регулярные транзакции",
     "recurring_processed": "Регулярные транзакции успешно обработаны",
     "create_recurring": "Создать регулярную транзакцию",
-    "save_recurring": "Сохранить регулярную транзакцию"
+    "save_recurring": "Сохранить регулярную транзакцию",
+    "pending_recurring_alert": "У вас есть {count} ожидающих регулярных транзакций",
+    "pending_recurring_description": "Нажмите кнопку ниже, чтобы создать транзакции для {month}",
+    "process_recurring_now": "Создать транзакции сейчас",
+    "processing_recurring": "Обработка транзакций..."
   },
   "savings": {
     "title": "Сбережения",
