@@ -6,16 +6,11 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Checkbox } from "@/components/ui/checkbox";
 import {
   useRecurringTransactions,
-  useCreateRecurringTransaction,
-  useUpdateRecurringTransaction,
   useDeleteRecurringTransaction,
   useProcessRecurringTransactions,
   useCreateTransactionFromRecurring,
 } from "@/hooks/use-recurring-transactions";
-import { RecurringTransactionDialog } from "./recurring-transaction-dialog";
 import { 
-  Plus, 
-  Edit, 
   Trash2, 
   RefreshCw, 
   Calendar,
@@ -40,21 +35,12 @@ import { he, enUS, ru } from "date-fns/locale";
 export function RecurringTransactionsList() {
   const { t, i18n } = useGenderedTranslation();
   const { data: recurringTransactions, isLoading } = useRecurringTransactions();
-  const createRecurringTransaction = useCreateRecurringTransaction();
-  const updateRecurringTransaction = useUpdateRecurringTransaction();
   const deleteRecurringTransaction = useDeleteRecurringTransaction();
   const processRecurringTransactions = useProcessRecurringTransactions();
   const createTransactionFromRecurring = useCreateTransactionFromRecurring();
   
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const [editingTransaction, setEditingTransaction] = useState<any>(null);
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [deletingId, setDeletingId] = useState<number | null>(null);
-
-  const handleEdit = (transaction: any) => {
-    setEditingTransaction(transaction);
-    setDialogOpen(true);
-  };
 
   const handleDelete = (id: number) => {
     setDeletingId(id);
@@ -71,19 +57,6 @@ export function RecurringTransactionsList() {
 
   const handleProcess = () => {
     processRecurringTransactions.mutate();
-  };
-
-  const handleDialogSubmit = async (data: any) => {
-    if (editingTransaction) {
-      await updateRecurringTransaction.mutateAsync({
-        id: editingTransaction.id,
-        data,
-      });
-    } else {
-      await createRecurringTransaction.mutateAsync(data);
-    }
-    setDialogOpen(false);
-    setEditingTransaction(null);
   };
 
   const formatDate = (dateString: string) => {
@@ -173,29 +146,16 @@ export function RecurringTransactionsList() {
           <CardTitle className="text-xl font-bold">
             {t("transactions.recurring_transactions")}
           </CardTitle>
-          <div className="flex gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={handleProcess}
-              disabled={processRecurringTransactions.isPending}
-              data-testid="button-process-recurring"
-            >
-              <RefreshCw className={`w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2 ${processRecurringTransactions.isPending ? 'animate-spin' : ''}`} />
-              {t("transactions.process_recurring")}
-            </Button>
-            <Button
-              size="sm"
-              onClick={() => {
-                setEditingTransaction(null);
-                setDialogOpen(true);
-              }}
-              data-testid="button-add-recurring"
-            >
-              <Plus className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
-              {t("transactions.add_recurring")}
-            </Button>
-          </div>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleProcess}
+            disabled={processRecurringTransactions.isPending}
+            data-testid="button-process-recurring"
+          >
+            <RefreshCw className={`w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2 ${processRecurringTransactions.isPending ? 'animate-spin' : ''}`} />
+            {t("transactions.process_recurring")}
+          </Button>
         </CardHeader>
         <CardContent>
           {/* Variable Transaction Reminders */}
@@ -231,16 +191,9 @@ export function RecurringTransactionsList() {
               <p className="text-muted-foreground mb-4">
                 {t("transactions.no_recurring_transactions")}
               </p>
-              <Button
-                onClick={() => {
-                  setEditingTransaction(null);
-                  setDialogOpen(true);
-                }}
-                data-testid="button-add-first-recurring"
-              >
-                <Plus className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
-                {t("transactions.add_first_recurring")}
-              </Button>
+              <p className="text-sm text-muted-foreground">
+                {t("transactions.create_recurring_from_main_form")}
+              </p>
             </div>
           ) : (
             <div className="space-y-3">
@@ -314,15 +267,6 @@ export function RecurringTransactionsList() {
                       <Button
                         variant="ghost"
                         size="sm"
-                        onClick={() => handleEdit(transaction)}
-                        className="h-8 w-8 p-0"
-                        data-testid={`button-edit-recurring-${transaction.id}`}
-                      >
-                        <Edit className="w-4 h-4" />
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
                         onClick={() => handleDelete(transaction.id)}
                         className="h-8 w-8 p-0"
                         data-testid={`button-delete-recurring-${transaction.id}`}
@@ -338,14 +282,6 @@ export function RecurringTransactionsList() {
           )}
         </CardContent>
       </Card>
-
-      {/* Dialog for Add/Edit */}
-      <RecurringTransactionDialog
-        open={dialogOpen}
-        onOpenChange={setDialogOpen}
-        onSubmit={handleDialogSubmit}
-        editingTransaction={editingTransaction}
-      />
 
       {/* Delete Confirmation Dialog */}
       <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>

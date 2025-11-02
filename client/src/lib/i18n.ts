@@ -119,7 +119,8 @@ const he = {
     "transaction_created_from_recurring": "העסקה נוצרה בהצלחה",
     "create_transaction_for_month": "צור עסקה לחודש",
     "make_recurring": "הפוך לעסקה קבועה",
-    "amount_type": "סוג הסכום"
+    "amount_type": "סוג הסכום",
+    "create_recurring_from_main_form": "צור עסקאות קבועות מהטופס הראשי על ידי סימון 'הפוך לעסקה קבועה'"
   },
   "savings": {
     "title": "חסכונות",
@@ -972,7 +973,8 @@ const en = {
     "transaction_created_from_recurring": "Transaction created successfully",
     "create_transaction_for_month": "Create transaction for month",
     "make_recurring": "Make this recurring",
-    "amount_type": "Amount Type"
+    "amount_type": "Amount Type",
+    "create_recurring_from_main_form": "Create recurring transactions from the main form by checking 'Make this recurring'"
   },
   "savings": {
     "title": "Savings",
@@ -1805,7 +1807,8 @@ const ru = {
     "transaction_created_from_recurring": "Транзакция успешно создана",
     "create_transaction_for_month": "Создать транзакцию за месяц",
     "make_recurring": "Сделать периодической",
-    "amount_type": "Тип суммы"
+    "amount_type": "Тип суммы",
+    "create_recurring_from_main_form": "Создавайте периодические транзакции из основной формы, отметив 'Сделать периодической'"
   },
   "savings": {
     "title": "Сбережения",
