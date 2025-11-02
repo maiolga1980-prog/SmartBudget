@@ -193,8 +193,9 @@ export default function IncomeExpenses() {
       const [year, month] = selectedMonth.split('-');
       filtered = filtered.filter(t => {
         const transactionDate = new Date(t.date);
-        return transactionDate.getFullYear() === parseInt(year) && 
-               transactionDate.getMonth() === parseInt(month) - 1;
+        // Use UTC to match how months are extracted
+        return transactionDate.getUTCFullYear() === parseInt(year) && 
+               transactionDate.getUTCMonth() === parseInt(month) - 1;
       });
     }
     
@@ -213,7 +214,8 @@ export default function IncomeExpenses() {
     const months = new Set<string>();
     transactions.forEach(t => {
       const date = new Date(t.date);
-      const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
+      // Use UTC to avoid timezone issues
+      const monthKey = `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, '0')}`;
       months.add(monthKey);
     });
     
