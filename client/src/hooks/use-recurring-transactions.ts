@@ -129,3 +129,29 @@ export function useProcessRecurringTransactions() {
     },
   });
 }
+
+export function useCreateTransactionFromRecurring() {
+  const { toast } = useToast();
+  const { t } = useGenderedTranslation();
+
+  return useMutation({
+    mutationFn: async (id: number) => {
+      return apiRequest("POST", `/api/recurring-transactions/${id}/create-transaction`, undefined);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/recurring-transactions"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/transactions"] });
+      toast({
+        title: t("transactions.transaction_created"),
+        description: t("transactions.transaction_created_from_recurring"),
+      });
+    },
+    onError: (error: any) => {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: error.message || "Failed to create transaction",
+      });
+    },
+  });
+}
