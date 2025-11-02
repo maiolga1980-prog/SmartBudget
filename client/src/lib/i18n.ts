@@ -114,7 +114,10 @@ const he = {
     "pending_recurring_alert": "יש לך {count} עסקאות קבועות שממתינות ליצירה",
     "pending_recurring_description": "לחץ על הכפתור למטה כדי ליצור עסקאות לחודש {month}",
     "process_recurring_now": "צור עסקאות עכשיו",
-    "processing_recurring": "מעבד עסקאות..."
+    "processing_recurring": "מעבד עסקאות...",
+    "transaction_created": "עסקה נוצרה",
+    "transaction_created_from_recurring": "העסקה נוצרה בהצלחה",
+    "create_transaction_for_month": "צור עסקה לחודש"
   },
   "savings": {
     "title": "חסכונות",
@@ -962,7 +965,10 @@ const en = {
     "pending_recurring_alert": "You have {count} recurring transactions pending",
     "pending_recurring_description": "Click the button below to create transactions for {month}",
     "process_recurring_now": "Create Transactions Now",
-    "processing_recurring": "Processing transactions..."
+    "processing_recurring": "Processing transactions...",
+    "transaction_created": "Transaction Created",
+    "transaction_created_from_recurring": "Transaction created successfully",
+    "create_transaction_for_month": "Create transaction for month"
   },
   "savings": {
     "title": "Savings",
@@ -1790,7 +1796,10 @@ const ru = {
     "pending_recurring_alert": "У вас есть {count} ожидающих регулярных транзакций",
     "pending_recurring_description": "Нажмите кнопку ниже, чтобы создать транзакции для {month}",
     "process_recurring_now": "Создать транзакции сейчас",
-    "processing_recurring": "Обработка транзакций..."
+    "processing_recurring": "Обработка транзакций...",
+    "transaction_created": "Транзакция создана",
+    "transaction_created_from_recurring": "Транзакция успешно создана",
+    "create_transaction_for_month": "Создать транзакцию за месяц"
   },
   "savings": {
     "title": "Сбережения",

@@ -3,12 +3,14 @@ import { useGenderedTranslation } from "@/hooks/use-gendered-translation";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { Checkbox } from "@/components/ui/checkbox";
 import {
   useRecurringTransactions,
   useCreateRecurringTransaction,
   useUpdateRecurringTransaction,
   useDeleteRecurringTransaction,
   useProcessRecurringTransactions,
+  useCreateTransactionFromRecurring,
 } from "@/hooks/use-recurring-transactions";
 import { RecurringTransactionDialog } from "./recurring-transaction-dialog";
 import { 
@@ -42,6 +44,7 @@ export function RecurringTransactionsList() {
   const updateRecurringTransaction = useUpdateRecurringTransaction();
   const deleteRecurringTransaction = useDeleteRecurringTransaction();
   const processRecurringTransactions = useProcessRecurringTransactions();
+  const createTransactionFromRecurring = useCreateTransactionFromRecurring();
   
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editingTransaction, setEditingTransaction] = useState<any>(null);
@@ -96,6 +99,26 @@ export function RecurringTransactionsList() {
       minimumFractionDigits: 0,
       maximumFractionDigits: 2,
     }).format(numAmount);
+  };
+
+  const isPendingTransaction = (transaction: any) => {
+    const now = new Date();
+    const currentMonthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1, 0, 0, 0, 0));
+    const currentMonthEnd = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 0, 23, 59, 59, 999));
+    
+    if (!transaction.nextDue) return true;
+    
+    const nextDueDate = new Date(transaction.nextDue);
+    const lastCreatedDate = transaction.lastCreated ? new Date(transaction.lastCreated) : null;
+    
+    return (
+      nextDueDate <= currentMonthEnd &&
+      (!lastCreatedDate || lastCreatedDate < currentMonthStart)
+    );
+  };
+
+  const handleCreateTransaction = (transactionId: number) => {
+    createTransactionFromRecurring.mutate(transactionId);
   };
 
   if (isLoading) {
@@ -175,35 +198,6 @@ export function RecurringTransactionsList() {
           </div>
         </CardHeader>
         <CardContent>
-          {/* Pending Recurring Transactions Alert */}
-          {pendingRecurring.length > 0 && (
-            <Alert className="mb-4 bg-orange-50 dark:bg-orange-900/20 border-orange-200 dark:border-orange-800">
-              <AlertCircle className="h-5 w-5 text-orange-600 dark:text-orange-400" />
-              <AlertTitle className="text-orange-900 dark:text-orange-100 font-semibold">
-                {t("transactions.pending_recurring_alert").replace("{count}", String(pendingRecurring.length))}
-              </AlertTitle>
-              <AlertDescription className="text-orange-700 dark:text-orange-300 mt-2 mb-3">
-                {t("transactions.pending_recurring_description").replace(
-                  "{month}",
-                  format(new Date(), "MMMM yyyy", {
-                    locale: i18n.language === 'he' ? he : i18n.language === 'ru' ? ru : enUS
-                  })
-                )}
-              </AlertDescription>
-              <Button
-                onClick={handleProcess}
-                disabled={processRecurringTransactions.isPending}
-                className="mt-2 bg-orange-600 hover:bg-orange-700 text-white"
-                data-testid="button-process-recurring-alert"
-              >
-                <RefreshCw className={`w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2 ${processRecurringTransactions.isPending ? 'animate-spin' : ''}`} />
-                {processRecurringTransactions.isPending 
-                  ? t("transactions.processing_recurring")
-                  : t("transactions.process_recurring_now")}
-              </Button>
-            </Alert>
-          )}
-
           {/* Variable Transaction Reminders */}
           {variableReminders.length > 0 && (
             <div className="mb-4 space-y-2">
@@ -250,18 +244,32 @@ export function RecurringTransactionsList() {
             </div>
           ) : (
             <div className="space-y-3">
-              {activeRecurring.map((transaction) => (
-                <div
-                  key={transaction.id}
-                  className="p-4 bg-muted/30 rounded-lg hover:bg-muted/50 transition-colors border border-muted"
-                  data-testid={`recurring-${transaction.id}`}
-                >
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center gap-2 mb-2">
-                        <h4 className="font-medium text-foreground truncate">
-                          {transaction.description}
-                        </h4>
+              {activeRecurring.map((transaction) => {
+                const isPending = isPendingTransaction(transaction);
+                return (
+                  <div
+                    key={transaction.id}
+                    className="p-4 bg-muted/30 rounded-lg hover:bg-muted/50 transition-colors border border-muted"
+                    data-testid={`recurring-${transaction.id}`}
+                  >
+                    <div className="flex items-start gap-4">
+                      {/* Checkbox for pending transactions */}
+                      {isPending && (
+                        <div className="pt-1">
+                          <Checkbox
+                            checked={false}
+                            onCheckedChange={() => handleCreateTransaction(transaction.id)}
+                            disabled={createTransactionFromRecurring.isPending}
+                            data-testid={`checkbox-create-${transaction.id}`}
+                          />
+                        </div>
+                      )}
+                      
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 mb-2">
+                          <h4 className="font-medium text-foreground truncate">
+                            {transaction.description}
+                          </h4>
                         <Badge
                           variant={transaction.type === "income" ? "default" : "secondary"}
                           className={
@@ -324,7 +332,8 @@ export function RecurringTransactionsList() {
                     </div>
                   </div>
                 </div>
-              ))}
+              );
+              })}
             </div>
           )}
         </CardContent>
