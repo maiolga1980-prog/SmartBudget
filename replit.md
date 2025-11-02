@@ -9,6 +9,17 @@ UI Preferences: All dialog/modal windows should have white background (bg-white 
 
 # Recent Changes
 
+**November 2, 2025**: UI/UX improvements for recurring transactions
+- **Improved User Experience**: Enhanced clarity and guidance for recurring transactions feature
+  - **Prominent Alert System**: Added clear orange alert box when recurring transactions are pending
+  - **Count Display**: Shows exact number of pending recurring transactions (e.g., "You have 3 recurring transactions pending")
+  - **Month Indicator**: Displays current month name in alert (e.g., "Click to create transactions for November 2025")
+  - **Prominent Action Button**: Orange "Create Transactions Now" button with spinner during processing
+  - **White Background Fix**: Fixed all dialog/modal windows to use white background instead of transparent (per user preference)
+  - **Component Updates**: Applied bg-white dark:bg-gray-900 to Dialog, Select dropdown, and Popover components
+  - **Translation Support**: Added new translation keys (pending_recurring_alert, pending_recurring_description, process_recurring_now, processing_recurring) in all three languages
+  - **User Guidance**: Clear instructions eliminate confusion about why new month doesn't appear in transaction list
+
 **October 31, 2025**: Recurring transactions system implementation
 - **Recurring Transactions Feature**: Complete system for managing recurring income and expenses
   - Database table with frequency (weekly/monthly/yearly), fixed/variable amount support
