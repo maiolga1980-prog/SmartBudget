@@ -31,6 +31,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { format } from "date-fns";
 import { he, enUS, ru } from "date-fns/locale";
 
@@ -151,6 +152,35 @@ export function RecurringTransactionsList() {
           </div>
         </CardHeader>
         <CardContent>
+          {/* Pending Recurring Transactions Alert */}
+          {activeRecurring.length > 0 && (
+            <Alert className="mb-4 bg-orange-50 dark:bg-orange-900/20 border-orange-200 dark:border-orange-800">
+              <AlertCircle className="h-5 w-5 text-orange-600 dark:text-orange-400" />
+              <AlertTitle className="text-orange-900 dark:text-orange-100 font-semibold">
+                {t("transactions.pending_recurring_alert").replace("{count}", String(activeRecurring.length))}
+              </AlertTitle>
+              <AlertDescription className="text-orange-700 dark:text-orange-300 mt-2 mb-3">
+                {t("transactions.pending_recurring_description").replace(
+                  "{month}",
+                  format(new Date(), "MMMM yyyy", {
+                    locale: i18n.language === 'he' ? he : i18n.language === 'ru' ? ru : enUS
+                  })
+                )}
+              </AlertDescription>
+              <Button
+                onClick={handleProcess}
+                disabled={processRecurringTransactions.isPending}
+                className="mt-2 bg-orange-600 hover:bg-orange-700 text-white"
+                data-testid="button-process-recurring-alert"
+              >
+                <RefreshCw className={`w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2 ${processRecurringTransactions.isPending ? 'animate-spin' : ''}`} />
+                {processRecurringTransactions.isPending 
+                  ? t("transactions.processing_recurring")
+                  : t("transactions.process_recurring_now")}
+              </Button>
+            </Alert>
+          )}
+
           {/* Variable Transaction Reminders */}
           {variableReminders.length > 0 && (
             <div className="mb-4 space-y-2">
