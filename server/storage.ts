@@ -105,6 +105,7 @@ export interface IStorage {
   updateRecurringTransaction(id: string, transaction: Partial<InsertRecurringTransaction>): Promise<RecurringTransaction | undefined>;
   deleteRecurringTransaction(id: string): Promise<boolean>;
   processRecurringTransactions(): Promise<void>;
+  createTransactionFromRecurring(recurringId: string): Promise<Transaction>;
 }
 
 const MemoryStore = createMemoryStore(session);
@@ -807,6 +808,58 @@ export class DatabaseStorage implements IStorage {
       }
     }
   }
+
+  async createTransactionFromRecurring(recurringId: string): Promise<Transaction> {
+    const now = new Date();
+    
+    // Get the recurring transaction
+    const [recurring] = await db
+      .select()
+      .from(recurringTransactions)
+      .where(eq(recurringTransactions.id, recurringId));
+    
+    if (!recurring) {
+      throw new Error("Recurring transaction not found");
+    }
+    
+    // Create the transaction (use actual amount for fixed, 0 for variable)
+    const [newTransaction] = await db
+      .insert(transactions)
+      .values({
+        userId: recurring.userId,
+        description: recurring.description,
+        amount: recurring.isFixed === 1 ? recurring.amount : 0,
+        category: recurring.category,
+        type: recurring.type,
+        date: now,
+      })
+      .returning();
+    
+    // Calculate next due date based on frequency
+    let nextDue = recurring.nextDue ? new Date(recurring.nextDue) : new Date();
+    switch (recurring.frequency) {
+      case 'weekly':
+        nextDue.setDate(nextDue.getDate() + 7);
+        break;
+      case 'monthly':
+        nextDue.setMonth(nextDue.getMonth() + 1);
+        break;
+      case 'yearly':
+        nextDue.setFullYear(nextDue.getFullYear() + 1);
+        break;
+    }
+    
+    // Update the recurring transaction
+    await db
+      .update(recurringTransactions)
+      .set({ 
+        lastCreated: now,
+        nextDue: nextDue
+      })
+      .where(eq(recurringTransactions.id, recurring.id));
+    
+    return newTransaction;
+  }
 }
 
 export class MemStorage implements IStorage {
@@ -1365,6 +1418,55 @@ export class MemStorage implements IStorage {
         this.recurringTransactionsMap.set(id, updated);
       }
     }
+  }
+
+  async createTransactionFromRecurring(recurringId: string): Promise<Transaction> {
+    const now = new Date();
+    
+    // Get the recurring transaction
+    const recurring = this.recurringTransactionsMap.get(recurringId);
+    
+    if (!recurring) {
+      throw new Error("Recurring transaction not found");
+    }
+    
+    // Create the transaction (use actual amount for fixed, 0 for variable)
+    const transactionId = randomUUID();
+    const newTransaction: Transaction = {
+      id: transactionId,
+      userId: recurring.userId,
+      description: recurring.description,
+      amount: recurring.isFixed === 1 ? recurring.amount : 0,
+      category: recurring.category,
+      type: recurring.type,
+      date: now,
+      attachments: null,
+    };
+    this.transactions.set(transactionId, newTransaction);
+    
+    // Calculate next due date based on frequency
+    let nextDue = recurring.nextDue ? new Date(recurring.nextDue) : new Date();
+    switch (recurring.frequency) {
+      case 'weekly':
+        nextDue.setDate(nextDue.getDate() + 7);
+        break;
+      case 'monthly':
+        nextDue.setMonth(nextDue.getMonth() + 1);
+        break;
+      case 'yearly':
+        nextDue.setFullYear(nextDue.getFullYear() + 1);
+        break;
+    }
+    
+    // Update the recurring transaction
+    const updated: RecurringTransaction = {
+      ...recurring,
+      lastCreated: now,
+      nextDue: nextDue,
+    };
+    this.recurringTransactionsMap.set(recurringId, updated);
+    
+    return newTransaction;
   }
 }
 

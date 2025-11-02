@@ -251,6 +251,32 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Create transaction from single recurring transaction
+  app.post("/api/recurring-transactions/:id/create-transaction", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    try {
+      const { id } = req.params;
+      
+      // Check ownership before creating
+      const existing = await storage.getRecurringTransaction(id);
+      if (!existing) {
+        return res.status(404).json({ message: "Recurring transaction not found" });
+      }
+      
+      if (existing.userId !== req.user.id) {
+        return res.status(403).json({ message: "Access denied: You can only create transactions from your own recurring transactions" });
+      }
+      
+      const transaction = await storage.createTransactionFromRecurring(id);
+      res.json(transaction);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to create transaction from recurring transaction" });
+    }
+  });
+
   // Categories
   app.get("/api/categories", async (_req, res) => {
     try {
