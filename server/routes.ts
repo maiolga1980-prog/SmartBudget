@@ -121,7 +121,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         frequency: frequency,
         isFixed: isFixed !== undefined ? isFixed : true,
         userId: req.user.id,
-        nextDue: validatedTransactionData.date.toISOString(),
+        nextDue: validatedTransactionData.date,
       });
 
       // Calculate 12 transactions based on frequency
