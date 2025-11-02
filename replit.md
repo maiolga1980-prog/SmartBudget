@@ -5,6 +5,7 @@ SmartBudget is a full-stack personal finance management application built with R
 # User Preferences
 
 Preferred communication style: Simple, everyday language.
+UI Preferences: All dialog/modal windows should have white background (bg-white dark:bg-gray-900), never transparent.
 
 # Recent Changes
 
