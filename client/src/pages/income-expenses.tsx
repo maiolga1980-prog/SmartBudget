@@ -748,11 +748,6 @@ export default function IncomeExpenses() {
           </div>
         </div>
 
-        {/* Recurring Transactions Section */}
-        <div className="mb-6">
-          <RecurringTransactionsList />
-        </div>
-
         {/* Transactions by Categories */}
         {!transactions || transactions.length === 0 ? (
           <Card data-testid="card-no-transactions">
