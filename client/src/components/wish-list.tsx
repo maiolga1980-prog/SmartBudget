@@ -139,9 +139,9 @@ export function WishList({ onOpenAddDialog, isAddDialogOpen: externalIsAddDialog
     createMutation.mutate({
       title: data.title,
       description: data.description || undefined,
-      imageUrl: data.imageUrl || undefined,
-      linkUrl: data.linkUrl || undefined,
-      linkTitle: data.linkTitle || undefined,
+      imageUrl: data.imageUrl ?? undefined,
+      linkUrl: data.linkUrl ?? undefined,
+      linkTitle: data.linkTitle ?? undefined,
       showInVisionBoard: data.showInVisionBoard || "true",
     });
   };
