@@ -93,18 +93,24 @@ export function VisionBoard({ goals }: VisionBoardProps) {
       </div>
 
       {/* Vision Board Content */}
-      <div ref={boardRef} className="bg-white dark:bg-gray-900 p-6 rounded-lg print:shadow-none">
+      <div ref={boardRef} className="bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 p-8 rounded-lg print:shadow-none print:bg-white">
         {/* Header */}
-        <div className="text-center mb-8 border-b pb-6">
-          <h1 className="text-4xl font-bold text-foreground mb-2 flex items-center justify-center gap-3">
-            <Star className="w-10 h-10 text-yellow-500" />
-            {t('vision_board.title')}
-            <Star className="w-10 h-10 text-yellow-500" />
-          </h1>
-          <p className="text-lg text-muted-foreground">
+        <div className="text-center mb-10 border-b-2 border-gradient-to-r from-blue-500 to-purple-500 pb-8">
+          <div className="inline-flex items-center justify-center gap-4 mb-4">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center shadow-lg">
+              <Star className="w-7 h-7 text-white fill-white" />
+            </div>
+            <h1 className="text-5xl font-extrabold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+              {t('vision_board.title')}
+            </h1>
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center shadow-lg">
+              <Star className="w-7 h-7 text-white fill-white" />
+            </div>
+          </div>
+          <p className="text-xl font-medium text-foreground/80 mb-2">
             {t('vision_board.subtitle')}
           </p>
-          <p className="text-sm text-muted-foreground mt-2">
+          <p className="text-sm text-muted-foreground">
             {new Date().toLocaleDateString('he-IL', { 
               year: 'numeric', 
               month: 'long', 
@@ -115,30 +121,36 @@ export function VisionBoard({ goals }: VisionBoardProps) {
 
         {/* Goals Grid */}
         {goals.length === 0 ? (
-          <div className="text-center py-12">
-            <Heart className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-            <p className="text-lg text-muted-foreground">
+          <div className="text-center py-16 bg-white dark:bg-gray-800 rounded-xl shadow-sm">
+            <div className="w-20 h-20 rounded-full bg-gradient-to-br from-pink-400 to-purple-500 flex items-center justify-center mx-auto mb-6 shadow-lg">
+              <Heart className="w-10 h-10 text-white" />
+            </div>
+            <p className="text-xl font-semibold text-foreground mb-2">
               {t('vision_board.no_goals')}
+            </p>
+            <p className="text-sm text-muted-foreground">
+              {t('vision_board.select_goals_hint')}
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
             {goals.map((goal) => (
               <Card 
                 key={goal.id} 
-                className="overflow-hidden hover:shadow-lg transition-shadow bg-gradient-to-br from-white to-gray-50 dark:from-gray-800 dark:to-gray-900 border-2"
+                className="overflow-hidden hover:shadow-2xl hover:scale-105 transition-all duration-300 bg-white dark:bg-gray-800 border-0 shadow-lg"
                 data-testid={`vision-card-${goal.id}`}
               >
                 {/* Image Section */}
                 {goal.imageUrl && (
-                  <div className="relative h-48 overflow-hidden">
+                  <div className="relative h-52 overflow-hidden bg-gradient-to-br from-blue-100 to-purple-100 dark:from-gray-700 dark:to-gray-600">
                     <img
                       src={goal.imageUrl}
                       alt={goal.name}
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute top-2 right-2">
-                      <Badge className={`${getPriorityColor(goal.priority)} text-white`}>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+                    <div className="absolute top-3 right-3">
+                      <Badge className={`${getPriorityColor(goal.priority)} text-white shadow-md`}>
                         {getPriorityLabel(goal.priority)}
                       </Badge>
                     </div>
@@ -146,22 +158,26 @@ export function VisionBoard({ goals }: VisionBoardProps) {
                 )}
 
                 {/* Content Section */}
-                <div className="p-5 space-y-4">
+                <div className="p-6 space-y-5 bg-gradient-to-br from-white to-blue-50/30 dark:from-gray-800 dark:to-gray-800">
                   {/* Title and Type */}
-                  <div className="space-y-2">
-                    <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-bold text-lg leading-tight flex-1">
+                  <div className="space-y-3">
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="font-bold text-xl leading-tight flex-1 text-foreground">
                         {goal.name}
                       </h3>
                       {goal.type === 'wish' ? (
-                        <Heart className="w-5 h-5 text-pink-500 shrink-0" />
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-pink-400 to-rose-500 flex items-center justify-center shrink-0 shadow-md">
+                          <Heart className="w-5 h-5 text-white fill-white" />
+                        </div>
                       ) : (
-                        <Target className="w-5 h-5 text-blue-500 shrink-0" />
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center shrink-0 shadow-md">
+                          <Target className="w-5 h-5 text-white" />
+                        </div>
                       )}
                     </div>
                     
                     {goal.description && (
-                      <p className="text-sm text-muted-foreground line-clamp-2">
+                      <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">
                         {goal.description}
                       </p>
                     )}
@@ -169,18 +185,20 @@ export function VisionBoard({ goals }: VisionBoardProps) {
 
                   {/* Financial Info for financial goals */}
                   {goal.type === 'financial' && (
-                    <div className="space-y-2">
-                      <div className="flex justify-between text-sm">
-                        <span className="text-muted-foreground">{t('vision_board.progress')}</span>
-                        <span className="font-semibold">{Math.round(getProgress(goal))}%</span>
+                    <div className="space-y-3 p-4 bg-gradient-to-br from-blue-50 to-purple-50 dark:from-gray-700 dark:to-gray-700 rounded-lg">
+                      <div className="flex justify-between text-sm font-medium">
+                        <span className="text-foreground/70">{t('vision_board.progress')}</span>
+                        <span className="font-bold text-lg bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                          {Math.round(getProgress(goal))}%
+                        </span>
                       </div>
-                      <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+                      <div className="w-full bg-gray-200 dark:bg-gray-600 rounded-full h-3 shadow-inner">
                         <div
-                          className="bg-gradient-to-r from-blue-500 to-purple-500 h-2 rounded-full transition-all"
+                          className="bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 h-3 rounded-full transition-all shadow-md"
                           style={{ width: `${getProgress(goal)}%` }}
                         />
                       </div>
-                      <div className="flex justify-between text-xs text-muted-foreground">
+                      <div className="flex justify-between text-sm font-semibold text-foreground/80">
                         <span>₪{formatCurrency(goal.currentAmount || 0)}</span>
                         <span>₪{formatCurrency(goal.targetAmount || 0)}</span>
                       </div>
@@ -189,9 +207,11 @@ export function VisionBoard({ goals }: VisionBoardProps) {
 
                   {/* Completion Status for wishes */}
                   {goal.type === 'wish' && goal.completed === 'true' && (
-                    <div className="flex items-center gap-2 text-green-600 dark:text-green-400 text-sm font-medium">
-                      <Star className="w-4 h-4 fill-current" />
-                      {t('vision_board.completed')}
+                    <div className="flex items-center gap-2 px-3 py-2 bg-gradient-to-r from-green-100 to-emerald-100 dark:from-green-900/30 dark:to-emerald-900/30 rounded-lg">
+                      <Star className="w-5 h-5 text-green-600 dark:text-green-400 fill-current" />
+                      <span className="text-sm font-bold text-green-700 dark:text-green-300">
+                        {t('vision_board.completed')}
+                      </span>
                     </div>
                   )}
 
@@ -222,9 +242,13 @@ export function VisionBoard({ goals }: VisionBoardProps) {
         )}
 
         {/* Footer */}
-        <div className="text-center mt-12 pt-6 border-t text-sm text-muted-foreground">
-          <p className="font-medium">{t('vision_board.footer_message')}</p>
-          <p className="mt-2">SmartBudget - {t('vision_board.your_dreams')}</p>
+        <div className="text-center mt-14 pt-8 border-t-2 border-gradient-to-r from-blue-500 to-purple-500">
+          <p className="text-lg font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent mb-3">
+            {t('vision_board.footer_message')}
+          </p>
+          <p className="text-base font-semibold text-foreground/70">
+            SmartBudget - {t('vision_board.your_dreams')}
+          </p>
         </div>
       </div>
     </div>
