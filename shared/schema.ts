@@ -41,6 +41,7 @@ export const goals = pgTable("goals", {
   linkUrl: text("link_url"),
   linkTitle: text("link_title"),
   completed: text("completed", { enum: ["true", "false"] }).notNull().default("false"),
+  showInVisionBoard: text("show_in_vision_board", { enum: ["true", "false"] }).notNull().default("true"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
@@ -72,6 +73,7 @@ export const wishList = pgTable("wish_list", {
   title: text("title").notNull(),
   description: text("description"),
   completed: text("completed", { enum: ["true", "false"] }).notNull().default("false"),
+  showInVisionBoard: text("show_in_vision_board", { enum: ["true", "false"] }).notNull().default("true"),
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
