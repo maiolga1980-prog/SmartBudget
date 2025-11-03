@@ -21,9 +21,9 @@ import type { WishListItem, InsertWishListItem } from "@shared/schema";
 const wishListSchema = z.object({
   title: z.string().min(1, "required"),
   description: z.string().optional(),
-  imageUrl: z.string().nullable().optional(),
-  linkUrl: z.string().nullable().optional(),
-  linkTitle: z.string().nullable().optional(),
+  imageUrl: z.string().nullable(),
+  linkUrl: z.string().nullable(),
+  linkTitle: z.string().nullable(),
   showInVisionBoard: z.enum(["true", "false"]).optional(),
 });
 
