@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Checkbox } from "@/components/ui/checkbox";
 import { ObjectUploader } from "@/components/ObjectUploader";
 import { useCreateGoal, useUpdateGoal, useDeleteGoal } from "@/hooks/use-financial-data";
 import { insertGoalSchema, type Goal } from "@shared/schema";
@@ -21,6 +22,7 @@ import { cn } from "@/lib/utils";
 
 const goalFormSchema = insertGoalSchema.extend({
   targetDate: z.date().optional(),
+  showInVisionBoard: z.string().optional(),
 });
 
 type GoalFormData = z.infer<typeof goalFormSchema>;
@@ -68,6 +70,7 @@ export function AddGoalDialog({ trigger, existingGoal, open: externalOpen, onOpe
       imageUrl: null,
       linkUrl: null,
       linkTitle: null,
+      showInVisionBoard: "true",
     },
   });
 
@@ -85,6 +88,7 @@ export function AddGoalDialog({ trigger, existingGoal, open: externalOpen, onOpe
         linkUrl: existingGoal.linkUrl || null,
         linkTitle: existingGoal.linkTitle || null,
         targetDate: existingGoal.targetDate ? new Date(existingGoal.targetDate) : undefined,
+        showInVisionBoard: existingGoal.showInVisionBoard || "true",
       });
     } else if (!isOpen) {
       form.reset({
@@ -98,6 +102,7 @@ export function AddGoalDialog({ trigger, existingGoal, open: externalOpen, onOpe
         imageUrl: null,
         linkUrl: null,
         linkTitle: null,
+        showInVisionBoard: "true",
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -367,6 +372,30 @@ export function AddGoalDialog({ trigger, existingGoal, open: externalOpen, onOpe
                   </FormItem>
                 );
               }}
+            />
+
+            <FormField
+              control={form.control}
+              name="showInVisionBoard"
+              render={({ field }) => (
+                <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-950/20 dark:to-pink-950/20 border-purple-200 dark:border-purple-800">
+                  <FormControl>
+                    <Checkbox
+                      checked={field.value === "true"}
+                      onCheckedChange={(checked) => field.onChange(checked ? "true" : "false")}
+                      data-testid="checkbox-show-in-vision-board"
+                    />
+                  </FormControl>
+                  <div className="space-y-1 leading-none">
+                    <FormLabel className="text-base font-semibold text-foreground cursor-pointer">
+                      ✨ {t('vision_board.show_in_vision_board', 'הצג ב-Vision Board')}
+                    </FormLabel>
+                    <p className="text-sm text-muted-foreground">
+                      {t('vision_board.show_description', 'היעד יופיע בלוח החזון השנתי שלך')}
+                    </p>
+                  </div>
+                </FormItem>
+              )}
             />
 
             <ObjectUploader
