@@ -173,6 +173,7 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
       "טיולים ונופש": ["hotel", "flight", "attraction", "tour"],
       "דלק וחניה": ["gas_station", "parking_lot", "car_wash"],
       "תחזוקת רכב": ["garage", "spare_parts", "oil_change", "tire_change"],
+      "שיפוצים ורהיטים": ["furniture", "appliances", "renovation_materials", "painting", "plumbing", "electrical_work", "flooring"],
       
       // הכנסות
       "משכורת": ["monthly_salary", "bonus", "overtime"],
@@ -212,6 +213,7 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
       "ויטמינים ותוספי תזונה": "vitamins_supplements",
       "רכישת סחורה": "business_inventory",
       "הוצאות שיווק ופרסום": "marketing",
+      "שיפוצים ורהיטים": "renovations_furniture",
       "הוצאות משרד": "office_expenses",
       "הוצאות תחבורה עסקית": "business_transport",
       "עמלות ועלויות": "fees_costs",
