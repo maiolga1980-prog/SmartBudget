@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { ObjectUploader } from "@/components/ObjectUploader";
 import { Plus, Check, X, Heart, Star } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -20,7 +21,10 @@ import type { WishListItem, InsertWishListItem } from "@shared/schema";
 const wishListSchema = z.object({
   title: z.string().min(1, "required"),
   description: z.string().optional(),
-  showInVisionBoard: z.string().optional(),
+  imageUrl: z.string().nullable().optional(),
+  linkUrl: z.string().nullable().optional(),
+  linkTitle: z.string().nullable().optional(),
+  showInVisionBoard: z.enum(["true", "false"]).optional(),
 });
 
 type WishListFormData = z.infer<typeof wishListSchema>;
@@ -46,6 +50,9 @@ export function WishList({ onOpenAddDialog, isAddDialogOpen: externalIsAddDialog
     defaultValues: {
       title: "",
       description: "",
+      imageUrl: null,
+      linkUrl: null,
+      linkTitle: null,
       showInVisionBoard: "true",
     },
   });
@@ -119,10 +126,22 @@ export function WishList({ onOpenAddDialog, isAddDialogOpen: externalIsAddDialog
     },
   });
 
+  const handleImageUrlChange = (imageUrl: string | null) => {
+    form.setValue("imageUrl", imageUrl);
+  };
+
+  const handleLinkChange = (linkUrl: string, linkTitle: string) => {
+    form.setValue("linkUrl", linkUrl || null);
+    form.setValue("linkTitle", linkTitle || null);
+  };
+
   const onSubmit = (data: WishListFormData) => {
     createMutation.mutate({
       title: data.title,
       description: data.description || undefined,
+      imageUrl: data.imageUrl || undefined,
+      linkUrl: data.linkUrl || undefined,
+      linkTitle: data.linkTitle || undefined,
       showInVisionBoard: data.showInVisionBoard || "true",
     });
   };
@@ -196,6 +215,13 @@ export function WishList({ onOpenAddDialog, isAddDialogOpen: externalIsAddDialog
                   </FormItem>
                 )}
               />
+              <ObjectUploader
+                onImageUrlChange={handleImageUrlChange}
+                onLinkChange={handleLinkChange}
+                imageUrl={form.watch("imageUrl") || ""}
+                linkUrl={form.watch("linkUrl") || ""}
+                linkTitle={form.watch("linkTitle") || ""}
+              />
               <FormField
                 control={form.control}
                 name="showInVisionBoard"
@@ -253,13 +279,23 @@ export function WishList({ onOpenAddDialog, isAddDialogOpen: externalIsAddDialog
           {wishList.map((item: WishListItem) => (
             <Card
               key={item.id}
-              className={`relative ${
+              className={`relative overflow-hidden ${
                 item.completed === "true" 
                   ? "bg-green-50/50 dark:bg-green-950/10 border-green-200 dark:border-green-800" 
                   : "hover-elevate"
               }`}
               data-testid={`wish-item-${item.id}`}
             >
+              {item.imageUrl && (
+                <div className="relative w-full h-48 overflow-hidden">
+                  <img 
+                    src={item.imageUrl} 
+                    alt={item.title}
+                    className="w-full h-full object-cover"
+                    data-testid={`img-wish-${item.id}`}
+                  />
+                </div>
+              )}
               <CardContent className="p-4">
                 <div className="flex items-start gap-3">
                   <Checkbox
@@ -290,6 +326,17 @@ export function WishList({ onOpenAddDialog, isAddDialogOpen: externalIsAddDialog
                       >
                         {item.description}
                       </p>
+                    )}
+                    {item.linkUrl && (
+                      <a
+                        href={item.linkUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs text-blue-600 dark:text-blue-400 hover:underline mt-2 inline-block"
+                        data-testid={`link-wish-${item.id}`}
+                      >
+                        {item.linkTitle || item.linkUrl}
+                      </a>
                     )}
                     {item.completed === "true" && (
                       <div className="flex items-center gap-1 mt-3 text-green-600 dark:text-green-400">
