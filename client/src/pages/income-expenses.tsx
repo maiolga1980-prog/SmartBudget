@@ -203,6 +203,18 @@ export default function IncomeExpenses() {
 
   const overview = calculateOverview();
 
+  // Get formatted month name for display
+  const getSelectedMonthLabel = () => {
+    if (selectedMonth === 'all') return null;
+    
+    const [year, monthNum] = selectedMonth.split('-');
+    const date = new Date(parseInt(year), parseInt(monthNum) - 1);
+    const locale = i18n.language === 'he' ? he : i18n.language === 'ru' ? ru : enUS;
+    return format(date, 'MMMM yyyy', { locale });
+  };
+
+  const selectedMonthLabel = getSelectedMonthLabel();
+
   // Filter transactions by selected month
   const getFilteredTransactions = () => {
     if (!transactions) return [];
@@ -524,6 +536,11 @@ export default function IncomeExpenses() {
                 <div>
                   <p className="text-xs sm:text-sm font-medium text-green-700 dark:text-green-300">
                     {t('transactions.total_income')}
+                    {selectedMonthLabel && (
+                      <span className="block text-[10px] sm:text-xs opacity-80 mt-0.5">
+                        {selectedMonthLabel}
+                      </span>
+                    )}
                   </p>
                   <p className="text-xl sm:text-2xl font-bold text-green-800 dark:text-green-200">
                     {formatCurrency(overview.totalIncome)}
@@ -542,6 +559,11 @@ export default function IncomeExpenses() {
                 <div>
                   <p className="text-xs sm:text-sm font-medium text-red-700 dark:text-red-300">
                     {t('transactions.total_expenses')}
+                    {selectedMonthLabel && (
+                      <span className="block text-[10px] sm:text-xs opacity-80 mt-0.5">
+                        {selectedMonthLabel}
+                      </span>
+                    )}
                   </p>
                   <p className="text-xl sm:text-2xl font-bold text-red-800 dark:text-red-200">
                     {formatCurrency(overview.totalExpenses)}
