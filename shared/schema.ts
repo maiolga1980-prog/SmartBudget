@@ -83,8 +83,8 @@ export const recurringTransactions = pgTable("recurring_transactions", {
   category: text("category").notNull(),
   type: text("type", { enum: ["income", "expense"] }).notNull(),
   frequency: text("frequency", { enum: ["weekly", "monthly", "yearly"] }).notNull(),
-  isFixed: boolean("is_fixed").notNull().default(true),
-  isActive: boolean("is_active").notNull().default(true),
+  isFixed: integer("is_fixed").notNull().default(1), // 1 = fixed amount, 0 = variable
+  isActive: integer("is_active").notNull().default(1), // 1 = active, 0 = inactive
   lastCreated: timestamp("last_created"),
   nextDue: timestamp("next_due").notNull(),
   createdAt: timestamp("created_at").notNull().defaultNow(),

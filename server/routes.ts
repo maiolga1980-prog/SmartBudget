@@ -113,13 +113,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const validatedTransactionData = insertTransactionSchema.parse(transactionData);
       
       // Create the recurring transaction
+      // Convert boolean to integer (1 = true, 0 = false)
+      const isFixedInt = isFixed !== undefined ? (isFixed ? 1 : 0) : 1;
+      
       const recurringTransaction = await storage.createRecurringTransaction({
         description: validatedTransactionData.description,
         amount: validatedTransactionData.amount,
         category: validatedTransactionData.category,
         type: validatedTransactionData.type,
         frequency: frequency,
-        isFixed: isFixed !== undefined ? isFixed : true,
+        isFixed: isFixedInt,
         userId: req.user.id,
         nextDue: validatedTransactionData.date,
       });
