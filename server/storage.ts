@@ -29,7 +29,7 @@ import {
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 import session from "express-session";
-import createMemoryStore from "memorystore";
+import connectPgSimple from "connect-pg-simple";
 import { db } from "./db";
 import { eq, desc, sql } from "drizzle-orm";
 
@@ -108,15 +108,17 @@ export interface IStorage {
   createTransactionFromRecurring(recurringId: string): Promise<Transaction>;
 }
 
-const MemoryStore = createMemoryStore(session);
+const PgSession = connectPgSimple(session);
 
 // Database storage implementation
 export class DatabaseStorage implements IStorage {
   public sessionStore: session.Store;
 
   constructor() {
-    this.sessionStore = new MemoryStore({
-      checkPeriod: 86400000, // prune expired entries every 24h
+    this.sessionStore = new PgSession({
+      conString: process.env.DATABASE_URL,
+      createTableIfMissing: true,
+      pruneSessionInterval: 60 * 15, // 15 minutes
     });
   }
 
@@ -881,8 +883,10 @@ export class MemStorage implements IStorage {
   private recurringTransactionsMap: Map<string, RecurringTransaction>;
 
   constructor() {
-    this.sessionStore = new MemoryStore({
-      checkPeriod: 86400000, // prune expired entries every 24h
+    this.sessionStore = new PgSession({
+      conString: process.env.DATABASE_URL,
+      createTableIfMissing: true,
+      pruneSessionInterval: 60 * 15, // 15 minutes
     });
     this.users = new Map();
     this.transactions = new Map();
