@@ -307,8 +307,6 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
   };
 
   const onSubmit = async (data: any) => {
-    console.log('TransactionForm: onSubmit called with data:', data);
-    console.log('TransactionForm: Form errors:', errors);
     try {
       // Convert files to base64 strings for storage
       const attachmentData = await Promise.all(
@@ -366,10 +364,8 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
           await createTransaction.mutateAsync(formattedData);
         }
       }
-      console.log('TransactionForm: Transaction saved successfully');
       onSuccess();
     } catch (error) {
-      console.error('TransactionForm: Error saving transaction:', error);
       // Error handling is done in the mutation hooks
     }
   };
