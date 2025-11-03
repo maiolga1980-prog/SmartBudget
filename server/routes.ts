@@ -99,7 +99,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
 
     try {
+      console.log('CREATE RECURRING - Request body:', req.body);
       const { frequency, isFixed, ...transactionData } = req.body;
+      console.log('CREATE RECURRING - Frequency:', frequency, 'isFixed:', isFixed);
       
       // Validate frequency
       const validFrequencies = ['weekly', 'monthly', 'yearly'];
@@ -111,6 +113,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Validate transaction data
       const validatedTransactionData = insertTransactionSchema.parse(transactionData);
+      console.log('CREATE RECURRING - Validated data:', validatedTransactionData);
       
       // Create the recurring transaction
       // Convert boolean to integer (1 = true, 0 = false)
