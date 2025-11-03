@@ -24,11 +24,21 @@ const wishListSchema = z.object({
 
 type WishListFormData = z.infer<typeof wishListSchema>;
 
-export function WishList() {
+interface WishListProps {
+  onOpenAddDialog?: () => void;
+  isAddDialogOpen?: boolean;
+  setIsAddDialogOpen?: (open: boolean) => void;
+}
+
+export function WishList({ onOpenAddDialog, isAddDialogOpen: externalIsAddDialogOpen, setIsAddDialogOpen: externalSetIsAddDialogOpen }: WishListProps = {}) {
   const { t } = useGenderedTranslation();
-  const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
+  const [internalIsAddDialogOpen, setInternalIsAddDialogOpen] = useState(false);
   const queryClient = useQueryClient();
   const { toast } = useToast();
+  
+  // Use external state if provided, otherwise use internal state
+  const isAddDialogOpen = externalIsAddDialogOpen ?? internalIsAddDialogOpen;
+  const setIsAddDialogOpen = externalSetIsAddDialogOpen ?? setInternalIsAddDialogOpen;
 
   const form = useForm<WishListFormData>({
     resolver: zodResolver(wishListSchema),
@@ -129,177 +139,154 @@ export function WishList() {
 
   if (isLoading) {
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Heart className="w-5 h-5 text-pink-500" />
-            {t('wishlist.title')}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="text-center text-muted-foreground text-lg font-medium">
-            {t('common.loading')}
-          </div>
-        </CardContent>
-      </Card>
+      <div className="text-center py-8 text-muted-foreground">
+        {t('common.loading')}
+      </div>
     );
   }
 
   return (
-    <Card className="mb-6" data-testid="wishlist-card">
-      <CardHeader>
-        <div className="flex items-center justify-between">
-          <CardTitle className="flex items-center gap-2">
-            <Heart className="w-5 h-5 text-pink-500" />
-            {t('wishlist.title')}
-          </CardTitle>
-          <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
-            <DialogTrigger asChild>
-              <Button 
-                size="sm" 
-                data-testid="button-add-wish"
-                className="flex items-center gap-1"
-              >
-                <Plus className="w-4 h-4" />
-                {t('wishlist.add_wish')}
-              </Button>
-            </DialogTrigger>
-            <DialogContent className="sm:max-w-md bg-white dark:bg-gray-900 text-black dark:text-white border shadow-lg z-[100]">
-              <DialogHeader>
-                <DialogTitle className="text-lg font-semibold mb-2">{t('wishlist.add_new_wish')}</DialogTitle>
-                <DialogDescription className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-                  {t('wishlist.add_new_wish_description')}
-                </DialogDescription>
-              </DialogHeader>
-              <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-                  <FormField
-                    control={form.control}
-                    name="title"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>{t('wishlist.wish_title')}</FormLabel>
-                        <FormControl>
-                          <Input 
-                            {...field}
-                            placeholder={t('wishlist.wish_title_placeholder')}
-                            data-testid="input-wish-title"
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="description"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>{t('wishlist.wish_description')}</FormLabel>
-                        <FormControl>
-                          <Textarea
-                            {...field}
-                            placeholder={t('wishlist.wish_description_placeholder')}
-                            rows={3}
-                            data-testid="input-wish-description"
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  <div className="flex justify-end gap-2">
-                    <Button
-                      type="button"
-                      variant="outline"
-                      onClick={() => setIsAddDialogOpen(false)}
-                      data-testid="button-cancel-wish"
-                    >
-                      {t('wishlist.cancel')}
-                    </Button>
-                    <Button 
-                      type="submit" 
-                      disabled={createMutation.isPending}
-                      data-testid="button-save-wish"
-                    >
-                      {createMutation.isPending ? t('wishlist.saving') : t('wishlist.save')}
-                    </Button>
-                  </div>
-                </form>
-              </Form>
-            </DialogContent>
-          </Dialog>
-        </div>
-      </CardHeader>
-      <CardContent>
-        {wishList.length === 0 ? (
-          <div className="text-center py-12">
-            <Heart className="w-16 h-16 mx-auto mb-6 text-pink-400" />
-            <p className="text-lg font-medium text-foreground mb-2">{t('wishlist.no_wishes_yet')}</p>
-            <p className="text-muted-foreground text-base">{t('wishlist.no_wishes_subtitle')}</p>
-          </div>
-        ) : (
-          <div className="space-y-3">
-            {wishList.map((item: WishListItem) => (
-              <div
-                key={item.id}
-                className={`flex items-start gap-3 p-3 border rounded-lg transition-colors ${
-                  item.completed === "true" 
-                    ? "bg-green-50 dark:bg-green-950/20 border-green-200 dark:border-green-800" 
-                    : "bg-background hover-elevate"
-                }`}
-                data-testid={`wish-item-${item.id}`}
-              >
-                <Checkbox
-                  checked={item.completed === "true"}
-                  onCheckedChange={() => handleToggleCompletion(item)}
-                  className="mt-1"
-                  data-testid={`checkbox-wish-${item.id}`}
-                />
-                <div className="flex-1 min-w-0">
-                  <h3 
-                    className={`font-medium ${
-                      item.completed === "true" 
-                        ? "text-green-700 dark:text-green-300 line-through" 
-                        : "text-foreground"
-                    }`}
-                    data-testid={`text-wish-title-${item.id}`}
-                  >
-                    {item.title}
-                  </h3>
-                  {item.description && (
-                    <p 
-                      className={`text-sm mt-1 ${
-                        item.completed === "true" 
-                          ? "text-green-600 dark:text-green-400" 
-                          : "text-muted-foreground"
-                      }`}
-                      data-testid={`text-wish-description-${item.id}`}
-                    >
-                      {item.description}
-                    </p>
-                  )}
-                  {item.completed === "true" && (
-                    <div className="flex items-center gap-1 mt-2 text-green-600 dark:text-green-400">
-                      <Star className="w-4 h-4 fill-current" />
-                      <span className="text-xs font-medium">{t('wishlist.completed')}</span>
-                    </div>
-                  )}
-                </div>
+    <div data-testid="wishlist-section">
+      {/* Add Dialog - Controlled externally but kept for compatibility */}
+      <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+        <DialogContent className="sm:max-w-md bg-white dark:bg-gray-900">
+          <DialogHeader>
+            <DialogTitle>{t('wishlist.add_new_wish')}</DialogTitle>
+            <DialogDescription>
+              {t('wishlist.add_new_wish_description')}
+            </DialogDescription>
+          </DialogHeader>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+              <FormField
+                control={form.control}
+                name="title"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('wishlist.wish_title')}</FormLabel>
+                    <FormControl>
+                      <Input 
+                        {...field}
+                        placeholder={t('wishlist.wish_title_placeholder')}
+                        data-testid="input-wish-title"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="description"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('wishlist.wish_description')}</FormLabel>
+                    <FormControl>
+                      <Textarea
+                        {...field}
+                        placeholder={t('wishlist.wish_description_placeholder')}
+                        rows={3}
+                        data-testid="input-wish-description"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <div className="flex justify-end gap-2">
                 <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => handleDelete(item.id)}
-                  className="text-red-500 hover:text-red-700"
-                  data-testid={`button-delete-wish-${item.id}`}
+                  type="button"
+                  variant="outline"
+                  onClick={() => setIsAddDialogOpen(false)}
+                  data-testid="button-cancel-wish"
                 >
-                  <X className="w-4 h-4" />
+                  {t('wishlist.cancel')}
+                </Button>
+                <Button 
+                  type="submit" 
+                  disabled={createMutation.isPending}
+                  data-testid="button-save-wish"
+                >
+                  {createMutation.isPending ? t('wishlist.saving') : t('wishlist.save')}
                 </Button>
               </div>
-            ))}
-          </div>
-        )}
-      </CardContent>
-    </Card>
+            </form>
+          </Form>
+        </DialogContent>
+      </Dialog>
+
+      {/* Wish List Content */}
+      {wishList.length === 0 ? (
+        <div className="text-center py-16 border border-dashed border-muted-foreground/20 rounded-lg">
+          <Heart className="w-16 h-16 mx-auto mb-4 text-pink-400" />
+          <p className="text-lg font-medium text-foreground mb-2">{t('wishlist.no_wishes_yet')}</p>
+          <p className="text-muted-foreground">{t('wishlist.no_wishes_subtitle')}</p>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {wishList.map((item: WishListItem) => (
+            <Card
+              key={item.id}
+              className={`relative ${
+                item.completed === "true" 
+                  ? "bg-green-50/50 dark:bg-green-950/10 border-green-200 dark:border-green-800" 
+                  : "hover-elevate"
+              }`}
+              data-testid={`wish-item-${item.id}`}
+            >
+              <CardContent className="p-4">
+                <div className="flex items-start gap-3">
+                  <Checkbox
+                    checked={item.completed === "true"}
+                    onCheckedChange={() => handleToggleCompletion(item)}
+                    className="mt-1"
+                    data-testid={`checkbox-wish-${item.id}`}
+                  />
+                  <div className="flex-1 min-w-0">
+                    <h3 
+                      className={`font-semibold text-base ${
+                        item.completed === "true" 
+                          ? "text-green-700 dark:text-green-300 line-through" 
+                          : "text-foreground"
+                      }`}
+                      data-testid={`text-wish-title-${item.id}`}
+                    >
+                      {item.title}
+                    </h3>
+                    {item.description && (
+                      <p 
+                        className={`text-sm mt-1 ${
+                          item.completed === "true" 
+                            ? "text-green-600/80 dark:text-green-400/80" 
+                            : "text-muted-foreground"
+                        }`}
+                        data-testid={`text-wish-description-${item.id}`}
+                      >
+                        {item.description}
+                      </p>
+                    )}
+                    {item.completed === "true" && (
+                      <div className="flex items-center gap-1 mt-3 text-green-600 dark:text-green-400">
+                        <Star className="w-4 h-4 fill-current" />
+                        <span className="text-xs font-medium">{t('wishlist.completed')}</span>
+                      </div>
+                    )}
+                  </div>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => handleDelete(item.id)}
+                    className="text-muted-foreground hover:text-red-500 shrink-0 h-8 w-8"
+                    data-testid={`button-delete-wish-${item.id}`}
+                  >
+                    <X className="w-4 h-4" />
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
