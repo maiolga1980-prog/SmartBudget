@@ -57,6 +57,12 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 export default function IncomeExpenses() {
   const { t, i18n } = useGenderedTranslation();
@@ -73,6 +79,7 @@ export default function IncomeExpenses() {
   const [openDialogId, setOpenDialogId] = useState<string | null>(null);
   const [viewAttachmentsId, setViewAttachmentsId] = useState<string | null>(null);
   const [selectedMonth, setSelectedMonth] = useState<string>('all');
+  const [showRecurringDialog, setShowRecurringDialog] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
 
   // Auto-scroll to form when it opens
@@ -712,6 +719,15 @@ export default function IncomeExpenses() {
               <Download className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
               {t('transactions.export_data')}
             </Button>
+            <Button
+              onClick={() => setShowRecurringDialog(true)}
+              variant="outline"
+              className="w-full sm:w-auto"
+              data-testid="button-manage-recurring"
+            >
+              <RefreshCw className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
+              {t('transactions.manage_recurring')}
+            </Button>
           </div>
         </div>
 
@@ -1147,6 +1163,16 @@ export default function IncomeExpenses() {
           </DropdownMenu>
         </div>
       </div>
+
+      {/* Recurring Transactions Dialog */}
+      <Dialog open={showRecurringDialog} onOpenChange={setShowRecurringDialog}>
+        <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto bg-white dark:bg-gray-900">
+          <DialogHeader>
+            <DialogTitle>{t('transactions.manage_recurring')}</DialogTitle>
+          </DialogHeader>
+          <RecurringTransactionsList />
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
