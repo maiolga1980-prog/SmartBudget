@@ -1188,6 +1188,7 @@ export class MemStorage implements IStorage {
       linkUrl: insertGoal.linkUrl || null,
       linkTitle: insertGoal.linkTitle || null,
       completed: insertGoal.completed || "false",
+      showInVisionBoard: insertGoal.showInVisionBoard || "true",
     };
     this.goals.set(id, goal);
     return goal;
@@ -1264,6 +1265,7 @@ export class MemStorage implements IStorage {
       title: insertItem.title,
       description: insertItem.description || null,
       completed: insertItem.completed || "false",
+      showInVisionBoard: insertItem.showInVisionBoard || "true",
       createdAt: new Date(),
     };
     
