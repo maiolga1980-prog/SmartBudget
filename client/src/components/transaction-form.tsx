@@ -335,8 +335,51 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
 
       if (transaction) {
         console.log('🔵 Editing existing transaction');
-        // Editing existing transaction - no recurring support for now
-        await updateTransaction.mutateAsync({ id: transaction.id, data: formattedData });
+        // When editing, if recurring is checked, we need to convert to recurring
+        if (isRecurring) {
+          console.log('🔵 Converting to RECURRING transaction');
+          // Delete the old transaction and create new recurring
+          const { queryClient } = await import('@/lib/queryClient');
+          const { apiRequest } = await import('@/lib/queryClient');
+          
+          // Delete old transaction
+          await apiRequest('DELETE', `/api/transactions/${transaction.id}`);
+          
+          // Create new recurring transaction
+          const recurringData = {
+            ...formattedData,
+            frequency: recurringFrequency,
+            isFixed: isFixedAmount,
+          };
+          
+          console.log('🔵 Sending recurring data:', recurringData);
+          
+          const response = await fetch('/api/transactions/create-recurring', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+            },
+            credentials: 'include',
+            body: JSON.stringify(recurringData),
+          });
+
+          console.log('🔵 Response status:', response.status);
+          
+          if (!response.ok) {
+            const errorData = await response.json();
+            console.error('🔴 Error response:', errorData);
+            throw new Error('Failed to create recurring transaction');
+          }
+
+          const result = await response.json();
+          console.log('🔵 Success response:', result);
+
+          queryClient.invalidateQueries({ queryKey: ['/api/transactions'] });
+          queryClient.invalidateQueries({ queryKey: ['/api/recurring-transactions'] });
+        } else {
+          // Regular edit
+          await updateTransaction.mutateAsync({ id: transaction.id, data: formattedData });
+        }
       } else {
         // Creating new transaction
         if (isRecurring) {
