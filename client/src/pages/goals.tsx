@@ -4,7 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { useGenderedTranslation } from "@/hooks/use-gendered-translation";
 import { useGoals, useCreateGoal } from "@/hooks/use-financial-data";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Plus, Edit, Target, Heart } from "lucide-react";
+import { Plus, Edit, Target, Heart, Eye } from "lucide-react";
 import { PremiumGate, usePremiumLimits } from "@/components/premium-gate";
 import { Progress } from "@/components/ui/progress";
 import { GoalCard } from "@/components/goal-card";
@@ -13,11 +13,13 @@ import { AddGoalDialog } from "@/components/add-goal-dialog";
 import { popularGoals, type PopularGoal } from "@/data/popular-goals";
 import { CompactUpgradeButton } from "@/components/upgrade-button";
 import { WishList } from "@/components/wish-list";
+import { VisionBoard } from "@/components/vision-board";
 import { useState } from "react";
 import React from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { ChevronDown } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 export default function Goals() {
   const { t, i18n } = useGenderedTranslation();
@@ -28,6 +30,7 @@ export default function Goals() {
   const [editDialogOpen, setEditDialogOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [showAddGoalDialog, setShowAddGoalDialog] = useState(false);
+  const [showVisionBoard, setShowVisionBoard] = useState(false);
 
   // Smart default tab selection: start with wishes, fallback to financial if no wishes, then all
   const getDefaultTab = () => {
@@ -151,7 +154,20 @@ export default function Goals() {
                 {t('goals.subtitle')}
               </p>
             </div>
-            <CompactUpgradeButton />
+            <div className="flex gap-2">
+              {goals && goals.length > 0 && (
+                <Button
+                  onClick={() => setShowVisionBoard(true)}
+                  variant="outline"
+                  className="shrink-0"
+                  data-testid="button-vision-board"
+                >
+                  <Eye className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
+                  {t('vision_board.view_vision_board')}
+                </Button>
+              )}
+              <CompactUpgradeButton />
+            </div>
           </div>
           
           {/* Motivational Quote - More compact */}
@@ -393,6 +409,16 @@ export default function Goals() {
             </div>
           </TabsContent>
         </Tabs>
+
+        {/* Vision Board Dialog */}
+        <Dialog open={showVisionBoard} onOpenChange={setShowVisionBoard}>
+          <DialogContent className="max-w-7xl max-h-[90vh] overflow-y-auto bg-white dark:bg-gray-900">
+            <DialogHeader>
+              <DialogTitle className="text-center text-2xl">{t('vision_board.title')}</DialogTitle>
+            </DialogHeader>
+            <VisionBoard goals={sortedGoals} />
+          </DialogContent>
+        </Dialog>
       </div>
       
       {/* Edit Goal Dialog */}

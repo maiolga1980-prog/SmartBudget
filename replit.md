@@ -1,6 +1,6 @@
 # Overview
 
-SmartBudget is a full-stack personal finance management application designed to help users track income, expenses, savings goals, and financial targets. It provides a comprehensive and user-friendly solution for personal financial management with a focus on clean architecture, robust features, and a modern, responsive interface. Key capabilities include multi-language support (Hebrew, English, Russian), real-time financial analytics, and automated recurring transaction management. The project aims to provide intelligent financial insights and management for its users.
+SmartBudget is a full-stack personal finance management application designed to help users track income, expenses, savings goals, and financial targets. It provides a comprehensive and user-friendly solution for personal financial management with a focus on clean architecture, robust features, and a modern, responsive interface. Key capabilities include multi-language support (Hebrew, English, Russian), real-time financial analytics, automated recurring transaction management, and a visual Vision Board for goals. The project aims to provide intelligent financial insights and management for its users.
 
 # User Preferences
 
@@ -51,9 +51,16 @@ UI Preferences: All dialog/modal windows should have white background (bg-white 
 - **Transaction Features**: 
   - Monthly filtering with accurate UTC-based date handling (prevents timezone-related bugs)
   - Month filter affects Total Income and Total Expenses display (Net Balance remains global)
+  - Default month filter set to current month on Income & Expenses page
   - CSV export of filtered transactions
   - Yearly income/expense charts
   - Description suggestions
+  - Recurring transactions management via dedicated dialog (accessible via "Manage Recurring" button)
+- **Vision Board Feature**:
+  - Visual goal display with images, links, and progress tracking
+  - Print and download as PDF functionality
+  - Displays both financial goals and wishes in card format
+  - Accessible from Goals page via "View Vision Board" button
 - **Accessibility**: Radix UI for accessible components.
 - **Branding**: Custom favicon and updated app icon with "Smart" Budget intelligence theme.
 

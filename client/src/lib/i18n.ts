@@ -265,6 +265,22 @@ const he = {
     "goal_wishes": "משאלות",
     "add_wish_button": "הוסף משאלה"
   },
+  "vision_board": {
+    "title": "לוח המשאלות שלי",
+    "subtitle": "המטרות והחלומות שלי לשנה הקרובה",
+    "download": "הורד כ-PDF",
+    "print": "הדפס",
+    "progress": "התקדמות",
+    "completed": "הושלם! ✨",
+    "learn_more": "למידע נוסף",
+    "no_goals": "עדיין אין מטרות בלוח המשאלות",
+    "footer_message": "תאמין בעצמך - כל חלום התחיל עם משאלה אחת!",
+    "your_dreams": "החלומות שלך מתחילים כאן",
+    "download_tip": "טיפ: שמור כ-PDF",
+    "download_tip_desc": "במסך ההדפסה, בחר 'שמור כ-PDF' כדי להוריד את לוח המשאלות",
+    "download_error": "שגיאה בהורדת לוח המשאלות",
+    "view_vision_board": "צפה בלוח המשאלות"
+  },
   "calculator": {
     "title": "מחשבון תכנון ההשקעות הכללי שלך",
     "subtitle": "מסלול למיליון - כמה זמן זה ייקח?",
@@ -1117,6 +1133,22 @@ const en = {
     "goal_wishes": "Wishes",
     "add_wish_button": "Add Wish"
   },
+  "vision_board": {
+    "title": "My Vision Board",
+    "subtitle": "My Goals and Dreams for the Coming Year",
+    "download": "Download as PDF",
+    "print": "Print",
+    "progress": "Progress",
+    "completed": "Completed! ✨",
+    "learn_more": "Learn More",
+    "no_goals": "No goals on your vision board yet",
+    "footer_message": "Believe in yourself - every dream started with one wish!",
+    "your_dreams": "Your dreams start here",
+    "download_tip": "Tip: Save as PDF",
+    "download_tip_desc": "In the print screen, select 'Save as PDF' to download your vision board",
+    "download_error": "Error downloading vision board",
+    "view_vision_board": "View Vision Board"
+  },
   "calculator": {
     "title": "Savings Calculator",
     "subtitle": "Calculate compound interest and future investments",
@@ -1959,6 +1991,22 @@ const ru = {
     "section_financial": "Финансовые цели",
     "goal_wishes": "Желания",
     "add_wish_button": "Добавить желание"
+  },
+  "vision_board": {
+    "title": "Моя доска желаний",
+    "subtitle": "Мои цели и мечты на следующий год",
+    "download": "Скачать как PDF",
+    "print": "Печать",
+    "progress": "Прогресс",
+    "completed": "Выполнено! ✨",
+    "learn_more": "Подробнее",
+    "no_goals": "На доске желаний пока нет целей",
+    "footer_message": "Верьте в себя - каждая мечта начиналась с одного желания!",
+    "your_dreams": "Ваши мечты начинаются здесь",
+    "download_tip": "Совет: Сохранить как PDF",
+    "download_tip_desc": "В окне печати выберите 'Сохранить как PDF', чтобы скачать доску желаний",
+    "download_error": "Ошибка при скачивании доски желаний",
+    "view_vision_board": "Посмотреть доску желаний"
   },
   "calculator": {
     "title": "Калькулятор сбережений",

@@ -299,3 +299,16 @@
     100% { transform: rotate(360deg); }
   }
 }
+
+/* Print Styles for Vision Board */
+@media print {
+  @page {
+    size: A4;
+    margin: 1cm;
+  }
+  
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
