@@ -21,7 +21,7 @@ import {
   Coffee, Scissors, Dumbbell, Paintbrush, Plane, 
   Fuel, Wrench, Pill, PawPrint, Coins, HousePlus, 
   Calculator, Presentation, Globe, Bitcoin, 
-  Dice6, ShoppingCart, FileImage, Stethoscope, ArrowUpRight, ArrowDownRight, Share2, Download, Calendar as CalendarIcon
+  Dice6, ShoppingCart, FileImage, Stethoscope, ArrowUpRight, ArrowDownRight, Share2, Download, Calendar as CalendarIcon, RefreshCw
 } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { format, startOfMonth, endOfMonth, startOfYear, endOfYear, eachMonthOfInterval } from "date-fns";
@@ -78,7 +78,16 @@ export default function IncomeExpenses() {
   const [showTypeSelector, setShowTypeSelector] = useState(false);
   const [openDialogId, setOpenDialogId] = useState<string | null>(null);
   const [viewAttachmentsId, setViewAttachmentsId] = useState<string | null>(null);
-  const [selectedMonth, setSelectedMonth] = useState<string>('all');
+  
+  // Set default month to current month
+  const getCurrentMonth = () => {
+    const now = new Date();
+    const year = now.getUTCFullYear();
+    const month = String(now.getUTCMonth() + 1).padStart(2, '0');
+    return `${year}-${month}`;
+  };
+  
+  const [selectedMonth, setSelectedMonth] = useState<string>(getCurrentMonth());
   const [showRecurringDialog, setShowRecurringDialog] = useState(false);
   const formRef = useRef<HTMLDivElement>(null);
 
