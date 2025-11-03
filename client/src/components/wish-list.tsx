@@ -210,10 +210,10 @@ export function WishList({ onOpenAddDialog, isAddDialogOpen: externalIsAddDialog
                     </FormControl>
                     <div className="space-y-1 leading-none">
                       <FormLabel className="text-base font-semibold text-foreground cursor-pointer">
-                        ✨ {t('vision_board.show_in_vision_board', 'הצג ב-Vision Board')}
+                        ✨ {t('vision_board.show_in_board', 'הצג בלוח המשאלות')}
                       </FormLabel>
                       <p className="text-sm text-muted-foreground">
-                        {t('vision_board.show_description', 'המשאלה תופיע בלוח החזון השנתי שלך')}
+                        {t('wishlist.vision_board_description', 'המשאלה תוצג בלוח החזון השנתי שלך')}
                       </p>
                     </div>
                   </FormItem>

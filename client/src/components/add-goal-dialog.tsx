@@ -388,10 +388,10 @@ export function AddGoalDialog({ trigger, existingGoal, open: externalOpen, onOpe
                   </FormControl>
                   <div className="space-y-1 leading-none">
                     <FormLabel className="text-base font-semibold text-foreground cursor-pointer">
-                      ✨ {t('vision_board.show_in_vision_board', 'הצג ב-Vision Board')}
+                      ✨ {t('vision_board.show_in_board', 'הצג בלוח המשאלות')}
                     </FormLabel>
                     <p className="text-sm text-muted-foreground">
-                      {t('vision_board.show_description', 'היעד יופיע בלוח החזון השנתי שלך')}
+                      {t('goals.vision_board_description', 'היעד יוצג בלוח החזון השנתי שלך')}
                     </p>
                   </div>
                 </FormItem>

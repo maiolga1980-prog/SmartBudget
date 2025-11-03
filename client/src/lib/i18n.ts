@@ -264,7 +264,8 @@ const he = {
     "section_wishes": "משאלות",
     "section_financial": "יעדים פיננסיים",
     "goal_wishes": "משאלות",
-    "add_wish_button": "הוסף משאלה"
+    "add_wish_button": "הוסף משאלה",
+    "vision_board_description": "היעד יוצג בלוח החזון השנתי שלך"
   },
   "vision_board": {
     "title": "לוח המשאלות שלי",
@@ -412,7 +413,8 @@ const he = {
     "error": "שגיאה",
     "error_add": "לא ניתן היה להוסיף את המשאלה",
     "error_update": "לא ניתן היה לעדכן את המשאלה",
-    "error_delete": "לא ניתן היה למחוק את המשאלה"
+    "error_delete": "לא ניתן היה למחוק את המשאלה",
+    "vision_board_description": "המשאלה תוצג בלוח החזון השנתי שלך"
   },
   "savings_types": {
     "portfolio": "תיק ניירות ערך",
@@ -1135,7 +1137,8 @@ const en = {
     "section_wishes": "Wishes",
     "section_financial": "Financial Goals",
     "goal_wishes": "Wishes",
-    "add_wish_button": "Add Wish"
+    "add_wish_button": "Add Wish",
+    "vision_board_description": "This goal will be displayed on your annual vision board"
   },
   "vision_board": {
     "title": "My Vision Board",
@@ -1281,7 +1284,8 @@ const en = {
     "error": "Error",
     "error_add": "Could not add the wish",
     "error_update": "Could not update the wish",
-    "error_delete": "Could not delete the wish"
+    "error_delete": "Could not delete the wish",
+    "vision_board_description": "This wish will be displayed on your annual vision board"
   },
   "savings_types": {
     "portfolio": "Securities Portfolio",
@@ -1997,7 +2001,8 @@ const ru = {
     "section_wishes": "Желания",
     "section_financial": "Финансовые цели",
     "goal_wishes": "Желания",
-    "add_wish_button": "Добавить желание"
+    "add_wish_button": "Добавить желание",
+    "vision_board_description": "Эта цель будет отображена на вашей годовой доске желаний"
   },
   "vision_board": {
     "title": "Моя доска желаний",
@@ -2143,7 +2148,8 @@ const ru = {
     "error": "Ошибка",
     "error_add": "Не удалось добавить желание",
     "error_update": "Не удалось обновить желание",
-    "error_delete": "Не удалось удалить желание"
+    "error_delete": "Не удалось удалить желание",
+    "vision_board_description": "Это желание будет отображено на вашей годовой доске желаний"
   },
   "savings_types": {
     "portfolio": "Портфель ценных бумаг",
