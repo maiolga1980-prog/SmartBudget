@@ -307,11 +307,6 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
   };
 
   const onSubmit = async (data: any) => {
-    console.log('🔵 Form Submit - Data:', data);
-    console.log('🔵 Form Submit - isRecurring:', isRecurring);
-    console.log('🔵 Form Submit - recurringFrequency:', recurringFrequency);
-    console.log('🔵 Form Submit - isFixedAmount:', isFixedAmount);
-    
     try {
       // Convert files to base64 strings for storage
       const attachmentData = await Promise.all(
@@ -334,10 +329,8 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
       };
 
       if (transaction) {
-        console.log('🔵 Editing existing transaction');
         // When editing, if recurring is checked, we need to convert to recurring
         if (isRecurring) {
-          console.log('🔵 Converting to RECURRING transaction');
           // Delete the old transaction and create new recurring
           const { queryClient } = await import('@/lib/queryClient');
           const { apiRequest } = await import('@/lib/queryClient');
@@ -352,8 +345,6 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
             isFixed: isFixedAmount,
           };
           
-          console.log('🔵 Sending recurring data:', recurringData);
-          
           const response = await fetch('/api/transactions/create-recurring', {
             method: 'POST',
             headers: {
@@ -362,17 +353,10 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
             credentials: 'include',
             body: JSON.stringify(recurringData),
           });
-
-          console.log('🔵 Response status:', response.status);
           
           if (!response.ok) {
-            const errorData = await response.json();
-            console.error('🔴 Error response:', errorData);
             throw new Error('Failed to create recurring transaction');
           }
-
-          const result = await response.json();
-          console.log('🔵 Success response:', result);
 
           queryClient.invalidateQueries({ queryKey: ['/api/transactions'] });
           queryClient.invalidateQueries({ queryKey: ['/api/recurring-transactions'] });
@@ -383,15 +367,12 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
       } else {
         // Creating new transaction
         if (isRecurring) {
-          console.log('🔵 Creating RECURRING transaction');
           // Create recurring transaction + 12 pre-generated transactions
           const recurringData = {
             ...formattedData,
             frequency: recurringFrequency,
             isFixed: isFixedAmount,
           };
-          
-          console.log('🔵 Sending recurring data:', recurringData);
           
           // Call new endpoint to create recurring transaction + bulk transactions
           const response = await fetch('/api/transactions/create-recurring', {
@@ -402,31 +383,22 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
             credentials: 'include',
             body: JSON.stringify(recurringData),
           });
-
-          console.log('🔵 Response status:', response.status);
           
           if (!response.ok) {
-            const errorData = await response.json();
-            console.error('🔴 Error response:', errorData);
             throw new Error('Failed to create recurring transaction');
           }
-
-          const result = await response.json();
-          console.log('🔵 Success response:', result);
 
           // Invalidate queries to refresh data
           const { queryClient } = await import('@/lib/queryClient');
           queryClient.invalidateQueries({ queryKey: ['/api/transactions'] });
           queryClient.invalidateQueries({ queryKey: ['/api/recurring-transactions'] });
         } else {
-          console.log('🔵 Creating REGULAR transaction');
           // Regular transaction
           await createTransaction.mutateAsync(formattedData);
         }
       }
       onSuccess();
     } catch (error) {
-      console.error('🔴 Form submission error:', error);
       // Error handling is done in the mutation hooks
     }
   };

@@ -205,78 +205,52 @@ export function RecurringTransactionsList() {
                     className="p-4 bg-muted/30 rounded-lg hover:bg-muted/50 transition-colors border border-muted"
                     data-testid={`recurring-${transaction.id}`}
                   >
-                    <div className="flex items-start gap-4">
-                      {/* Checkbox for pending transactions */}
-                      {isPending && (
-                        <div className="pt-1">
-                          <Checkbox
-                            checked={false}
-                            onCheckedChange={() => handleCreateTransaction(transaction.id)}
-                            disabled={createTransactionFromRecurring.isPending}
-                            data-testid={`checkbox-create-${transaction.id}`}
-                          />
-                        </div>
-                      )}
-                      
+                    <div className="flex items-start justify-between gap-4">
                       <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 mb-2">
-                          <h4 className="font-medium text-foreground truncate">
+                        <div className="flex items-center gap-2 flex-wrap mb-2">
+                          <h4 className="font-medium text-foreground">
                             {transaction.description}
                           </h4>
-                        <Badge
-                          variant={transaction.type === "income" ? "default" : "secondary"}
-                          className={
-                            transaction.type === "income"
-                              ? "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300"
-                              : "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300"
-                          }
-                        >
-                          {t(`transactions.${transaction.type}`)}
-                        </Badge>
-                        <Badge variant="outline">
-                          {t(`transactions.${transaction.frequency}`)}
-                        </Badge>
-                        {!transaction.isFixed && (
-                          <Badge variant="outline" className="border-orange-300 text-orange-700 dark:border-orange-700 dark:text-orange-300">
-                            {t("transactions.variable_amount")}
+                          <Badge
+                            variant={transaction.type === "income" ? "default" : "secondary"}
+                            className={
+                              transaction.type === "income"
+                                ? "bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-300"
+                                : "bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300"
+                            }
+                          >
+                            {t(`transactions.${transaction.type}`)}
                           </Badge>
-                        )}
-                      </div>
-                      <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">
-                        <div className="flex items-center gap-1">
-                          <DollarSign className="w-3 h-3" />
-                          <span className={transaction.type === "income" ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"}>
-                            {formatCurrency(transaction.amount)}
+                          <Badge variant="outline">
+                            {t(`transactions.${transaction.frequency}`)}
+                          </Badge>
+                        </div>
+                        <div className="flex flex-wrap gap-2 items-center text-sm">
+                          <div className="flex items-center gap-1">
+                            <DollarSign className="w-4 h-4" />
+                            <span className={`font-medium ${transaction.type === "income" ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"}`}>
+                              {formatCurrency(transaction.amount)}
+                            </span>
+                          </div>
+                          <span className="text-muted-foreground">•</span>
+                          <span className="text-muted-foreground">{transaction.category}</span>
+                          <span className="text-muted-foreground">•</span>
+                          <span className="text-xs text-muted-foreground">
+                            {t("transactions.next_due")}: {formatDate(transaction.nextDue)}
                           </span>
                         </div>
-                        <div className="flex items-center gap-1">
-                          <Calendar className="w-3 h-3" />
-                          <span>{t("transactions.next_due")}: {formatDate(transaction.nextDue)}</span>
-                        </div>
-                        {transaction.lastCreated && (
-                          <div className="flex items-center gap-1">
-                            <span>{t("transactions.last_created")}: {formatDate(transaction.lastCreated)}</span>
-                          </div>
-                        )}
                       </div>
-                      <p className="text-xs text-muted-foreground mt-1">
-                        {transaction.category}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-1 shrink-0">
                       <Button
                         variant="ghost"
-                        size="sm"
+                        size="icon"
                         onClick={() => handleDelete(transaction.id)}
-                        className="h-8 w-8 p-0"
                         data-testid={`button-delete-recurring-${transaction.id}`}
                       >
                         <Trash2 className="w-4 h-4 text-destructive" />
                       </Button>
                     </div>
                   </div>
-                </div>
-              );
+                );
               })}
             </div>
           )}
