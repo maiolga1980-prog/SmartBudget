@@ -809,12 +809,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         .filter(t => t.type === "expense")
         .reduce((sum, t) => sum + parseFloat(t.amount), 0);
       
-      const totalBalance = transactions
-        .reduce((sum, t) => {
-          return t.type === "income" 
-            ? sum + parseFloat(t.amount) 
-            : sum - parseFloat(t.amount);
-        }, 0);
+      // Total Balance = Current Month Income - Current Month Expenses
+      const totalBalance = monthlyIncome - monthlyExpenses;
       
       const totalSavings = savingsGoals
         .reduce((sum, goal) => sum + parseFloat(goal.currentAmount), 0);
@@ -833,7 +829,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         monthlyExpenses,
         totalSavings,
         expensesByCategory,
-        recentTransactions: transactions.slice(0, 5),
+        recentTransactions: monthlyTransactions.slice(0, 5),
       });
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch dashboard summary" });
