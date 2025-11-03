@@ -20,6 +20,7 @@ import type { WishListItem, InsertWishListItem } from "@shared/schema";
 const wishListSchema = z.object({
   title: z.string().min(1, "required"),
   description: z.string().optional(),
+  showInVisionBoard: z.string().optional(),
 });
 
 type WishListFormData = z.infer<typeof wishListSchema>;
@@ -45,6 +46,7 @@ export function WishList({ onOpenAddDialog, isAddDialogOpen: externalIsAddDialog
     defaultValues: {
       title: "",
       description: "",
+      showInVisionBoard: "true",
     },
   });
 
@@ -121,6 +123,7 @@ export function WishList({ onOpenAddDialog, isAddDialogOpen: externalIsAddDialog
     createMutation.mutate({
       title: data.title,
       description: data.description || undefined,
+      showInVisionBoard: data.showInVisionBoard || "true",
     });
   };
 
@@ -190,6 +193,29 @@ export function WishList({ onOpenAddDialog, isAddDialogOpen: externalIsAddDialog
                       />
                     </FormControl>
                     <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="showInVisionBoard"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-950/20 dark:to-pink-950/20 border-purple-200 dark:border-purple-800">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value === "true"}
+                        onCheckedChange={(checked) => field.onChange(checked ? "true" : "false")}
+                        data-testid="checkbox-wish-show-in-vision-board"
+                      />
+                    </FormControl>
+                    <div className="space-y-1 leading-none">
+                      <FormLabel className="text-base font-semibold text-foreground cursor-pointer">
+                        ✨ {t('vision_board.show_in_vision_board', 'הצג ב-Vision Board')}
+                      </FormLabel>
+                      <p className="text-sm text-muted-foreground">
+                        {t('vision_board.show_description', 'המשאלה תופיע בלוח החזון השנתי שלך')}
+                      </p>
+                    </div>
                   </FormItem>
                 )}
               />
