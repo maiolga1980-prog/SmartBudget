@@ -3,6 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useGenderedTranslation } from "@/hooks/use-gendered-translation";
 import { useGoals, useCreateGoal } from "@/hooks/use-financial-data";
+import { useQuery } from "@tanstack/react-query";
+import type { WishListItem } from "@shared/schema";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Plus, Edit, Target, Heart, Eye } from "lucide-react";
 import { PremiumGate, usePremiumLimits } from "@/components/premium-gate";
@@ -24,6 +26,9 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 export default function Goals() {
   const { t, i18n } = useGenderedTranslation();
   const { data: goals, isLoading } = useGoals();
+  const { data: wishListItems = [] } = useQuery<WishListItem[]>({
+    queryKey: ['/api/wishlist'],
+  });
   const createGoal = useCreateGoal();
   const { checkLimit } = usePremiumLimits();
   const [editingGoal, setEditingGoal] = useState<any>(null);
@@ -94,6 +99,32 @@ export default function Goals() {
 
   const financialGoals = sortedGoals.filter(goal => goal.type === "financial");
   const wishes = sortedGoals.filter(goal => goal.type === "wish");
+  
+  // Filter goals and wishlist items for Vision Board - only show items where showInVisionBoard is true
+  const visionBoardGoals = sortedGoals.filter(goal => goal.showInVisionBoard === "true");
+  const visionBoardWishes = wishListItems.filter(item => item.showInVisionBoard === "true");
+  
+  // Combine goals and wishlist items for Vision Board - convert wishlist to goal format
+  const visionBoardItems = [
+    ...visionBoardGoals,
+    ...visionBoardWishes.map(wish => ({
+      id: wish.id,
+      name: wish.title,
+      description: wish.description || "",
+      type: "wish" as const,
+      targetAmount: null,
+      currentAmount: "0",
+      priority: "medium" as const,
+      category: "wish",
+      imageUrl: null,
+      linkUrl: null,
+      linkTitle: null,
+      completed: wish.completed,
+      showInVisionBoard: wish.showInVisionBoard,
+      userId: wish.userId,
+      createdAt: wish.createdAt,
+    }))
+  ];
 
   // Calculate achievements for motivation
   const completedGoals = goals?.filter(goal => {
@@ -285,7 +316,7 @@ export default function Goals() {
             <DialogHeader>
               <DialogTitle className="text-center text-2xl">{t('vision_board.title')}</DialogTitle>
             </DialogHeader>
-            <VisionBoard goals={sortedGoals} />
+            <VisionBoard goals={visionBoardItems} />
           </DialogContent>
         </Dialog>
       </div>
