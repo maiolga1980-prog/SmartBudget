@@ -513,6 +513,8 @@ export class DatabaseStorage implements IStorage {
       
       // הוצאות חיים נוספות
       { name: "חיות מחמד", type: "expense" as const, color: "#fb7185", categoryGroup: "🏠 בית ומשק בית" },
+      { name: "שיפוצים", type: "expense" as const, color: "#f97316", categoryGroup: "🏠 בית ומשק בית" },
+      { name: "ריהוט", type: "expense" as const, color: "#8b5cf6", categoryGroup: "🏠 בית ומשק בית" },
       { name: "בית קפה ומסעדות", type: "expense" as const, color: "#fbbf24", categoryGroup: "🍽️ מזון ומסעדות" },
       { name: "טיפוח ויופי", type: "expense" as const, color: "#a78bfa", categoryGroup: "👗 קניות והופעה" },
       { name: "ספורט וכושר", type: "expense" as const, color: "#34d399", categoryGroup: "🎉 בילויים ופנאי" },
