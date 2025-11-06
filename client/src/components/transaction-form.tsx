@@ -24,7 +24,7 @@ import {
   Coffee, Scissors, Dumbbell, Paintbrush, Plane, 
   Fuel, Wrench, Pill, PawPrint, Coins, HousePlus, 
   Calculator, Presentation, Globe, Bitcoin, 
-  Dice6, ShoppingCart, FileImage, Stethoscope
+  Dice6, ShoppingCart, FileImage, Stethoscope, Hammer, Sofa
 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -199,6 +199,8 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
       "משכנתא/שכירות": "mortgage_rent",
       "תקשורת (טלפון, אינטרנט)": "communication",
       "חיות מחמד": "pets",
+      "שיפוצים": "renovations",
+      "ריהוט": "furniture",
       "בית קפה ומסעדות": "cafe_restaurants",
       "טיפוח ויופי": "beauty_care",
       "ספורט וכושר": "sports_fitness",
@@ -257,6 +259,8 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
       
       // הוצאות חיים נוספות
       "חיות מחמד": PawPrint,
+      "שיפוצים": Hammer,
+      "ריהוט": Sofa,
       "בית קפה ומסעדות": Coffee,
       "טיפוח ויופי": Scissors,
       "ספורט וכושר": Dumbbell,
