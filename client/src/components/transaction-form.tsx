@@ -164,6 +164,8 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
       "משכנתא/שכירות": ["rent", "mortgage", "vaad_bayit", "maintenance"],
       "תקשורת (טלפון, אינטרנט)": ["mobile", "internet", "landline", "tv_cable"],
       "חיות מחמד": ["vet", "pet_food", "pet_grooming", "pet_accessories"],
+      "שיפוצים": ["painting", "plumbing", "electrical_work", "flooring", "windows_doors"],
+      "ריהוט": ["sofa", "beds", "dining_table", "closets", "office_furniture"],
       "בית קפה ומסעדות": ["cafe", "restaurant", "fast_food", "delivery", "bakery_cafe"],
       "טיפוח ויופי": ["hairdresser", "cosmetics", "spa", "nails"],
       "ספורט וכושר": ["gym", "personal_training", "sports_equipment", "swimming_pool"],
