@@ -14,6 +14,7 @@ import {
 import { Checkbox } from "@/components/ui/checkbox";
 import { useTranslation } from "react-i18next";
 import { useCreateTransaction, useUpdateTransaction, useCategories } from "@/hooks/use-financial-data";
+import { queryClient } from "@/lib/queryClient";
 import { 
   Loader2, Upload, File, X, CalendarIcon,
   Utensils, Car, Gamepad2, Heart, ShoppingBag, 
@@ -50,8 +51,9 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
   const [recurringFrequency, setRecurringFrequency] = useState<"weekly" | "monthly" | "yearly">("monthly");
   const [isFixedAmount, setIsFixedAmount] = useState(true);
 
-  // Force refetch categories when form opens
+  // Force refetch categories when form opens by clearing cache
   useEffect(() => {
+    queryClient.removeQueries({ queryKey: ["/api/categories"] });
     refetchCategories();
   }, []);
 
