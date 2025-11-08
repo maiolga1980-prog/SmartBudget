@@ -12,6 +12,8 @@ export function useTransactions() {
 export function useCategories() {
   return useQuery<Category[]>({
     queryKey: ["/api/categories"],
+    staleTime: 0,
+    refetchOnMount: true,
   });
 }
 
