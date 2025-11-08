@@ -42,13 +42,18 @@ interface TransactionFormProps {
 
 export function TransactionForm({ transaction, onSuccess, onCancel, initialType }: TransactionFormProps) {
   const { t } = useTranslation();
-  const { data: categories } = useCategories();
+  const { data: categories, refetch: refetchCategories } = useCategories();
   const createTransaction = useCreateTransaction();
   const updateTransaction = useUpdateTransaction();
   const [attachments, setAttachments] = useState<File[]>([]);
   const [isRecurring, setIsRecurring] = useState(false);
   const [recurringFrequency, setRecurringFrequency] = useState<"weekly" | "monthly" | "yearly">("monthly");
   const [isFixedAmount, setIsFixedAmount] = useState(true);
+
+  // Force refetch categories when form opens
+  useEffect(() => {
+    refetchCategories();
+  }, []);
 
   const {
     register,
