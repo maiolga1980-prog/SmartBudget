@@ -14,6 +14,7 @@ export function useCategories() {
     queryKey: ["/api/categories"],
     staleTime: 0,
     refetchOnMount: true,
+    gcTime: 0,
   });
 }
 
