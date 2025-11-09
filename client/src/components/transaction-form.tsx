@@ -538,10 +538,9 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
                       <SelectItem 
                         key={`popular-${category.id}`} 
                         value={category.name}
-                        className="text-gray-900 dark:text-gray-100 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-900 dark:hover:text-blue-100 cursor-pointer py-3 px-4 border-b border-gray-100 dark:border-gray-700 last:border-b-0 font-medium"
                       >
-                        <div className="flex items-center space-x-3 rtl:space-x-reverse">
-                          <IconComponent className="w-5 h-5 text-gray-600 dark:text-gray-300" />
+                        <div className="flex items-center gap-2">
+                          <IconComponent className="w-4 h-4" />
                           <span>{displayName}</span>
                         </div>
                       </SelectItem>
@@ -575,10 +574,9 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
                       <SelectItem 
                         key={category.name} 
                         value={category.name}
-                        className="text-gray-900 dark:text-gray-100 hover:bg-blue-100 dark:hover:bg-blue-900 hover:text-blue-900 dark:hover:text-blue-100 cursor-pointer py-3 px-4 border-b border-gray-100 dark:border-gray-700 last:border-b-0 font-medium"
                       >
-                        <div className="flex items-center space-x-3 rtl:space-x-reverse">
-                          <IconComponent className="w-5 h-5 text-gray-600 dark:text-gray-300" />
+                        <div className="flex items-center gap-2">
+                          <IconComponent className="w-4 h-4" />
                           <span>{displayName}</span>
                         </div>
                       </SelectItem>
