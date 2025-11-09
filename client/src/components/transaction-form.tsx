@@ -160,7 +160,8 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
   if (watchedType === 'expense') {
     console.log("📊 Grouped categories:", Object.keys(groupedCategories));
     if (groupedCategories["🏠 בית ומשק בית"]) {
-      console.log("🏠 Categories in Home group:", groupedCategories["🏠 בית ומשק בית"].map(c => c.name));
+      const homeCategories = groupedCategories["🏠 בית ומשק בית"];
+      console.log("🏠 Categories in Home group:", homeCategories.map(c => c.name));
     }
   }
 
