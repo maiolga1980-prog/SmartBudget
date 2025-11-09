@@ -53,9 +53,23 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
 
   // Force refetch categories when form opens by clearing cache
   useEffect(() => {
+    console.log("🔄 Clearing categories cache and refetching...");
     queryClient.removeQueries({ queryKey: ["/api/categories"] });
-    refetchCategories();
+    refetchCategories().then(() => {
+      console.log("✅ Categories refetched:", categories?.length);
+    });
   }, []);
+
+  // Debug: Log categories when they change
+  useEffect(() => {
+    if (categories) {
+      console.log("📋 Total categories loaded:", categories.length);
+      const renovationsAndFurniture = categories.filter(c => 
+        c.name === "שיפוצים" || c.name === "ריהוט"
+      );
+      console.log("🏠 Renovations & Furniture categories:", renovationsAndFurniture);
+    }
+  }, [categories]);
 
   const {
     register,
