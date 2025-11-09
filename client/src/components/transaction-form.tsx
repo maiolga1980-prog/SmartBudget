@@ -70,6 +70,10 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
         c.name === "שיפוצים" || c.name === "ריהוט"
       );
       console.log("🏠 Renovations & Furniture categories:", renovationsAndFurniture);
+      
+      // Log all home categories
+      const homeCategories = categories.filter(c => c.categoryGroup === "🏠 בית ומשק בית");
+      console.log("🏠 All Home & Household categories:", homeCategories.map(c => c.name));
     }
   }, [categories]);
 
@@ -151,6 +155,14 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
     if (indexB === -1) return -1;
     return indexA - indexB;
   });
+
+  // Debug: Log grouped categories
+  if (watchedType === 'expense') {
+    console.log("📊 Grouped categories:", Object.keys(groupedCategories));
+    if (groupedCategories["🏠 בית ומשק בית"]) {
+      console.log("🏠 Categories in Home group:", groupedCategories["🏠 בית ומשק בית"].map(c => c.name));
+    }
+  }
 
   // Translate category group names
   const translateGroupName = (groupName: string) => {
