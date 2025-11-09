@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -53,29 +53,16 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
   const [useCustomCategory, setUseCustomCategory] = useState(false);
   const [customCategory, setCustomCategory] = useState("");
 
-  // Force refetch categories when form opens by clearing cache
-  useEffect(() => {
-    console.log("🔄 Clearing categories cache and refetching...");
-    queryClient.removeQueries({ queryKey: ["/api/categories"] });
-    refetchCategories().then(() => {
-      console.log("✅ Categories refetched:", categories?.length);
-    });
-  }, []);
-
-  // Debug: Log categories when they change
-  useEffect(() => {
-    if (categories) {
-      console.log("📋 Total categories loaded:", categories.length);
-      const renovationsAndFurniture = categories.filter(c => 
-        c.name === "שיפוצים" || c.name === "ריהוט"
-      );
-      console.log("🏠 Renovations & Furniture categories:", renovationsAndFurniture);
-      
-      // Log all home categories
-      const homeCategories = categories.filter(c => c.categoryGroup === "🏠 בית ומשק בית");
-      console.log("🏠 All Home & Household categories:", homeCategories.map(c => c.name));
-    }
-  }, [categories]);
+  // Create lookup maps for category ID <-> Name conversion
+  const categoryById = useMemo(() => 
+    new Map(categories?.map(c => [c.id, c]) || []), 
+    [categories]
+  );
+  
+  const categoryByName = useMemo(() => 
+    new Map(categories?.map(c => [c.name, c]) || []), 
+    [categories]
+  );
 
   const {
     register,
@@ -87,11 +74,33 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
     defaultValues: {
       description: transaction?.description || "",
       amount: transaction?.amount || "",
-      category: transaction?.category || "",
+      category: categoryByName.get(transaction?.category)?.id || "",
       type: transaction?.type || initialType || "",
       date: transaction?.date ? new Date(transaction.date) : new Date(),
     },
   });
+
+  // Force refetch categories when form opens by clearing cache
+  useEffect(() => {
+    queryClient.removeQueries({ queryKey: ["/api/categories"] });
+    refetchCategories();
+  }, []);
+
+  // Update category field when editing and categories load
+  useEffect(() => {
+    if (transaction?.category && categories && categoryByName.size > 0) {
+      const categoryObj = categoryByName.get(transaction.category);
+      if (categoryObj) {
+        // Found in categories list - use ID
+        setValue("category", categoryObj.id);
+      } else {
+        // Custom category not in list - enable manual entry
+        setUseCustomCategory(true);
+        setCustomCategory(transaction.category);
+        setValue("category", transaction.category);
+      }
+    }
+  }, [transaction, categories, categoryByName, setValue]);
 
   // Register the type, category, and date fields for validation
   useEffect(() => {
@@ -156,14 +165,6 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
     return indexA - indexB;
   });
 
-  // Debug: Log grouped categories
-  if (watchedType === 'expense') {
-    console.log("📊 Grouped categories:", Object.keys(groupedCategories));
-    if (groupedCategories["🏠 בית ומשק בית"]) {
-      const homeCategories = groupedCategories["🏠 בית ומשק בית"];
-      console.log("🏠 Categories in Home group:", homeCategories.map(c => c.name));
-    }
-  }
 
   // Translate category group names
   const translateGroupName = (groupName: string) => {
@@ -361,8 +362,14 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
         })
       );
 
+      // Convert category ID back to name for backend
+      const resolvedCategory = useCustomCategory 
+        ? customCategory 
+        : categoryById.get(data.category)?.name || data.category;
+
       const formattedData = {
         ...data,
+        category: resolvedCategory,
         amount: data.amount.toString(),
         date: data.date ? (data.date instanceof Date ? data.date.toISOString() : data.date) : new Date().toISOString(),
         attachments: attachmentData.map(att => JSON.stringify(att)),
@@ -536,8 +543,8 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
                     const displayName = t(`categories.${translationKey}`);
                     return (
                       <SelectItem 
-                        key={`popular-${category.id}`} 
-                        value={category.name}
+                        key={category.id} 
+                        value={category.id}
                       >
                         <div className="flex items-center gap-2">
                           <IconComponent className="w-4 h-4" />
@@ -560,20 +567,11 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
                     const translationKey = getCategoryTranslationKey(category.name);
                     const displayName = t(`categories.${translationKey}`);
                     
-                    // Debug log for renovations and furniture
-                    if (category.name === "שיפוצים" || category.name === "ריהוט") {
-                      console.log(`🔍 Rendering ${category.name}:`, {
-                        translationKey,
-                        displayName,
-                        groupName,
-                        categoryId: category.id
-                      });
-                    }
-                    
                     return (
                       <SelectItem 
-                        key={category.name} 
-                        value={category.name}
+                        key={category.id} 
+                        value={category.id}
+                        data-testid={`category-${category.id}`}
                       >
                         <div className="flex items-center gap-2">
                           <IconComponent className="w-4 h-4" />
