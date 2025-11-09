@@ -50,6 +50,8 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
   const [isRecurring, setIsRecurring] = useState(false);
   const [recurringFrequency, setRecurringFrequency] = useState<"weekly" | "monthly" | "yearly">("monthly");
   const [isFixedAmount, setIsFixedAmount] = useState(true);
+  const [useCustomCategory, setUseCustomCategory] = useState(false);
+  const [customCategory, setCustomCategory] = useState("");
 
   // Force refetch categories when form opens by clearing cache
   useEffect(() => {
@@ -457,30 +459,60 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" data-testid="form-transaction">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
         <div>
-          <Label htmlFor="category" className="block text-sm font-medium text-foreground mb-2">
-            {t('transactions.category')}
-          </Label>
+          <div className="flex items-center justify-between mb-2">
+            <Label htmlFor="category" className="block text-sm font-medium text-foreground">
+              {t('transactions.category')}
+            </Label>
+            {watchedType && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => {
+                  setUseCustomCategory(!useCustomCategory);
+                  setValue("category", "");
+                  setCustomCategory("");
+                }}
+                className="text-xs h-7 px-2"
+                data-testid="button-toggle-custom-category"
+              >
+                {useCustomCategory ? "📋 רשימה" : "✏️ הזן ידנית"}
+              </Button>
+            )}
+          </div>
           {!watchedType && (
             <p className="text-sm text-muted-foreground mb-2">
               {t('transactions.select_type_first')}
             </p>
           )}
-          <Select
-            value={watch("category")}
-            onValueChange={(value) => setValue("category", value, { shouldValidate: true })}
-            disabled={!watchedType}
-            data-testid="select-transaction-category"
-          >
-            <SelectTrigger className={`border-2 shadow-md font-medium ${!watchedType 
-              ? 'bg-gray-100 dark:bg-gray-700 border-gray-200 dark:border-gray-600 text-gray-400 dark:text-gray-500 cursor-not-allowed'
-              : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 hover:border-blue-400 focus:border-blue-500 text-gray-900 dark:text-gray-100'
-            }`}>
-              <SelectValue 
-                placeholder={!watchedType ? t('transactions.select_type_first') : t('transactions.category')} 
-                className="font-medium" 
-              />
-            </SelectTrigger>
-            <SelectContent className="bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 shadow-xl z-50 max-h-80 overflow-y-auto">
+          {useCustomCategory ? (
+            <Input
+              value={customCategory}
+              onChange={(e) => {
+                setCustomCategory(e.target.value);
+                setValue("category", e.target.value, { shouldValidate: true });
+              }}
+              placeholder={t('transactions.enter_custom_category') || "Enter category name"}
+              className="border-2 shadow-md font-medium bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 hover:border-blue-400 focus:border-blue-500 text-gray-900 dark:text-gray-100"
+              data-testid="input-custom-category"
+            />
+          ) : (
+            <Select
+              value={watch("category")}
+              onValueChange={(value) => setValue("category", value, { shouldValidate: true })}
+              disabled={!watchedType}
+              data-testid="select-transaction-category"
+            >
+              <SelectTrigger className={`border-2 shadow-md font-medium ${!watchedType 
+                ? 'bg-gray-100 dark:bg-gray-700 border-gray-200 dark:border-gray-600 text-gray-400 dark:text-gray-500 cursor-not-allowed'
+                : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 hover:border-blue-400 focus:border-blue-500 text-gray-900 dark:text-gray-100'
+              }`}>
+                <SelectValue 
+                  placeholder={!watchedType ? t('transactions.select_type_first') : t('transactions.category')} 
+                  className="font-medium" 
+                />
+              </SelectTrigger>
+              <SelectContent className="bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 shadow-xl z-50 max-h-80 overflow-y-auto">
               {/* Popular Categories First */}
               {popularCategories.length > 0 && (
                 <SelectGroup>
@@ -532,8 +564,9 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
                   })}
                 </SelectGroup>
               ))}
-            </SelectContent>
-          </Select>
+              </SelectContent>
+            </Select>
+          )}
           {errors.category && (
             <p className="text-sm text-destructive mt-1">{String(errors.category.message)}</p>
           )}
