@@ -562,6 +562,17 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
                     const IconComponent = getCategoryIcon(category.name);
                     const translationKey = getCategoryTranslationKey(category.name);
                     const displayName = t(`categories.${translationKey}`);
+                    
+                    // Debug log for renovations and furniture
+                    if (category.name === "שיפוצים" || category.name === "ריהוט") {
+                      console.log(`🔍 Rendering ${category.name}:`, {
+                        translationKey,
+                        displayName,
+                        groupName,
+                        categoryId: category.id
+                      });
+                    }
+                    
                     return (
                       <SelectItem 
                         key={category.id} 
