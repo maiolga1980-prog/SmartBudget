@@ -9,7 +9,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { ObjectUploader } from "@/components/ObjectUploader";
-import { Plus, Check, X, Heart, Star } from "lucide-react";
+import { Plus, Check, X, Heart, Star, Edit2 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -38,6 +38,8 @@ interface WishListProps {
 export function WishList({ onOpenAddDialog, isAddDialogOpen: externalIsAddDialogOpen, setIsAddDialogOpen: externalSetIsAddDialogOpen }: WishListProps = {}) {
   const { t } = useGenderedTranslation();
   const [internalIsAddDialogOpen, setInternalIsAddDialogOpen] = useState(false);
+  const [editingWish, setEditingWish] = useState<WishListItem | null>(null);
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const queryClient = useQueryClient();
   const { toast } = useToast();
   
@@ -104,6 +106,31 @@ export function WishList({ onOpenAddDialog, isAddDialogOpen: externalIsAddDialog
     },
   });
 
+  // Update wish list item mutation
+  const updateMutation = useMutation({
+    mutationFn: async ({ id, data }: { id: string; data: Partial<InsertWishListItem> }) => {
+      const response = await apiRequest('PUT', `/api/wishlist/${id}`, data);
+      return response.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['/api/wishlist'] });
+      setIsEditDialogOpen(false);
+      setEditingWish(null);
+      form.reset();
+      toast({
+        title: t('wishlist.wish_updated'),
+        description: t('wishlist.wish_updated_desc'),
+      });
+    },
+    onError: () => {
+      toast({
+        title: t('wishlist.error'),
+        description: t('wishlist.error_update'),
+        variant: "destructive",
+      });
+    },
+  });
+
   // Delete wish list item mutation
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
@@ -136,14 +163,30 @@ export function WishList({ onOpenAddDialog, isAddDialogOpen: externalIsAddDialog
   };
 
   const onSubmit = (data: WishListFormData) => {
-    createMutation.mutate({
-      title: data.title,
-      description: data.description || undefined,
-      imageUrl: data.imageUrl ?? undefined,
-      linkUrl: data.linkUrl ?? undefined,
-      linkTitle: data.linkTitle ?? undefined,
-      showInVisionBoard: data.showInVisionBoard || "true",
-    });
+    if (editingWish) {
+      // Update existing wish
+      updateMutation.mutate({
+        id: editingWish.id,
+        data: {
+          title: data.title,
+          description: data.description || undefined,
+          imageUrl: data.imageUrl ?? undefined,
+          linkUrl: data.linkUrl ?? undefined,
+          linkTitle: data.linkTitle ?? undefined,
+          showInVisionBoard: data.showInVisionBoard || "true",
+        },
+      });
+    } else {
+      // Create new wish
+      createMutation.mutate({
+        title: data.title,
+        description: data.description || undefined,
+        imageUrl: data.imageUrl ?? undefined,
+        linkUrl: data.linkUrl ?? undefined,
+        linkTitle: data.linkTitle ?? undefined,
+        showInVisionBoard: data.showInVisionBoard || "true",
+      });
+    }
   };
 
   const handleToggleCompletion = (item: WishListItem) => {
@@ -153,9 +196,35 @@ export function WishList({ onOpenAddDialog, isAddDialogOpen: externalIsAddDialog
     });
   };
 
+  const handleEdit = (item: WishListItem) => {
+    setEditingWish(item);
+    form.reset({
+      title: item.title,
+      description: item.description || "",
+      imageUrl: item.imageUrl || null,
+      linkUrl: item.linkUrl || null,
+      linkTitle: item.linkTitle || null,
+      showInVisionBoard: item.showInVisionBoard || "true",
+    });
+    setIsEditDialogOpen(true);
+  };
+
   const handleDelete = (id: string) => {
     if (confirm(t('wishlist.delete_confirmation'))) {
       deleteMutation.mutate(id);
+    }
+  };
+
+  const handleDialogChange = (open: boolean, isEditMode: boolean) => {
+    if (!open) {
+      // Only reset when closing
+      if (isEditMode) {
+        setIsEditDialogOpen(false);
+        setEditingWish(null);
+      } else {
+        setIsAddDialogOpen(false);
+      }
+      form.reset();
     }
   };
 
@@ -170,7 +239,7 @@ export function WishList({ onOpenAddDialog, isAddDialogOpen: externalIsAddDialog
   return (
     <div data-testid="wishlist-section">
       {/* Add Dialog - Controlled externally but kept for compatibility */}
-      <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
+      <Dialog open={isAddDialogOpen} onOpenChange={(open) => handleDialogChange(open, false)}>
         <DialogContent className="sm:max-w-md bg-white dark:bg-gray-900">
           <DialogHeader>
             <DialogTitle>{t('wishlist.add_new_wish')}</DialogTitle>
@@ -267,6 +336,104 @@ export function WishList({ onOpenAddDialog, isAddDialogOpen: externalIsAddDialog
         </DialogContent>
       </Dialog>
 
+      {/* Edit Dialog */}
+      <Dialog open={isEditDialogOpen} onOpenChange={(open) => handleDialogChange(open, true)}>
+        <DialogContent className="sm:max-w-md bg-white dark:bg-gray-900">
+          <DialogHeader>
+            <DialogTitle>{t('wishlist.edit_wish')}</DialogTitle>
+            <DialogDescription>
+              {t('wishlist.edit_wish_description')}
+            </DialogDescription>
+          </DialogHeader>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+              <FormField
+                control={form.control}
+                name="title"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('wishlist.wish_title')}</FormLabel>
+                    <FormControl>
+                      <Input 
+                        {...field}
+                        placeholder={t('wishlist.wish_title_placeholder')}
+                        data-testid="input-edit-wish-title"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="description"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{t('wishlist.wish_description')}</FormLabel>
+                    <FormControl>
+                      <Textarea
+                        {...field}
+                        placeholder={t('wishlist.wish_description_placeholder')}
+                        rows={3}
+                        data-testid="input-edit-wish-description"
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <ObjectUploader
+                onImageUrlChange={handleImageUrlChange}
+                onLinkChange={handleLinkChange}
+                imageUrl={form.watch("imageUrl") || ""}
+                linkUrl={form.watch("linkUrl") || ""}
+                linkTitle={form.watch("linkTitle") || ""}
+              />
+              <FormField
+                control={form.control}
+                name="showInVisionBoard"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-950/20 dark:to-pink-950/20 border-purple-200 dark:border-purple-800">
+                    <FormControl>
+                      <Checkbox
+                        checked={field.value === "true"}
+                        onCheckedChange={(checked) => field.onChange(checked ? "true" : "false")}
+                        data-testid="checkbox-edit-wish-show-in-vision-board"
+                      />
+                    </FormControl>
+                    <div className="space-y-1 leading-none">
+                      <FormLabel className="text-base font-semibold text-foreground cursor-pointer">
+                        ✨ {t('vision_board.show_in_board', 'הצג בלוח המשאלות')}
+                      </FormLabel>
+                      <p className="text-sm text-muted-foreground">
+                        {t('wishlist.vision_board_description', 'המשאלה תוצג בלוח החזון השנתי שלך')}
+                      </p>
+                    </div>
+                  </FormItem>
+                )}
+              />
+              <div className="flex justify-end gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setIsEditDialogOpen(false)}
+                  data-testid="button-cancel-edit-wish"
+                >
+                  {t('wishlist.cancel')}
+                </Button>
+                <Button 
+                  type="submit" 
+                  disabled={updateMutation.isPending}
+                  data-testid="button-update-wish"
+                >
+                  {updateMutation.isPending ? t('wishlist.saving') : t('wishlist.update')}
+                </Button>
+              </div>
+            </form>
+          </Form>
+        </DialogContent>
+      </Dialog>
+
       {/* Wish List Content */}
       {wishList.length === 0 ? (
         <div className="text-center py-16 border border-dashed border-muted-foreground/20 rounded-lg">
@@ -345,15 +512,26 @@ export function WishList({ onOpenAddDialog, isAddDialogOpen: externalIsAddDialog
                       </div>
                     )}
                   </div>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => handleDelete(item.id)}
-                    className="text-muted-foreground hover:text-red-500 shrink-0 h-8 w-8"
-                    data-testid={`button-delete-wish-${item.id}`}
-                  >
-                    <X className="w-4 h-4" />
-                  </Button>
+                  <div className="flex gap-1 shrink-0">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => handleEdit(item)}
+                      className="text-muted-foreground hover:text-blue-500 h-8 w-8"
+                      data-testid={`button-edit-wish-${item.id}`}
+                    >
+                      <Edit2 className="w-4 h-4" />
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      onClick={() => handleDelete(item.id)}
+                      className="text-muted-foreground hover:text-red-500 h-8 w-8"
+                      data-testid={`button-delete-wish-${item.id}`}
+                    >
+                      <X className="w-4 h-4" />
+                    </Button>
+                  </div>
                 </div>
               </CardContent>
             </Card>
