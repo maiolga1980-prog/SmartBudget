@@ -121,7 +121,10 @@ const he = {
     "create_transaction_for_month": "צור עסקה לחודש",
     "make_recurring": "הפוך לעסקה קבועה",
     "amount_type": "סוג הסכום",
-    "create_recurring_from_main_form": "צור עסקאות קבועות מהטופס הראשי על ידי סימון 'הפוך לעסקה קבועה'"
+    "create_recurring_from_main_form": "צור עסקאות קבועות מהטופס הראשי על ידי סימון 'הפוך לעסקה קבועה'",
+    "enter_manually": "✏️ הזן ידנית",
+    "category_list": "📋 רשימה",
+    "enter_custom_category": "הזן שם קטגוריה"
   },
   "savings": {
     "title": "חסכונות",
@@ -1013,7 +1016,10 @@ const en = {
     "create_transaction_for_month": "Create transaction for month",
     "make_recurring": "Make this recurring",
     "amount_type": "Amount Type",
-    "create_recurring_from_main_form": "Create recurring transactions from the main form by checking 'Make this recurring'"
+    "create_recurring_from_main_form": "Create recurring transactions from the main form by checking 'Make this recurring'",
+    "enter_manually": "✏️ Enter Manually",
+    "category_list": "📋 List",
+    "enter_custom_category": "Enter category name"
   },
   "savings": {
     "title": "Savings",
@@ -1885,7 +1891,10 @@ const ru = {
     "create_transaction_for_month": "Создать транзакцию за месяц",
     "make_recurring": "Сделать периодической",
     "amount_type": "Тип суммы",
-    "create_recurring_from_main_form": "Создавайте периодические транзакции из основной формы, отметив 'Сделать периодической'"
+    "create_recurring_from_main_form": "Создавайте периодические транзакции из основной формы, отметив 'Сделать периодической'",
+    "enter_manually": "✏️ Ввести вручную",
+    "category_list": "📋 Список",
+    "enter_custom_category": "Введите название категории"
   },
   "savings": {
     "title": "Сбережения",

@@ -494,7 +494,7 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
                 className="text-xs h-7 px-2"
                 data-testid="button-toggle-custom-category"
               >
-                {useCustomCategory ? "📋 רשימה" : "✏️ הזן ידנית"}
+                {useCustomCategory ? t('transactions.category_list') : t('transactions.enter_manually')}
               </Button>
             )}
           </div>
