@@ -86,21 +86,37 @@ export default function Calculator() {
     const monthlyContribution = Math.max(0, Number(monthlyInvestment) || 0);
     const annualRate = Math.min(Math.max(0, Number(annualReturn) || 0), 100) / 100; // Clamp between 0-100%
     const years = Math.max(1, Number(periodYears) || 1);
+    const frequency = compoundFrequency; // Use selected compound frequency
 
-    // Monthly calculations (always use monthly compounding for accuracy)
+    // Calculate rate per period based on selected frequency
+    const periodicRate = annualRate / frequency;
+    const totalPeriods = years * frequency;
+    
+    // For monthly contributions, we need to calculate how many contributions per compound period
     const monthlyRate = annualRate / 12;
     const totalMonths = years * 12;
 
     // Handle edge case where rate is 0
     let totalAmount: number;
-    if (monthlyRate === 0) {
+    if (periodicRate === 0) {
       totalAmount = principal + (monthlyContribution * totalMonths);
     } else {
       // Future Value formula for compound interest with regular payments
-      // FV = PV(1+r)^n + PMT * (((1+r)^n - 1) / r)
-      const futureValuePrincipal = principal * Math.pow(1 + monthlyRate, totalMonths);
-      const futureValueContributions = monthlyContribution * ((Math.pow(1 + monthlyRate, totalMonths) - 1) / monthlyRate);
-      totalAmount = futureValuePrincipal + futureValueContributions;
+      // Since contributions are monthly but compounding may vary, we calculate month by month
+      let currentValue = principal;
+      for (let month = 1; month <= totalMonths; month++) {
+        // Add monthly contribution
+        currentValue += monthlyContribution;
+        
+        // Apply compound interest at the appropriate frequency
+        // Check if this month marks a compound period
+        if (frequency === 12 || // Monthly: compound every month
+            (frequency === 4 && month % 3 === 0) || // Quarterly: every 3 months
+            (frequency === 1 && month % 12 === 0)) { // Annually: every 12 months
+          currentValue = currentValue * (1 + periodicRate);
+        }
+      }
+      totalAmount = currentValue;
     }
 
     const totalInvested = principal + (monthlyContribution * totalMonths);
@@ -121,8 +137,13 @@ export default function Calculator() {
         currentAmount += monthlyContribution;
         currentInvested += monthlyContribution;
         
-        // Apply monthly compound interest
-        currentAmount = currentAmount * (1 + monthlyRate);
+        // Apply compound interest at the appropriate frequency
+        const totalMonthsSoFar = (year - 1) * 12 + month;
+        if (frequency === 12 || // Monthly: compound every month
+            (frequency === 4 && totalMonthsSoFar % 3 === 0) || // Quarterly: every 3 months
+            (frequency === 1 && totalMonthsSoFar % 12 === 0)) { // Annually: every 12 months
+          currentAmount = currentAmount * (1 + periodicRate);
+        }
       }
 
       const yearlyInvestment = currentInvested - yearStartInvested;
