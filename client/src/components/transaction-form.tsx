@@ -527,8 +527,26 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
               }`}>
                 <SelectValue 
                   placeholder={!watchedType ? t('transactions.select_type_first') : t('transactions.category')} 
-                  className="font-medium" 
-                />
+                  className="font-medium"
+                >
+                  {watchedCategory && categoryById.get(watchedCategory) && (
+                    <div className="flex items-center gap-2">
+                      {(() => {
+                        const category = categoryById.get(watchedCategory);
+                        if (!category) return null;
+                        const IconComponent = getCategoryIcon(category.name);
+                        const translationKey = getCategoryTranslationKey(category.name);
+                        const displayName = t(`categories.${translationKey}`);
+                        return (
+                          <>
+                            <IconComponent className="w-4 h-4" />
+                            <span>{displayName}</span>
+                          </>
+                        );
+                      })()}
+                    </div>
+                  )}
+                </SelectValue>
               </SelectTrigger>
               <SelectContent className="bg-white dark:bg-gray-800 border-gray-200 dark:border-gray-700 shadow-xl z-50 max-h-80 overflow-y-auto">
               {/* Popular Categories First */}
