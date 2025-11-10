@@ -272,72 +272,8 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
           </div>
         </div>
 
-        {/* Calculator Results */}
-        <div className="max-w-2xl mx-auto">
-          <Card className="border-2 shadow-xl bg-gradient-to-br from-card to-card" data-testid="card-calculator-form">
-            <CardHeader className="p-4 lg:p-6 bg-gradient-to-r from-green-50 via-blue-50 to-purple-50 dark:from-green-950 dark:via-blue-950 dark:to-purple-950">
-              <CardTitle className="flex items-center gap-2 text-xl lg:text-2xl">
-                <TrendingUp className="w-5 h-5 lg:w-6 lg:h-6 text-green-600" />
-                {t('calculator.your_results')}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="p-4 lg:p-6">
-              {result ? (
-                <div className="space-y-4 lg:space-y-6">
-                  {/* Summary Cards */}
-                  <div className="space-y-3 lg:space-y-4">
-                    <div className="bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-xl p-4 lg:p-6 shadow-lg">
-                      <div className="text-center">
-                        <div className="flex items-center justify-center gap-2 mb-2">
-                          <DollarSign className="w-5 h-5 lg:w-6 lg:h-6" />
-                          <p className="text-xs lg:text-sm font-medium">
-                            {t('calculator.total_end_period')}
-                          </p>
-                        </div>
-                        <p className="text-2xl lg:text-3xl font-bold mb-2" data-testid="text-total-amount">
-                          {formatCurrency(result.totalAmount)}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-3 lg:gap-4">
-                      <div className="bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-blue-950 dark:to-indigo-950 border border-blue-200 dark:border-blue-800 rounded-xl p-3 lg:p-4 text-center">
-                        <div className="flex items-center justify-center gap-1 mb-2">
-                          <PiggyBank className="w-4 h-4 text-blue-600" />
-                          <p className="text-xs text-blue-700 dark:text-blue-300 font-medium">
-                            {t('calculator.total_investment')}
-                          </p>
-                        </div>
-                        <p className="text-lg lg:text-xl font-bold text-blue-600" data-testid="text-total-investment">
-                          {formatCurrency(result.totalInvestment)}
-                        </p>
-                      </div>
-                      <div className="bg-gradient-to-br from-purple-50 to-violet-100 dark:from-purple-950 dark:to-violet-950 border border-purple-200 dark:border-purple-800 rounded-xl p-3 lg:p-4 text-center">
-                        <div className="flex items-center justify-center gap-1 mb-2">
-                          <TrendingUp className="w-4 h-4 text-purple-600" />
-                          <p className="text-xs text-purple-700 dark:text-purple-300 font-medium">
-                            {t('calculator.interest_profit')}
-                          </p>
-                        </div>
-                        <p className="text-lg lg:text-xl font-bold text-purple-600" data-testid="text-interest-profit">
-                          {formatCurrency(result.totalInterest)}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <div className="text-center text-muted-foreground py-12">
-                  <CalculatorIcon className="w-12 h-12 mx-auto mb-2 opacity-50" />
-                  <p className="text-sm">{t('calculator.no_calculation_yet')}</p>
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Full Width Calculator Form (below the two columns) */}
-        <div className="mt-6 lg:mt-8">
+        {/* Calculator Form */}
+        <div className="max-w-lg mx-auto">
           <Card className="border-2 shadow-xl bg-gradient-to-br from-card to-card" data-testid="card-calculator-inputs">
             <CardHeader className="bg-gradient-to-r from-primary via-blue-500 to-purple-500 p-4 lg:p-6">
               <CardTitle className="flex items-center gap-2 text-lg sm:text-xl lg:text-2xl">
@@ -434,38 +370,6 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
                     className="text-sm sm:text-base lg:text-lg"
                     data-testid="input-period-years"
                   />
-                </div>
-
-                <div>
-                  <Label htmlFor="compound-frequency" className="block text-xs sm:text-sm font-medium text-foreground mb-2">
-                    {t('calculator.compound_frequency')}
-                  </Label>
-                  <Select
-                    value={compoundFrequency.toString()}
-                    onValueChange={(value) => setCompoundFrequency(Number(value))}
-                    data-testid="select-compound-frequency"
-                  >
-                    <SelectTrigger className="text-sm sm:text-base">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="12">{t('calculator.monthly')}</SelectItem>
-                      <SelectItem value="4">{t('calculator.quarterly')}</SelectItem>
-                      <SelectItem value="1">{t('calculator.annually')}</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <div className="flex items-end">
-                  <Button 
-                    onClick={handleCalculateClick} 
-                    disabled={false}
-                    className="w-full bg-gradient-to-r from-primary to-blue-600 hover:from-primary hover:to-blue-700 text-white font-medium py-2 sm:py-3 text-sm sm:text-base lg:text-lg shadow-lg hover:shadow-xl transition-all duration-200 disabled:cursor-not-allowed"
-                    data-testid="button-calculate"
-                  >
-                    <CalculatorIcon className="w-4 h-4 sm:w-5 sm:h-5 mr-2 rtl:mr-0 rtl:ml-2" />
-                    {t('calculator.calculate_now_button')}
-                  </Button>
                 </div>
               </div>
             </CardContent>
