@@ -61,6 +61,13 @@ UI Preferences: All dialog/modal windows should have white background (bg-white 
   - Print and download as PDF functionality
   - Displays both financial goals and wishes in card format
   - Accessible from Goals page via "View Vision Board" button
+  - Full image and link support for wishlist items
+- **Wishlist Management**:
+  - Complete CRUD operations for wishes (create, read, update, delete)
+  - Edit functionality with image upload support via ObjectUploader
+  - Inline image and link editing in dedicated edit dialog
+  - Full multi-language support (Hebrew, English, Russian) for all edit features
+  - Proper dialog state management to prevent UI bugs
 - **Accessibility**: Radix UI for accessible components.
 - **Branding**: Custom favicon and updated app icon with "Smart" Budget intelligence theme.
 
