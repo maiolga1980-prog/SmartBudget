@@ -268,7 +268,89 @@ export class DatabaseStorage implements IStorage {
       return db.select().from(categories);
     }
     
-    return existingCategories;
+    // Check for missing categories and add them
+    await this.ensureMissingCategories(existingCategories);
+    
+    // Return fresh list after ensuring all categories exist
+    return db.select().from(categories);
+  }
+
+  // Ensure missing categories are added (for production database updates)
+  private async ensureMissingCategories(existingCategories: Category[]) {
+    const existingNames = new Set(existingCategories.map(c => c.name));
+    const defaultCategories = this.getDefaultCategories();
+    
+    const missingCategories = defaultCategories.filter(
+      cat => !existingNames.has(cat.name)
+    );
+    
+    if (missingCategories.length > 0) {
+      console.log(`Adding ${missingCategories.length} missing categories:`, missingCategories.map(c => c.name));
+      await db.insert(categories).values(missingCategories);
+    }
+  }
+
+  // Get default categories list
+  private getDefaultCategories() {
+    return [
+      // הוצאות משפחתיות בסיסיות
+      { name: "מזון ומשקאות", type: "expense" as const, color: "#ef4444", categoryGroup: "🍽️ מזון ומסעדות" },
+      { name: "תחבורה", type: "expense" as const, color: "#f97316", categoryGroup: "🚗 תחבורה" },
+      { name: "בידור ופנאי", type: "expense" as const, color: "#eab308", categoryGroup: "🎉 בילויים ופנאי" },
+      { name: "בריאות ותרופות", type: "expense" as const, color: "#22c55e", categoryGroup: "🏥 בריאות" },
+      { name: "קניות ביגוד", type: "expense" as const, color: "#8b5cf6", categoryGroup: "👗 קניות והופעה" },
+      { name: "חשבונות (חשמל, מים, גז)", type: "expense" as const, color: "#06b6d4", categoryGroup: "🏠 בית ומשק בית" },
+      { name: "חינוך וילדים", type: "expense" as const, color: "#f59e0b", categoryGroup: "🏠 בית ומשק בית" },
+      { name: "ביטוחים", type: "expense" as const, color: "#6b7280", categoryGroup: "🏠 בית ומשק בית" },
+      { name: "משכנתא/שכירות", type: "expense" as const, color: "#dc2626", categoryGroup: "🏠 בית ומשק בית" },
+      { name: "תקשורת (טלפון, אינטרנט)", type: "expense" as const, color: "#7c3aed", categoryGroup: "🏠 בית ומשק בית" },
+      
+      // הוצאות חיים נוספות
+      { name: "חיות מחמד", type: "expense" as const, color: "#fb7185", categoryGroup: "🏠 בית ומשק בית" },
+      { name: "שיפוצים", type: "expense" as const, color: "#f97316", categoryGroup: "🏠 בית ומשק בית" },
+      { name: "ריהוט", type: "expense" as const, color: "#8b5cf6", categoryGroup: "🏠 בית ומשק בית" },
+      { name: "בית קפה ומסעדות", type: "expense" as const, color: "#fbbf24", categoryGroup: "🍽️ מזון ומסעדות" },
+      { name: "טיפוח ויופי", type: "expense" as const, color: "#a78bfa", categoryGroup: "👗 קניות והופעה" },
+      { name: "ספורט וכושר", type: "expense" as const, color: "#34d399", categoryGroup: "🎉 בילויים ופנאי" },
+      { name: "תחביבים", type: "expense" as const, color: "#60a5fa", categoryGroup: "🎉 בילויים ופנאי" },
+      { name: "מתנות לאחרים", type: "expense" as const, color: "#f472b6", categoryGroup: "🎉 בילויים ופנאי" },
+      { name: "ימי הולדת ואירועים משפחתיים", type: "expense" as const, color: "#ec4899", categoryGroup: "🎉 בילויים ופנאי" },
+      { name: "טיולים ונופש", type: "expense" as const, color: "#38bdf8", categoryGroup: "🎉 בילויים ופנאי" },
+      { name: "דלק וחניה", type: "expense" as const, color: "#fb923c", categoryGroup: "🚗 תחבורה" },
+      { name: "תחזוקת רכב", type: "expense" as const, color: "#94a3b8", categoryGroup: "🚗 תחבורה" },
+      { name: "הלוואות והחזרים", type: "expense" as const, color: "#ef4444", categoryGroup: "💰 פיננסים" },
+      { name: "תרומות וצדקה", type: "expense" as const, color: "#10b981", categoryGroup: "💰 פיננסים" },
+      { name: "ויטמינים ותוספי תזונה", type: "expense" as const, color: "#22c55e", categoryGroup: "🏥 בריאות" },
+      
+      // הוצאות סחירה ועסק
+      { name: "רכישת סחורה", type: "expense" as const, color: "#be185d", categoryGroup: "💼 עסק ומקצוע" },
+      { name: "הוצאות שיווק ופרסום", type: "expense" as const, color: "#0369a1", categoryGroup: "💼 עסק ומקצוע" },
+      { name: "הוצאות משרד", type: "expense" as const, color: "#059669", categoryGroup: "💼 עסק ומקצוע" },
+      { name: "הוצאות תחבורה עסקית", type: "expense" as const, color: "#b45309", categoryGroup: "💼 עסק ומקצוע" },
+      { name: "עמלות ועלויות", type: "expense" as const, color: "#7e22ce", categoryGroup: "💼 עסק ומקצוע" },
+
+      // הכנסות בסיסיות
+      { name: "משכורת", type: "income" as const, color: "#22c55e", categoryGroup: "💼 עבודה ועסק" },
+      { name: "פרילנס/עבודה עצמאית", type: "income" as const, color: "#3b82f6", categoryGroup: "💼 עבודה ועסק" },
+      { name: "השקעות ודיבידנדים", type: "income" as const, color: "#8b5cf6", categoryGroup: "💰 השקעות" },
+      { name: "קצבאות וביטוח לאומי", type: "income" as const, color: "#f59e0b", categoryGroup: "🎁 אחר" },
+      { name: "מתנות ומענקים", type: "income" as const, color: "#ec4899", categoryGroup: "🎁 אחר" },
+      { name: "הכנסות משכירות", type: "income" as const, color: "#06b6d4", categoryGroup: "💰 השקעות" },
+      { name: "מכירת חפצים", type: "income" as const, color: "#84cc16", categoryGroup: "🎁 אחר" },
+      { name: "מענק ממשלתי", type: "income" as const, color: "#eab308", categoryGroup: "🎁 אחר" },
+      { name: "פיצויים ביטוח", type: "income" as const, color: "#f97316", categoryGroup: "🎁 אחר" },
+      { name: "החזרי מס", type: "income" as const, color: "#10b981", categoryGroup: "🎁 אחר" },
+      { name: "הכנסות פסיביות", type: "income" as const, color: "#6366f1", categoryGroup: "💰 השקעות" },
+      { name: "שכר הרצאות/הדרכות", type: "income" as const, color: "#a855f7", categoryGroup: "💼 עבודה ועסק" },
+      { name: "מכירות באינטרנט", type: "income" as const, color: "#14b8a6", categoryGroup: "💼 עבודה ועסק" },
+      { name: "הכנסות קריפטו", type: "income" as const, color: "#f59e0b", categoryGroup: "💰 השקעות" },
+      { name: "הכנסות מהימורים/לוטו", type: "income" as const, color: "#ef4444", categoryGroup: "🎁 אחר" },
+      { name: "מכירות מוצרים", type: "income" as const, color: "#06b6d4", categoryGroup: "💼 עבודה ועסק" },
+      { name: "שירותי ליווי מקצועי", type: "income" as const, color: "#8b5cf6", categoryGroup: "💼 עבודה ועסק" },
+      { name: "רווחי מסחר", type: "income" as const, color: "#10b981", categoryGroup: "💰 השקעות" },
+      { name: "עמלות ומתווכות", type: "income" as const, color: "#f97316", categoryGroup: "💼 עבודה ועסק" },
+      { name: "הכנסות אחרות", type: "income" as const, color: "#6b7280", categoryGroup: "🎁 אחר" }
+    ];
   }
 
   async createCategory(insertCategory: InsertCategory): Promise<Category> {
@@ -498,70 +580,7 @@ export class DatabaseStorage implements IStorage {
 
   // Initialize default categories for new database
   private async initializeDefaultCategories() {
-    const defaultCategories = [
-      // הוצאות משפחתיות בסיסיות
-      { name: "מזון ומשקאות", type: "expense" as const, color: "#ef4444", categoryGroup: "🍽️ מזון ומסעדות" },
-      { name: "תחבורה", type: "expense" as const, color: "#f97316", categoryGroup: "🚗 תחבורה" },
-      { name: "בידור ופנאי", type: "expense" as const, color: "#eab308", categoryGroup: "🎉 בילויים ופנאי" },
-      { name: "בריאות ותרופות", type: "expense" as const, color: "#22c55e", categoryGroup: "🏥 בריאות" },
-      { name: "קניות ביגוד", type: "expense" as const, color: "#8b5cf6", categoryGroup: "👗 קניות והופעה" },
-      { name: "חשבונות (חשמל, מים, גז)", type: "expense" as const, color: "#06b6d4", categoryGroup: "🏠 בית ומשק בית" },
-      { name: "חינוך וילדים", type: "expense" as const, color: "#f59e0b", categoryGroup: "🏠 בית ומשק בית" },
-      { name: "ביטוחים", type: "expense" as const, color: "#6b7280", categoryGroup: "🏠 בית ומשק בית" },
-      { name: "משכנתא/שכירות", type: "expense" as const, color: "#dc2626", categoryGroup: "🏠 בית ומשק בית" },
-      { name: "תקשורת (טלפון, אינטרנט)", type: "expense" as const, color: "#7c3aed", categoryGroup: "🏠 בית ומשק בית" },
-      
-      // הוצאות חיים נוספות
-      { name: "חיות מחמד", type: "expense" as const, color: "#fb7185", categoryGroup: "🏠 בית ומשק בית" },
-      { name: "שיפוצים", type: "expense" as const, color: "#f97316", categoryGroup: "🏠 בית ומשק בית" },
-      { name: "ריהוט", type: "expense" as const, color: "#8b5cf6", categoryGroup: "🏠 בית ומשק בית" },
-      { name: "בית קפה ומסעדות", type: "expense" as const, color: "#fbbf24", categoryGroup: "🍽️ מזון ומסעדות" },
-      { name: "טיפוח ויופי", type: "expense" as const, color: "#a78bfa", categoryGroup: "👗 קניות והופעה" },
-      { name: "ספורט וכושר", type: "expense" as const, color: "#34d399", categoryGroup: "🎉 בילויים ופנאי" },
-      { name: "תחביבים", type: "expense" as const, color: "#60a5fa", categoryGroup: "🎉 בילויים ופנאי" },
-      { name: "מתנות לאחרים", type: "expense" as const, color: "#f472b6", categoryGroup: "🎉 בילויים ופנאי" },
-      { name: "ימי הולדת ואירועים משפחתיים", type: "expense" as const, color: "#ec4899", categoryGroup: "🎉 בילויים ופנאי" },
-      { name: "טיולים ונופש", type: "expense" as const, color: "#38bdf8", categoryGroup: "🎉 בילויים ופנאי" },
-      { name: "דלק וחניה", type: "expense" as const, color: "#fb923c", categoryGroup: "🚗 תחבורה" },
-      { name: "תחזוקת רכב", type: "expense" as const, color: "#94a3b8", categoryGroup: "🚗 תחבורה" },
-      { name: "הלוואות והחזרים", type: "expense" as const, color: "#ef4444", categoryGroup: "💰 פיננסים" },
-      { name: "תרומות וצדקה", type: "expense" as const, color: "#10b981", categoryGroup: "💰 פיננסים" },
-      { name: "ויטמינים ותוספי תזונה", type: "expense" as const, color: "#22c55e", categoryGroup: "🏥 בריאות" },
-      
-      // הוצאות סחירה ועסק
-      { name: "רכישת סחורה", type: "expense" as const, color: "#be185d", categoryGroup: "💼 עסק ומקצוע" },
-      { name: "הוצאות שיווק ופרסום", type: "expense" as const, color: "#0369a1", categoryGroup: "💼 עסק ומקצוע" },
-      { name: "הוצאות משרד", type: "expense" as const, color: "#059669", categoryGroup: "💼 עסק ומקצוע" },
-      { name: "הוצאות תחבורה עסקית", type: "expense" as const, color: "#b45309", categoryGroup: "💼 עסק ומקצוע" },
-      { name: "עמלות ועלויות", type: "expense" as const, color: "#7e22ce", categoryGroup: "💼 עסק ומקצוע" },
-      
-      // הכנסות משפחתיות בסיסיות
-      { name: "משכורת", type: "income" as const, color: "#10b981", categoryGroup: "💼 עבודה ועסק" },
-      { name: "פרילנס/עבודה עצמאית", type: "income" as const, color: "#3b82f6", categoryGroup: "💼 עבודה ועסק" },
-      { name: "השקעות ודיבידנדים", type: "income" as const, color: "#6366f1", categoryGroup: "💰 השקעות" },
-      { name: "קצבאות וביטוח לאומי", type: "income" as const, color: "#84cc16", categoryGroup: "🎁 אחר" },
-      { name: "מתנות ומענקים", type: "income" as const, color: "#f59e0b", categoryGroup: "🎁 אחר" },
-      
-      // הכנסות נוספות
-      { name: "הכנסות משכירות", type: "income" as const, color: "#059669", categoryGroup: "💰 השקעות" },
-      { name: "מכירת חפצים", type: "income" as const, color: "#0891b2", categoryGroup: "🎁 אחר" },
-      { name: "מענק ממשלתי", type: "income" as const, color: "#84cc16", categoryGroup: "🎁 אחר" },
-      { name: "פיצויים ביטוח", type: "income" as const, color: "#22c55e", categoryGroup: "🎁 אחר" },
-      { name: "החזרי מס", type: "income" as const, color: "#10b981", categoryGroup: "🎁 אחר" },
-      { name: "הכנסות פסיביות", type: "income" as const, color: "#6366f1", categoryGroup: "💰 השקעות" },
-      { name: "שכר הרצאות/הדרכות", type: "income" as const, color: "#8b5cf6", categoryGroup: "💼 עבודה ועסק" },
-      { name: "מכירות באינטרנט", type: "income" as const, color: "#0ea5e9", categoryGroup: "💼 עבודה ועסק" },
-      { name: "הכנסות קריפטו", type: "income" as const, color: "#f59e0b", categoryGroup: "💰 השקעות" },
-      { name: "הכנסות מהימורים/לוטו", type: "income" as const, color: "#ef4444", categoryGroup: "🎁 אחר" },
-      
-      // הכנסות מסחירה ועסק
-      { name: "מכירות מוצרים", type: "income" as const, color: "#059669", categoryGroup: "💼 עבודה ועסק" },
-      { name: "שירותי ליווי מקצועי", type: "income" as const, color: "#0891b2", categoryGroup: "💼 עבודה ועסק" },
-      { name: "רווחי מסחר", type: "income" as const, color: "#7c2d12", categoryGroup: "💼 עבודה ועסק" },
-      { name: "עמלות ומתווכות", type: "income" as const, color: "#be123c", categoryGroup: "💼 עבודה ועסק" },
-      { name: "הכנסות אחרות", type: "income" as const, color: "#65a30d", categoryGroup: "🎁 אחר" },
-    ];
-
+    const defaultCategories = this.getDefaultCategories();
     await db.insert(categories).values(defaultCategories);
   }
 
