@@ -68,6 +68,12 @@ UI Preferences: All dialog/modal windows should have white background (bg-white 
   - Inline image and link editing in dedicated edit dialog
   - Full multi-language support (Hebrew, English, Russian) for all edit features
   - Proper dialog state management to prevent UI bugs
+- **Calculator Page**: 
+  - Investment calculator with compound interest calculations
+  - Supports multiple compounding frequencies (monthly, quarterly, annual)
+  - Real-time calculation updates as inputs change
+  - Yearly breakdown with visual charts
+  - Export calculation results
 - **Accessibility**: Radix UI for accessible components.
 - **Branding**: Custom favicon and updated app icon with "Smart" Budget intelligence theme.
 
