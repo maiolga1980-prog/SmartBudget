@@ -24,11 +24,15 @@ import {
   DollarSign,
   PiggyBank,
   Crown,
-  Sparkles
+  Sparkles,
+  ArrowUpRight,
+  ArrowDownRight,
+  Wallet
 } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { CompactUpgradeButton } from "@/components/upgrade-button";
 import { apiRequest } from "@/lib/queryClient";
+import { useQuery } from "@tanstack/react-query";
 
 interface CalculationResult {
   totalAmount: number;
@@ -50,6 +54,16 @@ export default function Calculator() {
   const [periodYears, setPeriodYears] = useState<number | string>(10);
   const [compoundFrequency, setCompoundFrequency] = useState(12);
   const [result, setResult] = useState<CalculationResult | null>(null);
+
+  // Fetch real user financial data
+  const { data: dashboardData, isLoading: isDashboardLoading } = useQuery<{
+    monthlyIncome: number;
+    monthlyExpenses: number;
+    totalBalance: number;
+    totalSavings: number;
+  }>({
+    queryKey: ['/api/dashboard/summary'],
+  });
 
   const formatCurrency = (amount: number) => {
     // Dynamic locale based on current language
@@ -163,6 +177,22 @@ export default function Calculator() {
     calculateCompoundInterest();
   }, [initialInvestment, monthlyInvestment, annualReturn, periodYears, compoundFrequency]);
 
+  // Update calculator inputs with real data when dashboard data loads
+  useEffect(() => {
+    if (dashboardData && !isDashboardLoading) {
+      // Set monthly investment based on net cashflow (income - expenses)
+      const netCashflow = dashboardData.monthlyIncome - dashboardData.monthlyExpenses;
+      if (netCashflow > 0) {
+        setMonthlyInvestment(Math.round(netCashflow * 0.3)); // Suggest saving 30% of net income
+      }
+      
+      // Set initial investment based on current savings
+      if (dashboardData.totalSavings > 0) {
+        setInitialInvestment(Math.round(dashboardData.totalSavings));
+      }
+    }
+  }, [dashboardData, isDashboardLoading]);
+
   const handleSaveCalculation = () => {
     if (result) {
       const calculationData = {
@@ -263,22 +293,166 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Calculator Form */}
-          <Card className="border-2 shadow-xl bg-gradient-to-br from-card to-card" data-testid="card-calculator-form">
-            <CardHeader className="bg-gradient-to-r from-primary via-blue-500 to-purple-500">
-              <CardTitle className="flex items-center gap-2 text-2xl">
-                <PiggyBank className="w-6 h-6 text-primary" />
-                {t('calculator.smart_investment_calculator')}
+        {/* Mobile: Two columns layout */}
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-8">
+          {/* Left Column: Real Financial Data */}
+          <Card className="border-2 shadow-xl bg-gradient-to-br from-card to-card" data-testid="card-real-data">
+            <CardHeader className="p-3 sm:p-4 lg:p-6 bg-gradient-to-r from-green-50 to-blue-50 dark:from-green-950 dark:to-blue-950">
+              <CardTitle className="flex items-center gap-1 sm:gap-2 text-sm sm:text-lg lg:text-2xl">
+                <Wallet className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 text-green-600" />
+                <span className="hidden sm:inline">{t('calculator.your_data')}</span>
+                <span className="sm:hidden">{t('calculator.data')}</span>
               </CardTitle>
-              <p className="text-sm text-muted-foreground">
+            </CardHeader>
+            <CardContent className="p-3 sm:p-4 lg:p-6 space-y-3 sm:space-y-4">
+              {isDashboardLoading ? (
+                <div className="text-center text-muted-foreground py-8">
+                  <div className="animate-spin w-6 h-6 sm:w-8 sm:h-8 border-4 border-primary border-t-transparent rounded-full mx-auto mb-2"></div>
+                  <p className="text-xs sm:text-sm">{t('common.loading')}</p>
+                </div>
+              ) : dashboardData ? (
+                <>
+                  {/* Monthly Income */}
+                  <div className="bg-green-50 dark:bg-green-950 rounded-lg p-2 sm:p-3 lg:p-4" data-testid="card-monthly-income">
+                    <div className="flex items-center gap-1 sm:gap-2 mb-1 sm:mb-2">
+                      <ArrowUpRight className="w-3 h-3 sm:w-4 sm:h-4 text-green-600" />
+                      <p className="text-[10px] sm:text-xs lg:text-sm text-green-700 dark:text-green-300 font-medium">
+                        {t('calculator.monthly_income')}
+                      </p>
+                    </div>
+                    <p className="text-sm sm:text-lg lg:text-2xl font-bold text-green-600" data-testid="text-real-income">
+                      {formatCurrency(dashboardData.monthlyIncome)}
+                    </p>
+                  </div>
+
+                  {/* Monthly Expenses */}
+                  <div className="bg-red-50 dark:bg-red-950 rounded-lg p-2 sm:p-3 lg:p-4" data-testid="card-monthly-expenses">
+                    <div className="flex items-center gap-1 sm:gap-2 mb-1 sm:mb-2">
+                      <ArrowDownRight className="w-3 h-3 sm:w-4 sm:h-4 text-red-600" />
+                      <p className="text-[10px] sm:text-xs lg:text-sm text-red-700 dark:text-red-300 font-medium">
+                        {t('calculator.monthly_expenses')}
+                      </p>
+                    </div>
+                    <p className="text-sm sm:text-lg lg:text-2xl font-bold text-red-600" data-testid="text-real-expenses">
+                      {formatCurrency(dashboardData.monthlyExpenses)}
+                    </p>
+                  </div>
+
+                  {/* Net Cashflow */}
+                  <div className="bg-blue-50 dark:bg-blue-950 rounded-lg p-2 sm:p-3 lg:p-4" data-testid="card-net-cashflow">
+                    <div className="flex items-center gap-1 sm:gap-2 mb-1 sm:mb-2">
+                      <TrendingUp className="w-3 h-3 sm:w-4 sm:h-4 text-blue-600" />
+                      <p className="text-[10px] sm:text-xs lg:text-sm text-blue-700 dark:text-blue-300 font-medium">
+                        {t('calculator.net_cashflow')}
+                      </p>
+                    </div>
+                    <p className="text-sm sm:text-lg lg:text-2xl font-bold text-blue-600" data-testid="text-net-cashflow">
+                      {formatCurrency(dashboardData.monthlyIncome - dashboardData.monthlyExpenses)}
+                    </p>
+                  </div>
+
+                  {/* Total Savings */}
+                  <div className="bg-purple-50 dark:bg-purple-950 rounded-lg p-2 sm:p-3 lg:p-4" data-testid="card-total-savings">
+                    <div className="flex items-center gap-1 sm:gap-2 mb-1 sm:mb-2">
+                      <PiggyBank className="w-3 h-3 sm:w-4 sm:h-4 text-purple-600" />
+                      <p className="text-[10px] sm:text-xs lg:text-sm text-purple-700 dark:text-purple-300 font-medium">
+                        {t('calculator.total_savings')}
+                      </p>
+                    </div>
+                    <p className="text-sm sm:text-lg lg:text-2xl font-bold text-purple-600" data-testid="text-real-savings">
+                      {formatCurrency(dashboardData.totalSavings)}
+                    </p>
+                  </div>
+                </>
+              ) : (
+                <div className="text-center text-muted-foreground py-8">
+                  <Wallet className="w-8 h-8 sm:w-12 sm:h-12 mx-auto mb-2 opacity-50" />
+                  <p className="text-xs sm:text-sm">{t('calculator.no_data_yet')}</p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Right Column: Calculator Results */}
+          <Card className="border-2 shadow-xl bg-gradient-to-br from-card to-card" data-testid="card-calculator-form">
+            <CardHeader className="p-3 sm:p-4 lg:p-6 bg-gradient-to-r from-green-50 via-blue-50 to-purple-50 dark:from-green-950 dark:via-blue-950 dark:to-purple-950">
+              <CardTitle className="flex items-center gap-1 sm:gap-2 text-sm sm:text-lg lg:text-2xl">
+                <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 text-green-600" />
+                <span className="hidden sm:inline">{t('calculator.your_results')}</span>
+                <span className="sm:hidden">{t('calculator.results')}</span>
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="p-3 sm:p-4 lg:p-6">
+              {result ? (
+                <div className="space-y-3 sm:space-y-4 lg:space-y-6">
+                  {/* Summary Cards */}
+                  <div className="space-y-2 sm:space-y-3 lg:space-y-4">
+                    <div className="bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-lg sm:rounded-xl p-3 sm:p-4 lg:p-6 shadow-lg">
+                      <div className="text-center">
+                        <div className="flex items-center justify-center gap-1 sm:gap-2 mb-1 sm:mb-2">
+                          <DollarSign className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6" />
+                          <p className="text-[10px] sm:text-xs lg:text-sm font-medium">
+                            {t('calculator.total_end_period')}
+                          </p>
+                        </div>
+                        <p className="text-lg sm:text-2xl lg:text-3xl font-bold mb-1 sm:mb-2" data-testid="text-total-amount">
+                          {formatCurrency(result.totalAmount)}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:gap-4">
+                      <div className="bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-blue-950 dark:to-indigo-950 border border-blue-200 dark:border-blue-800 rounded-lg sm:rounded-xl p-2 sm:p-3 lg:p-4 text-center">
+                        <div className="flex items-center justify-center gap-1 mb-1 sm:mb-2">
+                          <PiggyBank className="w-3 h-3 sm:w-4 sm:h-4 text-blue-600" />
+                          <p className="text-[8px] sm:text-[10px] lg:text-xs text-blue-700 dark:text-blue-300 font-medium">
+                            {t('calculator.total_investment')}
+                          </p>
+                        </div>
+                        <p className="text-xs sm:text-lg lg:text-xl font-bold text-blue-600" data-testid="text-total-investment">
+                          {formatCurrency(result.totalInvestment)}
+                        </p>
+                      </div>
+                      <div className="bg-gradient-to-br from-purple-50 to-violet-100 dark:from-purple-950 dark:to-violet-950 border border-purple-200 dark:border-purple-800 rounded-lg sm:rounded-xl p-2 sm:p-3 lg:p-4 text-center">
+                        <div className="flex items-center justify-center gap-1 mb-1 sm:mb-2">
+                          <TrendingUp className="w-3 h-3 sm:w-4 sm:h-4 text-purple-600" />
+                          <p className="text-[8px] sm:text-[10px] lg:text-xs text-purple-700 dark:text-purple-300 font-medium">
+                            {t('calculator.interest_profit')}
+                          </p>
+                        </div>
+                        <p className="text-xs sm:text-lg lg:text-xl font-bold text-purple-600" data-testid="text-interest-profit">
+                          {formatCurrency(result.totalInterest)}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="text-center text-muted-foreground py-8 sm:py-12">
+                  <CalculatorIcon className="w-8 h-8 sm:w-12 sm:h-12 mx-auto mb-2 opacity-50" />
+                  <p className="text-xs sm:text-sm">{t('calculator.no_calculation_yet')}</p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Full Width Calculator Form (below the two columns) */}
+        <div className="mt-6 lg:mt-8">
+          <Card className="border-2 shadow-xl bg-gradient-to-br from-card to-card" data-testid="card-calculator-inputs">
+            <CardHeader className="bg-gradient-to-r from-primary via-blue-500 to-purple-500 p-4 lg:p-6">
+              <CardTitle className="flex items-center gap-2 text-lg sm:text-xl lg:text-2xl">
+                <CalculatorIcon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
+                <span className="text-white">{t('calculator.smart_investment_calculator')}</span>
+              </CardTitle>
+              <p className="text-sm text-white/80">
                 {t('calculator.enter_data_see_future')}
               </p>
             </CardHeader>
-            <CardContent className="p-6">
-              <div className="space-y-6">
+            <CardContent className="p-4 lg:p-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
                 <div>
-                  <Label htmlFor="initial-investment" className="block text-sm font-medium text-foreground mb-2">
+                  <Label htmlFor="initial-investment" className="block text-xs sm:text-sm font-medium text-foreground mb-2">
                     {t('calculator.initial_investment')}
                   </Label>
                   <Input
@@ -292,13 +466,13 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
                       setInitialInvestment(val);
                     }}
                     onFocus={(e) => e.target.select()}
-                    className="text-lg"
+                    className="text-sm sm:text-base lg:text-lg"
                     data-testid="input-initial-investment"
                   />
                 </div>
 
                 <div>
-                  <Label htmlFor="monthly-investment" className="block text-sm font-medium text-foreground mb-2">
+                  <Label htmlFor="monthly-investment" className="block text-xs sm:text-sm font-medium text-foreground mb-2">
                     {t('calculator.monthly_investment')}
                   </Label>
                   <Input
@@ -312,13 +486,13 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
                       setMonthlyInvestment(val);
                     }}
                     onFocus={(e) => e.target.select()}
-                    className="text-lg"
+                    className="text-sm sm:text-base lg:text-lg"
                     data-testid="input-monthly-investment"
                   />
                 </div>
 
                 <div>
-                  <Label htmlFor="annual-return" className="block text-sm font-medium text-foreground mb-2">
+                  <Label htmlFor="annual-return" className="block text-xs sm:text-sm font-medium text-foreground mb-2">
                     {t('calculator.annual_return')}
                   </Label>
                   <div className="relative">
@@ -334,7 +508,7 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
                         setAnnualReturn(val);
                       }}
                       onFocus={(e) => e.target.select()}
-                      className="text-lg pr-8"
+                      className="text-sm sm:text-base lg:text-lg pr-8"
                       data-testid="input-annual-return"
                     />
                     <span className="absolute right-3 rtl:right-auto rtl:left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground">
@@ -344,7 +518,7 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
                 </div>
 
                 <div>
-                  <Label htmlFor="period-years" className="block text-sm font-medium text-foreground mb-2">
+                  <Label htmlFor="period-years" className="block text-xs sm:text-sm font-medium text-foreground mb-2">
                     {t('calculator.period_years')}
                   </Label>
                   <Input
@@ -358,13 +532,13 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
                       setPeriodYears(val);
                     }}
                     onFocus={(e) => e.target.select()}
-                    className="text-lg"
+                    className="text-sm sm:text-base lg:text-lg"
                     data-testid="input-period-years"
                   />
                 </div>
 
                 <div>
-                  <Label htmlFor="compound-frequency" className="block text-sm font-medium text-foreground mb-2">
+                  <Label htmlFor="compound-frequency" className="block text-xs sm:text-sm font-medium text-foreground mb-2">
                     {t('calculator.compound_frequency')}
                   </Label>
                   <Select
@@ -372,7 +546,7 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
                     onValueChange={(value) => setCompoundFrequency(Number(value))}
                     data-testid="select-compound-frequency"
                   >
-                    <SelectTrigger>
+                    <SelectTrigger className="text-sm sm:text-base">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -383,193 +557,116 @@ Generated on: ${new Date().toLocaleDateString('he-IL')}
                   </Select>
                 </div>
 
-                <Button 
-                  onClick={handleCalculateClick} 
-                  disabled={false}
-                  className="w-full bg-gradient-to-r from-primary to-blue-600 hover:from-primary hover:to-blue-700 text-white font-medium py-3 text-lg shadow-lg hover:shadow-xl transition-all duration-200 disabled:cursor-not-allowed"
-                  data-testid="button-calculate"
-                >
-                  <CalculatorIcon className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />
-                  {t('calculator.calculate_now_button')}
-                </Button>
-                
-                {/* Call to Action - Expert Button */}
-                <div className="mt-6 p-4 bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-950 dark:to-emerald-950 border border-green-200 dark:border-green-800 rounded-lg">
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="flex-shrink-0">
-                      <Users className="w-8 h-8 text-green-600 dark:text-green-400" />
-                    </div>
-                    <div className="flex-1">
-                      <h3 className="font-semibold text-green-800 dark:text-green-200 mb-1">
-                        {t('calculator.want_to_reach')}
-                      </h3>
-                      <p className="text-sm text-green-700 dark:text-green-300">
-                        {t('calculator.get_help')}
-                      </p>
-                      <div className="text-xs text-green-600 dark:text-green-400 font-medium mt-2">
-                        {t('calculator.personal_consultation_text')}
-                      </div>
-                    </div>
-                  </div>
-                  <Link to="/about-expert">
-                    <Button 
-                      className="w-full bg-green-600 hover:bg-green-700 text-white font-medium"
-                      data-testid="button-contact-expert"
-                    >
-                      <Sparkles className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
-                      {t('calculator.learn_and_start')}
-                    </Button>
-                  </Link>
+                <div className="flex items-end">
+                  <Button 
+                    onClick={handleCalculateClick} 
+                    disabled={false}
+                    className="w-full bg-gradient-to-r from-primary to-blue-600 hover:from-primary hover:to-blue-700 text-white font-medium py-2 sm:py-3 text-sm sm:text-base lg:text-lg shadow-lg hover:shadow-xl transition-all duration-200 disabled:cursor-not-allowed"
+                    data-testid="button-calculate"
+                  >
+                    <CalculatorIcon className="w-4 h-4 sm:w-5 sm:h-5 mr-2 rtl:mr-0 rtl:ml-2" />
+                    {t('calculator.calculate_now_button')}
+                  </Button>
                 </div>
               </div>
             </CardContent>
           </Card>
+        </div>
 
-          {/* Results */}
-          <Card className="border-2 shadow-xl bg-gradient-to-br from-card to-card" data-testid="card-calculation-results">
-            <CardHeader className="bg-gradient-to-r from-green-50 via-blue-50 to-purple-50 dark:from-green-950 dark:via-blue-950 dark:to-purple-950">
-              <CardTitle className="flex items-center gap-2 text-2xl">
-                <TrendingUp className="w-6 h-6 text-green-600" />
-                {t('calculator.your_results')}
-              </CardTitle>
-              <p className="text-sm text-muted-foreground">
-                {t('calculator.see_how_investment_grows')}
-              </p>
-            </CardHeader>
-            <CardContent className="p-6">
-              {result && (
-                <div className="space-y-6">
-                  {/* Summary Cards */}
-                  <div className="space-y-4">
-                    <div className="bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-xl p-6 shadow-lg">
-                      <div className="text-center">
-                        <div className="flex items-center justify-center gap-2 mb-2">
-                          <DollarSign className="w-6 h-6" />
-                          <p className="text-sm font-medium">
-                            {t('calculator.total_end_period')}
-                          </p>
-                        </div>
-                        <p className="text-3xl font-bold mb-2" data-testid="text-total-amount">
-                          {formatCurrency(result.totalAmount)}
-                        </p>
-                        <div className="inline-flex items-center gap-1 bg-white px-3 py-1 rounded-full text-xs">
-                          <Sparkles className="w-3 h-3" />
-                          {t('calculator.this_is_your_million')}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-blue-950 dark:to-indigo-950 border border-blue-200 dark:border-blue-800 rounded-xl p-4 text-center">
-                        <div className="flex items-center justify-center gap-1 mb-2">
-                          <PiggyBank className="w-4 h-4 text-blue-600" />
-                          <p className="text-xs text-blue-700 dark:text-blue-300 font-medium">
-                            {t('calculator.total_investment')}
-                          </p>
-                        </div>
-                        <p className="text-xl font-bold text-blue-600" data-testid="text-total-investment">
-                          {formatCurrency(result.totalInvestment)}
-                        </p>
-                      </div>
-                      <div className="bg-gradient-to-br from-purple-50 to-violet-100 dark:from-purple-950 dark:to-violet-950 border border-purple-200 dark:border-purple-800 rounded-xl p-4 text-center">
-                        <div className="flex items-center justify-center gap-1 mb-2">
-                          <TrendingUp className="w-4 h-4 text-purple-600" />
-                          <p className="text-xs text-purple-700 dark:text-purple-300 font-medium">
-                            {t('calculator.interest_profit')}
-                          </p>
-                        </div>
-                        <p className="text-xl font-bold text-purple-600" data-testid="text-interest-profit">
-                          {formatCurrency(result.totalInterest)}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Investment Growth Chart */}
-                  <div className="space-y-4">
-                    <h4 className="font-medium text-foreground">{t('calculator.growth_chart')}</h4>
-                    <div className="h-64 w-full">
-                      <ResponsiveContainer width="100%" height="100%">
-                        <LineChart
-                          data={result.yearlyBreakdown}
-                          margin={{
-                            top: 5,
-                            right: 30,
-                            left: 20,
-                            bottom: 5,
-                          }}
-                        >
-                          <CartesianGrid strokeDasharray="3 3" />
-                          <XAxis 
-                            dataKey="year" 
-                            tick={{ fontSize: 12 }}
-                            tickFormatter={(value) => `${t('calculator.year_short')} ${value}`}
-                          />
-                          <YAxis 
-                            tick={{ fontSize: 12 }}
-                            tickFormatter={(value) => formatCurrency(value)}
-                          />
-                          <Tooltip
-                            formatter={(value: any, name: string) => [
-                              formatCurrency(value),
-                              name === 'total' ? t('calculator.total_value') : t('calculator.invested_amount')
-                            ]}
-                            labelFormatter={(label) => `${t('calculator.year')} ${label}`}
-                            contentStyle={{
-                              backgroundColor: 'var(--background)',
-                              border: '1px solid var(--border)',
-                              borderRadius: '8px'
-                            }}
-                          />
-                          <Line 
-                            type="monotone" 
-                            dataKey="invested" 
-                            stroke="#8B5CF6" 
-                            strokeWidth={2}
-                            dot={{ fill: '#8B5CF6', strokeWidth: 2, r: 4 }}
-                            name="invested"
-                          />
-                          <Line 
-                            type="monotone" 
-                            dataKey="total" 
-                            stroke="#10B981" 
-                            strokeWidth={3}
-                            dot={{ fill: '#10B981', strokeWidth: 2, r: 5 }}
-                            name="total"
-                          />
-                        </LineChart>
-                      </ResponsiveContainer>
-                    </div>
-                  </div>
-
-                  {/* Additional Tools */}
-                  <div className="pt-6 border-t border-border">
-                    <h4 className="font-medium text-foreground mb-3">
-                      {t('calculator.additional_tools')}
-                    </h4>
-                    <div className="grid grid-cols-2 gap-3">
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={handleSaveCalculation}
-                        data-testid="button-save-calculation"
-                      >
-                        <Save className="w-4 h-4 mb-1" />
-                        <span className="text-xs">{t('calculator.save_calculation')}</span>
-                      </Button>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={handleExportPDF}
-                        data-testid="button-export-calculation"
-                      >
-                        <Download className="w-4 h-4 mb-1" />
-                        <span className="text-xs">{t('calculator.export_pdf')}</span>
-                      </Button>
-                    </div>
-                  </div>
+        {/* Growth Chart - Full Width Below */}
+        {result && (
+          <div className="mt-6 lg:mt-8">
+            <Card className="border-2 shadow-xl" data-testid="card-growth-chart">
+              <CardHeader className="p-4 lg:p-6">
+                <CardTitle className="text-lg sm:text-xl lg:text-2xl">{t('calculator.growth_chart')}</CardTitle>
+              </CardHeader>
+              <CardContent className="p-4 lg:p-6">
+                <div className="h-64 sm:h-80 lg:h-96 w-full">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <LineChart
+                      data={result.yearlyBreakdown}
+                      margin={{
+                        top: 5,
+                        right: 10,
+                        left: 0,
+                        bottom: 5,
+                      }}
+                    >
+                      <CartesianGrid strokeDasharray="3 3" />
+                      <XAxis 
+                        dataKey="year" 
+                        tick={{ fontSize: 10 }}
+                        tickFormatter={(value) => `${t('calculator.year_short')} ${value}`}
+                      />
+                      <YAxis 
+                        tick={{ fontSize: 10 }}
+                        tickFormatter={(value) => formatCurrency(value)}
+                      />
+                      <Tooltip
+                        formatter={(value: any, name: string) => [
+                          formatCurrency(value),
+                          name === 'total' ? t('calculator.total_value') : t('calculator.invested_amount')
+                        ]}
+                        labelFormatter={(label) => `${t('calculator.year')} ${label}`}
+                        contentStyle={{
+                          backgroundColor: 'var(--background)',
+                          border: '1px solid var(--border)',
+                          borderRadius: '8px'
+                        }}
+                      />
+                      <Line 
+                        type="monotone" 
+                        dataKey="invested" 
+                        stroke="#8B5CF6" 
+                        strokeWidth={2}
+                        dot={{ fill: '#8B5CF6', strokeWidth: 2, r: 4 }}
+                        name="invested"
+                      />
+                      <Line 
+                        type="monotone" 
+                        dataKey="total" 
+                        stroke="#10B981" 
+                        strokeWidth={3}
+                        dot={{ fill: '#10B981', strokeWidth: 2, r: 5 }}
+                        name="total"
+                      />
+                    </LineChart>
+                  </ResponsiveContainer>
                 </div>
-              )}
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
+        {/* Expert CTA */}
+        <div className="mt-6 lg:mt-8">
+          <Card className="border-2 shadow-xl bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-950 dark:to-emerald-950 border-green-200 dark:border-green-800">
+            <CardContent className="p-4 lg:p-6">
+              <div className="flex flex-col sm:flex-row items-center gap-4">
+                <div className="flex-shrink-0">
+                  <Users className="w-12 h-12 sm:w-16 sm:h-16 text-green-600 dark:text-green-400" />
+                </div>
+                <div className="flex-1 text-center sm:text-right">
+                  <h3 className="text-lg sm:text-xl font-semibold text-green-800 dark:text-green-200 mb-2">
+                    {t('calculator.want_to_reach')}
+                  </h3>
+                  <p className="text-sm sm:text-base text-green-700 dark:text-green-300 mb-2">
+                    {t('calculator.get_help')}
+                  </p>
+                  <p className="text-xs sm:text-sm text-green-600 dark:text-green-400 font-medium">
+                    {t('calculator.personal_consultation_text')}
+                  </p>
+                </div>
+                <Link to="/about-expert">
+                  <Button 
+                    className="bg-green-600 hover:bg-green-700 text-white font-medium px-6 py-3"
+                    data-testid="button-contact-expert"
+                  >
+                    <Sparkles className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
+                    {t('calculator.learn_and_start')}
+                  </Button>
+                </Link>
+              </div>
             </CardContent>
           </Card>
         </div>

@@ -335,7 +335,16 @@ const he = {
     "learn_and_start": "למד/י עלי ובוא/י נתחיל!",
     "your_results": "התוצאות שלך",
     "see_how_investment_grows": "ראה איך ההשקעה שלך תגדל לאורך זמן",
-    "this_is_your_million": "זה המיליון שלך!"
+    "this_is_your_million": "זה המיליון שלך!",
+    "your_data": "הנתונים שלך",
+    "data": "נתונים",
+    "monthly_income": "הכנסה חודשית",
+    "monthly_expenses": "הוצאות חודשיות",
+    "net_cashflow": "תזרים מזומנים חודשי",
+    "total_savings": "סך חיסכון",
+    "no_data_yet": "אין נתונים עדיין",
+    "results": "תוצאות",
+    "no_calculation_yet": "אין חישוב עדיין"
   },
   "expert": {
     "page_title": "היום אני כאן להוביל אותך לחופש כלכלי ביעילות",
@@ -1222,7 +1231,16 @@ const en = {
     "learn_and_start": "Learn about me and let's get started!",
     "your_results": "Your Results",
     "see_how_investment_grows": "See how your investment will grow over time",
-    "this_is_your_million": "This is your million!"
+    "this_is_your_million": "This is your million!",
+    "your_data": "Your Data",
+    "data": "Data",
+    "monthly_income": "Monthly Income",
+    "monthly_expenses": "Monthly Expenses",
+    "net_cashflow": "Net Cashflow",
+    "total_savings": "Total Savings",
+    "no_data_yet": "No data yet",
+    "results": "Results",
+    "no_calculation_yet": "No calculation yet"
   },
   "expert": {
     "page_title": "Today I'm here to lead you to financial freedom efficiently",
@@ -2102,7 +2120,16 @@ const ru = {
     "learn_and_start": "Узнайте обо мне и давайте начнем!",
     "your_results": "Ваши результаты",
     "see_how_investment_grows": "Посмотрите, как ваша инвестиция будет расти со временем",
-    "this_is_your_million": "Это ваш миллион!"
+    "this_is_your_million": "Это ваш миллион!",
+    "your_data": "Ваши данные",
+    "data": "Данные",
+    "monthly_income": "Ежемесячный доход",
+    "monthly_expenses": "Ежемесячные расходы",
+    "net_cashflow": "Чистый денежный поток",
+    "total_savings": "Общие сбережения",
+    "no_data_yet": "Данных пока нет",
+    "results": "Результаты",
+    "no_calculation_yet": "Расчета пока нет"
   },
   "expert": {
     "page_title": "Сегодня я здесь, чтобы привести вас к финансовой свободе эффективно",
