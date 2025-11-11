@@ -348,16 +348,15 @@ export default function Calculator() {
                 </div>
 
                 {/* CTA Button */}
-                <div className="pt-2">
+                <div className="pt-2 flex flex-col items-center gap-3">
                   <Button 
-                    size="lg"
-                    className="bg-gradient-to-r from-green-600 via-emerald-600 to-green-600 hover:from-green-700 hover:via-emerald-700 hover:to-green-700 text-white font-bold text-base sm:text-lg px-8 py-6 shadow-xl hover:shadow-2xl transition-all"
+                    className="bg-gradient-to-r from-green-600 via-emerald-600 to-green-600 hover:from-green-700 hover:via-emerald-700 hover:to-green-700 text-white font-semibold text-sm shadow-lg hover:shadow-xl transition-all"
                     data-testid="button-contact-expert"
                   >
-                    <span className="text-lg ltr:mr-2 rtl:ml-2">📞</span>
+                    <span className="ltr:mr-2 rtl:ml-2">📞</span>
                     {t('calculator.talk_expert')}
                   </Button>
-                  <p className="text-xs text-gray-500 dark:text-gray-500 mt-3">
+                  <p className="text-xs text-gray-500 dark:text-gray-500 text-center">
                     💬 WhatsApp: 0528028352 | 📧 finolga10@gmail.com
                   </p>
                 </div>
