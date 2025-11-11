@@ -319,6 +319,60 @@ export default function Calculator() {
           </Card>
         )}
 
+        {/* Professional Consultation CTA - After Results */}
+        {results && finalResults && (
+          <Card className="border-2 shadow-2xl bg-gradient-to-br from-amber-50 via-orange-50 to-amber-50 dark:from-amber-950/30 dark:via-orange-950/30 dark:to-amber-950/30 border-amber-200 dark:border-amber-700">
+            <CardContent className="p-6 sm:p-8">
+              <div className="text-center space-y-4">
+                {/* Eye-catching headline */}
+                <div className="inline-flex items-center gap-2 bg-amber-100 dark:bg-amber-900/50 px-4 py-2 rounded-full">
+                  <Sparkles className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+                  <span className="text-amber-900 dark:text-amber-200 font-semibold text-sm">
+                    💰 זה יכול להיות שלך!
+                  </span>
+                </div>
+
+                <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
+                  {t('calculator.want_to_reach')}
+                </h3>
+                
+                <p className="text-base sm:text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed">
+                  {t('calculator.get_help')}
+                </p>
+
+                {/* Success proof */}
+                <div className="bg-white/60 dark:bg-gray-900/40 rounded-lg p-4 max-w-md mx-auto">
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
+                    ✨ {t('calculator.cost_info')}
+                  </p>
+                  <div className="flex items-center justify-center gap-4 text-xs text-gray-500 dark:text-gray-500">
+                    <span>🎯 ליווי מקצועי</span>
+                    <span>•</span>
+                    <span>📈 תוכנית מותאמת</span>
+                    <span>•</span>
+                    <span>💪 תוצאות מוכחות</span>
+                  </div>
+                </div>
+
+                {/* CTA Button */}
+                <div className="pt-2">
+                  <Button 
+                    size="lg"
+                    className="bg-gradient-to-r from-green-600 via-emerald-600 to-green-600 hover:from-green-700 hover:via-emerald-700 hover:to-green-700 text-white font-bold text-base sm:text-lg px-8 py-6 shadow-xl hover:shadow-2xl transition-all"
+                    data-testid="button-contact-expert"
+                  >
+                    <span className="text-lg ltr:mr-2 rtl:ml-2">📞</span>
+                    {t('calculator.talk_expert')}
+                  </Button>
+                  <p className="text-xs text-gray-500 dark:text-gray-500 mt-3">
+                    💬 WhatsApp: 0528028352 | 📧 finolga10@gmail.com
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
         {/* Growth Chart */}
         {results && results.length > 0 && (
           <Card className="border-2 shadow-lg" data-testid="card-growth-chart">
