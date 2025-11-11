@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -79,6 +79,11 @@ export default function Calculator() {
 
     setResults(yearlyData);
   };
+
+  // Auto-calculate when inputs change
+  useEffect(() => {
+    calculateInvestment();
+  }, [initialInvestment, monthlyInvestment, annualReturn, periodYears, compoundFrequency]);
 
   const finalResults = results?.[results.length - 1];
 
@@ -233,16 +238,6 @@ export default function Calculator() {
                 </SelectContent>
               </Select>
             </div>
-
-            {/* Calculate Button */}
-            <Button 
-              onClick={calculateInvestment} 
-              className="w-full h-12 text-base font-semibold bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700"
-              data-testid="button-calculate"
-            >
-              <CalculatorIcon className="w-5 h-5 ltr:mr-2 rtl:ml-2" />
-              {t('calculator.calculate_now_button')}
-            </Button>
           </CardContent>
         </Card>
 
