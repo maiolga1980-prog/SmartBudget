@@ -192,7 +192,15 @@ const he = {
     "get_professional_advice": "קבל/י ליווי מקצועי להשקעות שלך",
     "email": "מייל",
     "whatsapp": "ווצאפ",
-    "description": "תיאור"
+    "description": "תיאור",
+    "maximize_your_savings": "הגדל/י את החיסכון שלך!",
+    "ready_to_grow": "מוכן/ה להגדיל את החיסכון שלך?",
+    "expert_help_description": "קבל/י ייעוץ מקצועי מהמומחה המוביל שלנו לניהול כספים והשקעות חכמות",
+    "success_stories": "מאות אנשים הגיעו לחופש כלכלי בעזרתנו",
+    "personalized_strategy": "אסטרטגיה אישית",
+    "wealth_building": "בניית עושר",
+    "proven_success": "הצלחה מוכחת",
+    "contact_expert_now": "פנה/י למומחה עכשיו!"
   },
   "goals": {
     "title": "יעדים ומשאלות",
@@ -1110,6 +1118,14 @@ const en = {
     "email": "Email",
     "whatsapp": "WhatsApp",
     "description": "Description",
+    "maximize_your_savings": "Maximize Your Savings!",
+    "ready_to_grow": "Ready to Grow Your Savings?",
+    "expert_help_description": "Get professional advice from our leading expert in money management and smart investments",
+    "success_stories": "Hundreds of people achieved financial freedom with our help",
+    "personalized_strategy": "Personalized Strategy",
+    "wealth_building": "Wealth Building",
+    "proven_success": "Proven Success",
+    "contact_expert_now": "Contact Expert Now!",
     "choose_savings_type": "Choose savings type",
     "savings_name": "Savings Name",
     "current_amount": "Current Amount",
@@ -2043,7 +2059,15 @@ const ru = {
     "get_professional_advice": "Получите профессиональную консультацию по инвестициям",
     "email": "Email",
     "whatsapp": "WhatsApp",
-    "description": "Описание"
+    "description": "Описание",
+    "maximize_your_savings": "Максимизируйте свои сбережения!",
+    "ready_to_grow": "Готовы увеличить свои сбережения?",
+    "expert_help_description": "Получите профессиональную консультацию от нашего ведущего эксперта по управлению деньгами и умным инвестициям",
+    "success_stories": "Сотни людей достигли финансовой свободы с нашей помощью",
+    "personalized_strategy": "Персонализированная стратегия",
+    "wealth_building": "Создание богатства",
+    "proven_success": "Проверенный успех",
+    "contact_expert_now": "Связаться с экспертом сейчас!"
   },
   "goals": {
     "title": "Цели и желания",

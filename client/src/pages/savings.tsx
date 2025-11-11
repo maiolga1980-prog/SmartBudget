@@ -5,7 +5,7 @@ import i18n from "@/lib/i18n";
 import { useSavingsGoals, useInvestments, useUpdateInvestment, useDeleteInvestment } from "@/hooks/use-financial-data";
 import { useExpertContact } from "@/hooks/use-expert-contact";
 import { Skeleton } from "@/components/ui/skeleton";
-import { PiggyBank, TrendingUp, TrendingDown, Trophy, Plus, BarChart3, AlertTriangle, CheckCircle, Mail, MessageCircle, DollarSign, Edit, Trash2 } from "lucide-react";
+import { PiggyBank, TrendingUp, TrendingDown, Trophy, Plus, BarChart3, AlertTriangle, CheckCircle, Mail, MessageCircle, DollarSign, Edit, Trash2, Sparkles, Target } from "lucide-react";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
 import { AddSavingsDialog } from "@/components/add-savings-dialog";
@@ -335,6 +335,75 @@ export default function Savings() {
                   );
                 })
               )}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Professional Consultation CTA - Marketing Section */}
+        <Card className="mt-8 border-2 shadow-2xl bg-gradient-to-br from-amber-50 via-orange-50 to-amber-50 dark:from-amber-950/30 dark:via-orange-950/30 dark:to-amber-950/30 border-amber-200 dark:border-amber-700">
+          <CardContent className="p-6 sm:p-8">
+            <div className="text-center space-y-4">
+              {/* Eye-catching headline */}
+              <div className="inline-flex items-center gap-2 bg-amber-100 dark:bg-amber-900/50 px-4 py-2 rounded-full">
+                <Sparkles className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+                <span className="text-amber-900 dark:text-amber-200 font-semibold text-sm">
+                  {t('savings.maximize_your_savings')}
+                </span>
+              </div>
+
+              <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 dark:text-white px-2">
+                {t('savings.ready_to_grow')}
+              </h3>
+              
+              <p className="text-sm sm:text-base md:text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed px-2">
+                {t('savings.expert_help_description')}
+              </p>
+
+              {/* Success proof */}
+              <div className="bg-white/60 dark:bg-gray-900/40 rounded-lg p-3 sm:p-4 max-w-md mx-auto">
+                <p className="text-xs sm:text-sm text-center text-gray-600 dark:text-gray-400 mb-3 leading-relaxed px-2 flex items-center justify-center gap-2">
+                  <CheckCircle className="w-4 h-4" />
+                  {t('savings.success_stories')}
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center text-xs">
+                  <div className="flex items-center justify-center gap-1 text-gray-500 dark:text-gray-500">
+                    <Target className="w-3 h-3" />
+                    {t('savings.personalized_strategy')}
+                  </div>
+                  <div className="flex items-center justify-center gap-1 text-gray-500 dark:text-gray-500">
+                    <TrendingUp className="w-3 h-3" />
+                    {t('savings.wealth_building')}
+                  </div>
+                  <div className="flex items-center justify-center gap-1 text-gray-500 dark:text-gray-500">
+                    <Trophy className="w-3 h-3" />
+                    {t('savings.proven_success')}
+                  </div>
+                </div>
+              </div>
+
+              {/* CTA Button */}
+              <div className="pt-2 flex flex-col items-center gap-3">
+                <Button 
+                  onClick={handleContactWhatsApp}
+                  size="lg"
+                  className="bg-green-600 dark:bg-green-700 text-white font-semibold"
+                  data-testid="button-expert-consultation-cta"
+                >
+                  <MessageCircle className="w-4 h-4 ltr:mr-2 rtl:ml-2" />
+                  {t('savings.contact_expert_now')}
+                </Button>
+                <div className="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-500">
+                  <span className="flex items-center gap-1">
+                    <MessageCircle className="w-3 h-3" />
+                    0528028352
+                  </span>
+                  <span>|</span>
+                  <span className="flex items-center gap-1">
+                    <Mail className="w-3 h-3" />
+                    finolga10@gmail.com
+                  </span>
+                </div>
+              </div>
             </div>
           </CardContent>
         </Card>
