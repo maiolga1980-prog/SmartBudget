@@ -337,15 +337,20 @@ export default function Calculator() {
 
                 {/* Success proof */}
                 <div className="bg-white/60 dark:bg-gray-900/40 rounded-lg p-3 sm:p-4 max-w-md mx-auto">
-                  <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mb-2">
-                    ✨ {t('calculator.cost_info')}
-                  </p>
-                  <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs text-gray-500 dark:text-gray-500">
-                    <span>🎯 {t('calculator.professional_guidance')}</span>
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 text-xs sm:text-sm text-gray-600 dark:text-gray-400 mb-3">
+                    <span className="flex items-center gap-1">
+                      <span>✨</span>
+                      <span>{t('calculator.cost_info').split(' • ')[0]}</span>
+                    </span>
                     <span className="hidden sm:inline">•</span>
-                    <span>📈 {t('calculator.custom_plan')}</span>
-                    <span className="hidden sm:inline">•</span>
-                    <span>💪 {t('calculator.proven_results')}</span>
+                    <span>{t('calculator.cost_info').split(' • ')[1]}</span>
+                  </div>
+                  <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-xs">
+                    <span className="text-gray-500 dark:text-gray-500">🎯 {t('calculator.professional_guidance')}</span>
+                    <span className="text-gray-400">•</span>
+                    <span className="text-gray-500 dark:text-gray-500">📈 {t('calculator.custom_plan')}</span>
+                    <span className="text-gray-400">•</span>
+                    <span className="text-gray-500 dark:text-gray-500">💪 {t('calculator.proven_results')}</span>
                   </div>
                 </div>
 
