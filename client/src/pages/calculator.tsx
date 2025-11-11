@@ -323,29 +323,29 @@ export default function Calculator() {
                 <div className="inline-flex items-center gap-2 bg-amber-100 dark:bg-amber-900/50 px-4 py-2 rounded-full">
                   <Sparkles className="w-5 h-5 text-amber-600 dark:text-amber-400" />
                   <span className="text-amber-900 dark:text-amber-200 font-semibold text-sm">
-                    💰 זה יכול להיות שלך!
+                    💰 {t('calculator.this_could_be_yours')}
                   </span>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white">
+                <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 dark:text-white px-2">
                   {t('calculator.want_to_reach')}
                 </h3>
                 
-                <p className="text-base sm:text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed">
+                <p className="text-sm sm:text-base md:text-lg text-gray-700 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed px-2">
                   {t('calculator.get_help')}
                 </p>
 
                 {/* Success proof */}
-                <div className="bg-white/60 dark:bg-gray-900/40 rounded-lg p-4 max-w-md mx-auto">
-                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
+                <div className="bg-white/60 dark:bg-gray-900/40 rounded-lg p-3 sm:p-4 max-w-md mx-auto">
+                  <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mb-2">
                     ✨ {t('calculator.cost_info')}
                   </p>
-                  <div className="flex items-center justify-center gap-4 text-xs text-gray-500 dark:text-gray-500">
-                    <span>🎯 ליווי מקצועי</span>
-                    <span>•</span>
-                    <span>📈 תוכנית מותאמת</span>
-                    <span>•</span>
-                    <span>💪 תוצאות מוכחות</span>
+                  <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-xs text-gray-500 dark:text-gray-500">
+                    <span>🎯 {t('calculator.professional_guidance')}</span>
+                    <span className="hidden sm:inline">•</span>
+                    <span>📈 {t('calculator.custom_plan')}</span>
+                    <span className="hidden sm:inline">•</span>
+                    <span>💪 {t('calculator.proven_results')}</span>
                   </div>
                 </div>
 
