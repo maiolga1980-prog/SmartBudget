@@ -255,7 +255,7 @@ export default function Savings() {
                     {t('savings.need_help')}
                   </p>
                   <p className="text-xs text-blue-600 dark:text-blue-400 font-medium">
-                    {t('savings.get_professional_advice')}
+                    {t('savings.get_professional_guidance')}
                   </p>
                 </div>
               </div>

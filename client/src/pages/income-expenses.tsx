@@ -972,7 +972,7 @@ export default function IncomeExpenses() {
                   {t('transactions.expert_help_text')}
                 </p>
                 <p className="text-sm text-orange-600 dark:text-orange-400 font-medium">
-                  {t('transactions.professional_advice')}
+                  {t('transactions.professional_guidance')}
                 </p>
               </div>
               

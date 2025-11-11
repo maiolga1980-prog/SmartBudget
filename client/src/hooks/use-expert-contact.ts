@@ -72,7 +72,7 @@ export function useExpertContact() {
       },
       en: {
         greeting: 'Hello!',
-        intro: 'I am using the SmartBudget app and would like to receive professional financial advice.',
+        intro: 'I am using the SmartBudget app and would like to receive professional financial guidance.',
         currentSituation: '📊 My current financial situation:',
         
         incomeExpenses: '💰 Income and Expenses:',
@@ -96,13 +96,13 @@ export function useExpertContact() {
         investmentsValue: `Current investment value: ${formatCurrency(totalInvestmentValue)}`,
         investmentsTarget: `Investment target: ${formatCurrency(totalInvestmentTarget)}`,
         
-        request: 'I would appreciate professional advice to improve my financial situation and achieve my goals.',
+        request: 'I would appreciate professional guidance to improve my financial situation and achieve my goals.',
         meeting: 'I would like to schedule a consultation meeting 📅',
         thanks: 'Thank you!'
       },
       ru: {
         greeting: 'Здравствуйте!',
-        intro: 'Я использую приложение SmartBudget и хотел бы получить профессиональную финансовую консультацию.',
+        intro: 'Я использую приложение SmartBudget и хотел бы получить профессиональное финансовое руководство.',
         currentSituation: '📊 Моя текущая финансовая ситуация:',
         
         incomeExpenses: '💰 Доходы и расходы:',
@@ -126,7 +126,7 @@ export function useExpertContact() {
         investmentsValue: `Текущая стоимость инвестиций: ${formatCurrency(totalInvestmentValue)}`,
         investmentsTarget: `Цель инвестиций: ${formatCurrency(totalInvestmentTarget)}`,
         
-        request: 'Буду благодарен за профессиональный совет по улучшению моей финансовой ситуации и достижению целей.',
+        request: 'Буду благодарен за профессиональное руководство по улучшению моей финансовой ситуации и достижению целей.',
         meeting: 'Буду рад назначить встречу для консультации 📅',
         thanks: 'Спасибо!'
       }
