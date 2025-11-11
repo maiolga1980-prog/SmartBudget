@@ -17,6 +17,8 @@ import {
   type InsertPasswordResetToken,
   type RecurringTransaction,
   type InsertRecurringTransaction,
+  type SavedCalculation,
+  type InsertSavedCalculation,
   users,
   transactions,
   savingsGoals,
@@ -26,13 +28,14 @@ import {
   wishList,
   passwordResetTokens,
   recurringTransactions,
+  savedCalculations,
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 import session from "express-session";
 import connectPgSimple from "connect-pg-simple";
 import createMemoryStore from "memorystore";
 import { db } from "./db";
-import { eq, desc, sql } from "drizzle-orm";
+import { eq, desc, sql, and } from "drizzle-orm";
 
 export interface IStorage {
   sessionStore: session.Store;
@@ -107,6 +110,12 @@ export interface IStorage {
   deleteRecurringTransaction(id: string): Promise<boolean>;
   processRecurringTransactions(): Promise<void>;
   createTransactionFromRecurring(recurringId: string): Promise<Transaction>;
+
+  // Saved Calculations
+  getSavedCalculations(userId: string): Promise<SavedCalculation[]>;
+  getSavedCalculation(id: string, userId?: string): Promise<SavedCalculation | undefined>;
+  createSavedCalculation(calculation: InsertSavedCalculation & { userId: string }): Promise<SavedCalculation>;
+  deleteSavedCalculation(id: string): Promise<boolean>;
 }
 
 const PgSession = connectPgSimple(session);
@@ -891,6 +900,42 @@ export class DatabaseStorage implements IStorage {
     
     return newTransaction;
   }
+
+  async getSavedCalculations(userId: string): Promise<SavedCalculation[]> {
+    return db
+      .select()
+      .from(savedCalculations)
+      .where(eq(savedCalculations.userId, userId))
+      .orderBy(desc(savedCalculations.createdAt));
+  }
+
+  async getSavedCalculation(id: string, userId?: string): Promise<SavedCalculation | undefined> {
+    const whereClause = userId 
+      ? and(eq(savedCalculations.id, id), eq(savedCalculations.userId, userId))
+      : eq(savedCalculations.id, id);
+    
+    const [calculation] = await db
+      .select()
+      .from(savedCalculations)
+      .where(whereClause);
+    
+    return calculation;
+  }
+
+  async createSavedCalculation(calculation: InsertSavedCalculation & { userId: string }): Promise<SavedCalculation> {
+    const [newCalculation] = await db
+      .insert(savedCalculations)
+      .values(calculation)
+      .returning();
+    return newCalculation;
+  }
+
+  async deleteSavedCalculation(id: string): Promise<boolean> {
+    const result = await db
+      .delete(savedCalculations)
+      .where(eq(savedCalculations.id, id));
+    return result.rowCount !== null && result.rowCount > 0;
+  }
 }
 
 export class MemStorage implements IStorage {
@@ -903,6 +948,7 @@ export class MemStorage implements IStorage {
   private investments: Map<string, Investment>;
   private wishListItems: Map<string, WishListItem>;
   private recurringTransactionsMap: Map<string, RecurringTransaction>;
+  private savedCalculationsMap: Map<string, SavedCalculation>;
 
   constructor() {
     // Use MemoryStore temporarily for development
@@ -917,6 +963,7 @@ export class MemStorage implements IStorage {
     this.investments = new Map();
     this.wishListItems = new Map();
     this.recurringTransactionsMap = new Map();
+    this.savedCalculationsMap = new Map();
 
     // Initialize with default categories
     this.initializeDefaultCategories();
@@ -1508,6 +1555,34 @@ export class MemStorage implements IStorage {
     this.recurringTransactionsMap.set(recurringId, updated);
     
     return newTransaction;
+  }
+
+  async getSavedCalculations(userId: string): Promise<SavedCalculation[]> {
+    return Array.from(this.savedCalculationsMap.values())
+      .filter(calc => calc.userId === userId)
+      .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
+  }
+
+  async getSavedCalculation(id: string, userId?: string): Promise<SavedCalculation | undefined> {
+    const calculation = this.savedCalculationsMap.get(id);
+    if (userId && calculation && calculation.userId !== userId) {
+      return undefined;
+    }
+    return calculation;
+  }
+
+  async createSavedCalculation(calculation: InsertSavedCalculation & { userId: string }): Promise<SavedCalculation> {
+    const newCalculation: SavedCalculation = {
+      id: randomUUID(),
+      ...calculation,
+      createdAt: new Date(),
+    };
+    this.savedCalculationsMap.set(newCalculation.id, newCalculation);
+    return newCalculation;
+  }
+
+  async deleteSavedCalculation(id: string): Promise<boolean> {
+    return this.savedCalculationsMap.delete(id);
   }
 }
 

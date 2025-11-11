@@ -4,10 +4,15 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { useTranslation } from "react-i18next";
 import { Calculator as CalculatorIcon, TrendingUp, DollarSign, Target, Sparkles, Download, Save } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import { useToast } from "@/hooks/use-toast";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 
 type CompoundFrequency = 'monthly' | 'quarterly' | 'annual';
 
@@ -27,6 +32,8 @@ export default function Calculator() {
   const [periodYears, setPeriodYears] = useState<number | string>(10);
   const [compoundFrequency, setCompoundFrequency] = useState<CompoundFrequency>('monthly');
   const [results, setResults] = useState<YearlyData[] | null>(null);
+  const [saveDialogOpen, setSaveDialogOpen] = useState(false);
+  const [calculationName, setCalculationName] = useState("");
 
   const calculateInvestment = () => {
     const P = Number(initialInvestment) || 0;
@@ -97,6 +104,39 @@ export default function Calculator() {
     }).format(value);
   };
 
+  const saveCalculationMutation = useMutation({
+    mutationFn: async (name: string) => {
+      if (!finalResults) throw new Error("No calculation results");
+      
+      return apiRequest("/api/saved-calculations", "POST", {
+        name,
+        initialInvestment: Number(initialInvestment).toString(),
+        monthlyInvestment: Number(monthlyInvestment).toString(),
+        annualReturn: Number(annualReturn).toString(),
+        periodYears: Number(periodYears),
+        compoundFrequency,
+        finalValue: finalResults.totalValue.toString(),
+        totalContributions: finalResults.contributions.toString(),
+        interestEarned: finalResults.interest.toString(),
+      });
+    },
+    onSuccess: () => {
+      toast({
+        title: t('calculator.save_calculation'),
+        description: t('calculator.calculation_saved_success') || 'Calculation saved successfully!',
+      });
+      setSaveDialogOpen(false);
+      setCalculationName("");
+    },
+    onError: () => {
+      toast({
+        title: t('calculator.error'),
+        description: t('calculator.save_failed') || 'Failed to save calculation',
+        variant: "destructive",
+      });
+    },
+  });
+
   const handleContactExpert = () => {
     const phoneNumber = '972528028352';
     const message = encodeURIComponent(t('calculator.talk_expert'));
@@ -104,17 +144,100 @@ export default function Calculator() {
   };
 
   const handleSaveCalculation = () => {
-    toast({
-      title: t('calculator.save_calculation'),
-      description: t('calculator.feature_coming_soon') || 'This feature is coming soon!',
-    });
+    if (!results || results.length === 0) {
+      toast({
+        title: t('calculator.error'),
+        description: t('calculator.no_results_to_save') || 'No calculation results to save',
+        variant: "destructive",
+      });
+      return;
+    }
+    setSaveDialogOpen(true);
   };
 
-  const handleExportPDF = () => {
-    toast({
-      title: t('calculator.export_pdf'),
-      description: t('calculator.feature_coming_soon') || 'This feature is coming soon!',
-    });
+  const confirmSaveCalculation = () => {
+    if (!calculationName.trim()) {
+      toast({
+        title: t('calculator.error'),
+        description: t('calculator.enter_name') || 'Please enter a name for the calculation',
+        variant: "destructive",
+      });
+      return;
+    }
+    saveCalculationMutation.mutate(calculationName);
+  };
+
+  const handleExportPDF = async () => {
+    if (!results || results.length === 0) {
+      toast({
+        title: t('calculator.error'),
+        description: t('calculator.no_results_to_export') || 'No calculation results to export',
+        variant: "destructive",
+      });
+      return;
+    }
+
+    try {
+      const chartElement = document.querySelector('[data-testid="card-growth-chart"]') as HTMLElement;
+      const resultsElement = document.querySelector('[data-testid="card-results"]') as HTMLElement;
+      
+      if (!chartElement || !resultsElement) {
+        throw new Error("Elements not found");
+      }
+
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const pageWidth = pdf.internal.pageSize.getWidth();
+      const pageHeight = pdf.internal.pageSize.getHeight();
+      let yOffset = 15;
+
+      // Add title
+      pdf.setFontSize(20);
+      pdf.text(t('calculator.smart_investment_calculator'), pageWidth / 2, yOffset, { align: 'center' });
+      yOffset += 15;
+
+      // Capture results card
+      const resultsCanvas = await html2canvas(resultsElement, { scale: 2 });
+      const resultsImgData = resultsCanvas.toDataURL('image/png');
+      const resultsImgWidth = pageWidth - 20;
+      const resultsImgHeight = (resultsCanvas.height * resultsImgWidth) / resultsCanvas.width;
+      pdf.addImage(resultsImgData, 'PNG', 10, yOffset, resultsImgWidth, resultsImgHeight);
+      yOffset += resultsImgHeight + 10;
+
+      // Add new page if needed
+      if (yOffset > pageHeight - 100) {
+        pdf.addPage();
+        yOffset = 15;
+      }
+
+      // Capture chart
+      const chartCanvas = await html2canvas(chartElement, { scale: 2 });
+      const chartImgData = chartCanvas.toDataURL('image/png');
+      const chartImgWidth = pageWidth - 20;
+      const chartImgHeight = (chartCanvas.height * chartImgWidth) / chartCanvas.width;
+      
+      // Add new page if chart doesn't fit
+      if (yOffset + chartImgHeight > pageHeight - 10) {
+        pdf.addPage();
+        yOffset = 15;
+      }
+      
+      pdf.addImage(chartImgData, 'PNG', 10, yOffset, chartImgWidth, chartImgHeight);
+
+      // Save PDF
+      pdf.save(`investment-calculation-${Date.now()}.pdf`);
+      
+      toast({
+        title: t('calculator.export_pdf'),
+        description: t('calculator.pdf_exported_success') || 'PDF exported successfully!',
+      });
+    } catch (error) {
+      console.error('PDF export error:', error);
+      toast({
+        title: t('calculator.error'),
+        description: t('calculator.export_failed') || 'Failed to export PDF',
+        variant: "destructive",
+      });
+    }
   };
 
   return (
@@ -282,7 +405,7 @@ export default function Calculator() {
 
         {/* Results Card - Mobile Optimized */}
         {results && finalResults && (
-          <Card className="border-2 shadow-lg bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-950/20 dark:to-emerald-950/20" data-testid="card-calculator-results">
+          <Card className="border-2 shadow-lg bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-950/20 dark:to-emerald-950/20" data-testid="card-results">
             <CardHeader className="pb-4">
               <CardTitle className="flex items-center gap-2 text-lg sm:text-xl text-green-700 dark:text-green-300">
                 <TrendingUp className="w-5 h-5" />
@@ -464,6 +587,41 @@ export default function Calculator() {
           </Card>
         )}
       </div>
+
+      {/* Save Calculation Dialog */}
+      <Dialog open={saveDialogOpen} onOpenChange={setSaveDialogOpen}>
+        <DialogContent className="bg-white dark:bg-gray-900">
+          <DialogHeader>
+            <DialogTitle>{t('calculator.save_calculation')}</DialogTitle>
+            <DialogDescription>
+              {t('calculator.enter_calculation_name') || 'Enter a name for this calculation'}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="py-4">
+            <Label htmlFor="calculation-name">{t('calculator.calculation_name') || 'Calculation Name'}</Label>
+            <Input
+              id="calculation-name"
+              value={calculationName}
+              onChange={(e) => setCalculationName(e.target.value)}
+              placeholder={t('calculator.calculation_name_placeholder') || 'My Investment Plan'}
+              className="mt-2"
+              data-testid="input-calculation-name"
+            />
+          </div>
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setSaveDialogOpen(false)}>
+              {t('calculator.cancel') || 'Cancel'}
+            </Button>
+            <Button 
+              onClick={confirmSaveCalculation}
+              disabled={saveCalculationMutation.isPending}
+              data-testid="button-confirm-save"
+            >
+              {saveCalculationMutation.isPending ? (t('calculator.saving') || 'Saving...') : (t('calculator.save') || 'Save')}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

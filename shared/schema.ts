@@ -223,6 +223,21 @@ export const passwordResetTokens = pgTable("password_reset_tokens", {
   createdAt: timestamp("created_at").notNull().defaultNow(),
 });
 
+export const savedCalculations = pgTable("saved_calculations", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").notNull(),
+  name: text("name").notNull(),
+  initialInvestment: decimal("initial_investment", { precision: 10, scale: 2 }).notNull(),
+  monthlyInvestment: decimal("monthly_investment", { precision: 10, scale: 2 }).notNull(),
+  annualReturn: decimal("annual_return", { precision: 5, scale: 2 }).notNull(),
+  periodYears: integer("period_years").notNull(),
+  compoundFrequency: text("compound_frequency", { enum: ["monthly", "quarterly", "annual"] }).notNull(),
+  finalValue: decimal("final_value", { precision: 12, scale: 2 }).notNull(),
+  totalContributions: decimal("total_contributions", { precision: 12, scale: 2 }).notNull(),
+  interestEarned: decimal("interest_earned", { precision: 12, scale: 2 }).notNull(),
+  createdAt: timestamp("created_at").notNull().defaultNow(),
+});
+
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
@@ -246,6 +261,15 @@ export const insertPasswordResetTokenSchema = createInsertSchema(passwordResetTo
 
 export type PasswordResetToken = typeof passwordResetTokens.$inferSelect;
 export type InsertPasswordResetToken = z.infer<typeof insertPasswordResetTokenSchema>;
+
+export const insertSavedCalculationSchema = createInsertSchema(savedCalculations).omit({
+  id: true,
+  userId: true,
+  createdAt: true,
+});
+
+export type SavedCalculation = typeof savedCalculations.$inferSelect;
+export type InsertSavedCalculation = z.infer<typeof insertSavedCalculationSchema>;
 
 // Public user type without password for API responses
 export const publicUserSchema = z.object({

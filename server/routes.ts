@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertTransactionSchema, insertSavingsGoalSchema, insertGoalSchema, insertCategorySchema, insertInvestmentSchema, insertWishListSchema, insertRecurringTransactionSchema } from "@shared/schema";
+import { insertTransactionSchema, insertSavingsGoalSchema, insertGoalSchema, insertCategorySchema, insertInvestmentSchema, insertWishListSchema, insertRecurringTransactionSchema, insertSavedCalculationSchema } from "@shared/schema";
 import { z } from "zod";
 import {
   ObjectStorageService,
@@ -360,6 +360,61 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(transaction);
     } catch (error) {
       res.status(500).json({ message: "Failed to create transaction from recurring transaction" });
+    }
+  });
+
+  // Saved Calculations
+  app.get("/api/saved-calculations", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    try {
+      const calculations = await storage.getSavedCalculations(req.user.id);
+      res.json(calculations);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch saved calculations" });
+    }
+  });
+
+  app.post("/api/saved-calculations", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    try {
+      const validatedData = insertSavedCalculationSchema.parse(req.body);
+      const calculation = await storage.createSavedCalculation({
+        ...validatedData,
+        userId: req.user.id,
+      });
+      res.json(calculation);
+    } catch (error) {
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: "Invalid input", errors: error.errors });
+      }
+      res.status(500).json({ message: "Failed to save calculation" });
+    }
+  });
+
+  app.delete("/api/saved-calculations/:id", async (req, res) => {
+    if (!req.isAuthenticated() || !req.user?.id) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    try {
+      const { id } = req.params;
+      
+      // Check ownership before deleting - use userId parameter for security
+      const existing = await storage.getSavedCalculation(id, req.user.id);
+      if (!existing) {
+        return res.status(404).json({ message: "Saved calculation not found" });
+      }
+      
+      await storage.deleteSavedCalculation(id);
+      res.json({ message: "Saved calculation deleted successfully" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to delete saved calculation" });
     }
   });
 
