@@ -361,7 +361,8 @@ const he = {
     "total_savings": "סך חיסכון",
     "no_data_yet": "אין נתונים עדיין",
     "results": "תוצאות",
-    "no_calculation_yet": "אין חישוב עדיין"
+    "no_calculation_yet": "אין חישוב עדיין",
+    "feature_coming_soon": "הפיצ'ר הזה בפיתוח! בקרוב יהיה זמין"
   },
   "expert": {
     "page_title": "היום אני כאן להוביל אותך לחופש כלכלי ביעילות",
@@ -1274,7 +1275,8 @@ const en = {
     "total_savings": "Total Savings",
     "no_data_yet": "No data yet",
     "results": "Results",
-    "no_calculation_yet": "No calculation yet"
+    "no_calculation_yet": "No calculation yet",
+    "feature_coming_soon": "This feature is under development! Coming soon"
   },
   "expert": {
     "page_title": "Today I'm here to lead you to financial freedom efficiently",
@@ -2180,7 +2182,8 @@ const ru = {
     "total_savings": "Общие сбережения",
     "no_data_yet": "Данных пока нет",
     "results": "Результаты",
-    "no_calculation_yet": "Расчета пока нет"
+    "no_calculation_yet": "Расчета пока нет",
+    "feature_coming_soon": "Эта функция в разработке! Скоро будет доступна"
   },
   "expert": {
     "page_title": "Сегодня я здесь, чтобы привести вас к финансовой свободе эффективно",

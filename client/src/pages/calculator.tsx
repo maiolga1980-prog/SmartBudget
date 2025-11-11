@@ -7,6 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useTranslation } from "react-i18next";
 import { Calculator as CalculatorIcon, TrendingUp, DollarSign, Target, Sparkles, Download, Save } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { useToast } from "@/hooks/use-toast";
 
 type CompoundFrequency = 'monthly' | 'quarterly' | 'annual';
 
@@ -19,6 +20,7 @@ interface YearlyData {
 
 export default function Calculator() {
   const { t } = useTranslation();
+  const { toast } = useToast();
   const [initialInvestment, setInitialInvestment] = useState<number | string>(10000);
   const [monthlyInvestment, setMonthlyInvestment] = useState<number | string>(1000);
   const [annualReturn, setAnnualReturn] = useState<number | string>(7);
@@ -93,6 +95,26 @@ export default function Calculator() {
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
     }).format(value);
+  };
+
+  const handleContactExpert = () => {
+    const phoneNumber = '972528028352';
+    const message = encodeURIComponent(t('calculator.talk_expert'));
+    window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+  };
+
+  const handleSaveCalculation = () => {
+    toast({
+      title: t('calculator.save_calculation'),
+      description: t('calculator.feature_coming_soon') || 'This feature is coming soon!',
+    });
+  };
+
+  const handleExportPDF = () => {
+    toast({
+      title: t('calculator.export_pdf'),
+      description: t('calculator.feature_coming_soon') || 'This feature is coming soon!',
+    });
   };
 
   return (
@@ -350,6 +372,7 @@ export default function Calculator() {
                 {/* CTA Button */}
                 <div className="pt-2 flex flex-col items-center gap-3">
                   <Button 
+                    onClick={handleContactExpert}
                     className="bg-gradient-to-r from-green-600 via-emerald-600 to-green-600 hover:from-green-700 hover:via-emerald-700 hover:to-green-700 text-white font-semibold text-sm shadow-lg hover:shadow-xl transition-all"
                     data-testid="button-contact-expert"
                   >
@@ -428,11 +451,11 @@ export default function Calculator() {
             </CardHeader>
             <CardContent>
               <div className="grid grid-cols-2 gap-3">
-                <Button variant="outline" className="h-11" data-testid="button-save-calculation">
+                <Button onClick={handleSaveCalculation} variant="outline" className="h-11" data-testid="button-save-calculation">
                   <Save className="w-4 h-4 ltr:mr-2 rtl:ml-2" />
                   {t('calculator.save_calculation')}
                 </Button>
-                <Button variant="outline" className="h-11" data-testid="button-export-pdf">
+                <Button onClick={handleExportPDF} variant="outline" className="h-11" data-testid="button-export-pdf">
                   <Download className="w-4 h-4 ltr:mr-2 rtl:ml-2" />
                   {t('calculator.export_pdf')}
                 </Button>
