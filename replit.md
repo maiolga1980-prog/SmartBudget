@@ -76,6 +76,7 @@ UI Preferences: All dialog/modal windows should have white background (bg-white 
   - Export calculation results
 - **Accessibility**: Radix UI for accessible components.
 - **Branding**: Custom favicon and updated app icon with "Smart" Budget intelligence theme.
+- **PWA (Progressive Web App)**: Full PWA support with manifest.json, service worker, and installable app icons. Users can add SmartBudget to their home screen on mobile devices for an app-like experience.
 
 # External Dependencies
 
