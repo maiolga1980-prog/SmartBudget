@@ -125,7 +125,7 @@ export default function AuthPage() {
                             <FormControl>
                               <Input
                                 {...field}
-                                type="text"
+                                type="email"
                                 placeholder={t('auth_username_placeholder')}
                                 data-testid="input-login-username"
                                 disabled={loginMutation.isPending}
@@ -206,7 +206,7 @@ export default function AuthPage() {
                             <FormControl>
                               <Input
                                 {...field}
-                                type="text"
+                                type="email"
                                 placeholder={t('auth_username_placeholder')}
                                 data-testid="input-register-username"
                                 disabled={registerMutation.isPending}

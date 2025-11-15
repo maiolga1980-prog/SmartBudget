@@ -243,6 +243,9 @@ export const insertUserSchema = createInsertSchema(users).pick({
   password: true,
   email: true,
 }).extend({
+  username: z.string()
+    .min(1, "Email is required")
+    .email("Please enter a valid email address"),
   password: z.string()
     .min(8, "Password must be at least 8 characters")
     .regex(/[A-Z]/, "Password must contain at least one uppercase letter")
