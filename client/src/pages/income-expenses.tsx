@@ -201,25 +201,14 @@ export default function IncomeExpenses() {
       .filter(t => t.type === 'expense')
       .reduce((sum, t) => sum + parseFloat(t.amount), 0);
     
-    // Net balance is calculated from ALL transactions UP TO TODAY (not future)
-    const today = new Date();
-    const pastTransactions = transactions.filter(t => {
-      const transactionDate = new Date(t.date);
-      return transactionDate <= today;
-    });
-    
-    const allIncome = pastTransactions
-      .filter(t => t.type === 'income')
-      .reduce((sum, t) => sum + parseFloat(t.amount), 0);
-    
-    const allExpenses = pastTransactions
-      .filter(t => t.type === 'expense')
-      .reduce((sum, t) => sum + parseFloat(t.amount), 0);
+    // Net balance is calculated from the SAME filtered transactions
+    // to ensure consistency with displayed totals
+    const netBalance = totalIncome - totalExpenses;
     
     return {
       totalIncome,
       totalExpenses,
-      netBalance: allIncome - allExpenses
+      netBalance
     };
   };
 

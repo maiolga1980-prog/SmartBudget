@@ -50,7 +50,7 @@ UI Preferences: All dialog/modal windows should have white background (bg-white 
 - **Version Control**: Automatic client-side version checking for seamless updates.
 - **Transaction Features**: 
   - Monthly filtering with accurate UTC-based date handling (prevents timezone-related bugs)
-  - Month filter affects Total Income and Total Expenses display (Net Balance remains global)
+  - Month filter affects Total Income, Total Expenses, and Net Balance display - all calculated from same filtered transactions for consistency
   - Default month filter set to current month on Income & Expenses page
   - CSV export of filtered transactions
   - Yearly income/expense charts
