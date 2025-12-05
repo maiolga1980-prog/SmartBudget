@@ -35,7 +35,7 @@ import session from "express-session";
 import connectPgSimple from "connect-pg-simple";
 import createMemoryStore from "memorystore";
 import { db } from "./db";
-import { eq, desc, sql, and } from "drizzle-orm";
+import { eq, desc, sql, and, or } from "drizzle-orm";
 
 export interface IStorage {
   sessionStore: session.Store;
@@ -734,10 +734,11 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getUserByEmail(email: string): Promise<User | undefined> {
+    // Search in both email and username fields since username now stores email
     const [user] = await db
       .select()
       .from(users)
-      .where(eq(users.email, email));
+      .where(or(eq(users.email, email), eq(users.username, email)));
     return user || undefined;
   }
 
@@ -1402,7 +1403,8 @@ export class MemStorage implements IStorage {
   }
 
   async getUserByEmail(email: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(user => user.email === email);
+    // Search in both email and username fields since username now stores email
+    return Array.from(this.users.values()).find(user => user.email === email || user.username === email);
   }
 
   async updateUserPassword(userId: string, hashedPassword: string): Promise<User | undefined> {
