@@ -7,7 +7,7 @@ import {
   ObjectStorageService,
   ObjectNotFoundError,
 } from "./objectStorage";
-import { setupAuth } from "./auth";
+import { setupAuth, hashPassword } from "./auth";
 import Stripe from "stripe";
 import dotenv from "dotenv";
 
@@ -1325,6 +1325,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res
         .status(500)
         .json({ message: "Error deleting user: " + error.message });
+    }
+  });
+
+  // Admin: Reset user password (authenticated + admin only)
+  app.post("/api/admin/users/:id/reset-password", async (req, res) => {
+    if (!req.isAuthenticated()) {
+      return res.status(401).json({ message: "Authentication required" });
+    }
+
+    const currentUser = req.user as any;
+    if (!currentUser?.isAdmin) {
+      return res.status(403).json({ message: "Admin access required" });
+    }
+
+    try {
+      const { id } = req.params;
+      
+      // Generate a random temporary password
+      const tempPassword = `Temp${Math.random().toString(36).substring(2, 8)}!${Math.floor(Math.random() * 100)}`;
+      
+      // Hash the password
+      const hashedPassword = await hashPassword(tempPassword);
+      
+      // Update user password
+      const user = await storage.updateUserPassword(id, hashedPassword);
+      
+      if (user) {
+        res.json({ 
+          message: "Password reset successfully", 
+          tempPassword,
+          username: user.username 
+        });
+      } else {
+        res.status(404).json({ message: "User not found" });
+      }
+    } catch (error: any) {
+      res
+        .status(500)
+        .json({ message: "Error resetting password: " + error.message });
     }
   });
 

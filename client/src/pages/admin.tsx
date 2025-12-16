@@ -1,9 +1,11 @@
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Users, CreditCard, UserCheck, Trash2, RefreshCw } from "lucide-react";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Users, CreditCard, UserCheck, Trash2, RefreshCw, KeyRound, Copy, Check } from "lucide-react";
 import { format } from "date-fns";
 import { he } from "date-fns/locale";
 import { apiRequest, queryClient } from "@/lib/queryClient";
@@ -21,6 +23,12 @@ interface User {
 export default function Admin() {
   const { t, i18n } = useTranslation();
   const { toast } = useToast();
+  const [resetPasswordDialog, setResetPasswordDialog] = useState<{ open: boolean; username: string; tempPassword: string }>({
+    open: false,
+    username: "",
+    tempPassword: ""
+  });
+  const [copied, setCopied] = useState(false);
   
   const { data: users, isLoading } = useQuery<User[]>({
     queryKey: ['/api/admin/users'],
@@ -83,6 +91,52 @@ export default function Admin() {
       });
     },
   });
+
+  const resetPasswordMutation = useMutation({
+    mutationFn: async (userId: string) => {
+      const response = await fetch(`/api/admin/users/${userId}/reset-password`, {
+        method: 'POST',
+        credentials: 'include',
+      });
+      if (!response.ok) {
+        throw new Error('Failed to reset password');
+      }
+      return response.json();
+    },
+    onSuccess: (data) => {
+      setResetPasswordDialog({
+        open: true,
+        username: data.username,
+        tempPassword: data.tempPassword
+      });
+      setCopied(false);
+    },
+    onError: (error: any) => {
+      toast({
+        variant: "destructive",
+        title: "שגיאה באיפוס סיסמה",
+        description: error.message || "אירעה שגיאה באיפוס הסיסמה",
+      });
+    },
+  });
+
+  const copyPassword = async () => {
+    try {
+      await navigator.clipboard.writeText(resetPasswordDialog.tempPassword);
+      setCopied(true);
+      toast({
+        title: "הסיסמה הועתקה",
+        description: "עכשיו תוכלי לשלוח אותה ללקוח",
+      });
+      setTimeout(() => setCopied(false), 3000);
+    } catch (err) {
+      toast({
+        variant: "destructive",
+        title: "שגיאה בהעתקה",
+        description: "נסי לסמן ולהעתיק ידנית",
+      });
+    }
+  };
 
   const getStatusColor = (status?: string) => {
     switch (status) {
@@ -267,6 +321,22 @@ export default function Admin() {
                       size="icon"
                       variant="ghost"
                       onClick={() => {
+                        if (window.confirm(`לאפס סיסמה עבור ${user.username}?`)) {
+                          resetPasswordMutation.mutate(user.id);
+                        }
+                      }}
+                      disabled={resetPasswordMutation.isPending}
+                      data-testid={`button-reset-password-${user.id}`}
+                      className="text-blue-600 hover:text-blue-700 hover:bg-blue-50 dark:hover:bg-blue-950"
+                      title="איפוס סיסמה"
+                    >
+                      <KeyRound className="h-4 w-4" />
+                    </Button>
+
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => {
                         if (window.confirm(`האם את בטוחה שברצונך למחוק את ${user.username}?`)) {
                           deleteUserMutation.mutate(user.id);
                         }
@@ -284,6 +354,44 @@ export default function Admin() {
           )}
         </CardContent>
       </Card>
+
+      <Dialog open={resetPasswordDialog.open} onOpenChange={(open) => setResetPasswordDialog(prev => ({ ...prev, open }))}>
+        <DialogContent className="bg-white dark:bg-gray-900">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <KeyRound className="h-5 w-5 text-primary" />
+              סיסמה חדשה נוצרה
+            </DialogTitle>
+            <DialogDescription>
+              הסיסמה החדשה עבור {resetPasswordDialog.username}
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="space-y-4 py-4">
+            <div className="p-4 bg-gray-100 dark:bg-gray-800 rounded-lg">
+              <p className="text-sm text-muted-foreground mb-2">סיסמה זמנית:</p>
+              <div className="flex items-center gap-2">
+                <code className="flex-1 text-lg font-mono font-bold text-primary" dir="ltr">
+                  {resetPasswordDialog.tempPassword}
+                </code>
+                <Button
+                  size="icon"
+                  variant="outline"
+                  onClick={copyPassword}
+                  data-testid="button-copy-password"
+                >
+                  {copied ? <Check className="h-4 w-4 text-green-600" /> : <Copy className="h-4 w-4" />}
+                </Button>
+              </div>
+            </div>
+            
+            <div className="text-sm text-muted-foreground space-y-1">
+              <p>שלחי את הסיסמה ללקוח ב-WhatsApp או באימייל.</p>
+              <p>הלקוח יוכל להתחבר עם הסיסמה הזו ולשנות אותה בהגדרות.</p>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
