@@ -1283,19 +1283,24 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Admin: Get users list (authenticated + admin only)
   app.get("/api/admin/users", async (req, res) => {
+    console.log("[Admin Users] Auth check:", req.isAuthenticated(), "User:", (req.user as any)?.username, "isAdmin:", (req.user as any)?.isAdmin);
+    
     if (!req.isAuthenticated()) {
       return res.status(401).json({ message: "Authentication required" });
     }
 
     const currentUser = req.user as any;
     if (!currentUser?.isAdmin) {
+      console.log("[Admin Users] Access denied for user:", currentUser?.username, "isAdmin:", currentUser?.isAdmin);
       return res.status(403).json({ message: "Admin access required" });
     }
 
     try {
       const users = await storage.getAllUsers();
+      console.log("[Admin Users] Returning", users.length, "users");
       res.json(users);
     } catch (error: any) {
+      console.error("[Admin Users] Error:", error.message);
       res
         .status(500)
         .json({ message: "Error fetching users: " + error.message });
