@@ -7,7 +7,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Input } from "@/components/ui/input";
-import { Check, Crown, CreditCard, AlertTriangle, Tag, X } from "lucide-react";
+import { Check, Crown, CreditCard, AlertTriangle, Tag, X, KeyRound, Eye, EyeOff } from "lucide-react";
+import { Label } from "@/components/ui/label";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { PRICING_BY_LANG, CURRENCY_BY_LANG, type SupportedLanguage } from "@/data/pricing";
@@ -172,6 +173,12 @@ export default function Subscription() {
   const [couponCode, setCouponCode] = useState("");
   const [appliedCoupon, setAppliedCoupon] = useState<any>(null);
   const [couponLoading, setCouponLoading] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showCurrentPassword, setShowCurrentPassword] = useState(false);
+  const [showNewPassword, setShowNewPassword] = useState(false);
+  const [isChangingPassword, setIsChangingPassword] = useState(false);
   const { toast } = useToast();
 
   // Get language-specific pricing
@@ -298,6 +305,57 @@ export default function Subscription() {
       });
     } finally {
       setCouponLoading(false);
+    }
+  };
+
+  const handleChangePassword = async () => {
+    if (!currentPassword || !newPassword || !confirmPassword) {
+      toast({
+        title: t('subscription.fill_all_fields'),
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (newPassword !== confirmPassword) {
+      toast({
+        title: t('subscription.passwords_dont_match'),
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (newPassword.length < 8) {
+      toast({
+        title: t('subscription.password_too_short'),
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsChangingPassword(true);
+    try {
+      const response = await apiRequest("POST", "/api/change-password", {
+        currentPassword,
+        newPassword,
+      });
+
+      if (response.ok) {
+        toast({
+          title: t('subscription.password_changed_success'),
+        });
+        setCurrentPassword("");
+        setNewPassword("");
+        setConfirmPassword("");
+      }
+    } catch (error: any) {
+      toast({
+        title: t('subscription.password_change_failed'),
+        description: error.message || t('subscription.check_current_password'),
+        variant: "destructive",
+      });
+    } finally {
+      setIsChangingPassword(false);
     }
   };
 
@@ -521,6 +579,89 @@ export default function Subscription() {
               </Button>
             </div>
           )}
+        </CardContent>
+      </Card>
+
+      {/* Password Change Section */}
+      <Card className="max-w-4xl mx-auto mb-8 border-2">
+        <CardContent className="p-6">
+          <div className="flex items-center gap-2 mb-4">
+            <KeyRound className="h-5 w-5 text-primary" />
+            <h3 className="text-lg font-semibold">
+              {t('subscription.change_password')}
+            </h3>
+          </div>
+          
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <Label htmlFor="current-password">{t('subscription.current_password')}</Label>
+              <div className="relative">
+                <Input
+                  id="current-password"
+                  type={showCurrentPassword ? "text" : "password"}
+                  value={currentPassword}
+                  onChange={(e) => setCurrentPassword(e.target.value)}
+                  placeholder={t('subscription.enter_current_password')}
+                  data-testid="input-current-password"
+                />
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="absolute left-2 top-1/2 -translate-y-1/2 h-8 w-8"
+                  onClick={() => setShowCurrentPassword(!showCurrentPassword)}
+                  data-testid="button-toggle-current-password"
+                >
+                  {showCurrentPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </Button>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="new-password">{t('subscription.new_password')}</Label>
+              <div className="relative">
+                <Input
+                  id="new-password"
+                  type={showNewPassword ? "text" : "password"}
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  placeholder={t('subscription.enter_new_password')}
+                  data-testid="input-new-password"
+                />
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="absolute left-2 top-1/2 -translate-y-1/2 h-8 w-8"
+                  onClick={() => setShowNewPassword(!showNewPassword)}
+                  data-testid="button-toggle-new-password"
+                >
+                  {showNewPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                </Button>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="confirm-password">{t('subscription.confirm_new_password')}</Label>
+              <Input
+                id="confirm-password"
+                type="password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                placeholder={t('subscription.confirm_new_password_placeholder')}
+                data-testid="input-confirm-password"
+              />
+            </div>
+
+            <Button
+              onClick={handleChangePassword}
+              disabled={isChangingPassword || !currentPassword || !newPassword || !confirmPassword}
+              className="w-full sm:w-auto"
+              data-testid="button-change-password"
+            >
+              {isChangingPassword ? t('subscription.changing_password') : t('subscription.change_password_button')}
+            </Button>
+          </div>
         </CardContent>
       </Card>
 

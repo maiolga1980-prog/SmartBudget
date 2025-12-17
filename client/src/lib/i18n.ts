@@ -888,7 +888,22 @@ const he = {
     "yearly_savings": "חיסכון שנתי {{amount}}",
     "checking_coupon": "בודק...",
     "apply_coupon": "החל קופון",
-    "coupon_applied": "קופון הוחל - {{code}}"
+    "coupon_applied": "קופון הוחל - {{code}}",
+    "change_password": "שינוי סיסמה",
+    "current_password": "סיסמה נוכחית",
+    "new_password": "סיסמה חדשה",
+    "confirm_new_password": "אישור סיסמה חדשה",
+    "enter_current_password": "הזן/י את הסיסמה הנוכחית",
+    "enter_new_password": "הזן/י סיסמה חדשה",
+    "confirm_new_password_placeholder": "הזן/י שוב את הסיסמה החדשה",
+    "change_password_button": "שנה סיסמה",
+    "changing_password": "משנה סיסמה...",
+    "fill_all_fields": "יש למלא את כל השדות",
+    "passwords_dont_match": "הסיסמאות אינן תואמות",
+    "password_too_short": "הסיסמה חייבת להיות באורך 8 תווים לפחות",
+    "password_changed_success": "הסיסמה שונתה בהצלחה",
+    "password_change_failed": "שינוי הסיסמה נכשל",
+    "check_current_password": "בדוק/י את הסיסמה הנוכחית"
   },
   
   "premium_gate": {
@@ -1817,7 +1832,22 @@ const en = {
     "yearly_savings": "Yearly savings {{amount}}",
     "checking_coupon": "Checking...",
     "apply_coupon": "Apply Coupon",
-    "coupon_applied": "Coupon applied - {{code}}"
+    "coupon_applied": "Coupon applied - {{code}}",
+    "change_password": "Change Password",
+    "current_password": "Current Password",
+    "new_password": "New Password",
+    "confirm_new_password": "Confirm New Password",
+    "enter_current_password": "Enter your current password",
+    "enter_new_password": "Enter new password",
+    "confirm_new_password_placeholder": "Re-enter new password",
+    "change_password_button": "Change Password",
+    "changing_password": "Changing password...",
+    "fill_all_fields": "Please fill in all fields",
+    "passwords_dont_match": "Passwords don't match",
+    "password_too_short": "Password must be at least 8 characters",
+    "password_changed_success": "Password changed successfully",
+    "password_change_failed": "Password change failed",
+    "check_current_password": "Please check your current password"
   },
   
   "premium_gate": {
@@ -2751,7 +2781,22 @@ const ru = {
     "invalid_coupon_code": "Неверный код купона",
     "coupon_invalid_expired": "Код недействителен или истек",
     "redirecting_to_payment": "Перенаправление на оплату...",
-    "redirect_description": "Введите данные кредитной карты для завершения обновления"
+    "redirect_description": "Введите данные кредитной карты для завершения обновления",
+    "change_password": "Изменить пароль",
+    "current_password": "Текущий пароль",
+    "new_password": "Новый пароль",
+    "confirm_new_password": "Подтвердите новый пароль",
+    "enter_current_password": "Введите текущий пароль",
+    "enter_new_password": "Введите новый пароль",
+    "confirm_new_password_placeholder": "Введите новый пароль повторно",
+    "change_password_button": "Изменить пароль",
+    "changing_password": "Изменяем пароль...",
+    "fill_all_fields": "Пожалуйста, заполните все поля",
+    "passwords_dont_match": "Пароли не совпадают",
+    "password_too_short": "Пароль должен содержать минимум 8 символов",
+    "password_changed_success": "Пароль успешно изменен",
+    "password_change_failed": "Не удалось изменить пароль",
+    "check_current_password": "Пожалуйста, проверьте текущий пароль"
   },
   
   "premium_gate": {
