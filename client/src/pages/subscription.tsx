@@ -602,13 +602,14 @@ export default function Subscription() {
                   value={currentPassword}
                   onChange={(e) => setCurrentPassword(e.target.value)}
                   placeholder={t('subscription.enter_current_password')}
+                  className="pe-10"
                   data-testid="input-current-password"
                 />
                 <Button
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="absolute left-2 top-1/2 -translate-y-1/2 h-8 w-8"
+                  className="absolute end-1 top-1/2 -translate-y-1/2 h-8 w-8"
                   onClick={() => setShowCurrentPassword(!showCurrentPassword)}
                   data-testid="button-toggle-current-password"
                 >
@@ -626,13 +627,14 @@ export default function Subscription() {
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder={t('subscription.enter_new_password')}
+                  className="pe-10"
                   data-testid="input-new-password"
                 />
                 <Button
                   type="button"
                   variant="ghost"
                   size="icon"
-                  className="absolute left-2 top-1/2 -translate-y-1/2 h-8 w-8"
+                  className="absolute end-1 top-1/2 -translate-y-1/2 h-8 w-8"
                   onClick={() => setShowNewPassword(!showNewPassword)}
                   data-testid="button-toggle-new-password"
                 >
