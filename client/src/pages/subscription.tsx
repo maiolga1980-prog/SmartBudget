@@ -238,47 +238,68 @@ export default function Subscription() {
     }
   ];
 
-  // Check URL params for pre-selected plan and client secret
+  // Handle Stripe Checkout success callback
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
-    const planId = urlParams.get('planId');
-    const interval = urlParams.get('interval');
-    const urlClientSecret = urlParams.get('clientSecret');
-    const amount = urlParams.get('amount');
+    const sessionId = urlParams.get('session_id');
+    const success = urlParams.get('success');
+    const canceled = urlParams.get('canceled');
 
-    if (planId && interval && urlClientSecret) {
-      // Find the matching plan or create one from URL params
-      let plan = plans.find(p => p.id === planId);
-      
-      if (!plan && amount) {
-        // Create plan object from URL params if not found in predefined plans
-        plan = {
-          id: planId,
-          name: interval === 'monthly' ? t('subscription.monthly_plan') : t('subscription.yearly_plan'),
-          description: interval === 'monthly' ? t('subscription.monthly_description') : t('subscription.yearly_description'),
-          price: parseFloat(amount) / 100, // Convert from cents
-          interval: interval as 'monthly' | 'yearly',
-          features: [
-            t('subscription.feature_budget_tracking'),
-            t('subscription.feature_investment_tracking'),
-            t('subscription.feature_goals_management'),
-            t('subscription.feature_expert_consultation'),
-            t('subscription.feature_multi_language'),
-            t('subscription.feature_real_time_analytics'),
-          ]
-        };
-      }
-      
-      if (plan) {
-        setSelectedPlan(plan);
-        setClientSecret(urlClientSecret);
+    // Handle successful checkout
+    if (success === 'true' && sessionId) {
+      const verifyCheckout = async () => {
+        try {
+          const response = await apiRequest("POST", "/api/verify-checkout", {
+            sessionId
+          });
+
+          if (response.ok) {
+            const data = await response.json();
+            
+            // Update query cache with new user data
+            if (data.user) {
+              queryClient.setQueryData(['/api/user'], data.user);
+            }
+            
+            setSubscriptionStatus('active');
+            
+            toast({
+              title: t('subscription.payment_successful'),
+              description: t('subscription.welcome_message'),
+            });
+            
+            // Invalidate queries to refresh data
+            await queryClient.invalidateQueries({ queryKey: ['/api/usage-limits'] });
+            await queryClient.invalidateQueries({ queryKey: ['/api/subscription/status'] });
+          }
+        } catch (error) {
+          console.error('Error verifying checkout:', error);
+          toast({
+            title: t('subscription.payment_failed'),
+            description: "Could not verify payment",
+            variant: "destructive",
+          });
+        }
         
         // Clean up URL
-        const newUrl = window.location.pathname;
-        window.history.replaceState({}, '', newUrl);
-      }
+        window.history.replaceState({}, '', window.location.pathname);
+      };
+      
+      verifyCheckout();
     }
-  }, [t, plans]);
+
+    // Handle canceled checkout
+    if (canceled === 'true') {
+      toast({
+        title: t('subscription.payment_canceled'),
+        description: t('subscription.payment_canceled_description'),
+        variant: "destructive",
+      });
+      
+      // Clean up URL
+      window.history.replaceState({}, '', window.location.pathname);
+    }
+  }, [t, toast]);
 
   const handleValidateCoupon = async () => {
     if (!couponCode.trim()) return;
@@ -379,15 +400,20 @@ export default function Subscription() {
       });
       const data = await response.json();
       
-      if (data.clientSecret) {
-        setClientSecret(data.clientSecret);
+      // Redirect to Stripe Checkout
+      if (data.checkoutUrl) {
+        toast({
+          title: t('subscription.redirecting_to_payment'),
+          description: t('subscription.redirect_description'),
+        });
+        window.location.href = data.checkoutUrl;
       } else {
-        // Handle development mode response
         toast({
           title: t('subscription.error_title'),
-          description: data.message || "Subscription system under development",
+          description: data.message || "Could not create checkout session",
           variant: "destructive",
         });
+        setSelectedPlan(null);
       }
     } catch (error: any) {
       toast({
@@ -395,6 +421,7 @@ export default function Subscription() {
         description: error.message || t('subscription.error_message'),
         variant: "destructive",
       });
+      setSelectedPlan(null);
     }
   };
 

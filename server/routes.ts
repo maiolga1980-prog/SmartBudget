@@ -1088,7 +1088,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Stripe subscription routes - temporarily disabled until proper implementation
+  // Stripe subscription routes - using Checkout Sessions for recurring billing
   app.post("/api/create-subscription", async (req, res) => {
     // Authentication check
     if (!req.isAuthenticated()) {
@@ -1100,20 +1100,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
 
     try {
-      // Input validation (removed finalAmount for security)
+      // Input validation
       const { planId, interval, couponCode } = req.body;
       
       if (!planId || !interval || !['monthly', 'yearly'].includes(interval)) {
         return res.status(400).json({ message: "Invalid subscription plan" });
       }
 
-      // Import centralized pricing
+      const user = req.user as any;
       const { SERVER_PRICING, VALID_COUPONS } = await import('./data/pricing');
       
       // Define base prices from centralized config
       const basePrices = {
-        monthly: { amount: Math.round(SERVER_PRICING.MONTHLY_PRICE * 100) }, // Convert to cents with proper rounding
-        yearly: { amount: Math.round(SERVER_PRICING.YEARLY_PRICE * 100) }    // Convert to cents with proper rounding
+        monthly: { amount: Math.round(SERVER_PRICING.MONTHLY_PRICE * 100) },
+        yearly: { amount: Math.round(SERVER_PRICING.YEARLY_PRICE * 100) }
       };
       
       const selectedPrice = basePrices[interval as keyof typeof basePrices];
@@ -1121,77 +1121,135 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ message: "Invalid subscription interval" });
       }
 
-      // Calculate final price with coupon validation (server-side calculation)
-      let finalPriceInCents = selectedPrice.amount;
+      // Create or retrieve Stripe customer
+      let customerId = user.stripeCustomerId;
+      if (!customerId) {
+        const customer = await stripe.customers.create({
+          email: user.email || undefined,
+          name: user.username,
+          metadata: {
+            userId: user.id
+          }
+        });
+        customerId = customer.id;
+        await storage.updateStripeCustomerId(user.id, customerId);
+      }
+
+      // Calculate trial period or discount from coupon
+      let trialPeriodDays = 0;
+      let couponId: string | undefined;
       
       if (couponCode) {
         const coupon = VALID_COUPONS[couponCode.toUpperCase() as keyof typeof VALID_COUPONS];
         
         if (coupon && coupon.eligiblePlans.includes(interval)) {
           if (coupon.type === 'free_month' && interval === 'monthly') {
-            finalPriceInCents = 0; // First month free
+            trialPeriodDays = 30; // First month free as trial
           } else if (coupon.type === 'free_year' && interval === 'yearly') {
-            finalPriceInCents = 0; // First year free (for family)
+            trialPeriodDays = 365; // First year free as trial
           } else if (coupon.type === 'percentage' && 'discount' in coupon) {
-            finalPriceInCents = Math.round(finalPriceInCents * (1 - coupon.discount / 100));
+            // Create a Stripe coupon for percentage discount
+            const stripeCoupon = await stripe.coupons.create({
+              percent_off: coupon.discount,
+              duration: 'once',
+              name: couponCode.toUpperCase()
+            });
+            couponId = stripeCoupon.id;
           } else if (coupon.type === 'fixed' && 'discount' in coupon) {
-            finalPriceInCents = Math.max(0, finalPriceInCents - (coupon.discount * 100)); // Convert to cents
+            // Create a Stripe coupon for fixed amount discount
+            const stripeCoupon = await stripe.coupons.create({
+              amount_off: coupon.discount * 100,
+              currency: 'usd',
+              duration: 'once',
+              name: couponCode.toUpperCase()
+            });
+            couponId = stripeCoupon.id;
           }
         }
       }
 
-      // Create payment intent with Stripe
-      const paymentIntent = await stripe.paymentIntents.create({
-        amount: finalPriceInCents, // Amount in cents (after coupon discount)
-        currency: 'usd',
+      // Create Stripe Checkout Session for subscription
+      const session = await stripe.checkout.sessions.create({
+        customer: customerId,
+        mode: 'subscription',
+        payment_method_types: ['card'],
+        line_items: [{
+          price_data: {
+            currency: 'usd',
+            product_data: {
+              name: interval === 'monthly' ? 'SmartBudget Monthly' : 'SmartBudget Yearly',
+              description: interval === 'monthly' 
+                ? 'Full access to all financial tools - billed monthly'
+                : 'Full access to all financial tools - billed yearly (best value!)',
+            },
+            unit_amount: selectedPrice.amount,
+            recurring: {
+              interval: interval === 'monthly' ? 'month' : 'year',
+            },
+          },
+          quantity: 1,
+        }],
+        subscription_data: {
+          trial_period_days: trialPeriodDays > 0 ? trialPeriodDays : undefined,
+          metadata: {
+            userId: user.id,
+            planId,
+            interval,
+            couponCode: couponCode || 'none'
+          }
+        },
+        discounts: couponId ? [{ coupon: couponId }] : undefined,
+        success_url: `${req.headers.origin}/subscription?success=true&session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${req.headers.origin}/subscription?canceled=true`,
         metadata: {
+          userId: user.id,
           planId,
-          interval,
-          couponCode: couponCode || 'none',
-          originalAmount: selectedPrice.amount.toString()
-        },
-        automatic_payment_methods: {
-          enabled: true,
-        },
+          interval
+        }
       });
 
       res.json({ 
-        clientSecret: paymentIntent.client_secret,
-        amount: finalPriceInCents, // Return actual amount to be charged
-        originalAmount: selectedPrice.amount,
+        checkoutUrl: session.url,
+        sessionId: session.id,
+        amount: selectedPrice.amount,
         planId,
         interval,
         couponApplied: couponCode || null
       });
     } catch (error: any) {
+      console.error("Error creating subscription:", error);
       res
         .status(500)
         .json({ message: "Error creating subscription: " + error.message });
     }
   });
 
-  // Payment success - update subscription status
-  app.post("/api/payment-success", async (req, res) => {
+  // Verify Checkout Session and update subscription status
+  app.post("/api/verify-checkout", async (req, res) => {
     if (!req.isAuthenticated()) {
       return res.status(401).json({ message: "Authentication required" });
     }
 
     try {
-      const { paymentIntentId } = req.body;
+      const { sessionId } = req.body;
       const user = req.user as any;
 
       if (!stripe) {
         return res.status(503).json({ message: "Payment service unavailable" });
       }
 
-      // Verify payment intent with Stripe
-      const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId);
+      // Retrieve the checkout session
+      const session = await stripe.checkout.sessions.retrieve(sessionId, {
+        expand: ['subscription']
+      });
 
-      if (paymentIntent.status === 'succeeded') {
+      if (session.payment_status === 'paid' || session.status === 'complete') {
+        const subscription = session.subscription as Stripe.Subscription;
+        
         // Update user subscription status in database
         await storage.updateUserStripeInfo(user.id, {
-          stripeCustomerId: paymentIntent.customer as string || '',
-          stripeSubscriptionId: paymentIntent.id,
+          stripeCustomerId: session.customer as string,
+          stripeSubscriptionId: subscription?.id || session.id,
           subscriptionStatus: 'active'
         });
 
@@ -1199,10 +1257,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         const updatedUser = await storage.getUser(user.id);
 
         if (updatedUser && req.user) {
-          // Force update the session user data to prevent logout
-          // This updates req.user directly which Passport checks
           Object.assign(req.user, {
             subscriptionStatus: updatedUser.subscriptionStatus,
+            stripeCustomerId: updatedUser.stripeCustomerId,
+            stripeSubscriptionId: updatedUser.stripeSubscriptionId,
             trialStartDate: updatedUser.trialStartDate || null,
             trialEndDate: updatedUser.trialEndDate || null,
           });
@@ -1211,6 +1269,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         res.json({ 
           success: true, 
           message: "Subscription activated successfully",
+          subscriptionId: subscription?.id,
+          interval: session.metadata?.interval,
           user: {
             id: updatedUser?.id,
             username: updatedUser?.username,

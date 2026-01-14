@@ -140,23 +140,23 @@ export function UpgradeModal({ open, onOpenChange, featureName }: UpgradeModalPr
       if (response.ok) {
         const data = await response.json();
         
-        // Close modal and redirect to subscription page with client secret
+        // Close modal
         onOpenChange(false);
         
-        // Navigate to subscription page with plan details
-        const searchParams = new URLSearchParams({
-          planId: selectedInterval,
-          interval: currentPlan.interval === "month" ? "monthly" : "yearly",
-          clientSecret: data.clientSecret || '',
-          amount: data.amount?.toString() || currentPlan.price.toString()
-        });
-        
-        setLocation(`/subscription?${searchParams.toString()}`);
-        
-        toast({
-          title: t('subscription.redirecting_to_payment'),
-          description: t('subscription.redirect_description'),
-        });
+        // Redirect to Stripe Checkout
+        if (data.checkoutUrl) {
+          toast({
+            title: t('subscription.redirecting_to_payment'),
+            description: t('subscription.redirect_description'),
+          });
+          window.location.href = data.checkoutUrl;
+        } else {
+          toast({
+            title: t('subscription.payment_failed'),
+            description: "Could not create checkout session",
+            variant: "destructive",
+          });
+        }
       }
     } catch (error: any) {
       toast({
