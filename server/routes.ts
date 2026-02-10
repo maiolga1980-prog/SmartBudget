@@ -1199,8 +1199,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           }
         },
         discounts: couponId ? [{ coupon: couponId }] : undefined,
-        success_url: `${req.headers.origin}/subscription?success=true&session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${req.headers.origin}/subscription?canceled=true`,
+        success_url: `${req.headers.origin || `${req.protocol}://${req.headers.host}`}/subscription?success=true&session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${req.headers.origin || `${req.protocol}://${req.headers.host}`}/subscription?canceled=true`,
         metadata: {
           userId: user.id,
           planId,
