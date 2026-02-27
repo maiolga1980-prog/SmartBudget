@@ -1,0 +1,16 @@
+# SmartBudget - Smart Budget Management
+
+SmartBudget is a multilingual personal finance tracker supporting Hebrew, Russian, and English.
+
+## Features
+- Budget tracking: income and expense management with smart categorization
+- Goal management: set and achieve financial goals with visual progress
+- Savings calculator: plan and track monthly savings
+- Smart analytics: insights into spending patterns and trends
+- Multi-language support: Hebrew, English, and Russian
+
+## Target Audience
+Individuals and families managing personal finances, particularly in Canada and Israel.
+
+## URL
+https://smartbudgetglobal.com
