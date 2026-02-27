@@ -1,5 +1,6 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
+import path from "path";
 import { storage } from "./storage";
 import { insertTransactionSchema, insertSavingsGoalSchema, insertGoalSchema, insertCategorySchema, insertInvestmentSchema, insertWishListSchema, insertRecurringTransactionSchema, insertSavedCalculationSchema } from "@shared/schema";
 import { z } from "zod";
@@ -37,6 +38,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       return res.sendStatus(200);
     }
     next();
+  });
+
+  app.get('/manifest.json', (req, res) => {
+    res.setHeader('Content-Type', 'application/manifest+json');
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.sendFile(path.join(process.cwd(), 'client', 'public', 'manifest.json'));
   });
 
   // Health check endpoint
