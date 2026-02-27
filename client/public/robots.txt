@@ -1,12 +1,4 @@
-# SmartBudget - robots.txt
-# Allow all search engines to crawl the site
-
 User-agent: *
 Allow: /
 
-# Block sensitive areas
-Disallow: /api/
-Disallow: /admin/
-
-# Sitemap location
 Sitemap: https://smartbudgetglobal.com/sitemap.xml
