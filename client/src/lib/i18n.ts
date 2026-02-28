@@ -17,6 +17,20 @@ const he = {
     "subscription": "מנוי",
     "admin": "ניהול משתמשים"
   },
+  "feedback": {
+    "button": "משוב ותמיכה",
+    "title": "משוב ותמיכה",
+    "type_bug": "תקלה",
+    "type_suggestion": "הצעה לשיפור",
+    "bug_placeholder": "תארי/תאר את התקלה שנתקלת בה...",
+    "suggestion_placeholder": "מה היית רוצה לשפר או להוסיף?",
+    "send": "שלח",
+    "sending": "שולח...",
+    "sent_title": "תודה על המשוב!",
+    "sent_desc": "קיבלנו את הפנייה שלך ונחזור אליך בהקדם.",
+    "error_title": "שגיאה בשליחה",
+    "error_desc": "לא הצלחנו לשלוח את הפנייה. אנא נסי שוב."
+  },
   "dashboard": {
     "title": "דשבורד כללי",
     "subtitle": "סקירה כללית של המצב הפיננסי שלך",
@@ -983,6 +997,20 @@ const en = {
     "subscription": "Subscription",
     "admin": "Admin Panel"
   },
+  "feedback": {
+    "button": "Feedback & Support",
+    "title": "Feedback & Support",
+    "type_bug": "Bug Report",
+    "type_suggestion": "Suggestion",
+    "bug_placeholder": "Describe the issue you encountered...",
+    "suggestion_placeholder": "What would you like to improve or add?",
+    "send": "Send",
+    "sending": "Sending...",
+    "sent_title": "Thank you for your feedback!",
+    "sent_desc": "We received your message and will get back to you soon.",
+    "error_title": "Failed to send",
+    "error_desc": "Could not send your message. Please try again."
+  },
   "dashboard": {
     "title": "General Dashboard",
     "subtitle": "Overview of your financial status",
@@ -1928,6 +1956,20 @@ const ru = {
     "calc": "Калькулятор",
     "subscription": "Подписка",
     "admin": "Панель администратора"
+  },
+  "feedback": {
+    "button": "Отзывы и поддержка",
+    "title": "Отзывы и поддержка",
+    "type_bug": "Сообщить об ошибке",
+    "type_suggestion": "Предложение",
+    "bug_placeholder": "Опишите проблему, с которой вы столкнулись...",
+    "suggestion_placeholder": "Что бы вы хотели улучшить или добавить?",
+    "send": "Отправить",
+    "sending": "Отправка...",
+    "sent_title": "Спасибо за отзыв!",
+    "sent_desc": "Мы получили ваше сообщение и свяжемся с вами в ближайшее время.",
+    "error_title": "Ошибка отправки",
+    "error_desc": "Не удалось отправить сообщение. Пожалуйста, попробуйте ещё раз."
   },
   "dashboard": {
     "title": "Общая панель",

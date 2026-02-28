@@ -6,6 +6,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarFooter,
 } from "@/components/ui/sidebar";
 import { Link, useLocation } from "wouter";
 import { useTranslation } from "react-i18next";
@@ -25,6 +26,7 @@ import { useUsageLimits } from "@/hooks/use-usage-limits";
 import { useAuth } from "@/hooks/use-auth";
 import { useState } from "react";
 import { UpgradeModal } from "@/components/upgrade-modal";
+import { FeedbackDialog } from "@/components/feedback-dialog";
 
 export function AppSidebar() {
   const { t } = useTranslation();
@@ -151,6 +153,10 @@ export function AppSidebar() {
           onOpenChange={setShowUpgradeModal}
         />
       </SidebarContent>
+
+      <SidebarFooter className="p-2 border-t border-border">
+        <FeedbackDialog />
+      </SidebarFooter>
     </Sidebar>
   );
 }

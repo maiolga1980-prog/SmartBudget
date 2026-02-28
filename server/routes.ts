@@ -56,6 +56,18 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.json({ version: APP_VERSION });
   });
 
+  // Feedback endpoint
+  app.post("/api/feedback", async (req, res) => {
+    const { type, message } = req.body;
+    if (!message || !type) {
+      return res.status(400).json({ error: "Missing fields" });
+    }
+    const user = (req as any).user;
+    const userEmail = user?.email || "anonymous";
+    console.log(`[FEEDBACK] type=${type} from=${userEmail}: ${message}`);
+    res.json({ success: true });
+  });
+
   // Setup authentication
   setupAuth(app);
   // Transactions
