@@ -108,12 +108,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.json({ success: true });
   });
 
+  // Setup authentication
+  setupAuth(app);
+
   // Send invoices by email
   app.post("/api/invoices/send-email", async (req, res) => {
-    const user = (req as any).user;
-    if (!user?.id) {
+    if (!req.isAuthenticated() || !req.user?.id) {
       return res.status(401).json({ error: "Authentication required" });
     }
+    const user = req.user;
 
     const { year, toEmail } = req.body;
     if (!year || !toEmail) return res.status(400).json({ error: "Missing year or email" });
@@ -156,7 +159,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const resend = new Resend(process.env.RESEND_API_KEY);
       const fromEmail = (process.env.FROM_EMAIL || 'onboarding@resend.dev').trim();
-      const userName = user.username || user.name || 'משתמש';
+      const userName = (user as any).username || (user as any).name || 'משתמש';
 
       await resend.emails.send({
         from: fromEmail,
@@ -187,8 +190,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Setup authentication
-  setupAuth(app);
   // Transactions
   app.get("/api/transactions", async (req, res) => {
     if (!req.isAuthenticated() || !req.user?.id) {
