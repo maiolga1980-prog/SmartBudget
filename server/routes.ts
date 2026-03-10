@@ -161,7 +161,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const fromEmail = (process.env.FROM_EMAIL || 'onboarding@resend.dev').trim();
       const userName = (user as any).username || (user as any).name || 'משתמש';
 
-      await resend.emails.send({
+      console.log(`[INVOICES EMAIL] Sending from=${fromEmail} to=${toEmail} year=${year} attachments=${withAttachments.length}`);
+
+      const sendResult = await resend.emails.send({
         from: fromEmail,
         to: toEmail,
         subject: `SmartBudget - חשבוניות ${year}`,
@@ -182,6 +184,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
           }
         ]
       });
+
+      console.log(`[INVOICES EMAIL] Resend result:`, JSON.stringify(sendResult));
+
+      if (sendResult.error) {
+        console.error(`[INVOICES EMAIL] Resend error:`, sendResult.error);
+        return res.status(500).json({ error: `Resend error: ${sendResult.error.message || JSON.stringify(sendResult.error)}` });
+      }
 
       res.json({ success: true, count: withAttachments.length });
     } catch (err: any) {
