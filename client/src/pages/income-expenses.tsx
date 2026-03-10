@@ -89,6 +89,9 @@ export default function IncomeExpenses() {
   
   const [selectedMonth, setSelectedMonth] = useState<string>(getCurrentMonth());
   const [showRecurringDialog, setShowRecurringDialog] = useState(false);
+  const [showYearlyExportDialog, setShowYearlyExportDialog] = useState(false);
+  const [selectedExportYear, setSelectedExportYear] = useState<string>(new Date().getFullYear().toString());
+  const [exportType, setExportType] = useState<'all' | 'income' | 'expense'>('all');
   const formRef = useRef<HTMLDivElement>(null);
 
   // Auto-scroll to form when it opens
@@ -317,6 +320,89 @@ export default function IncomeExpenses() {
       title: t('messages.success'),
       description: t('transactions.export_month_data'),
     });
+  };
+
+  // Export annual report to CSV for accountant
+  const exportYearlyCSV = () => {
+    const year = parseInt(selectedExportYear);
+    const allTx = transactions || [];
+    const yearly = allTx.filter(tx => {
+      const txYear = new Date(tx.date).getUTCFullYear();
+      if (txYear !== year) return false;
+      if (exportType === 'income') return tx.type === 'income';
+      if (exportType === 'expense') return tx.type === 'expense';
+      return true;
+    });
+
+    if (yearly.length === 0) {
+      toast({ variant: "destructive", title: t('messages.error'), description: t('transactions.no_transactions') });
+      return;
+    }
+
+    const locale = i18n.language === 'he' ? he : i18n.language === 'ru' ? ru : enUS;
+    const BOM = '\uFEFF';
+    const rows: string[] = [];
+
+    // Title
+    rows.push(`"SmartBudget - ${i18n.language === 'he' ? 'דוח שנתי' : i18n.language === 'ru' ? 'Годовой отчет' : 'Annual Report'} ${year}"`);
+    rows.push('');
+
+    // Group by month
+    for (let m = 0; m < 12; m++) {
+      const monthTx = yearly.filter(tx => new Date(tx.date).getUTCMonth() === m);
+      if (monthTx.length === 0) continue;
+
+      const monthName = format(new Date(year, m, 1), 'MMMM yyyy', { locale });
+      rows.push(`"${monthName}"`);
+      rows.push([
+        t('transactions.date'),
+        t('transactions.type'),
+        t('transactions.category'),
+        t('transactions.description'),
+        t('transactions.amount')
+      ].join(','));
+
+      let monthIncome = 0, monthExpense = 0;
+      monthTx
+        .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
+        .forEach(tx => {
+          const catKey = getCategoryTranslationKey(tx.category);
+          rows.push([
+            formatDate(tx.date),
+            t(`transactions.${tx.type}`),
+            t(`categories.${catKey}`),
+            `"${tx.description || ''}"`,
+            tx.type === 'income' ? `+${tx.amount}` : `-${tx.amount}`
+          ].join(','));
+          if (tx.type === 'income') monthIncome += Number(tx.amount);
+          else monthExpense += Number(tx.amount);
+        });
+
+      rows.push(`"${i18n.language === 'he' ? 'סה"כ הכנסות' : i18n.language === 'ru' ? 'Итого доходы' : 'Total Income'}",,,, +${monthIncome.toFixed(2)}`);
+      rows.push(`"${i18n.language === 'he' ? 'סה"כ הוצאות' : i18n.language === 'ru' ? 'Итого расходы' : 'Total Expenses'}",,,, -${monthExpense.toFixed(2)}`);
+      rows.push(`"${i18n.language === 'he' ? 'מאזן חודשי' : i18n.language === 'ru' ? 'Баланс месяца' : 'Monthly Balance'}",,,, ${(monthIncome - monthExpense).toFixed(2)}`);
+      rows.push('');
+    }
+
+    // Yearly summary
+    const totalIncome = yearly.filter(t => t.type === 'income').reduce((s, t) => s + Number(t.amount), 0);
+    const totalExpense = yearly.filter(t => t.type === 'expense').reduce((s, t) => s + Number(t.amount), 0);
+    rows.push(`"${i18n.language === 'he' ? `סיכום שנתי ${year}` : i18n.language === 'ru' ? `Годовой итог ${year}` : `Yearly Summary ${year}`}"`);
+    rows.push(`"${i18n.language === 'he' ? 'סה"כ הכנסות' : i18n.language === 'ru' ? 'Итого доходы' : 'Total Income'}",,,, +${totalIncome.toFixed(2)}`);
+    rows.push(`"${i18n.language === 'he' ? 'סה"כ הוצאות' : i18n.language === 'ru' ? 'Итого расходы' : 'Total Expenses'}",,,, -${totalExpense.toFixed(2)}`);
+    rows.push(`"${i18n.language === 'he' ? 'רווח/הפסד שנתי' : i18n.language === 'ru' ? 'Прибыль/Убыток' : 'Net Profit/Loss'}",,,, ${(totalIncome - totalExpense).toFixed(2)}`);
+
+    const csvContent = BOM + rows.join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.setAttribute('href', URL.createObjectURL(blob));
+    link.setAttribute('download', `SmartBudget_Annual_${year}.csv`);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setShowYearlyExportDialog(false);
+    toast({ title: t('messages.success'), description: `${i18n.language === 'he' ? 'דוח שנתי יוצא בהצלחה' : i18n.language === 'ru' ? 'Годовой отчет экспортирован' : 'Annual report exported successfully'}` });
   };
 
   const getCategoryTranslationKey = (categoryName: string) => {
@@ -719,6 +805,15 @@ export default function IncomeExpenses() {
             >
               <Download className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
               {t('transactions.export_data')}
+            </Button>
+            <Button
+              onClick={() => setShowYearlyExportDialog(true)}
+              variant="outline"
+              className="w-full sm:w-auto"
+              data-testid="button-export-yearly"
+            >
+              <Download className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2" />
+              {i18n.language === 'he' ? 'ייצוא שנתי לרו"ח' : i18n.language === 'ru' ? 'Годовой экспорт' : 'Annual Export'}
             </Button>
             <Button
               onClick={() => setShowRecurringDialog(true)}
@@ -1172,6 +1267,75 @@ export default function IncomeExpenses() {
             <DialogTitle>{t('transactions.manage_recurring')}</DialogTitle>
           </DialogHeader>
           <RecurringTransactionsList />
+        </DialogContent>
+      </Dialog>
+
+      {/* Yearly Export Dialog */}
+      <Dialog open={showYearlyExportDialog} onOpenChange={setShowYearlyExportDialog}>
+        <DialogContent className="bg-white dark:bg-gray-900 max-w-sm">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Download className="w-5 h-5" />
+              {i18n.language === 'he' ? 'ייצוא שנתי לרואה חשבון' : i18n.language === 'ru' ? 'Годовой экспорт' : 'Annual Export for Accountant'}
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4">
+            <div className="space-y-2">
+              <label className="text-sm font-medium">
+                {i18n.language === 'he' ? 'בחרי שנה' : i18n.language === 'ru' ? 'Выберите год' : 'Select Year'}
+              </label>
+              <Select value={selectedExportYear} onValueChange={setSelectedExportYear}>
+                <SelectTrigger className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent className="bg-white dark:bg-gray-900">
+                  {[2023, 2024, 2025, 2026].map(y => (
+                    <SelectItem key={y} value={y.toString()}>{y}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <label className="text-sm font-medium">
+                {i18n.language === 'he' ? 'סוג עסקאות' : i18n.language === 'ru' ? 'Тип транзакций' : 'Transaction Type'}
+              </label>
+              <div className="flex gap-2">
+                {(['all', 'income', 'expense'] as const).map(type => (
+                  <button
+                    key={type}
+                    onClick={() => setExportType(type)}
+                    className={`flex-1 py-2 px-2 rounded-md border text-sm font-medium transition-colors ${
+                      exportType === type
+                        ? 'bg-primary text-primary-foreground border-primary'
+                        : 'border-border text-muted-foreground hover-elevate'
+                    }`}
+                  >
+                    {type === 'all'
+                      ? (i18n.language === 'he' ? 'הכל' : i18n.language === 'ru' ? 'Все' : 'All')
+                      : type === 'income'
+                        ? (i18n.language === 'he' ? 'הכנסות' : i18n.language === 'ru' ? 'Доходы' : 'Income')
+                        : (i18n.language === 'he' ? 'הוצאות' : i18n.language === 'ru' ? 'Расходы' : 'Expenses')}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              {i18n.language === 'he'
+                ? 'הקובץ יכלול את כל העסקאות מסודרות לפי חודש עם סיכום שנתי - מתאים לשליחה לרואה חשבון.'
+                : i18n.language === 'ru'
+                  ? 'Файл будет содержать все транзакции по месяцам с годовым итогом.'
+                  : 'The file includes all transactions by month with yearly totals - suitable for your accountant.'}
+            </p>
+            <div className="flex gap-2 justify-end">
+              <Button variant="outline" onClick={() => setShowYearlyExportDialog(false)}>
+                {t('common.cancel')}
+              </Button>
+              <Button onClick={exportYearlyCSV}>
+                <Download className="w-4 h-4 ltr:mr-1 rtl:ml-1" />
+                {i18n.language === 'he' ? 'הורד דוח' : i18n.language === 'ru' ? 'Скачать' : 'Download Report'}
+              </Button>
+            </div>
+          </div>
         </DialogContent>
       </Dialog>
     </div>
