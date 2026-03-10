@@ -110,10 +110,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Send invoices by email
   app.post("/api/invoices/send-email", async (req, res) => {
-    if (!req.isAuthenticated() || !req.user?.id) {
+    const user = (req as any).user;
+    if (!user?.id) {
       return res.status(401).json({ error: "Authentication required" });
     }
-    const user = req.user;
 
     const { year, toEmail } = req.body;
     if (!year || !toEmail) return res.status(400).json({ error: "Missing year or email" });
