@@ -41,7 +41,16 @@ const he = {
     "savings_goal": "יעד חיסכון",
     "expense_categories": "הוצאות לפי קטגוריות",
     "recent_transactions": "עסקאות אחרונות",
-    "no_expense_data": "אין נתוני הוצאות זמינים"
+    "no_expense_data": "אין נתוני הוצאות זמינים",
+    "financial_tips_title": "טיפים פיננסיים חכמים",
+    "tip_negative_balance": "ההוצאות עולות על ההכנסות החודש - כדאי לבחון צמצום בהוצאות שניתן לוותר עליהן",
+    "tip_high_expenses": "ההוצאות שלך מהוות {{percent}}% מהכנסתך - מומלץ לשאוף לחסוך לפחות 20% מההכנסה",
+    "tip_top_category": "ההוצאה הגדולה ביותר שלך החודש: {{category}} ({{amount}}) - כדאי לבחון האם ניתן לצמצם",
+    "tip_no_savings_goal": "אין לך יעד חיסכון פעיל - הגדרת יעד תעזור לך לחסוך בצורה ממוקדת",
+    "tip_great_savings": "כל הכבוד! אתה חוסך {{percent}}% מהכנסתך החודש - המשך כך!",
+    "tip_no_transactions": "לא הוספת עסקאות החודש - עדכן את ההכנסות וההוצאות שלך לקבל תמונה מלאה",
+    "tip_high_food": "הוצאות אוכל ומסעדות מהוות {{percent}}% מהוצאותיך - בישול בבית יכול לחסוך משמעותית",
+    "tip_set_goal": "הגדר יעד חיסכון"
   },
   "transactions": {
     "title": "הכנסות והוצאות",
@@ -1022,7 +1031,16 @@ const en = {
     "savings_goal": "Savings Goal",
     "expense_categories": "Expenses by Categories",
     "recent_transactions": "Recent Transactions",
-    "no_expense_data": "No expense data available"
+    "no_expense_data": "No expense data available",
+    "financial_tips_title": "Smart Financial Tips",
+    "tip_negative_balance": "Your expenses exceed your income this month — consider cutting back on non-essential spending",
+    "tip_high_expenses": "Your expenses are {{percent}}% of your income — aim to save at least 20%",
+    "tip_top_category": "Your biggest expense this month: {{category}} ({{amount}}) — worth reviewing if it can be reduced",
+    "tip_no_savings_goal": "You have no active savings goal — setting one helps you save with purpose",
+    "tip_great_savings": "Great job! You're saving {{percent}}% of your income this month — keep it up!",
+    "tip_no_transactions": "No transactions added this month — update your income and expenses for a full picture",
+    "tip_high_food": "Food and restaurant spending is {{percent}}% of your expenses — cooking at home can save significantly",
+    "tip_set_goal": "Set a savings goal"
   },
   "transactions": {
     "title": "Income & Expenses",
@@ -1983,7 +2001,16 @@ const ru = {
     "savings_goal": "Цель сбережений",
     "expense_categories": "Расходы по категориям",
     "recent_transactions": "Последние транзакции",
-    "no_expense_data": "Данные о расходах недоступны"
+    "no_expense_data": "Данные о расходах недоступны",
+    "financial_tips_title": "Умные финансовые советы",
+    "tip_negative_balance": "Расходы превышают доходы в этом месяце — стоит сократить необязательные траты",
+    "tip_high_expenses": "Ваши расходы составляют {{percent}}% дохода — стремитесь откладывать хотя бы 20%",
+    "tip_top_category": "Ваш крупнейший расход в этом месяце: {{category}} ({{amount}}) — стоит проверить, можно ли сократить",
+    "tip_no_savings_goal": "У вас нет активной цели сбережений — её постановка поможет копить целенаправленно",
+    "tip_great_savings": "Отлично! Вы откладываете {{percent}}% дохода в этом месяце — продолжайте!",
+    "tip_no_transactions": "В этом месяце не добавлено транзакций — обновите доходы и расходы для полной картины",
+    "tip_high_food": "Расходы на еду и рестораны составляют {{percent}}% трат — домашняя готовка поможет сэкономить",
+    "tip_set_goal": "Установить цель сбережений"
   },
   "transactions": {
     "title": "Доходы и расходы",

@@ -1,18 +1,27 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
-import { useDashboardSummary, useTransactions } from "@/hooks/use-financial-data";
+import { useDashboardSummary, useTransactions, useSavingsGoals } from "@/hooks/use-financial-data";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Wallet, TrendingUp, TrendingDown, Target, Paperclip } from "lucide-react";
+import { Wallet, TrendingUp, TrendingDown, Target, Paperclip, Lightbulb, AlertTriangle, CheckCircle2, ChevronRight, Info } from "lucide-react";
 import { CompactUpgradeButton } from "@/components/upgrade-button";
 import { useLocation } from "wouter";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip as ChartTooltip, Legend, ResponsiveContainer } from "recharts";
-import { format, startOfYear, endOfYear, eachMonthOfInterval } from "date-fns";
+import { format, startOfYear, endOfYear, eachMonthOfInterval, startOfMonth, endOfMonth } from "date-fns";
 import { he, ru, enUS } from "date-fns/locale";
+
+type Tip = {
+  id: string;
+  type: 'warning' | 'success' | 'info';
+  message: string;
+  action?: { label: string; path: string };
+};
 
 export default function Dashboard() {
   const { t, i18n } = useTranslation();
   const { data: summary, isLoading } = useDashboardSummary();
   const { data: transactions } = useTransactions();
+  const { data: savingsGoals } = useSavingsGoals();
   const [, setLocation] = useLocation();
 
   if (isLoading) {
@@ -96,6 +105,78 @@ export default function Dashboard() {
 
   const expenseCategories = (summary as any)?.expensesByCategory || {};
   const recentTransactions = (summary as any)?.recentTransactions || [];
+
+  // Generate financial tips based on real data
+  const generateTips = (): Tip[] => {
+    const tips: Tip[] = [];
+    const now = new Date();
+    const monthStart = startOfMonth(now);
+    const monthEnd = endOfMonth(now);
+
+    const monthTx = (transactions || []).filter(tx => {
+      const d = new Date(tx.date);
+      return d >= monthStart && d <= monthEnd;
+    });
+
+    const monthIncome = monthTx.filter(t => t.type === 'income').reduce((s, t) => s + parseFloat(t.amount), 0);
+    const monthExpenses = monthTx.filter(t => t.type === 'expense').reduce((s, t) => s + parseFloat(t.amount), 0);
+
+    // Tip: no transactions this month
+    if (monthTx.length === 0) {
+      tips.push({ id: 'no_tx', type: 'info', message: t('dashboard.tip_no_transactions'), action: { label: t('tabs.income_expenses'), path: '/income-expenses' } });
+      return tips;
+    }
+
+    // Tip: negative balance (expenses > income)
+    if (monthIncome > 0 && monthExpenses > monthIncome) {
+      tips.push({ id: 'negative', type: 'warning', message: t('dashboard.tip_negative_balance'), action: { label: t('tabs.income_expenses'), path: '/income-expenses' } });
+    }
+
+    // Tip: high expense ratio (70-100% of income)
+    if (monthIncome > 0 && monthExpenses <= monthIncome) {
+      const ratio = Math.round((monthExpenses / monthIncome) * 100);
+      if (ratio > 70) {
+        tips.push({ id: 'high_exp', type: 'warning', message: t('dashboard.tip_high_expenses', { percent: ratio }) });
+      } else {
+        const savedPct = Math.round(((monthIncome - monthExpenses) / monthIncome) * 100);
+        tips.push({ id: 'great_savings', type: 'success', message: t('dashboard.tip_great_savings', { percent: savedPct }) });
+      }
+    }
+
+    // Tip: top expense category
+    const topCategory = Object.entries(expenseCategories).sort((a, b) => (b[1] as number) - (a[1] as number))[0];
+    if (topCategory) {
+      const [catName, catAmount] = topCategory;
+      const translatedCat = t(`categories.${getCategoryTranslationKey(catName)}`, catName);
+      tips.push({
+        id: 'top_cat',
+        type: 'info',
+        message: t('dashboard.tip_top_category', { category: translatedCat, amount: formatCurrency(catAmount as number) }),
+        action: { label: t('tabs.income_expenses'), path: '/income-expenses' }
+      });
+    }
+
+    // Tip: food/restaurant spending
+    const foodKeywords = ['מסעדות', 'אוכל', 'בית קפה', 'cafe', 'restaurant', 'food', 'dining', 'ресторан', 'питание', 'кафе'];
+    const foodExpenses = monthTx.filter(tx =>
+      tx.type === 'expense' && foodKeywords.some(kw => tx.category?.toLowerCase().includes(kw.toLowerCase()))
+    ).reduce((s, t) => s + parseFloat(t.amount), 0);
+    if (monthExpenses > 0 && foodExpenses > 0) {
+      const foodPct = Math.round((foodExpenses / monthExpenses) * 100);
+      if (foodPct > 25) {
+        tips.push({ id: 'food', type: 'info', message: t('dashboard.tip_high_food', { percent: foodPct }) });
+      }
+    }
+
+    // Tip: no savings goals
+    if (!savingsGoals || savingsGoals.length === 0) {
+      tips.push({ id: 'no_goal', type: 'info', message: t('dashboard.tip_no_savings_goal'), action: { label: t('dashboard.tip_set_goal'), path: '/savings' } });
+    }
+
+    return tips.slice(0, 4);
+  };
+
+  const financialTips = generateTips();
 
   // Get yearly chart data
   const getYearlyChartData = () => {
@@ -234,6 +315,56 @@ export default function Dashboard() {
             </CardContent>
           </Card>
         </div>
+
+        {/* Financial Tips */}
+        {financialTips.length > 0 && (
+          <Card className="mb-6">
+            <CardHeader className="pb-3">
+              <CardTitle className="text-base flex items-center gap-2">
+                <Lightbulb className="w-5 h-5 text-amber-500" />
+                {t('dashboard.financial_tips_title')}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3">
+              {financialTips.map(tip => (
+                <div
+                  key={tip.id}
+                  className={`flex items-start gap-3 p-3 rounded-lg ${
+                    tip.type === 'warning' ? 'bg-red-50 dark:bg-red-900/15' :
+                    tip.type === 'success' ? 'bg-green-50 dark:bg-green-900/15' :
+                    'bg-blue-50 dark:bg-blue-900/15'
+                  }`}
+                >
+                  <div className="shrink-0 mt-0.5">
+                    {tip.type === 'warning' && <AlertTriangle className="w-4 h-4 text-red-500" />}
+                    {tip.type === 'success' && <CheckCircle2 className="w-4 h-4 text-green-500" />}
+                    {tip.type === 'info' && <Info className="w-4 h-4 text-blue-500" />}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className={`text-sm ${
+                      tip.type === 'warning' ? 'text-red-800 dark:text-red-300' :
+                      tip.type === 'success' ? 'text-green-800 dark:text-green-300' :
+                      'text-blue-800 dark:text-blue-300'
+                    }`}>
+                      {tip.message}
+                    </p>
+                  </div>
+                  {tip.action && (
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="shrink-0 h-7 px-2 text-xs"
+                      onClick={() => setLocation(tip.action!.path)}
+                    >
+                      {tip.action.label}
+                      <ChevronRight className="w-3 h-3 ltr:ml-1 rtl:mr-1 rtl:rotate-180" />
+                    </Button>
+                  )}
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+        )}
 
         {/* Yearly Chart */}
         {transactions && transactions.length > 0 && (
