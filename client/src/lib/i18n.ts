@@ -14,6 +14,7 @@ const he = {
     "calculator": "מחשבון חיסכון",
     "investments": "מעקב השקעות",
     "calc": "מחשבון",
+    "invoices": "חשבוניות",
     "subscription": "מנוי",
     "admin": "ניהול משתמשים"
   },
@@ -994,6 +995,7 @@ const en = {
     "calculator": "Savings Calculator",
     "investments": "Investment Tracking",
     "calc": "Calculator",
+    "invoices": "Invoices",
     "subscription": "Subscription",
     "admin": "Admin Panel"
   },
@@ -1954,6 +1956,7 @@ const ru = {
     "calculator": "Калькулятор сбережений",
     "investments": "Отслеживание Инвестиций",
     "calc": "Калькулятор",
+    "invoices": "Счета",
     "subscription": "Подписка",
     "admin": "Панель администратора"
   },

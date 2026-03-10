@@ -25,6 +25,7 @@ import Calculator from "@/pages/calculator";
 import AboutExpert from "@/pages/about-expert";
 import Subscription from "@/pages/subscription";
 import Admin from "@/pages/admin";
+import Invoices from "@/pages/invoices";
 import AuthPage from "@/pages/auth-page";
 import ForgotPassword from "@/pages/forgot-password";
 import ResetPassword from "@/pages/reset-password";
@@ -43,6 +44,7 @@ function Router() {
       <ProtectedRoute path="/subscription" component={Subscription} />
       <ProtectedRoute path="/about-expert" component={AboutExpert} />
       <ProtectedRoute path="/admin" component={Admin} />
+      <ProtectedRoute path="/invoices" component={Invoices} />
       <Route path="/auth" component={AuthPage} />
       <Route path="/forgot-password" component={ForgotPassword} />
       <Route path="/reset-password" component={ResetPassword} />

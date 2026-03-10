@@ -19,7 +19,8 @@ import {
   CreditCard,
   Crown,
   Sparkles,
-  Users
+  Users,
+  Receipt
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useUsageLimits } from "@/hooks/use-usage-limits";
@@ -70,6 +71,11 @@ export function AppSidebar() {
       title: t('tabs.calculator'),
       url: "/calculator",
       icon: Calculator,
+    },
+    {
+      title: t('tabs.invoices'),
+      url: "/invoices",
+      icon: Receipt,
     },
     {
       title: t('tabs.subscription'),
