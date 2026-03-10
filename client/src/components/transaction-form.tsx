@@ -25,7 +25,7 @@ import {
   Coffee, Scissors, Dumbbell, Paintbrush, Plane, 
   Fuel, Wrench, Pill, PawPrint, Coins, HousePlus, 
   Calculator, Presentation, Globe, Bitcoin, 
-  Dice6, ShoppingCart, FileImage, Stethoscope, Hammer, Sofa
+  Dice6, ShoppingCart, FileImage, Stethoscope, Hammer, Sofa, Save
 } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -817,22 +817,25 @@ export function TransactionForm({ transaction, onSuccess, onCancel, initialType 
       </div>
 
       {/* Save button - closer to the fields */}
-      <div className="flex items-center gap-4">
+      <div className="flex flex-col gap-2 pt-2">
         <Button
           type="submit"
+          size="lg"
           disabled={isSubmitting}
           data-testid="button-save-transaction"
-          className="h-11"
+          className="w-full text-base font-semibold shadow-md"
         >
-          {isSubmitting && <Loader2 className="w-4 h-4 mr-2 rtl:mr-0 rtl:ml-2 animate-spin" />}
+          {isSubmitting
+            ? <Loader2 className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2 animate-spin" />
+            : <Save className="w-5 h-5 mr-2 rtl:mr-0 rtl:ml-2" />}
           {t('transactions.save_transaction')}
         </Button>
         <Button
           type="button"
-          variant="outline"
+          variant="ghost"
           onClick={onCancel}
           data-testid="button-cancel-transaction"
-          className="h-11"
+          className="w-full"
         >
           {t('actions.cancel')}
         </Button>
