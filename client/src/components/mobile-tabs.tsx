@@ -7,6 +7,7 @@ import {
   PiggyBank,
   Target,
   Calculator,
+  Receipt,
 } from "lucide-react";
 
 export function MobileTabs() {
@@ -43,6 +44,12 @@ export function MobileTabs() {
       shortTitle: t('tabs.calc'),
       url: "/calculator",
       icon: Calculator,
+    },
+    {
+      title: t('tabs.invoices'),
+      shortTitle: t('tabs.invoices'),
+      url: "/invoices",
+      icon: Receipt,
     },
   ];
 
