@@ -108,6 +108,83 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.json({ success: true });
   });
 
+  // Send invoices by email
+  app.post("/api/invoices/send-email", async (req, res) => {
+    const user = (req as any).user;
+    if (!user) return res.status(401).json({ error: "Authentication required" });
+
+    const { year, toEmail } = req.body;
+    if (!year || !toEmail) return res.status(400).json({ error: "Missing year or email" });
+
+    try {
+      const transactions = await storage.getTransactions(user.id);
+      const withAttachments = transactions.filter(tx => {
+        if (!tx.attachments || tx.attachments.length === 0) return false;
+        return new Date(tx.date).getUTCFullYear().toString() === String(year);
+      });
+
+      if (withAttachments.length === 0) {
+        return res.status(400).json({ error: "No invoices found for this year" });
+      }
+
+      // Build ZIP in memory
+      const JSZip = (await import("jszip")).default;
+      const zip = new JSZip();
+
+      for (const tx of withAttachments) {
+        const month = new Date(tx.date).toLocaleString('en-US', { month: '2-digit', timeZone: 'UTC' });
+        const monthName = new Date(tx.date).toLocaleString('en-US', { month: 'long', timeZone: 'UTC' });
+        const folderName = `${month}_${monthName}`;
+        const folder = zip.folder(folderName)!;
+
+        for (const raw of (tx.attachments || [])) {
+          try {
+            const att = typeof raw === 'string' ? JSON.parse(raw) : raw;
+            if (!att?.data) continue;
+            const base64 = att.data.includes(',') ? att.data.split(',')[1] : att.data;
+            const date = new Date(tx.date).toISOString().slice(0, 10);
+            const safeName = `${date}_${(tx.description || 'invoice').replace(/[^a-zA-Z0-9\u0590-\u05FF]/g, '_')}_${att.name || 'file'}`;
+            folder.file(safeName, base64, { base64: true });
+          } catch {}
+        }
+      }
+
+      const zipBuffer = await zip.generateAsync({ type: 'nodebuffer' });
+      const zipBase64 = zipBuffer.toString('base64');
+
+      const resend = new Resend(process.env.RESEND_API_KEY);
+      const fromEmail = (process.env.FROM_EMAIL || 'onboarding@resend.dev').trim();
+      const userName = user.username || user.name || 'משתמש';
+
+      await resend.emails.send({
+        from: fromEmail,
+        to: toEmail,
+        subject: `SmartBudget - חשבוניות ${year}`,
+        html: `
+          <div style="font-family: Arial, sans-serif; direction: rtl; max-width: 600px; margin: 0 auto; padding: 20px;">
+            <h2 style="color: #4F46E5;">SmartBudget - חשבוניות ${year}</h2>
+            <p>שלום ${userName},</p>
+            <p>מצורפות כל החשבוניות שלך לשנת ${year} בקובץ ZIP מסודר לפי חודשים.</p>
+            <p style="color: #666; font-size: 14px;">סה"כ עסקאות עם קבצים מצורפים: ${withAttachments.length}</p>
+            <hr/>
+            <p style="color: #999; font-size: 12px;">נשלח ע"י SmartBudget</p>
+          </div>
+        `,
+        attachments: [
+          {
+            filename: `SmartBudget_Invoices_${year}.zip`,
+            content: zipBase64,
+          }
+        ]
+      });
+
+      res.json({ success: true, count: withAttachments.length });
+    } catch (err: any) {
+      console.error("[INVOICES EMAIL] Error:", err);
+      res.status(500).json({ error: err.message || "Failed to send email" });
+    }
+  });
+
   // Setup authentication
   setupAuth(app);
   // Transactions

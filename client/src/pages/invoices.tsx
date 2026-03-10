@@ -1,14 +1,19 @@
 import { useState, useEffect } from "react";
 import { useTransactions } from "@/hooks/use-financial-data";
+import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { apiRequest } from "@/lib/queryClient";
 import {
   Download, FileImage, FileText, PackageOpen,
   Calendar, Receipt, Briefcase, Building2,
-  CheckCircle2, Circle, AlertCircle, ChevronDown, ChevronUp
+  CheckCircle2, Circle, AlertCircle, ChevronDown, ChevronUp, Mail, Send, Loader2
 } from "lucide-react";
 import { format } from "date-fns";
 import { he, enUS, ru } from "date-fns/locale";
@@ -40,6 +45,11 @@ export default function Invoices() {
   const [employmentType, setEmploymentType] = useState<EmploymentType>(null);
   const [showChecklist, setShowChecklist] = useState(true);
   const [checkedDocs, setCheckedDocs] = useState<Set<string>>(new Set());
+  const [showEmailDialog, setShowEmailDialog] = useState(false);
+  const [emailAddress, setEmailAddress] = useState('');
+  const [sendingEmail, setSendingEmail] = useState(false);
+
+  const { data: currentUser } = useQuery<any>({ queryKey: ['/api/user'] });
 
   const isHe = i18n.language === 'he';
   const isRu = i18n.language === 'ru';
@@ -208,6 +218,43 @@ export default function Invoices() {
     }
   };
 
+  const openEmailDialog = () => {
+    setEmailAddress(currentUser?.email || '');
+    setShowEmailDialog(true);
+  };
+
+  const sendInvoicesByEmail = async () => {
+    if (!emailAddress.trim()) {
+      toast({ variant: 'destructive', title: tr('נא להזין כתובת מייל', 'Please enter an email address', 'Введите email') });
+      return;
+    }
+    setSendingEmail(true);
+    try {
+      const response = await apiRequest('POST', '/api/invoices/send-email', {
+        year: selectedYear,
+        toEmail: emailAddress.trim(),
+      });
+      const data = await response.json();
+      setShowEmailDialog(false);
+      toast({
+        title: tr('המייל נשלח!', 'Email sent!', 'Email отправлен!'),
+        description: tr(
+          `${data.count} עסקאות עם קבצים נשלחו אל ${emailAddress}`,
+          `${data.count} transactions with files sent to ${emailAddress}`,
+          `${data.count} транзакций отправлены на ${emailAddress}`
+        ),
+      });
+    } catch (err: any) {
+      toast({
+        variant: 'destructive',
+        title: tr('שגיאה בשליחה', 'Send failed', 'Ошибка отправки'),
+        description: err.message || tr('נסה שוב', 'Please try again', 'Попробуйте снова'),
+      });
+    } finally {
+      setSendingEmail(false);
+    }
+  };
+
   return (
     <div className="p-4 sm:p-6 space-y-6 max-w-4xl mx-auto">
 
@@ -335,14 +382,63 @@ export default function Invoices() {
               ))}
             </SelectContent>
           </Select>
-          <Button onClick={downloadAllAsZip} disabled={totalAttachments === 0 || downloading} data-testid="button-download-all-invoices">
+          <Button onClick={downloadAllAsZip} disabled={totalAttachments === 0 || downloading} variant="outline" data-testid="button-download-all-invoices">
             <Download className="w-4 h-4 ltr:mr-2 rtl:ml-2" />
             {downloading
               ? tr('מוריד...', 'Downloading...', 'Загрузка...')
               : tr(`הורד הכל (${totalAttachments})`, `Download All (${totalAttachments})`, `Скачать все (${totalAttachments})`)}
           </Button>
+          <Button onClick={openEmailDialog} disabled={totalAttachments === 0} data-testid="button-email-invoices">
+            <Mail className="w-4 h-4 ltr:mr-2 rtl:ml-2" />
+            {tr('שלח למייל', 'Send by Email', 'Отправить на email')}
+          </Button>
         </div>
       </div>
+
+      {/* Email dialog */}
+      <Dialog open={showEmailDialog} onOpenChange={setShowEmailDialog}>
+        <DialogContent className="bg-white dark:bg-gray-900 sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <Mail className="w-5 h-5 text-primary" />
+              {tr('שלח חשבוניות למייל', 'Send Invoices by Email', 'Отправить счета на email')}
+            </DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 py-2">
+            <p className="text-sm text-muted-foreground">
+              {tr(
+                `כל החשבוניות מצורפות של שנת ${selectedYear} יישלחו כקובץ ZIP למייל`,
+                `All ${selectedYear} invoice attachments will be sent as a ZIP file`,
+                `Все вложения счетов за ${selectedYear} будут отправлены в ZIP-файле`
+              )}
+            </p>
+            <div className="space-y-2">
+              <Label htmlFor="email-input">
+                {tr('כתובת מייל', 'Email address', 'Email адрес')}
+              </Label>
+              <Input
+                id="email-input"
+                type="email"
+                value={emailAddress}
+                onChange={e => setEmailAddress(e.target.value)}
+                placeholder="example@email.com"
+                onKeyDown={e => e.key === 'Enter' && sendInvoicesByEmail()}
+                data-testid="input-invoice-email"
+              />
+            </div>
+          </div>
+          <DialogFooter className="flex gap-2">
+            <Button variant="ghost" onClick={() => setShowEmailDialog(false)} disabled={sendingEmail}>
+              {tr('ביטול', 'Cancel', 'Отмена')}
+            </Button>
+            <Button onClick={sendInvoicesByEmail} disabled={sendingEmail || !emailAddress.trim()} data-testid="button-send-invoice-email">
+              {sendingEmail
+                ? <><Loader2 className="w-4 h-4 ltr:mr-2 rtl:ml-2 animate-spin" />{tr('שולח...', 'Sending...', 'Отправка...')}</>
+                : <><Send className="w-4 h-4 ltr:mr-2 rtl:ml-2" />{tr('שלח', 'Send', 'Отправить')}</>}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       {isLoading && <div className="space-y-3">{[1,2,3].map(i=><Skeleton key={i} className="h-28 w-full"/>)}</div>}
 
