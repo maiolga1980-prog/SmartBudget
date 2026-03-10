@@ -10,6 +10,7 @@ import {
 } from "./objectStorage";
 import { setupAuth, hashPassword, comparePasswords } from "./auth";
 import Stripe from "stripe";
+import { Resend } from "resend";
 import dotenv from "dotenv";
 
 // Load environment variables from .env file
@@ -64,7 +65,46 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
     const user = (req as any).user;
     const userEmail = user?.email || "anonymous";
+    const userName = user?.name || user?.username || "לא ידוע";
+    const typeLabel = type === "bug" ? "תקלה" : "הצעה לשיפור";
+
     console.log(`[FEEDBACK] type=${type} from=${userEmail}: ${message}`);
+
+    try {
+      const resend = new Resend(process.env.RESEND_API_KEY);
+      const fromEmail = (process.env.FROM_EMAIL || 'onboarding@resend.dev').trim();
+      await resend.emails.send({
+        from: fromEmail,
+        to: "finolga10@gmail.com",
+        subject: `SmartBudget - משוב חדש: ${typeLabel}`,
+        html: `
+          <div style="font-family: Arial, sans-serif; direction: rtl; max-width: 600px; margin: 0 auto; padding: 20px;">
+            <h2 style="color: #4F46E5;">משוב חדש מ-SmartBudget</h2>
+            <table style="width: 100%; border-collapse: collapse;">
+              <tr>
+                <td style="padding: 8px; font-weight: bold; width: 120px;">סוג:</td>
+                <td style="padding: 8px;">${typeLabel}</td>
+              </tr>
+              <tr style="background: #f9f9f9;">
+                <td style="padding: 8px; font-weight: bold;">משתמש:</td>
+                <td style="padding: 8px;">${userName}</td>
+              </tr>
+              <tr>
+                <td style="padding: 8px; font-weight: bold;">מייל:</td>
+                <td style="padding: 8px;"><a href="mailto:${userEmail}">${userEmail}</a></td>
+              </tr>
+              <tr style="background: #f9f9f9;">
+                <td style="padding: 8px; font-weight: bold; vertical-align: top;">הודעה:</td>
+                <td style="padding: 8px; white-space: pre-wrap;">${message}</td>
+              </tr>
+            </table>
+          </div>
+        `,
+      });
+    } catch (emailErr) {
+      console.error("[FEEDBACK] Failed to send email:", emailErr);
+    }
+
     res.json({ success: true });
   });
 
