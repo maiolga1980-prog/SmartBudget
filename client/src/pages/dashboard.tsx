@@ -329,7 +329,7 @@ export default function Dashboard() {
               {financialTips.map(tip => (
                 <div
                   key={tip.id}
-                  className={`flex items-start gap-3 p-3 rounded-lg ${
+                  className={`flex gap-3 p-3 rounded-lg ${
                     tip.type === 'warning' ? 'bg-red-50 dark:bg-red-900/15' :
                     tip.type === 'success' ? 'bg-green-50 dark:bg-green-900/15' :
                     'bg-blue-50 dark:bg-blue-900/15'
@@ -340,7 +340,7 @@ export default function Dashboard() {
                     {tip.type === 'success' && <CheckCircle2 className="w-4 h-4 text-green-500" />}
                     {tip.type === 'info' && <Info className="w-4 h-4 text-blue-500" />}
                   </div>
-                  <div className="flex-1 min-w-0">
+                  <div className="flex-1 min-w-0 flex flex-col gap-1">
                     <p className={`text-sm ${
                       tip.type === 'warning' ? 'text-red-800 dark:text-red-300' :
                       tip.type === 'success' ? 'text-green-800 dark:text-green-300' :
@@ -348,18 +348,18 @@ export default function Dashboard() {
                     }`}>
                       {tip.message}
                     </p>
+                    {tip.action && (
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        className="self-start h-7 px-2 text-xs"
+                        onClick={() => setLocation(tip.action!.path)}
+                      >
+                        {tip.action.label}
+                        <ChevronRight className="w-3 h-3 ltr:ml-1 rtl:mr-1 rtl:rotate-180" />
+                      </Button>
+                    )}
                   </div>
-                  {tip.action && (
-                    <Button
-                      size="sm"
-                      variant="ghost"
-                      className="shrink-0 h-7 px-2 text-xs"
-                      onClick={() => setLocation(tip.action!.path)}
-                    >
-                      {tip.action.label}
-                      <ChevronRight className="w-3 h-3 ltr:ml-1 rtl:mr-1 rtl:rotate-180" />
-                    </Button>
-                  )}
                 </div>
               ))}
             </CardContent>
