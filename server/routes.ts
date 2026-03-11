@@ -72,7 +72,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
     try {
       const resend = new Resend(process.env.RESEND_API_KEY);
-      const fromEmail = (process.env.FROM_EMAIL || 'onboarding@resend.dev').trim();
+      const fromEmail = (process.env.FROM_EMAIL || 'noreply@smartbudgetglobal.com').trim();
       await resend.emails.send({
         from: fromEmail,
         to: "finolga10@gmail.com",
@@ -158,7 +158,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const zipBase64 = zipBuffer.toString('base64');
 
       const resend = new Resend(process.env.RESEND_API_KEY);
-      const fromEmail = (process.env.FROM_EMAIL || 'onboarding@resend.dev').trim();
+      const fromEmail = (process.env.FROM_EMAIL || 'noreply@smartbudgetglobal.com').trim();
       const userName = (user as any).username || (user as any).name || 'משתמש';
 
       console.log(`[INVOICES EMAIL] Sending from=${fromEmail} to=${toEmail} year=${year} attachments=${withAttachments.length}`);
