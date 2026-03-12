@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
@@ -9,6 +10,8 @@ import { useLocation } from "wouter";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip as ChartTooltip, Legend, ResponsiveContainer } from "recharts";
 import { format, startOfYear, endOfYear, eachMonthOfInterval, startOfMonth, endOfMonth } from "date-fns";
 import { he, ru, enUS } from "date-fns/locale";
+import { useAuth } from "@/hooks/use-auth";
+import { WelcomeModal } from "@/components/welcome-modal";
 
 type Tip = {
   id: string;
@@ -23,6 +26,40 @@ export default function Dashboard() {
   const { data: transactions } = useTransactions();
   const { data: savingsGoals } = useSavingsGoals();
   const [, setLocation] = useLocation();
+  const { user } = useAuth();
+
+  const storageKey = `smartbudget_welcomed_${user?.id}`;
+  const nameKey    = `smartbudget_name_${user?.id}`;
+
+  const [showWelcome, setShowWelcome] = useState(() => {
+    if (typeof window === "undefined") return false;
+    return !localStorage.getItem(storageKey);
+  });
+
+  const [displayName, setDisplayName] = useState(() => {
+    if (typeof window === "undefined") return "";
+    return localStorage.getItem(nameKey) || user?.username || "";
+  });
+
+  const handleWelcomeComplete = (data: { displayName: string; mainExpense: string; goal: string }) => {
+    localStorage.setItem(storageKey, "done");
+    localStorage.setItem(nameKey, data.displayName);
+    setDisplayName(data.displayName);
+    setShowWelcome(false);
+  };
+
+  const getGreeting = () => {
+    const name = displayName || user?.username || "";
+    const hour = new Date().getHours();
+    const isHe = i18n.language === "he";
+    const isRu = i18n.language === "ru";
+    const part = hour < 12
+      ? (isHe ? "בוקר טוב" : isRu ? "Доброе утро" : "Good morning")
+      : hour < 17
+      ? (isHe ? "צהריים טובים" : isRu ? "Добрый день" : "Good afternoon")
+      : (isHe ? "ערב טוב" : isRu ? "Добрый вечер" : "Good evening");
+    return name ? `${part}, ${name}!` : t('dashboard.title');
+  };
 
   if (isLoading) {
     return (
@@ -213,13 +250,20 @@ export default function Dashboard() {
   };
 
   return (
+    <>
+      {showWelcome && user && (
+        <WelcomeModal
+          username={user.username}
+          onComplete={handleWelcomeComplete}
+        />
+      )}
     <div className="p-3 sm:p-4 lg:p-8 fade-in" data-testid="page-dashboard">
       <div className="max-w-7xl mx-auto">
         <div className="mb-6 sm:mb-8">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
             <div>
               <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-1 sm:mb-3" data-testid="text-dashboard-title">
-                {t('dashboard.title')}
+                {getGreeting()}
               </h2>
               <p className="text-sm sm:text-lg text-muted-foreground" data-testid="text-dashboard-subtitle">
                 {t('dashboard.subtitle')}
@@ -467,5 +511,6 @@ export default function Dashboard() {
         </div>
       </div>
     </div>
+    </>
   );
 }
