@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Wallet, LogIn, UserPlus, Eye, EyeOff, Mail, Check, X, Shield, TrendingUp, Users, Star, ArrowRight, Sparkles } from "lucide-react";
+import { Wallet, LogIn, UserPlus, Eye, EyeOff, Mail, Check, X, Shield, TrendingUp, Star, ArrowRight, Sparkles, Clock } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -429,31 +429,31 @@ export default function AuthPage() {
         </div>
 
         {/* Hero Section - Interactive Calculator */}
-        <div className="hidden lg:flex flex-col gap-5">
+        <div className="hidden lg:flex flex-col gap-4">
 
-          {/* Social proof */}
-          <div className="flex items-center justify-center gap-6">
-            <div className="flex items-center gap-2 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-full px-4 py-2">
-              <Users className="w-4 h-4 text-green-600" />
-              <span className="text-sm font-semibold text-green-700 dark:text-green-400">
-                {isHe ? '500+ משתמשים פעילים' : isRu ? '500+ активных пользователей' : '500+ Active Users'}
+          {/* Urgency badge */}
+          <div className="flex items-center justify-center">
+            <div className="flex items-center gap-2 bg-orange-50 dark:bg-orange-900/20 border border-orange-300 dark:border-orange-700 rounded-full px-5 py-2 shadow-sm">
+              <Clock className="w-4 h-4 text-orange-600 dark:text-orange-400 shrink-0" />
+              <span className="text-sm font-bold text-orange-700 dark:text-orange-400">
+                {isHe ? 'ההצעה מסתיימת ב-48 שעות' : isRu ? 'Предложение истекает через 48 часов' : 'Offer ends in 48 hours'}
               </span>
-            </div>
-            <div className="flex items-center gap-1">
-              {[1,2,3,4,5].map(i => <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />)}
-              <span className="text-sm text-muted-foreground ms-1">4.9</span>
             </div>
           </div>
 
           {/* Mini Calculator Card */}
-          <Card className="border-2 border-primary/20 shadow-lg">
+          <Card className="border-2 border-primary/30 shadow-lg">
             <CardHeader className="pb-3">
-              <CardTitle className="flex items-center gap-2 text-lg">
+              <CardTitle className="flex items-center gap-2 text-lg text-primary">
                 <TrendingUp className="w-5 h-5 text-primary" />
-                {isHe ? 'גלה כמה הכסף שלך יצמח' : isRu ? 'Узнайте, как вырастут ваши деньги' : 'See how your money grows'}
+                {isHe ? 'הפוך $100 לחודש ל-$173,000' : isRu ? 'Превратите $100/мес в $173,000' : 'Turn $100/month into $173,000'}
               </CardTitle>
               <p className="text-sm text-muted-foreground">
-                {isHe ? 'מחשבון השקעות חינמי — נסה עכשיו' : isRu ? 'Бесплатный инвестиционный калькулятор' : 'Free investment calculator — try now'}
+                {isHe
+                  ? 'גלה כמה תהיה שווה ב-2054 — נסה עכשיו'
+                  : isRu
+                  ? 'Узнайте, сколько у вас будет в 2054 году'
+                  : 'See what you\'ll have by 2054 — try now'}
               </p>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -461,18 +461,40 @@ export default function AuthPage() {
             </CardContent>
           </Card>
 
+          {/* Testimonials */}
+          <div className="grid grid-cols-2 gap-3">
+            <div className="bg-orange-50 dark:bg-orange-900/10 border border-orange-200 dark:border-orange-800 rounded-lg p-3">
+              <div className="flex gap-0.5 mb-1">
+                {[1,2,3,4,5].map(i => <Star key={i} className="w-3 h-3 fill-orange-400 text-orange-400" />)}
+              </div>
+              <p className="text-xs text-foreground font-medium leading-snug">
+                {isHe ? '"חסכתי $500 בחודש הראשון!"' : isRu ? '"Сэкономил $500 в первый месяц!"' : '"Saved $500 in the first month!"'}
+              </p>
+              <p className="text-xs text-muted-foreground mt-1">— {isHe ? 'דוד כ.' : isRu ? 'Давид К.' : 'David K.'}</p>
+            </div>
+            <div className="bg-orange-50 dark:bg-orange-900/10 border border-orange-200 dark:border-orange-800 rounded-lg p-3">
+              <div className="flex gap-0.5 mb-1">
+                {[1,2,3,4,5].map(i => <Star key={i} className="w-3 h-3 fill-orange-400 text-orange-400" />)}
+              </div>
+              <p className="text-xs text-foreground font-medium leading-snug">
+                {isHe ? '"סוף סוף אני שולטת בכסף שלי"' : isRu ? '"Наконец-то я контролирую деньги"' : '"Finally in control of my money"'}
+              </p>
+              <p className="text-xs text-muted-foreground mt-1">— {isHe ? 'מיכל ר.' : isRu ? 'Михаль Р.' : 'Michal R.'}</p>
+            </div>
+          </div>
+
           {/* Trust badges */}
           <div className="grid grid-cols-3 gap-3 text-center">
             <div className="bg-card border border-border rounded-lg p-3">
-              <Shield className="w-5 h-5 text-blue-500 mx-auto mb-1" />
+              <Shield className="w-5 h-5 text-primary mx-auto mb-1" />
               <p className="text-xs font-medium">{isHe ? 'מאובטח לחלוטין' : isRu ? 'Защищено' : 'Fully Secure'}</p>
             </div>
             <div className="bg-card border border-border rounded-lg p-3">
-              <Sparkles className="w-5 h-5 text-purple-500 mx-auto mb-1" />
+              <Sparkles className="w-5 h-5 text-primary mx-auto mb-1" />
               <p className="text-xs font-medium">{isHe ? '7 ימים חינם' : isRu ? '7 дней бесплатно' : '7 Days Free'}</p>
             </div>
             <div className="bg-card border border-border rounded-lg p-3">
-              <TrendingUp className="w-5 h-5 text-green-500 mx-auto mb-1" />
+              <TrendingUp className="w-5 h-5 text-primary mx-auto mb-1" />
               <p className="text-xs font-medium">{isHe ? 'תובנות חכמות' : isRu ? 'Умная аналитика' : 'Smart Analytics'}</p>
             </div>
           </div>
