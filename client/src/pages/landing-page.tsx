@@ -115,18 +115,18 @@ export default function LandingPage() {
   }, [isRtl]);
 
   const features = [
-    { icon: BarChart3, title: t("ניתוח הוצאות", "Анализ расходов", "Expense Analysis"), desc: t("גרפים ומגמות חודשיות ושנתיות בזמן אמת", "Графики и тренды в реальном времени", "Real-time monthly & yearly charts") },
-    { icon: Target, title: t("יעדי חיסכון", "Цели накопления", "Savings Goals"), desc: t("הגדר יעדים ועקוב אחר ההתקדמות שלך", "Ставьте цели и следите за прогрессом", "Set goals and track your progress") },
-    { icon: Repeat, title: t("תשלומים חוזרים", "Регулярные платежи", "Recurring Payments"), desc: t("ניהול אוטומטי של הכנסות והוצאות קבועות", "Авто-управление постоянными расходами", "Auto-manage regular income & expenses") },
-    { icon: Calculator, title: t("מחשבון השקעות", "Инвестиционный калькулятор", "Investment Calculator"), desc: t("חשב תשואות עם ריבית דריבית", "Считайте доходность с compound interest", "Calculate compound interest returns") },
-    { icon: Wallet, title: t("ניהול מרובה מטבעות", "Мультивалютный учёт", "Multi-Currency"), desc: t("עבוד עם שקל, דולר ויורו", "Работайте с ILS, USD и EUR", "Work with ILS, USD and EUR") },
-    { icon: FileText, title: t("חשבוניות וייצוא", "Счета и экспорт", "Invoices & Export"), desc: t("ייצא CSV ושלח חשבוניות במייל", "Экспорт CSV и отправка счетов", "Export CSV and email invoices") },
+    { icon: BarChart3, title: t("ניתוח הוצאות", "Анализ расходов", "Expense Analysis"), desc: t("גרפים ומגמות חודשיות ושנתיות בזמן אמת", "Графики и тренды в реальном времени", "Real-time monthly & yearly charts"), iconBg: "bg-blue-100 dark:bg-blue-900/30", iconColor: "text-blue-600 dark:text-blue-400", cardBorder: "border-blue-100 dark:border-blue-900/40" },
+    { icon: Target, title: t("יעדי חיסכון", "Цели накопления", "Savings Goals"), desc: t("הגדר יעדים ועקוב אחר ההתקדמות שלך", "Ставьте цели и следите за прогрессом", "Set goals and track your progress"), iconBg: "bg-green-100 dark:bg-green-900/30", iconColor: "text-green-600 dark:text-green-400", cardBorder: "border-green-100 dark:border-green-900/40" },
+    { icon: Repeat, title: t("תשלומים חוזרים", "Регулярные платежи", "Recurring Payments"), desc: t("ניהול אוטומטי של הכנסות והוצאות קבועות", "Авто-управление постоянными расходами", "Auto-manage regular income & expenses"), iconBg: "bg-purple-100 dark:bg-purple-900/30", iconColor: "text-purple-600 dark:text-purple-400", cardBorder: "border-purple-100 dark:border-purple-900/40" },
+    { icon: Calculator, title: t("מחשבון השקעות", "Инвестиционный калькулятор", "Investment Calculator"), desc: t("חשב תשואות עם ריבית דריבית", "Считайте доходность с compound interest", "Calculate compound interest returns"), iconBg: "bg-orange-100 dark:bg-orange-900/30", iconColor: "text-orange-600 dark:text-orange-400", cardBorder: "border-orange-100 dark:border-orange-900/40" },
+    { icon: Wallet, title: t("ניהול מרובה מטבעות", "Мультивалютный учёт", "Multi-Currency"), desc: t("עבוד עם שקל, דולר ויורו", "Работайте с ILS, USD и EUR", "Work with ILS, USD and EUR"), iconBg: "bg-cyan-100 dark:bg-cyan-900/30", iconColor: "text-cyan-600 dark:text-cyan-400", cardBorder: "border-cyan-100 dark:border-cyan-900/40" },
+    { icon: FileText, title: t("חשבוניות וייצוא", "Счета и экспорт", "Invoices & Export"), desc: t("ייצא CSV ושלח חשבוניות במייל", "Экспорт CSV и отправка счетов", "Export CSV and email invoices"), iconBg: "bg-rose-100 dark:bg-rose-900/30", iconColor: "text-rose-600 dark:text-rose-400", cardBorder: "border-rose-100 dark:border-rose-900/40" },
   ];
 
   const steps = [
-    { num: "1", title: t("הירשם", "Зарегистрируйтесь", "Sign Up"), desc: t("30 שניות בלבד, ללא כרטיס אשראי", "30 секунд, без кредитной карты", "30 seconds, no credit card needed") },
-    { num: "2", title: t("הזן עסקאות", "Добавьте транзакции", "Add Transactions"), desc: t("הכנסות, הוצאות ויעדים בלחיצה אחת", "Доходы, расходы и цели в один клик", "Income, expenses and goals in one click") },
-    { num: "3", title: t("קבל תובנות", "Получите аналитику", "Get Insights"), desc: t("ראה לאן הכסף הולך ואיך לחסוך יותר", "Узнайте, куда уходят деньги", "See where money goes and save more") },
+    { num: "1", title: t("הירשם", "Зарегистрируйтесь", "Sign Up"), desc: t("30 שניות בלבד, ללא כרטיס אשראי", "30 секунд, без кредитной карты", "30 seconds, no credit card needed"), bg: "bg-blue-500", shadow: "shadow-blue-200 dark:shadow-blue-900/50" },
+    { num: "2", title: t("הזן עסקאות", "Добавьте транзакции", "Add Transactions"), desc: t("הכנסות, הוצאות ויעדים בלחיצה אחת", "Доходы, расходы и цели в один клик", "Income, expenses and goals in one click"), bg: "bg-purple-500", shadow: "shadow-purple-200 dark:shadow-purple-900/50" },
+    { num: "3", title: t("קבל תובנות", "Получите аналитику", "Get Insights"), desc: t("ראה לאן הכסף הולך ואיך לחסוך יותר", "Узнайте, куда уходят деньги", "See where money goes and save more"), bg: "bg-green-500", shadow: "shadow-green-200 dark:shadow-green-900/50" },
   ];
 
   const testimonials = [
@@ -165,7 +165,7 @@ export default function LandingPage() {
     <div className="min-h-screen bg-background text-foreground" dir={isRtl ? "rtl" : "ltr"}>
 
       {/* ── HEADER ── */}
-      <header className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border">
+      <header className="sticky top-0 z-50 bg-background/95 backdrop-blur border-b border-border shadow-sm">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4 h-16">
           <div className="flex items-center gap-2">
             <TrendingUp className="w-6 h-6 text-primary" />
@@ -188,7 +188,9 @@ export default function LandingPage() {
       </header>
 
       {/* ── 1. HERO ── */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+      <section className="relative overflow-hidden bg-gradient-to-br from-orange-50 via-background to-amber-50 dark:from-orange-950/30 dark:via-background dark:to-amber-950/20">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent pointer-events-none" />
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
             {/* Urgency badge */}
@@ -253,30 +255,31 @@ export default function LandingPage() {
             </CardContent>
           </Card>
         </div>
+      </div>
       </section>
 
       {/* ── 2. SOCIAL PROOF ── */}
-      <section className="bg-muted/40 border-y border-border py-12">
+      <section className="bg-gradient-to-r from-slate-50 via-white to-slate-50 dark:from-slate-900/50 dark:via-background dark:to-slate-900/50 border-y border-border py-12">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           {/* Stats row */}
-          <div className="flex flex-wrap justify-center gap-8 mb-10">
-            <div className="text-center">
-              <p className="text-3xl font-extrabold text-primary">500+</p>
+          <div className="flex flex-wrap justify-center gap-6 mb-10">
+            <div className="text-center bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl px-8 py-4">
+              <p className="text-3xl font-extrabold text-green-600 dark:text-green-400">500+</p>
               <p className="text-sm text-muted-foreground">{t("משתמשים פעילים", "Активных пользователей", "Active users")}</p>
             </div>
-            <div className="text-center">
-              <p className="text-3xl font-extrabold text-primary">4.9</p>
+            <div className="text-center bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-xl px-8 py-4">
+              <p className="text-3xl font-extrabold text-yellow-600 dark:text-yellow-400">4.9</p>
               <div className="flex justify-center gap-0.5 my-0.5">
                 {[1,2,3,4,5].map(i => <Star key={i} className="w-3 h-3 fill-yellow-400 text-yellow-400" />)}
               </div>
               <p className="text-sm text-muted-foreground">{t("דירוג ממוצע", "Средняя оценка", "Average rating")}</p>
             </div>
-            <div className="text-center">
-              <p className="text-3xl font-extrabold text-primary">$0</p>
+            <div className="text-center bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl px-8 py-4">
+              <p className="text-3xl font-extrabold text-blue-600 dark:text-blue-400">$0</p>
               <p className="text-sm text-muted-foreground">{t("לניסיון 7 ימים", "За 7 дней пробного", "For 7-day trial")}</p>
             </div>
-            <div className="text-center">
-              <p className="text-3xl font-extrabold text-primary">3</p>
+            <div className="text-center bg-purple-50 dark:bg-purple-900/20 border border-purple-200 dark:border-purple-800 rounded-xl px-8 py-4">
+              <p className="text-3xl font-extrabold text-purple-600 dark:text-purple-400">3</p>
               <p className="text-sm text-muted-foreground">{t("שפות נתמכות", "Поддерживаемых языка", "Languages supported")}</p>
             </div>
           </div>
@@ -310,10 +313,10 @@ export default function LandingPage() {
         </div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {features.map((f, i) => (
-            <Card key={i} className="border border-border">
+            <Card key={i} className={`border ${f.cardBorder}`}>
               <CardContent className="p-5 space-y-2">
-                <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center mb-3">
-                  <f.icon className="w-5 h-5 text-primary" />
+                <div className={`w-10 h-10 rounded-lg ${f.iconBg} flex items-center justify-center mb-3`}>
+                  <f.icon className={`w-5 h-5 ${f.iconColor}`} />
                 </div>
                 <h3 className="font-semibold text-base">{f.title}</h3>
                 <p className="text-sm text-muted-foreground">{f.desc}</p>
@@ -334,7 +337,7 @@ export default function LandingPage() {
           <div className="grid sm:grid-cols-3 gap-6">
             {steps.map((s, i) => (
               <div key={i} className="text-center space-y-3">
-                <div className="w-12 h-12 rounded-full bg-primary text-primary-foreground font-bold text-xl flex items-center justify-center mx-auto">
+                <div className={`w-14 h-14 rounded-full ${s.bg} text-white font-bold text-xl flex items-center justify-center mx-auto shadow-lg ${s.shadow}`}>
                   {s.num}
                 </div>
                 <h3 className="font-semibold text-lg">{s.title}</h3>
@@ -494,7 +497,9 @@ export default function LandingPage() {
       </section>
 
       {/* ── 7. FINAL CTA ── */}
-      <section className="max-w-3xl mx-auto px-4 sm:px-6 py-20 text-center">
+      <section className="relative overflow-hidden bg-gradient-to-br from-primary/5 via-orange-50 to-amber-50 dark:from-primary/10 dark:via-orange-950/20 dark:to-amber-950/10 border-t border-border">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_var(--tw-gradient-stops))] from-primary/15 via-transparent to-transparent pointer-events-none" />
+      <div className="relative max-w-3xl mx-auto px-4 sm:px-6 py-20 text-center">
         <div className="space-y-6">
           <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-4 py-1.5">
             <Users className="w-4 h-4 text-primary" />
@@ -522,6 +527,7 @@ export default function LandingPage() {
             {t("ללא כרטיס אשראי · ביטול בכל עת · מאובטח עם SSL", "Без карты · Отмена в любой момент · SSL защита", "No credit card · Cancel anytime · SSL secured")}
           </p>
         </div>
+      </div>
       </section>
 
       {/* ── FOOTER ── */}
