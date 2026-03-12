@@ -103,7 +103,6 @@ function FAQItem({ q, a }: { q: string; a: string }) {
 // ── Main Landing Page ─────────────────────────────────────────────────────────
 export default function LandingPage() {
   const { i18n } = useTranslation();
-  const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">("yearly");
   const lang = i18n.language as "he" | "ru" | "en";
   const isHe = lang === "he";
   const isRu = lang === "ru";
@@ -161,7 +160,6 @@ export default function LandingPage() {
 
   const monthlyPrice = PRICING.MONTHLY_PRICE;
   const yearlyPrice = PRICING.YEARLY_PRICE;
-  const effectiveYearlyMonthly = (yearlyPrice / 12).toFixed(1);
 
   return (
     <div className="min-h-screen bg-background text-foreground" dir={isRtl ? "rtl" : "ltr"}>
@@ -356,42 +354,28 @@ export default function LandingPage() {
       </section>
 
       {/* ── 5. PRICING ── */}
-      <section id="pricing" className="max-w-4xl mx-auto px-4 sm:px-6 py-16">
-        <div className="text-center mb-8">
+      <section id="pricing" className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+        <div className="text-center mb-10">
           <h2 className="text-3xl font-bold mb-3">
             {t("מחירים פשוטים ושקופים", "Простые и прозрачные цены", "Simple, transparent pricing")}
           </h2>
           <p className="text-muted-foreground">
             {t("ניסיון חינם 7 ימים — ללא כרטיס אשראי", "7 дней бесплатно — без кредитной карты", "7-day free trial — no credit card")}
           </p>
-          {/* Toggle */}
-          <div className="inline-flex items-center bg-muted rounded-lg p-1 mt-5">
-            <button
-              onClick={() => setBillingCycle("monthly")}
-              className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors ${billingCycle === "monthly" ? "bg-background shadow text-foreground" : "text-muted-foreground"}`}
-            >
-              {t("חודשי", "Ежемесячно", "Monthly")}
-            </button>
-            <button
-              onClick={() => setBillingCycle("yearly")}
-              className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors ${billingCycle === "yearly" ? "bg-background shadow text-foreground" : "text-muted-foreground"}`}
-            >
-              {t("שנתי", "Ежегодно", "Yearly")}
-              <span className="ms-1.5 text-xs bg-primary text-primary-foreground rounded-full px-1.5 py-0.5">
-                -{PRICING.DISCOUNT_PERCENT}%
-              </span>
-            </button>
-          </div>
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
-          {/* Free trial card */}
+        <div className="grid sm:grid-cols-3 gap-6">
+
+          {/* 1. Free trial */}
           <Card className="border border-border">
             <CardContent className="p-6 space-y-4">
-              <h3 className="font-bold text-lg">{t("ניסיון חינם", "Пробный период", "Free Trial")}</h3>
+              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+                {t("ניסיון", "Пробный", "Trial")}
+              </p>
+              <h3 className="font-bold text-xl">{t("חינם", "Бесплатно", "Free")}</h3>
               <div>
                 <span className="text-4xl font-extrabold">$0</span>
-                <span className="text-muted-foreground ms-1">/ {t("7 ימים", "7 дней", "7 days")}</span>
+                <span className="text-muted-foreground ms-1 text-sm">/ {t("7 ימים", "7 дней", "7 days")}</span>
               </div>
               <ul className="space-y-2">
                 {[
@@ -414,30 +398,61 @@ export default function LandingPage() {
             </CardContent>
           </Card>
 
-          {/* Premium card */}
-          <Card className="border-2 border-primary shadow-lg relative">
+          {/* 2. Monthly */}
+          <Card className="border border-border">
+            <CardContent className="p-6 space-y-4">
+              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+                {t("חודשי", "Ежемесячно", "Monthly")}
+              </p>
+              <h3 className="font-bold text-xl">{t("פרמיום", "Премиум", "Premium")}</h3>
+              <div>
+                <span className="text-4xl font-extrabold text-primary">${monthlyPrice}</span>
+                <span className="text-muted-foreground ms-1 text-sm">/ {t("חודש", "мес", "mo")}</span>
+              </div>
+              <ul className="space-y-2">
+                {[
+                  t("עסקאות ללא הגבלה", "Неограниченные транзакции", "Unlimited transactions"),
+                  t("יעדי חיסכון ללא הגבלה", "Неограниченные цели", "Unlimited savings goals"),
+                  t("תשלומים חוזרים", "Регулярные платежи", "Recurring payments"),
+                  t("חשבוניות וייצוא CSV", "Счета и экспорт CSV", "Invoices & CSV export"),
+                  t("לוח Vision Board", "Доска Vision Board", "Vision Board"),
+                ].map((item, i) => (
+                  <li key={i} className="flex items-center gap-2 text-sm">
+                    <Check className="w-4 h-4 text-primary shrink-0" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <Link href="/auth">
+                <Button variant="outline" className="w-full gap-2">
+                  {t("נסה 7 ימים חינם", "7 дней бесплатно", "Try 7 days free")}
+                  <ArrowRight className="w-4 h-4" />
+                </Button>
+              </Link>
+            </CardContent>
+          </Card>
+
+          {/* 3. Yearly — most popular */}
+          <Card className="border-2 border-primary shadow-xl relative">
             <div className="absolute -top-3 start-1/2 -translate-x-1/2 rtl:translate-x-1/2">
               <span className="bg-primary text-primary-foreground text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap">
-                {t("הכי פופולרי", "Самый популярный", "Most Popular")}
+                {t("הכי משתלם", "Выгоднее всего", "Best Value")}
               </span>
             </div>
             <CardContent className="p-6 space-y-4">
-              <h3 className="font-bold text-lg">{t("פרמיום", "Премиум", "Premium")}</h3>
+              <p className="text-xs font-semibold text-primary uppercase tracking-wide">
+                {t("שנתי", "Ежегодно", "Yearly")}
+                <span className="ms-2 bg-primary/10 text-primary rounded px-1.5 py-0.5 text-xs">
+                  -{PRICING.DISCOUNT_PERCENT}%
+                </span>
+              </p>
+              <h3 className="font-bold text-xl">{t("פרמיום שנתי", "Годовой премиум", "Annual Premium")}</h3>
               <div>
-                {billingCycle === "yearly" ? (
-                  <>
-                    <span className="text-4xl font-extrabold text-primary">${effectiveYearlyMonthly}</span>
-                    <span className="text-muted-foreground ms-1">/ {t("חודש", "мес", "mo")}</span>
-                    <p className="text-xs text-muted-foreground mt-0.5">
-                      ${yearlyPrice} {t("לשנה", "в год", "per year")} · {t(`חיסכון $${PRICING.YEARLY_SAVINGS}`, `Экономия $${PRICING.YEARLY_SAVINGS}`, `Save $${PRICING.YEARLY_SAVINGS}`)}
-                    </p>
-                  </>
-                ) : (
-                  <>
-                    <span className="text-4xl font-extrabold text-primary">${monthlyPrice}</span>
-                    <span className="text-muted-foreground ms-1">/ {t("חודש", "мес", "mo")}</span>
-                  </>
-                )}
+                <span className="text-4xl font-extrabold text-primary">${yearlyPrice}</span>
+                <span className="text-muted-foreground ms-1 text-sm">/ {t("שנה", "год", "year")}</span>
+                <p className="text-xs text-muted-foreground mt-1">
+                  ≈ ${(yearlyPrice / 12).toFixed(1)} / {t("חודש", "мес", "mo")} · {t(`חיסכון $${PRICING.YEARLY_SAVINGS}`, `Экономия $${PRICING.YEARLY_SAVINGS}`, `Save $${PRICING.YEARLY_SAVINGS}`)}
+                </p>
               </div>
               <ul className="space-y-2">
                 {[
@@ -456,12 +471,13 @@ export default function LandingPage() {
               </ul>
               <Link href="/auth">
                 <Button className="w-full gap-2">
-                  {t("התחל ניסיון חינם", "Начать пробный период", "Start free trial")}
+                  {t("נסה 7 ימים חינם", "7 дней бесплатно", "Try 7 days free")}
                   <ArrowRight className="w-4 h-4" />
                 </Button>
               </Link>
             </CardContent>
           </Card>
+
         </div>
       </section>
 
