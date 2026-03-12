@@ -1,0 +1,56 @@
+
+הקוד המתוקן — 3 שינויים מיידיים
+שינוי 1: Headline חדש שמדבר לקהל
+ב-landing-page.tsx החלף את ה-h1:
+
+tsx
+<h1 className="text-4xl sm:text-5xl font-extrabold leading-tight">
+  {t(
+    <>גן, חוגים, משכנתה —<br/><span className="text-primary">ועדיין לא יודע לאן הלכה המשכורת?</span></>,
+    <>Детский сад, кружки, ипотека —<br/><span className="text-primary">и всё равно непонятно, куда ушли деньги?</span></>,
+    <>Daycare, activities, mortgage —<br/><span className="text-primary">still wondering where the money went?</span></>
+  )}
+</h1>
+ואת ה-subheadline:
+
+tsx
+<p className="text-lg text-muted-foreground">
+  {t(
+    "SmartBudget נותן להורים עם ילדים קטנים תמונה ברורה של הכסף — ועוזר לחסוך יותר כל חודש.",
+    "SmartBudget даёт родителям с маленькими детьми чёткую картину финансов — и помогает экономить больше каждый месяц.",
+    "SmartBudget gives parents with young kids a clear picture of their money — and helps save more every month."
+  )}
+</p>
+שינוי 2: הסר urgency מזויף — מסוכן לאמינות
+מחק את הבלוק הזה לחלוטין:
+
+tsx
+// DELETE THIS ENTIRE BLOCK:
+<div className="inline-flex items-center gap-2 bg-orange-50 ...">
+  <Clock className="w-4 h-4 text-orange-600" />
+  <span>...ההצעה מסתיימת ב-48 שעות...</span>
+</div>
+החלף ב:
+
+tsx
+<div className="inline-flex items-center gap-2 bg-green-50 dark:bg-green-900/20 border border-green-300 dark:border-green-700 rounded-full px-4 py-1.5">
+  <Check className="w-4 h-4 text-green-600 dark:text-green-400" />
+  <span className="text-sm font-semibold text-green-700 dark:text-green-400">
+    {t("ניסיון חינם 7 ימים · ללא כרטיס אשראי", "7 дней бесплатно · без карты", "7-day free trial · no credit card")}
+  </span>
+</div>
+שינוי 3: Social proof — תהיה כנה
+החלף את המספרים הלא אמיתיים בגישה שעובדת לסטארטאפ חדש:
+
+tsx
+// במקום "500+ משתמשים" — שנה ל:
+<div className="text-center bg-green-50 ... rounded-xl px-8 py-4">
+  <p className="text-3xl font-extrabold text-green-600">חדש</p>
+  <p className="text-sm text-muted-foreground">
+    {t("הצטרף ראשון", "Будь первым", "Be an early adopter")}
+  </p>
+</div>
+ואת ה-testimonials — עדיף להסיר לגמרי עד שיש אמיתיים, או לשנות ל:
+
+tsx
+// הסר testimonials או שנה ל"beta testers" אמיתיים שאתה מכיר

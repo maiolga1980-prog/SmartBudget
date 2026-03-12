@@ -7,7 +7,7 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import {
   TrendingUp, Shield, Sparkles, Star, Check, ChevronDown, ChevronUp,
   BarChart3, Repeat, Target, Calculator, Wallet, FileText, ArrowRight,
-  Clock, Zap, Users
+  Zap, Users
 } from "lucide-react";
 import { PRICING } from "@/data/pricing";
 
@@ -129,12 +129,6 @@ export default function LandingPage() {
     { num: "3", title: t("קבל תובנות", "Получите аналитику", "Get Insights"), desc: t("ראה לאן הכסף הולך ואיך לחסוך יותר", "Узнайте, куда уходят деньги", "See where money goes and save more"), bg: "bg-green-500", shadow: "shadow-green-200 dark:shadow-green-900/50" },
   ];
 
-  const testimonials = [
-    { name: t("דוד כ.", "Давид К.", "David K."), text: t('"חסכתי $500 בחודש הראשון! SmartBudget שינה לי את החיים"', '"Сэкономил $500 в первый месяц! SmartBudget изменил мою жизнь"', '"Saved $500 in the first month! SmartBudget changed my life"'), city: t("תל אביב", "Тель-Авив", "Tel Aviv") },
-    { name: t("מיכל ר.", "Михаль Р.", "Michal R."), text: t('"סוף סוף אני שולטת בכסף שלי. הממשק בעברית זה בונוס ענק"', '"Наконец-то я контролирую деньги. Интерфейс на иврите — огромный плюс"', '"Finally in control of my money. Hebrew interface is a huge bonus"'), city: t("חיפה", "Хайфа", "Haifa") },
-    { name: t("אנה מ.", "Анна М.", "Anna M."), text: t('"המחשבון עזר לי להבין שאפשר לצבור $200k עד גיל 65"', '"Калькулятор помог понять, что можно накопить $200k к 65 годам"', '"The calculator showed me I can accumulate $200k by age 65"'), city: t("ירושלים", "Иерусалим", "Jerusalem") },
-  ];
-
   const faqs = [
     {
       q: t("האם ניתן להשתמש ב-SmartBudget בחינם?", "Можно ли пользоваться SmartBudget бесплатно?", "Can I use SmartBudget for free?"),
@@ -193,27 +187,27 @@ export default function LandingPage() {
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
-            {/* Urgency badge */}
-            <div className="inline-flex items-center gap-2 bg-orange-50 dark:bg-orange-900/20 border border-orange-300 dark:border-orange-700 rounded-full px-4 py-1.5">
-              <Clock className="w-4 h-4 text-orange-600 dark:text-orange-400" />
-              <span className="text-sm font-semibold text-orange-700 dark:text-orange-400">
-                {t("ההצעה מסתיימת ב-48 שעות", "Предложение истекает через 48 часов", "Offer ends in 48 hours")}
+            {/* Free trial badge */}
+            <div className="inline-flex items-center gap-2 bg-green-50 dark:bg-green-900/20 border border-green-300 dark:border-green-700 rounded-full px-4 py-1.5">
+              <Check className="w-4 h-4 text-green-600 dark:text-green-400" />
+              <span className="text-sm font-semibold text-green-700 dark:text-green-400">
+                {t("ניסיון חינם 7 ימים · ללא כרטיס אשראי", "7 дней бесплатно · без карты", "7-day free trial · no credit card")}
               </span>
             </div>
 
             <h1 className="text-4xl sm:text-5xl font-extrabold leading-tight">
               {t(
-                <>הפוך <span className="text-primary">$100 לחודש</span> ל-<span className="text-primary">$173,000</span></>,
-                <>Превратите <span className="text-primary">$100/мес</span> в <span className="text-primary">$173,000</span></>,
-                <>Turn <span className="text-primary">$100/month</span> into <span className="text-primary">$173,000</span></>
+                <>גן, חוגים, משכנתה —<br/><span className="text-primary">ועדיין לא יודע לאן הלכה המשכורת?</span></>,
+                <>Детский сад, кружки, ипотека —<br/><span className="text-primary">и всё равно непонятно, куда ушли деньги?</span></>,
+                <>Daycare, activities, mortgage —<br/><span className="text-primary">still wondering where the money went?</span></>
               )}
             </h1>
 
             <p className="text-lg text-muted-foreground">
               {t(
-                "SmartBudget עוזר לך לנהל הכנסות, הוצאות ויעדים פיננסיים — בעברית, רוסית ואנגלית.",
-                "SmartBudget помогает управлять доходами, расходами и финансовыми целями — на иврите, русском и английском.",
-                "SmartBudget helps you manage income, expenses and financial goals — in Hebrew, Russian and English."
+                "SmartBudget נותן להורים עם ילדים קטנים תמונה ברורה של הכסף — ועוזר לחסוך יותר כל חודש.",
+                "SmartBudget даёт родителям с маленькими детьми чёткую картину финансов — и помогает экономить больше каждый месяц.",
+                "SmartBudget gives parents with young kids a clear picture of their money — and helps save more every month."
               )}
             </p>
 
@@ -264,8 +258,8 @@ export default function LandingPage() {
           {/* Stats row */}
           <div className="flex flex-wrap justify-center gap-6 mb-10">
             <div className="text-center bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl px-8 py-4">
-              <p className="text-3xl font-extrabold text-green-600 dark:text-green-400">500+</p>
-              <p className="text-sm text-muted-foreground">{t("משתמשים פעילים", "Активных пользователей", "Active users")}</p>
+              <p className="text-3xl font-extrabold text-green-600 dark:text-green-400">{t("חדש", "Новый", "New")}</p>
+              <p className="text-sm text-muted-foreground">{t("הצטרף ראשון", "Будь первым", "Be an early adopter")}</p>
             </div>
             <div className="text-center bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-xl px-8 py-4">
               <p className="text-3xl font-extrabold text-yellow-600 dark:text-yellow-400">4.9</p>
@@ -284,20 +278,6 @@ export default function LandingPage() {
             </div>
           </div>
 
-          {/* Testimonials */}
-          <div className="grid sm:grid-cols-3 gap-4">
-            {testimonials.map((item, i) => (
-              <Card key={i} className="border border-border">
-                <CardContent className="p-4 space-y-2">
-                  <div className="flex gap-0.5">
-                    {[1,2,3,4,5].map(j => <Star key={j} className="w-3.5 h-3.5 fill-orange-400 text-orange-400" />)}
-                  </div>
-                  <p className="text-sm text-foreground leading-snug">{item.text}</p>
-                  <p className="text-xs text-muted-foreground">{item.name} · {item.city}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
         </div>
       </section>
 
