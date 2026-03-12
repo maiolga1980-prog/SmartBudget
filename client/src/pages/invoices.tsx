@@ -13,7 +13,7 @@ import { apiRequest } from "@/lib/queryClient";
 import {
   Download, FileImage, FileText, PackageOpen,
   Calendar, Receipt, Briefcase, Building2,
-  CheckCircle2, Circle, AlertCircle, ChevronDown, ChevronUp, Mail, Send, Loader2
+  AlertCircle, ChevronDown, Mail, Send, Loader2
 } from "lucide-react";
 import { format } from "date-fns";
 import { he, enUS, ru } from "date-fns/locale";
@@ -29,13 +29,6 @@ interface AttachmentData {
   size: number;
 }
 
-interface DocItem {
-  id: string;
-  label: string;
-  freq: string;
-  tip: string;
-}
-
 export default function Invoices() {
   const { i18n } = useTranslation();
   const { toast } = useToast();
@@ -43,8 +36,6 @@ export default function Invoices() {
   const [selectedYear, setSelectedYear] = useState<string>(new Date().getFullYear().toString());
   const [downloading, setDownloading] = useState(false);
   const [employmentType, setEmploymentType] = useState<EmploymentType>(null);
-  const [showChecklist, setShowChecklist] = useState(true);
-  const [checkedDocs, setCheckedDocs] = useState<Set<string>>(new Set());
   const [showEmailDialog, setShowEmailDialog] = useState(false);
   const [emailAddress, setEmailAddress] = useState('');
   const [sendingEmail, setSendingEmail] = useState(false);
@@ -60,101 +51,12 @@ export default function Invoices() {
   useEffect(() => {
     const saved = localStorage.getItem('smartbudget_employment_type') as EmploymentType;
     if (saved) setEmploymentType(saved);
-    const savedChecked = localStorage.getItem('smartbudget_checked_docs');
-    if (savedChecked) setCheckedDocs(new Set(JSON.parse(savedChecked)));
   }, []);
 
   const saveEmploymentType = (type: EmploymentType) => {
     setEmploymentType(type);
     if (type) localStorage.setItem('smartbudget_employment_type', type);
   };
-
-  const toggleDoc = (id: string) => {
-    setCheckedDocs(prev => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id); else next.add(id);
-      localStorage.setItem('smartbudget_checked_docs', JSON.stringify([...next]));
-      return next;
-    });
-  };
-
-  // Document checklist by employment type
-  const employeeDocs: DocItem[] = [
-    {
-      id: 'payslip',
-      label: tr('תלוש שכר חודשי', 'Monthly Pay Slip', 'Ежемесячный расчетный листок'),
-      freq: tr('כל חודש', 'Monthly', 'Ежемесячно'),
-      tip: tr('קבלי מהמעסיק ועלי לאפליקציה', 'Get from employer and upload', 'Получите от работодателя и загрузите'),
-    },
-    {
-      id: 'form106',
-      label: tr('טופס 106 (שנתי)', 'Form 106 (Annual)', 'Форма 106 (Годовая)'),
-      freq: tr('פעם בשנה', 'Annual', 'Ежегодно'),
-      tip: tr('מונפק ע"י המעסיק בסוף שנה', 'Issued by employer at year end', 'Выдается работодателем в конце года'),
-    },
-    {
-      id: 'bituach',
-      label: tr('אישור ביטוח לאומי', 'National Insurance Certificate', 'Справка о соц. страховании'),
-      freq: tr('פעם בשנה', 'Annual', 'Ежегодно'),
-      tip: tr('מהאתר של ביטוח לאומי', 'From National Insurance website', 'С сайта национального страхования'),
-    },
-    {
-      id: 'pension',
-      label: tr('דוח קרן פנסיה', 'Pension Fund Report', 'Отчет пенсионного фонда'),
-      freq: tr('פעם בשנה', 'Annual', 'Ежегодно'),
-      tip: tr('מקרן הפנסיה שלך', 'From your pension fund', 'От вашего пенсионного фонда'),
-    },
-    {
-      id: 'tax_return_emp',
-      label: tr('החזר מס (אם רלוונטי)', 'Tax Return (if applicable)', 'Налоговый возврат (при необходимости)'),
-      freq: tr('פעם בשנה', 'Annual', 'Ежегодно'),
-      tip: tr('אם שילמת מס עודף', 'If you overpaid taxes', 'Если переплатили налог'),
-    },
-  ];
-
-  const selfEmployedDocs: DocItem[] = [
-    {
-      id: 'sales_invoices',
-      label: tr('חשבוניות מס ממכירות/שירותים', 'Tax Invoices from Sales/Services', 'Налоговые счета с продаж'),
-      freq: tr('שוטף', 'Ongoing', 'Постоянно'),
-      tip: tr('כל חשבונית שהוצאת ללקוח', 'Every invoice you issued to a client', 'Каждый счет, выставленный клиенту'),
-    },
-    {
-      id: 'expense_receipts',
-      label: tr('קבלות הוצאות עסקיות', 'Business Expense Receipts', 'Квитанции деловых расходов'),
-      freq: tr('שוטף', 'Ongoing', 'Постоянно'),
-      tip: tr('ציוד, שכירות, תחבורה, תוכנות...', 'Equipment, rent, transport, software...', 'Оборудование, аренда, транспорт...'),
-    },
-    {
-      id: 'vat_report',
-      label: tr('דוח מע"מ', 'VAT Report', 'Отчет НДС'),
-      freq: tr('דו-חודשי', 'Bi-monthly', 'Раз в два месяца'),
-      tip: tr('הגשה לרשות המסים כל חודשיים', 'Submit to tax authority every 2 months', 'Подача в налоговую каждые 2 месяца'),
-    },
-    {
-      id: 'advance_tax',
-      label: tr('מקדמות מס הכנסה', 'Income Tax Advances', 'Авансы подоходного налога'),
-      freq: tr('חודשי', 'Monthly', 'Ежемесячно'),
-      tip: tr('תשלום חודשי לרשות המסים', 'Monthly payment to tax authority', 'Ежемесячный платеж в налоговую'),
-    },
-    {
-      id: 'bituach_le',
-      label: tr('תשלום ביטוח לאומי', 'National Insurance Payment', 'Взносы соц. страхования'),
-      freq: tr('חודשי', 'Monthly', 'Ежемесячно'),
-      tip: tr('עצמאים משלמים ישירות לביטוח לאומי', 'Self-employed pay directly to NI', 'Самозанятые платят напрямую'),
-    },
-    {
-      id: 'annual_report',
-      label: tr('דוח שנתי למס הכנסה', 'Annual Tax Report', 'Годовой налоговый отчет'),
-      freq: tr('פעם בשנה', 'Annual', 'Ежегодно'),
-      tip: tr('הגשה עד 30 באפריל', 'Submit by April 30', 'Подача до 30 апреля'),
-    },
-  ];
-
-  const currentDocs = employmentType === 'employee' ? employeeDocs
-    : employmentType === 'self_employed' ? selfEmployedDocs : [];
-
-  const checkedCount = currentDocs.filter(d => checkedDocs.has(d.id)).length;
 
   // Transactions with attachments
   const txWithAttachments = (transactions || []).filter(tx => {
@@ -298,67 +200,6 @@ export default function Invoices() {
         </Card>
       )}
 
-      {/* Tax document checklist */}
-      {employmentType && (
-        <Card>
-          <CardHeader className="pb-2">
-            <div className="flex items-center justify-between flex-wrap gap-2">
-              <CardTitle className="text-base flex items-center gap-2">
-                {employmentType === 'employee'
-                  ? <Building2 className="w-5 h-5 text-blue-500" />
-                  : <Briefcase className="w-5 h-5 text-orange-500" />}
-                {employmentType === 'employee'
-                  ? tr('רשימת מסמכים - שכיר/ה', 'Documents Checklist - Employee', 'Список документов - Сотрудник')
-                  : tr('רשימת מסמכים - עצמאי/ת', 'Documents Checklist - Self-Employed', 'Список документов - Самозанятый')}
-                <span className="text-sm font-normal text-muted-foreground">
-                  ({checkedCount}/{currentDocs.length})
-                </span>
-              </CardTitle>
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => saveEmploymentType(null)}
-                  className="text-xs text-muted-foreground hover:text-foreground underline"
-                >
-                  {tr('שנה סוג', 'Change type', 'Изменить тип')}
-                </button>
-                <Button size="icon" variant="ghost" onClick={() => setShowChecklist(p => !p)}>
-                  {showChecklist ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                </Button>
-              </div>
-            </div>
-          </CardHeader>
-          {showChecklist && (
-            <CardContent className="space-y-2">
-              {currentDocs.map(doc => (
-                <button
-                  key={doc.id}
-                  onClick={() => toggleDoc(doc.id)}
-                  className="w-full flex items-start gap-3 p-3 rounded-lg hover-elevate transition-colors text-start"
-                >
-                  {checkedDocs.has(doc.id)
-                    ? <CheckCircle2 className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-                    : <Circle className="w-5 h-5 text-muted-foreground shrink-0 mt-0.5" />}
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className={`font-medium text-sm ${checkedDocs.has(doc.id) ? 'line-through text-muted-foreground' : ''}`}>
-                        {doc.label}
-                      </span>
-                      <span className="text-xs bg-muted px-2 py-0.5 rounded-full text-muted-foreground">{doc.freq}</span>
-                    </div>
-                    <p className="text-xs text-muted-foreground mt-0.5">{doc.tip}</p>
-                  </div>
-                </button>
-              ))}
-              {checkedCount === currentDocs.length && currentDocs.length > 0 && (
-                <div className="flex items-center gap-2 p-3 bg-green-50 dark:bg-green-900/20 rounded-lg text-green-700 dark:text-green-400 text-sm font-medium">
-                  <CheckCircle2 className="w-4 h-4" />
-                  {tr('כל המסמכים הועלו!', 'All documents uploaded!', 'Все документы загружены!')}
-                </div>
-              )}
-            </CardContent>
-          )}
-        </Card>
-      )}
 
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
