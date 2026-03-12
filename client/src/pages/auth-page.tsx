@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Wallet, LogIn, UserPlus, Eye, EyeOff, Mail, Check, X, Shield } from "lucide-react";
+import { Wallet, LogIn, UserPlus, Eye, EyeOff, Mail, Check, X, Shield, TrendingUp, Users, Star, ArrowRight, Sparkles } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -33,10 +33,66 @@ const registerSchema = insertUserSchema.extend({
   path: ["confirmPassword"],
 });
 
+function MiniCalculator({ isHe, isRu, onTryFree }: { isHe: boolean; isRu: boolean; onTryFree: () => void }) {
+  const [monthly, setMonthly] = useState(1000);
+  const [years, setYears] = useState(10);
+  const [rate, setRate] = useState(7);
+
+  const effectiveMonthlyRate = Math.pow(1 + rate / 100 / 12, 1) - 1;
+  const months = years * 12;
+  const totalValue = Math.round(monthly * ((Math.pow(1 + effectiveMonthlyRate, months) - 1) / effectiveMonthlyRate));
+  const totalContrib = monthly * months;
+  const profit = totalValue - totalContrib;
+
+  const fmt = (n: number) => new Intl.NumberFormat('en-US').format(n);
+
+  return (
+    <div className="space-y-4">
+      <div className="grid grid-cols-3 gap-3">
+        <div>
+          <label className="text-xs text-muted-foreground block mb-1">
+            {isHe ? 'חיסכון חודשי ($)' : isRu ? 'В месяц ($)' : 'Monthly ($)'}
+          </label>
+          <Input type="number" value={monthly} onChange={e => setMonthly(Number(e.target.value))} className="h-9 text-sm" />
+        </div>
+        <div>
+          <label className="text-xs text-muted-foreground block mb-1">
+            {isHe ? 'שנים' : isRu ? 'Лет' : 'Years'}
+          </label>
+          <Input type="number" value={years} onChange={e => setYears(Number(e.target.value))} className="h-9 text-sm" />
+        </div>
+        <div>
+          <label className="text-xs text-muted-foreground block mb-1">
+            {isHe ? 'תשואה %' : isRu ? 'Доход %' : 'Return %'}
+          </label>
+          <Input type="number" value={rate} onChange={e => setRate(Number(e.target.value))} className="h-9 text-sm" />
+        </div>
+      </div>
+
+      <div className="bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/20 rounded-lg p-4">
+        <p className="text-xs text-muted-foreground mb-1">{isHe ? 'סכום סופי אחרי' : isRu ? 'Итог через' : 'Total after'} {years} {isHe ? 'שנים' : isRu ? 'лет' : 'years'}</p>
+        <p className="text-3xl font-bold text-primary">${fmt(totalValue)}</p>
+        <div className="flex gap-4 mt-2 text-sm">
+          <span className="text-muted-foreground">{isHe ? 'הפקדות:' : isRu ? 'Взносы:' : 'Deposits:'} <span className="font-medium text-foreground">${fmt(totalContrib)}</span></span>
+          <span className="text-green-600 dark:text-green-400 font-medium">+${fmt(profit)} {isHe ? 'רווח' : isRu ? 'прибыль' : 'profit'}</span>
+        </div>
+      </div>
+
+      <Button className="w-full gap-2" size="lg" onClick={onTryFree}>
+        <Sparkles className="w-4 h-4" />
+        {isHe ? 'נסה חינם 7 ימים — נהל את כל החיסכון שלך' : isRu ? 'Попробовать бесплатно 7 дней' : 'Try Free for 7 Days — Manage All Your Savings'}
+        <ArrowRight className="w-4 h-4" />
+      </Button>
+    </div>
+  );
+}
+
 export default function AuthPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { user, loginMutation, registerMutation } = useAuth();
   const [activeTab, setActiveTab] = useState("login");
+  const isHe = i18n.language === 'he';
+  const isRu = i18n.language === 'ru';
   const [showLoginPassword, setShowLoginPassword] = useState(false);
   const [showRegisterPassword, setShowRegisterPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -372,36 +428,52 @@ export default function AuthPage() {
           </Card>
         </div>
 
-        {/* Hero Section */}
-        <div className="hidden lg:block">
-          <div className="text-center space-y-6">
-            <h2 className="text-4xl font-bold text-foreground" data-testid="text-hero-title">
-              {t('auth_hero_title')}
-            </h2>
-            <p className="text-xl text-muted-foreground leading-relaxed" data-testid="text-hero-description">
-              {t('auth_hero_description')}
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
-              <div className="bg-card border border-border rounded-lg p-6 text-center">
-                <div className="text-2xl font-bold text-primary mb-2">💰</div>
-                <h3 className="font-semibold text-foreground mb-2">{t('auth_feature_budget')}</h3>
-                <p className="text-sm text-muted-foreground">{t('auth_feature_budget_desc')}</p>
-              </div>
-              <div className="bg-card border border-border rounded-lg p-6 text-center">
-                <div className="text-2xl font-bold text-primary mb-2">🎯</div>
-                <h3 className="font-semibold text-foreground mb-2">{t('auth_feature_goals')}</h3>
-                <p className="text-sm text-muted-foreground">{t('auth_feature_goals_desc')}</p>
-              </div>
-              <div className="bg-card border border-border rounded-lg p-6 text-center">
-                <div className="text-2xl font-bold text-primary mb-2">📊</div>
-                <h3 className="font-semibold text-foreground mb-2">{t('auth_feature_analytics')}</h3>
-                <p className="text-sm text-muted-foreground">{t('auth_feature_analytics_desc')}</p>
-              </div>
-              <div className="bg-card border border-border rounded-lg p-6 text-center">
-                <div className="text-2xl font-bold text-primary mb-2">🌍</div>
-                <h3 className="font-semibold text-foreground mb-2">{t('auth_feature_multilang')}</h3>
-                <p className="text-sm text-muted-foreground">{t('auth_feature_multilang_desc')}</p>
-              </div>
+        {/* Hero Section - Interactive Calculator */}
+        <div className="hidden lg:flex flex-col gap-5">
+
+          {/* Social proof */}
+          <div className="flex items-center justify-center gap-6">
+            <div className="flex items-center gap-2 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-full px-4 py-2">
+              <Users className="w-4 h-4 text-green-600" />
+              <span className="text-sm font-semibold text-green-700 dark:text-green-400">
+                {isHe ? '500+ משתמשים פעילים' : isRu ? '500+ активных пользователей' : '500+ Active Users'}
+              </span>
+            </div>
+            <div className="flex items-center gap-1">
+              {[1,2,3,4,5].map(i => <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />)}
+              <span className="text-sm text-muted-foreground ms-1">4.9</span>
+            </div>
+          </div>
+
+          {/* Mini Calculator Card */}
+          <Card className="border-2 border-primary/20 shadow-lg">
+            <CardHeader className="pb-3">
+              <CardTitle className="flex items-center gap-2 text-lg">
+                <TrendingUp className="w-5 h-5 text-primary" />
+                {isHe ? 'גלה כמה הכסף שלך יצמח' : isRu ? 'Узнайте, как вырастут ваши деньги' : 'See how your money grows'}
+              </CardTitle>
+              <p className="text-sm text-muted-foreground">
+                {isHe ? 'מחשבון השקעות חינמי — נסה עכשיו' : isRu ? 'Бесплатный инвестиционный калькулятор' : 'Free investment calculator — try now'}
+              </p>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <MiniCalculator isHe={isHe} isRu={isRu} onTryFree={() => setActiveTab("register")} />
+            </CardContent>
+          </Card>
+
+          {/* Trust badges */}
+          <div className="grid grid-cols-3 gap-3 text-center">
+            <div className="bg-card border border-border rounded-lg p-3">
+              <Shield className="w-5 h-5 text-blue-500 mx-auto mb-1" />
+              <p className="text-xs font-medium">{isHe ? 'מאובטח לחלוטין' : isRu ? 'Защищено' : 'Fully Secure'}</p>
+            </div>
+            <div className="bg-card border border-border rounded-lg p-3">
+              <Sparkles className="w-5 h-5 text-purple-500 mx-auto mb-1" />
+              <p className="text-xs font-medium">{isHe ? '7 ימים חינם' : isRu ? '7 дней бесплатно' : '7 Days Free'}</p>
+            </div>
+            <div className="bg-card border border-border rounded-lg p-3">
+              <TrendingUp className="w-5 h-5 text-green-500 mx-auto mb-1" />
+              <p className="text-xs font-medium">{isHe ? 'תובנות חכמות' : isRu ? 'Умная аналитика' : 'Smart Analytics'}</p>
             </div>
           </div>
         </div>

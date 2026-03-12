@@ -24,7 +24,7 @@ interface YearlyData {
 }
 
 export default function Calculator() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { toast } = useToast();
   const [initialInvestment, setInitialInvestment] = useState<number | string>(10000);
   const [monthlyInvestment, setMonthlyInvestment] = useState<number | string>(1000);
@@ -582,6 +582,88 @@ export default function Calculator() {
                   <Download className="w-4 h-4 ltr:mr-2 rtl:ml-2" />
                   {t('calculator.export_pdf')}
                 </Button>
+              </div>
+            </CardContent>
+          </Card>
+        )}
+
+        {/* Share + Try Free CTA */}
+        {results && finalResults && (
+          <Card className="border-2 border-primary/30 bg-gradient-to-br from-primary/5 to-primary/10">
+            <CardContent className="p-6">
+              <div className="text-center space-y-4">
+                <div className="flex items-center justify-center gap-2">
+                  <Sparkles className="w-5 h-5 text-primary" />
+                  <h3 className="font-bold text-lg">
+                    {i18n.language === 'he'
+                      ? 'שתפי את התוצאות וניהלי את הכסף שלך'
+                      : i18n.language === 'ru'
+                      ? 'Поделитесь результатами и управляйте деньгами'
+                      : 'Share your results & start managing your money'}
+                  </h3>
+                </div>
+
+                {/* Share buttons */}
+                <div className="flex flex-wrap justify-center gap-3">
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      const msg = i18n.language === 'he'
+                        ? `חישבתי שאם אחסוך כל חודש אגיע ל-$${formatCurrency(finalResults.totalValue)} תוך ${periodYears} שנים! נסי גם: https://smartbudgetglobal.com`
+                        : i18n.language === 'ru'
+                        ? `Я посчитал(а): через ${periodYears} лет накоплю $${formatCurrency(finalResults.totalValue)}! Попробуй: https://smartbudgetglobal.com`
+                        : `I calculated that in ${periodYears} years I'll reach $${formatCurrency(finalResults.totalValue)}! Try it: https://smartbudgetglobal.com`;
+                      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+                    }}
+                    className="gap-2 border-green-500 text-green-700 dark:text-green-400"
+                    data-testid="button-share-whatsapp"
+                  >
+                    <svg viewBox="0 0 24 24" className="w-4 h-4 fill-green-500"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.124.555 4.122 1.528 5.857L.057 23.882a.5.5 0 00.61.61l6.025-1.471A11.935 11.935 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22a9.956 9.956 0 01-5.073-1.39l-.363-.217-3.773.921.938-3.676-.236-.376A9.955 9.955 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+                    WhatsApp
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      const url = 'https://smartbudgetglobal.com';
+                      const text = i18n.language === 'he'
+                        ? `SmartBudget - מחשבון השקעות חינמי שיראה לך איך הכסף שלך יגדל!`
+                        : 'SmartBudget - Free Investment Calculator';
+                      window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}&quote=${encodeURIComponent(text)}`, '_blank');
+                    }}
+                    className="gap-2 border-blue-500 text-blue-700 dark:text-blue-400"
+                    data-testid="button-share-facebook"
+                  >
+                    <svg viewBox="0 0 24 24" className="w-4 h-4 fill-blue-600"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    Facebook
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      navigator.clipboard.writeText('https://smartbudgetglobal.com');
+                      toast({ title: i18n.language === 'he' ? 'הקישור הועתק!' : i18n.language === 'ru' ? 'Ссылка скопирована!' : 'Link copied!' });
+                    }}
+                    className="gap-2"
+                    data-testid="button-copy-link"
+                  >
+                    <Target className="w-4 h-4" />
+                    {i18n.language === 'he' ? 'העתק קישור' : i18n.language === 'ru' ? 'Копировать ссылку' : 'Copy Link'}
+                  </Button>
+                </div>
+
+                {/* Try Free CTA */}
+                <div className="bg-white dark:bg-gray-900 border border-primary/20 rounded-lg p-4 mt-2">
+                  <p className="text-sm text-muted-foreground mb-3">
+                    {i18n.language === 'he'
+                      ? 'רוצה לעקוב אחרי ההשקעות שלך, לנהל הוצאות ולהגיע ליעד? SmartBudget עושה את זה בשבילך.'
+                      : i18n.language === 'ru'
+                      ? 'Хотите отслеживать инвестиции и управлять бюджетом? SmartBudget поможет вам.'
+                      : 'Want to track your investments, manage expenses and reach your goal? SmartBudget does it for you.'}
+                  </p>
+                  <Button className="w-full gap-2" size="lg" onClick={() => window.location.href = '/auth'} data-testid="button-try-free-cta">
+                    <Sparkles className="w-4 h-4" />
+                    {i18n.language === 'he' ? 'נסה חינם 7 ימים — ללא כרטיס אשראי' : i18n.language === 'ru' ? 'Попробовать бесплатно 7 дней' : 'Try Free for 7 Days — No Credit Card'}
+                  </Button>
+                </div>
               </div>
             </CardContent>
           </Card>
