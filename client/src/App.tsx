@@ -30,12 +30,20 @@ import AuthPage from "@/pages/auth-page";
 import ForgotPassword from "@/pages/forgot-password";
 import ResetPassword from "@/pages/reset-password";
 import NotFound from "@/pages/not-found";
+import LandingPage from "@/pages/landing-page";
 import { ProtectedRoute } from "@/lib/protected-route";
+
+function HomeRoute() {
+  const { user, isLoading } = useAuth();
+  if (isLoading) return null;
+  if (user) return <Redirect to="/dashboard" />;
+  return <LandingPage />;
+}
 
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={() => <Redirect to="/dashboard" />} />
+      <Route path="/" component={HomeRoute} />
       <ProtectedRoute path="/dashboard" component={Dashboard} />
       <ProtectedRoute path="/income-expenses" component={IncomeExpenses} />
       <ProtectedRoute path="/savings" component={Savings} />
