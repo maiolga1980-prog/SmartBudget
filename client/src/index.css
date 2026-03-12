@@ -312,3 +312,214 @@
     print-color-adjust: exact !important;
   }
 }
+
+/* ============================================================
+   SmartBudget — Dashboard UI Enhancements
+   ============================================================ */
+
+/* ── KPI Cards — צבע לפי משמעות ─────────────────────────── */
+
+[data-testid="card-total-balance"] {
+  border-top: 3px solid hsl(213 85% 37%);
+  background: linear-gradient(135deg, hsl(213 85% 97%) 0%, hsl(0 0% 100%) 100%);
+}
+.dark [data-testid="card-total-balance"] {
+  border-top: 3px solid hsl(213 85% 55%);
+  background: hsl(213 85% 10%);
+}
+[data-testid="card-total-balance"] .text-foreground {
+  color: hsl(213 85% 37%) !important;
+}
+.dark [data-testid="card-total-balance"] .text-foreground {
+  color: hsl(213 85% 70%) !important;
+}
+
+[data-testid="card-monthly-income"] {
+  border-top: 3px solid hsl(158 70% 38%);
+  background: linear-gradient(135deg, hsl(158 70% 96%) 0%, hsl(0 0% 100%) 100%);
+}
+.dark [data-testid="card-monthly-income"] {
+  border-top: 3px solid hsl(158 70% 50%);
+  background: hsl(158 70% 8%);
+}
+
+[data-testid="card-monthly-expenses"] {
+  border-top: 3px solid hsl(22 95% 50%);
+  background: linear-gradient(135deg, hsl(22 95% 97%) 0%, hsl(0 0% 100%) 100%);
+}
+.dark [data-testid="card-monthly-expenses"] {
+  border-top: 3px solid hsl(22 95% 55%);
+  background: hsl(22 95% 8%);
+}
+
+[data-testid="card-total-savings"] {
+  border-top: 3px solid hsl(38 90% 45%);
+  background: linear-gradient(135deg, hsl(38 90% 97%) 0%, hsl(0 0% 100%) 100%);
+}
+.dark [data-testid="card-total-savings"] {
+  border-top: 3px solid hsl(38 90% 55%);
+  background: hsl(38 90% 8%);
+}
+
+/* ── Sub-label מתחת למספר ──────────────────────────────── */
+.kpi-sublabel {
+  font-size: 11px;
+  margin-top: 4px;
+  font-weight: 500;
+}
+.kpi-sublabel.warning { color: hsl(22 95% 45%); }
+.kpi-sublabel.good    { color: hsl(158 70% 35%); }
+.kpi-sublabel.neutral { color: hsl(215 16% 55%); }
+
+/* ── Expense category bars ─────────────────────────────── */
+.expense-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.expense-bar-row:last-child { margin-bottom: 0; }
+.expense-bar-label {
+  font-size: 13px;
+  color: hsl(215 16% 47%);
+  width: 120px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.expense-bar-track {
+  flex: 1;
+  height: 7px;
+  background: hsl(210 40% 96%);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.dark .expense-bar-track { background: hsl(217 32% 18%); }
+.expense-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.6s ease;
+}
+.expense-bar-fill.top    { background: hsl(0 84% 60%); }
+.expense-bar-fill.second { background: hsl(22 95% 50%); }
+.expense-bar-fill.third  { background: hsl(38 90% 50%); }
+.expense-bar-fill.fourth { background: hsl(158 70% 38%); }
+.expense-bar-fill.fifth  { background: hsl(213 85% 55%); }
+.expense-bar-amount {
+  font-size: 12px;
+  font-weight: 500;
+  width: 60px;
+  text-align: right;
+  flex-shrink: 0;
+  color: hsl(222 20% 15%);
+}
+.dark .expense-bar-amount { color: hsl(210 40% 90%); }
+
+/* ── Savings progress bar ──────────────────────────────── */
+.savings-progress-wrap { margin-top: 12px; }
+.savings-progress-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: hsl(215 16% 47%);
+  margin-bottom: 6px;
+}
+.savings-progress-track {
+  height: 10px;
+  background: hsl(210 40% 94%);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.dark .savings-progress-track { background: hsl(217 32% 18%); }
+.savings-progress-fill {
+  height: 100%;
+  border-radius: 5px;
+  background: hsl(158 70% 38%);
+  transition: width 0.8s cubic-bezier(.4,0,.2,1);
+}
+.savings-progress-tip {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: hsl(158 70% 96%);
+  border-radius: 8px;
+  font-size: 12px;
+  color: hsl(158 70% 25%);
+  border: 0.5px solid hsl(158 70% 80%);
+}
+.dark .savings-progress-tip {
+  background: hsl(158 70% 10%);
+  color: hsl(158 70% 70%);
+  border-color: hsl(158 70% 20%);
+}
+
+/* ── Financial tip pills ───────────────────────────────── */
+.tip-pill {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  border: 0.5px solid transparent;
+}
+.tip-pill.warning { background: hsl(0 84% 97%);    border-color: hsl(0 84% 88%);    }
+.tip-pill.success { background: hsl(158 70% 96%);  border-color: hsl(158 70% 80%);  }
+.tip-pill.info    { background: hsl(213 85% 96%);  border-color: hsl(213 85% 82%);  }
+.dark .tip-pill.warning { background: hsl(0 84% 10%);    border-color: hsl(0 84% 22%);    }
+.dark .tip-pill.success { background: hsl(158 70% 8%);   border-color: hsl(158 70% 18%);  }
+.dark .tip-pill.info    { background: hsl(213 85% 9%);   border-color: hsl(213 85% 20%);  }
+.tip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+.tip-pill.warning .tip-dot { background: hsl(0 84% 55%);    }
+.tip-pill.success .tip-dot { background: hsl(158 70% 38%);  }
+.tip-pill.info    .tip-dot { background: hsl(213 85% 50%);  }
+
+/* ── Greeting headline ─────────────────────────────────── */
+[data-testid="text-dashboard-title"] {
+  background: linear-gradient(90deg, hsl(25 95% 50%), hsl(38 95% 50%));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.dark [data-testid="text-dashboard-title"] {
+  background: linear-gradient(90deg, hsl(25 95% 65%), hsl(38 95% 65%));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* ── Chart bar colors (Recharts override) ──────────────── */
+.recharts-bar[name="Income"] .recharts-bar-rectangle path,
+.recharts-bar[name="הכנסה"] .recharts-bar-rectangle path {
+  fill: hsl(158 70% 38%) !important;
+}
+.recharts-bar[name="Expense"] .recharts-bar-rectangle path,
+.recharts-bar[name="הוצאה"] .recharts-bar-rectangle path {
+  fill: hsl(22 95% 52%) !important;
+}
+
+/* ── Transaction row hover ─────────────────────────────── */
+[data-testid^="item-recent-transaction"] {
+  padding: 8px;
+  border-radius: 8px;
+  transition: background 0.15s;
+  cursor: default;
+}
+[data-testid^="item-recent-transaction"]:hover {
+  background: hsl(210 40% 98%);
+}
+.dark [data-testid^="item-recent-transaction"]:hover {
+  background: hsl(217 32% 18%);
+}
+
+/* ── Card hover elevation ──────────────────────────────── */
+.hover-elevate:hover {
+  box-shadow: 0 4px 16px -4px hsl(0 0% 0% / 0.08);
+  transform: translateY(-1px);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
