@@ -7,6 +7,15 @@ import { promisify } from "util";
 import { storage } from "./storage";
 import { User as SelectUser, PublicUser } from "@shared/schema";
 import { Resend } from "resend";
+import rateLimit from "express-rate-limit";
+
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Too many login attempts, please try again in 15 minutes" },
+});
 
 declare global {
   namespace Express {
@@ -156,7 +165,7 @@ export function setupAuth(app: Express) {
     }
   });
 
-  app.post("/api/login", (req, res, next) => {
+  app.post("/api/login", loginLimiter, (req, res, next) => {
     passport.authenticate("local", (err: any, user: any, info: any) => {
       if (err) {
         console.error("Login error:", err);
