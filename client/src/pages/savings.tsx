@@ -309,28 +309,61 @@ export default function Savings() {
           <CardContent>
             <div className="space-y-6">
               {!savingsGoals || savingsGoals.length === 0 ? (
-                <div className="text-center py-8">
-                  <PiggyBank className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
-                  <p className="text-muted-foreground">{t('savings.no_savings_goals_yet')}</p>
+                <div className="empty-state">
+                  <div className="empty-state-icon green">
+                    <PiggyBank className="w-7 h-7 text-green-600 dark:text-green-400" />
+                  </div>
+                  <h3>{t('savings.no_goals_title', 'עוד לא הגדרת יעד חיסכון')}</h3>
+                  <p>{t('savings.no_goals_desc', 'הגדר יעד — חופשה, רכב, קרן חירום — ותראה כמה קרוב אתה מדי חודש')}</p>
                 </div>
               ) : (
                 savingsGoals.map((goal, index) => {
                   const currentAmount = parseFloat(goal.currentAmount);
+                  const targetAmount = parseFloat(goal.targetAmount || "0");
+                  const pct = targetAmount > 0
+                    ? Math.min(100, Math.round((currentAmount / targetAmount) * 100))
+                    : 0;
 
                   return (
-                    <div key={goal.id} className="border border-border rounded-lg p-4" data-testid={`item-savings-goal-${index}`}>
-                      <div className="flex items-center justify-between mb-4">
+                    <div key={goal.id} className="savings-goal-card" data-testid={`item-savings-goal-${index}`}>
+                      <div className="savings-goal-header">
                         <div>
-                          <h4 className="font-semibold text-foreground">{goal.name}</h4>
-                          <p className="text-sm text-muted-foreground">{goal.description}</p>
+                          <div className="savings-goal-name">{goal.name}</div>
+                          {goal.description && (
+                            <div className="savings-goal-target">{goal.description}</div>
+                          )}
+                          {targetAmount > 0 && (
+                            <div className="savings-goal-target">
+                              {t('savings.target', 'יעד')}: {formatCurrency(targetAmount)}
+                            </div>
+                          )}
                         </div>
+                        {targetAmount > 0 && (
+                          <div className="savings-goal-pct">{pct}%</div>
+                        )}
                       </div>
-                      
-                      {/* Current Value Only */}
-                      <div className="text-center mt-4">
-                        <div className="text-muted-foreground text-sm mb-1">{t('savings.current_value')}</div>
-                        <div className="font-bold text-2xl">{formatCurrency(currentAmount)}</div>
-                      </div>
+
+                      {targetAmount > 0 && (
+                        <>
+                          <div className="savings-progress-bar-track">
+                            <div
+                              className="savings-progress-bar-fill"
+                              style={{ width: `${pct}%` }}
+                            />
+                          </div>
+                          <div className="savings-goal-footer">
+                            <span>{formatCurrency(currentAmount)} {t('savings.saved', 'נחסכו')}</span>
+                            <span>{formatCurrency(Math.max(0, targetAmount - currentAmount))} {t('savings.remaining', 'נותרו')}</span>
+                          </div>
+                        </>
+                      )}
+
+                      {targetAmount === 0 && (
+                        <div className="text-center mt-2">
+                          <div className="text-muted-foreground text-sm mb-1">{t('savings.current_value')}</div>
+                          <div className="font-bold text-2xl">{formatCurrency(currentAmount)}</div>
+                        </div>
+                      )}
                     </div>
                   );
                 })

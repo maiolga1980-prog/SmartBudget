@@ -78,6 +78,7 @@ export default function IncomeExpenses() {
   const [showTypeSelector, setShowTypeSelector] = useState(false);
   const [openDialogId, setOpenDialogId] = useState<string | null>(null);
   const [viewAttachmentsId, setViewAttachmentsId] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState('');
   
   // Set default month to current month
   const getCurrentMonth = () => {
@@ -249,6 +250,15 @@ export default function IncomeExpenses() {
     // Filter by type
     if (selectedView !== 'all') {
       filtered = filtered.filter(t => t.type === selectedView);
+    }
+
+    // Filter by search query
+    if (searchQuery.trim() !== '') {
+      const q = searchQuery.toLowerCase();
+      filtered = filtered.filter(t =>
+        (t.description?.toLowerCase().includes(q)) ||
+        (t.category?.toLowerCase().includes(q))
+      );
     }
     
     return filtered;
@@ -825,6 +835,20 @@ export default function IncomeExpenses() {
               {t('transactions.manage_recurring')}
             </Button>
           </div>
+        </div>
+
+        {/* Search Bar */}
+        <div className="transactions-search">
+          <svg className="transactions-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+          </svg>
+          <input
+            type="text"
+            placeholder={t('transactions.search_placeholder', 'חפש עסקה, קטגוריה...')}
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            data-testid="input-search-transactions"
+          />
         </div>
 
         {/* View Selection */}

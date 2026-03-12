@@ -1,0 +1,421 @@
+/* ============================================================
+   SmartBudget — שיפורי עיצוב לכל העמודים
+   הוסף לקובץ index.css אחרי dashboard-styles.css
+   ============================================================ */
+
+/* ══════════════════════════════════════════════
+   SHARED — כותרות עמוד משופרות
+   ══════════════════════════════════════════════ */
+.page-header-subtitle {
+  font-size: 14px;
+  color: hsl(215 16% 55%);
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+/* ══════════════════════════════════════════════
+   SHARED — Empty State component
+   ══════════════════════════════════════════════ */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+  border: 1.5px dashed hsl(215 20% 88%);
+  border-radius: 16px;
+  background: hsl(210 40% 99%);
+  gap: 12px;
+}
+.dark .empty-state {
+  border-color: hsl(215 20% 25%);
+  background: hsl(215 20% 10%);
+}
+.empty-state-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 4px;
+}
+.empty-state-icon.green  { background: hsl(158 70% 92%); }
+.empty-state-icon.blue   { background: hsl(213 85% 92%); }
+.empty-state-icon.amber  { background: hsl(38 90% 92%); }
+.dark .empty-state-icon.green { background: hsl(158 70% 12%); }
+.dark .empty-state-icon.blue  { background: hsl(213 85% 12%); }
+.dark .empty-state-icon.amber { background: hsl(38 90% 12%); }
+.empty-state h3 {
+  font-size: 16px;
+  font-weight: 500;
+  color: hsl(222 20% 20%);
+  margin: 0;
+}
+.dark .empty-state h3 { color: hsl(210 40% 90%); }
+.empty-state p {
+  font-size: 13px;
+  color: hsl(215 16% 55%);
+  max-width: 280px;
+  line-height: 1.5;
+  margin: 0;
+}
+.empty-state-cta {
+  margin-top: 8px;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.empty-state-cta.green {
+  background: hsl(158 70% 38%);
+  color: white;
+}
+.empty-state-cta.blue {
+  background: hsl(213 85% 50%);
+  color: white;
+}
+.empty-state-cta:hover { opacity: 0.88; }
+
+/* ══════════════════════════════════════════════
+   SAVINGS PAGE
+   ══════════════════════════════════════════════ */
+
+/* KPI cards — הסר את ה-icon הגדול, תן מספר בולט */
+.savings-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.savings-kpi {
+  background: hsl(0 0% 100%);
+  border: 0.5px solid hsl(215 20% 90%);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+.dark .savings-kpi {
+  background: hsl(222 20% 12%);
+  border-color: hsl(215 20% 22%);
+}
+.savings-kpi-value {
+  font-size: 28px;
+  font-weight: 500;
+  margin: 8px 0 4px;
+}
+.savings-kpi-value.zero {
+  color: hsl(215 16% 70%) !important;
+  font-size: 22px;
+}
+.savings-kpi-label {
+  font-size: 12px;
+  color: hsl(215 16% 55%);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.savings-kpi-hint {
+  font-size: 11px;
+  color: hsl(215 16% 65%);
+  margin-top: 4px;
+}
+
+/* Progress bar לחיסכון */
+.savings-goal-card {
+  background: hsl(0 0% 100%);
+  border: 0.5px solid hsl(215 20% 90%);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 12px;
+}
+.dark .savings-goal-card {
+  background: hsl(222 20% 12%);
+  border-color: hsl(215 20% 22%);
+}
+.savings-goal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+.savings-goal-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: hsl(222 20% 15%);
+}
+.dark .savings-goal-name { color: hsl(210 40% 90%); }
+.savings-goal-target {
+  font-size: 12px;
+  color: hsl(215 16% 55%);
+  margin-top: 2px;
+}
+.savings-goal-pct {
+  font-size: 20px;
+  font-weight: 500;
+  color: hsl(158 70% 38%);
+}
+.savings-progress-bar-track {
+  height: 8px;
+  background: hsl(158 70% 92%);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+.dark .savings-progress-bar-track { background: hsl(158 70% 10%); }
+.savings-progress-bar-fill {
+  height: 100%;
+  background: hsl(158 70% 38%);
+  border-radius: 4px;
+  transition: width 0.8s cubic-bezier(.4,0,.2,1);
+}
+.savings-goal-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: hsl(215 16% 55%);
+}
+
+/* ══════════════════════════════════════════════
+   INCOME & EXPENSES PAGE
+   ══════════════════════════════════════════════ */
+
+/* summary cards — הסר radius גדול, עשה cleaner */
+[data-testid="card-total-income"] {
+  border-top: 3px solid hsl(158 70% 38%);
+}
+[data-testid="card-total-expenses"] {
+  border-top: 3px solid hsl(22 95% 50%);
+}
+[data-testid="card-net-balance"] {
+  border-top: 3px solid hsl(213 85% 50%);
+}
+
+/* Search bar */
+.transactions-search {
+  position: relative;
+  margin-bottom: 12px;
+}
+.transactions-search input {
+  width: 100%;
+  padding: 10px 16px 10px 40px;
+  border: 0.5px solid hsl(215 20% 85%);
+  border-radius: 10px;
+  font-size: 14px;
+  background: hsl(0 0% 100%);
+  color: hsl(222 20% 15%);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.dark .transactions-search input {
+  background: hsl(222 20% 10%);
+  border-color: hsl(215 20% 22%);
+  color: hsl(210 40% 88%);
+}
+.transactions-search input:focus {
+  border-color: hsl(213 85% 55%);
+}
+.transactions-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: hsl(215 16% 60%);
+  pointer-events: none;
+}
+
+/* Transaction group header */
+.tx-group-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  cursor: pointer;
+}
+.tx-group-total {
+  font-size: 15px;
+  font-weight: 500;
+}
+.tx-group-total.income { color: hsl(158 70% 35%); }
+.tx-group-total.expense { color: hsl(0 84% 55%); }
+
+/* ══════════════════════════════════════════════
+   GOALS & WISHLIST PAGE
+   ══════════════════════════════════════════════ */
+
+/* KPI cards — make numbers bigger/bolder */
+.goals-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.goals-kpi {
+  border-radius: 10px;
+  padding: 16px;
+  text-align: left;
+}
+.goals-kpi-number {
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.goals-kpi-label {
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Goal progress card */
+.goal-card-progress {
+  margin-top: 10px;
+}
+.goal-card-progress-track {
+  height: 6px;
+  background: hsl(215 20% 92%);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.dark .goal-card-progress-track { background: hsl(215 20% 18%); }
+.goal-card-progress-fill {
+  height: 100%;
+  background: hsl(213 85% 50%);
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+.goal-card-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: hsl(215 16% 55%);
+  margin-top: 5px;
+}
+
+/* Wish card — cleaner */
+.wish-card {
+  border: 0.5px solid hsl(215 20% 88%);
+  border-radius: 12px;
+  overflow: hidden;
+  background: hsl(0 0% 100%);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.dark .wish-card {
+  background: hsl(222 20% 12%);
+  border-color: hsl(215 20% 22%);
+}
+.wish-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px -4px hsl(0 0% 0% / 0.08);
+}
+.wish-card-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.wish-card-body {
+  padding: 14px;
+}
+.wish-card-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: hsl(222 20% 15%);
+  margin-bottom: 4px;
+}
+.dark .wish-card-title { color: hsl(210 40% 90%); }
+
+/* ══════════════════════════════════════════════
+   INVOICES PAGE
+   ══════════════════════════════════════════════ */
+
+/* Employment type — שמור את הסגנון אבל הפוך לקטן יותר */
+.employment-selector {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 12px;
+  background: hsl(210 40% 98%);
+  border-radius: 10px;
+  border: 0.5px solid hsl(215 20% 90%);
+}
+.dark .employment-selector {
+  background: hsl(222 20% 10%);
+  border-color: hsl(215 20% 20%);
+}
+.employment-btn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1.5px solid hsl(215 20% 85%);
+  background: hsl(0 0% 100%);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.15s;
+  color: hsl(222 20% 30%);
+}
+.dark .employment-btn {
+  background: hsl(222 20% 14%);
+  border-color: hsl(215 20% 24%);
+  color: hsl(210 40% 75%);
+}
+.employment-btn.selected {
+  border-color: hsl(213 85% 50%);
+  background: hsl(213 85% 96%);
+  color: hsl(213 85% 35%);
+}
+.dark .employment-btn.selected {
+  background: hsl(213 85% 12%);
+  color: hsl(213 85% 70%);
+}
+
+/* ══════════════════════════════════════════════
+   CALCULATOR PAGE
+   ══════════════════════════════════════════════ */
+
+/* הסר emoji מה-CTA בתחתית, תן לו מראה מקצועי */
+.calculator-cta-section {
+  background: hsl(38 90% 97%);
+  border: 0.5px solid hsl(38 90% 82%);
+  border-radius: 16px;
+  padding: 32px;
+  text-align: center;
+  margin-top: 24px;
+}
+.dark .calculator-cta-section {
+  background: hsl(38 90% 8%);
+  border-color: hsl(38 90% 18%);
+}
+.calculator-cta-title {
+  font-size: 20px;
+  font-weight: 500;
+  color: hsl(222 20% 15%);
+  margin-bottom: 8px;
+}
+.dark .calculator-cta-title { color: hsl(210 40% 90%); }
+.calculator-cta-subtitle {
+  font-size: 14px;
+  color: hsl(215 16% 50%);
+  max-width: 340px;
+  margin: 0 auto 20px;
+  line-height: 1.5;
+}
+.calculator-cta-btn {
+  padding: 12px 32px;
+  background: hsl(38 90% 45%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.calculator-cta-btn:hover { opacity: 0.88; }

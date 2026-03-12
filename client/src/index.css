@@ -523,3 +523,215 @@
   transform: translateY(-1px);
   transition: box-shadow 0.2s, transform 0.2s;
 }
+
+/* ============================================================
+   SmartBudget — שיפורי עיצוב לכל העמודים
+   ============================================================ */
+
+/* ══════════════════════════════════════════════
+   SHARED — Empty State component
+   ══════════════════════════════════════════════ */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  text-align: center;
+  border: 1.5px dashed hsl(215 20% 88%);
+  border-radius: 16px;
+  background: hsl(210 40% 99%);
+  gap: 12px;
+}
+.dark .empty-state {
+  border-color: hsl(215 20% 25%);
+  background: hsl(215 20% 10%);
+}
+.empty-state-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+.empty-state-icon.green  { background: hsl(158 70% 92%); }
+.empty-state-icon.blue   { background: hsl(213 85% 92%); }
+.empty-state-icon.amber  { background: hsl(38 90% 92%); }
+.dark .empty-state-icon.green { background: hsl(158 70% 12%); }
+.dark .empty-state-icon.blue  { background: hsl(213 85% 12%); }
+.dark .empty-state-icon.amber { background: hsl(38 90% 12%); }
+.empty-state h3 {
+  font-size: 16px;
+  font-weight: 500;
+  color: hsl(222 20% 20%);
+  margin: 0;
+}
+.dark .empty-state h3 { color: hsl(210 40% 90%); }
+.empty-state p {
+  font-size: 13px;
+  color: hsl(215 16% 55%);
+  max-width: 280px;
+  line-height: 1.5;
+  margin: 0;
+}
+.empty-state-cta {
+  margin-top: 8px;
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.empty-state-cta.green {
+  background: hsl(158 70% 38%);
+  color: white;
+}
+.empty-state-cta.blue {
+  background: hsl(213 85% 50%);
+  color: white;
+}
+.empty-state-cta:hover { opacity: 0.88; }
+
+/* ══════════════════════════════════════════════
+   SAVINGS PAGE — progress bars
+   ══════════════════════════════════════════════ */
+.savings-goal-card {
+  background: hsl(0 0% 100%);
+  border: 0.5px solid hsl(215 20% 90%);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 12px;
+}
+.dark .savings-goal-card {
+  background: hsl(222 20% 12%);
+  border-color: hsl(215 20% 22%);
+}
+.savings-goal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+.savings-goal-name {
+  font-size: 15px;
+  font-weight: 500;
+  color: hsl(222 20% 15%);
+}
+.dark .savings-goal-name { color: hsl(210 40% 90%); }
+.savings-goal-target {
+  font-size: 12px;
+  color: hsl(215 16% 55%);
+  margin-top: 2px;
+}
+.savings-goal-pct {
+  font-size: 20px;
+  font-weight: 500;
+  color: hsl(158 70% 38%);
+}
+.savings-progress-bar-track {
+  height: 8px;
+  background: hsl(158 70% 92%);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+.dark .savings-progress-bar-track { background: hsl(158 70% 10%); }
+.savings-progress-bar-fill {
+  height: 100%;
+  background: hsl(158 70% 38%);
+  border-radius: 4px;
+  transition: width 0.8s cubic-bezier(.4,0,.2,1);
+}
+.savings-goal-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: hsl(215 16% 55%);
+}
+
+/* ══════════════════════════════════════════════
+   INCOME & EXPENSES — search bar
+   ══════════════════════════════════════════════ */
+.transactions-search {
+  position: relative;
+  margin-bottom: 12px;
+}
+.transactions-search input {
+  width: 100%;
+  padding: 10px 16px 10px 40px;
+  border: 0.5px solid hsl(215 20% 85%);
+  border-radius: 10px;
+  font-size: 14px;
+  background: hsl(0 0% 100%);
+  color: hsl(222 20% 15%);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.dark .transactions-search input {
+  background: hsl(222 20% 10%);
+  border-color: hsl(215 20% 22%);
+  color: hsl(210 40% 88%);
+}
+.transactions-search input:focus {
+  border-color: hsl(213 85% 55%);
+}
+.transactions-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: hsl(215 16% 60%);
+  pointer-events: none;
+}
+[dir="rtl"] .transactions-search input {
+  padding-left: 16px;
+  padding-right: 40px;
+}
+[dir="rtl"] .transactions-search-icon {
+  left: auto;
+  right: 12px;
+}
+
+/* ══════════════════════════════════════════════
+   GOALS PAGE — progress bars
+   ══════════════════════════════════════════════ */
+.goal-card-progress {
+  margin-top: 10px;
+}
+.goal-card-progress-track {
+  height: 6px;
+  background: hsl(215 20% 92%);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.dark .goal-card-progress-track { background: hsl(215 20% 18%); }
+.goal-card-progress-fill {
+  height: 100%;
+  background: hsl(213 85% 50%);
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+.goal-card-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: hsl(215 16% 55%);
+  margin-top: 5px;
+}
+
+/* ══════════════════════════════════════════════
+   SUMMARY CARDS — top accent borders
+   ══════════════════════════════════════════════ */
+[data-testid="card-total-income"] {
+  border-top: 3px solid hsl(158 70% 38%);
+}
+[data-testid="card-total-expenses"] {
+  border-top: 3px solid hsl(22 95% 50%);
+}
+[data-testid="card-net-balance"] {
+  border-top: 3px solid hsl(213 85% 50%);
+}
