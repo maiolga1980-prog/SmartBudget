@@ -1,0 +1,8 @@
+[1G[0K⠙[1G[0K
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[1G[0K⠙[1G[0K[dotenv@17.2.2] injecting env (0) from .env [2m-- tip: ⚙️  enable debug logging with { debug: true }[0m
+✅ Environment variables loaded from .env
+📦 App version: 1773343096431
+7:18:17 PM [express] serving on port 5000

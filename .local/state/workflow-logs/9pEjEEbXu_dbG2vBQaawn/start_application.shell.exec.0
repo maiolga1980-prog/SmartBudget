@@ -1,0 +1,99 @@
+
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[1G[0K🗄️  Database: DEVELOPMENT
+[dotenv@17.2.2] injecting env (0) from .env [2m-- tip: ⚙️  enable debug logging with { debug: true }[0m
+✅ Environment variables loaded from .env
+📦 App version: 1773354447109
+10:27:27 PM [express] serving on port 5000
+Browserslist: browsers data (caniuse-lite) is 17 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+A PostCSS plugin did not pass the `from` option to `postcss.parse`. This may cause imported assets to be incorrectly transformed. If you've recently added a PostCSS plugin that raised this warning, please contact the package author to fix the issue.
+10:27:33 PM [express] GET /api/usage-limits 401 in 2ms :: {"message":"Authentication required"}
+10:27:33 PM [express] GET /api/user 401 in 1ms
+10:27:33 PM [express] GET /api/version 200 in 1ms :: {"version":"1773354447109"}
+10:27:34 PM [express] GET /api/usage-limits 401 in 1ms :: {"message":"Authentication required"}
+10:27:34 PM [express] GET /api/user 401 in 1ms
+10:27:34 PM [express] GET /api/version 304 in 1ms :: {"version":"1773354447109"}
+10:29:34 PM [express] GET /api/version 304 in 1ms :: {"version":"1773354447109"}
+10:29:35 PM [express] GET /api/version 304 in 1ms :: {"version":"1773354447109"}
+10:31:34 PM [express] GET /api/version 304 in 1ms :: {"version":"1773354447109"}
+10:31:35 PM [express] GET /api/version 304 in 1ms :: {"version":"1773354447109"}
+10:33:34 PM [express] GET /api/version 304 in 1ms :: {"version":"1773354447109"}
+10:33:35 PM [express] GET /api/version 304 in 0ms :: {"version":"1773354447109"}
+10:35:34 PM [express] GET /api/version 304 in 0ms :: {"version":"1773354447109"}
+10:35:35 PM [express] GET /api/version 304 in 1ms :: {"version":"1773354447109"}
+10:37:34 PM [express] GET /api/version 304 in 1ms :: {"version":"1773354447109"}
+10:37:35 PM [express] GET /api/version 304 in 1ms :: {"version":"1773354447109"}
+10:39:34 PM [express] GET /api/version 304 in 0ms :: {"version":"1773354447109"}
+10:39:35 PM [express] GET /api/version 304 in 1ms :: {"version":"1773354447109"}
+10:41:51 PM [express] GET /api/version 304 in 1ms :: {"version":"1773354447109"}
+10:41:51 PM [express] GET /api/version 304 in 1ms :: {"version":"1773354447109"}
+10:43:51 PM [express] GET /api/version 304 in 1ms :: {"version":"1773354447109"}
+10:43:51 PM [express] GET /api/version 304 in 0ms :: {"version":"1773354447109"}
+10:45:51 PM [express] GET /api/version 304 in 1ms :: {"version":"1773354447109"}
+10:45:51 PM [express] GET /api/version 304 in 1ms :: {"version":"1773354447109"}
+10:47:51 PM [express] GET /api/version 304 in 0ms :: {"version":"1773354447109"}
+10:47:51 PM [express] GET /api/version 304 in 0ms :: {"version":"1773354447109"}
+10:49:51 PM [express] GET /api/version 304 in 1ms :: {"version":"1773354447109"}
+10:49:51 PM [express] GET /api/version 304 in 1ms :: {"version":"1773354447109"}
+10:51:33 PM [express] GET /api/version 304 in 1ms :: {"version":"1773354447109"}
+10:51:34 PM [express] GET /api/version 304 in 0ms :: {"version":"1773354447109"}
+10:53:33 PM [express] GET /api/version 304 in 1ms :: {"version":"1773354447109"}
+10:53:34 PM [express] GET /api/version 304 in 1ms :: {"version":"1773354447109"}
+10:55:33 PM [express] GET /api/version 304 in 0ms :: {"version":"1773354447109"}
+10:55:34 PM [express] GET /api/version 304 in 1ms :: {"version":"1773354447109"}
+10:57:33 PM [express] GET /api/version 304 in 1ms :: {"version":"1773354447109"}
+10:57:34 PM [express] GET /api/version 304 in 1ms :: {"version":"1773354447109"}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m10:59:10 PM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/invoices.tsx, /src/index.css?v=uetnjZBeBkIi-VIdNpUzg[22m
+10:59:31 PM [express] POST /api/login 200 in 86ms :: {"id":"53f431b8-59ee-4122-85ae-472ce5511777","us…
+10:59:31 PM [express] GET /api/dashboard/summary 304 in 96ms :: {"totalBalance":0,"monthlyIncome":0,"…
+10:59:31 PM [express] GET /api/transactions 304 in 172ms :: [{"id":"9411c7d3-1d76-4702-bdbc-dbdecfb1c…
+10:59:31 PM [express] GET /api/savings-goals 304 in 176ms :: []
+10:59:31 PM [express] GET /api/usage-limits 304 in 16ms :: {"isPremium":true,"isOnTrial":false,"trial…
+10:59:33 PM [express] GET /api/version 304 in 1ms :: {"version":"1773354447109"}
+10:59:34 PM [express] GET /api/version 304 in 0ms :: {"version":"1773354447109"}

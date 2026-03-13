@@ -6,9 +6,10 @@ import { useDashboardSummary, useTransactions, useSavingsGoals } from "@/hooks/u
 import { Skeleton } from "@/components/ui/skeleton";
 import { Wallet, TrendingUp, TrendingDown, Target, Paperclip, Lightbulb, AlertTriangle, CheckCircle2, ChevronRight, Info } from "lucide-react";
 import { CompactUpgradeButton } from "@/components/upgrade-button";
+import { UsageLimitWarning } from "@/components/usage-limit-warning";
 import { useLocation } from "wouter";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis, Tooltip as ChartTooltip, Legend, ResponsiveContainer } from "recharts";
-import { format, startOfYear, endOfYear, eachMonthOfInterval, startOfMonth, endOfMonth } from "date-fns";
+import { format, startOfYear, endOfYear, eachMonthOfInterval, startOfMonth, endOfMonth, subMonths } from "date-fns";
 import { he, ru, enUS } from "date-fns/locale";
 import { useAuth } from "@/hooks/use-auth";
 import { WelcomeModal } from "@/components/welcome-modal";
@@ -215,6 +216,43 @@ export default function Dashboard() {
 
   const financialTips = generateTips();
 
+  // ── KPI sub-label derivations (Tier 1.4 + Tier 2.1) ──────────────────────
+  const kpiNow          = new Date();
+  const monthlyIncome   = (summary as any)?.monthlyIncome   || 0;
+  const monthlyExpenses = (summary as any)?.monthlyExpenses || 0;
+  const totalSavings    = (summary as any)?.totalSavings    || 0;
+  const totalBalance    = (summary as any)?.totalBalance    || 0;
+
+  // Expense ratio and savings rate (current month)
+  const expenseRatio = monthlyIncome > 0
+    ? Math.round((monthlyExpenses / monthlyIncome) * 100) : null;
+  const savingsRate = monthlyIncome > 0
+    ? Math.round(((monthlyIncome - monthlyExpenses) / monthlyIncome) * 100) : null;
+
+  // Month-over-month: compute previous month totals from cached transactions
+  const prevMonthStart = startOfMonth(subMonths(kpiNow, 1));
+  const prevMonthEnd   = endOfMonth(subMonths(kpiNow, 1));
+  const prevMonthTx    = (transactions || []).filter(tx => {
+    const d = new Date(tx.date);
+    return d >= prevMonthStart && d <= prevMonthEnd;
+  });
+  const hasPrevData  = prevMonthTx.length > 0;
+  const prevIncome   = prevMonthTx
+    .filter(tx => tx.type === 'income')
+    .reduce((s, tx) => s + parseFloat(tx.amount), 0);
+  const prevExpenses = prevMonthTx
+    .filter(tx => tx.type === 'expense')
+    .reduce((s, tx) => s + parseFloat(tx.amount), 0);
+  const incomeDelta   = monthlyIncome - prevIncome;
+  const expensesDelta = monthlyExpenses - prevExpenses;
+
+  // CSS colour classes for sub-labels
+  const balanceClass = totalBalance >= 0 ? 'good' : 'warning';
+  const expenseClass = expenseRatio === null ? 'neutral'
+    : expenseRatio > 80 ? 'warning' : expenseRatio > 50 ? 'neutral' : 'good';
+  const savingsClass = savingsRate === null ? 'neutral'
+    : savingsRate >= 20 ? 'good' : savingsRate >= 10 ? 'neutral' : 'warning';
+
   // Get yearly chart data
   const getYearlyChartData = () => {
     if (!transactions || transactions.length === 0) return [];
@@ -286,7 +324,10 @@ export default function Dashboard() {
                 <div>
                   <p className="text-xs sm:text-base font-medium text-muted-foreground">{t('dashboard.total_balance')}</p>
                   <p className="text-2xl sm:text-3xl font-bold text-foreground" data-testid="text-total-balance">
-                    {formatCurrency((summary as any)?.totalBalance || 0)}
+                    {formatCurrency(totalBalance)}
+                  </p>
+                  <p className={`kpi-sublabel ${balanceClass}`}>
+                    {totalBalance >= 0 ? t('dashboard.kpi_balance_positive') : t('dashboard.kpi_balance_negative')}
                   </p>
                 </div>
                 <div className="w-10 h-10 sm:w-12 sm:h-12 bg-primary/10 rounded-lg flex items-center justify-center">
@@ -307,8 +348,17 @@ export default function Dashboard() {
                 <div>
                   <p className="text-xs sm:text-base font-medium text-muted-foreground">{t('dashboard.monthly_income')}</p>
                   <p className="text-2xl sm:text-3xl font-bold text-financial-income" data-testid="text-monthly-income">
-                    {formatCurrency((summary as any)?.monthlyIncome || 0)}
+                    {formatCurrency(monthlyIncome)}
                   </p>
+                  {hasPrevData ? (
+                    <p className={`kpi-sublabel ${incomeDelta >= 0 ? 'good' : 'warning'}`}>
+                      {incomeDelta >= 0 ? '+' : '-'}{formatCurrency(Math.abs(incomeDelta))} {t('dashboard.vs_last_month')}
+                    </p>
+                  ) : savingsRate !== null ? (
+                    <p className={`kpi-sublabel ${savingsClass}`}>
+                      {savingsRate}% {t('dashboard.kpi_savings_rate')}
+                    </p>
+                  ) : null}
                 </div>
                 <div className="w-10 h-10 sm:w-12 sm:h-12 bg-green-100 dark:bg-green-900/20 rounded-lg flex items-center justify-center">
                   <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6 text-green-600 dark:text-green-400" />
@@ -328,8 +378,18 @@ export default function Dashboard() {
                 <div>
                   <p className="text-xs sm:text-base font-medium text-muted-foreground">{t('dashboard.monthly_expenses')}</p>
                   <p className="text-2xl sm:text-3xl font-bold text-financial-expense" data-testid="text-monthly-expenses">
-                    {formatCurrency((summary as any)?.monthlyExpenses || 0)}
+                    {formatCurrency(monthlyExpenses)}
                   </p>
+                  {expenseRatio !== null && (
+                    <p className={`kpi-sublabel ${expenseClass}`}>
+                      {expenseRatio}% {t('dashboard.kpi_of_income')}
+                    </p>
+                  )}
+                  {hasPrevData && (
+                    <p className={`kpi-sublabel ${expensesDelta <= 0 ? 'good' : 'warning'}`}>
+                      {expensesDelta >= 0 ? '+' : '-'}{formatCurrency(Math.abs(expensesDelta))} {t('dashboard.vs_last_month')}
+                    </p>
+                  )}
                 </div>
                 <div className="w-10 h-10 sm:w-12 sm:h-12 bg-red-100 dark:bg-red-900/20 rounded-lg flex items-center justify-center">
                   <TrendingDown className="w-5 h-5 sm:w-6 sm:h-6 text-red-600 dark:text-red-400" />
@@ -349,8 +409,13 @@ export default function Dashboard() {
                 <div>
                   <p className="text-xs sm:text-base font-medium text-muted-foreground">{t('savings.total_savings')}</p>
                   <p className="text-2xl sm:text-3xl font-bold text-financial-savings" data-testid="text-total-savings">
-                    {formatCurrency((summary as any)?.totalSavings || 0)}
+                    {formatCurrency(totalSavings)}
                   </p>
+                  {savingsRate !== null && (
+                    <p className={`kpi-sublabel ${savingsClass}`}>
+                      {savingsRate}% {t('dashboard.kpi_savings_rate')}
+                    </p>
+                  )}
                 </div>
                 <div className="w-10 h-10 sm:w-12 sm:h-12 bg-amber-100 dark:bg-amber-900/20 rounded-lg flex items-center justify-center">
                   <Target className="w-5 h-5 sm:w-6 sm:h-6 text-amber-600 dark:text-amber-400" />
@@ -359,6 +424,9 @@ export default function Dashboard() {
             </CardContent>
           </Card>
         </div>
+
+        {/* Usage Limit Warning */}
+        <UsageLimitWarning feature="transactions" />
 
         {/* Financial Tips */}
         {financialTips.length > 0 && (
@@ -442,9 +510,18 @@ export default function Dashboard() {
             <CardContent>
               <div className="space-y-4">
                 {Object.entries(expenseCategories).length === 0 ? (
-                  <p className="text-muted-foreground text-center py-8 text-lg">
-                    {t('dashboard.no_expense_data')}
-                  </p>
+                  <div className="flex flex-col items-center gap-3 py-8 text-center">
+                    <p className="text-muted-foreground">{t('dashboard.no_expense_data')}</p>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setLocation('/income-expenses')}
+                      data-testid="button-add-first-expense"
+                    >
+                      <TrendingDown className="w-4 h-4 ltr:mr-2 rtl:ml-2" />
+                      {t('dashboard.add_first_transaction')}
+                    </Button>
+                  </div>
                 ) : (
                   Object.entries(expenseCategories).map(([category, amount], index) => (
                     <div key={category} className="flex items-center justify-between" data-testid={`item-expense-category-${index}`}>
@@ -470,9 +547,18 @@ export default function Dashboard() {
             <CardContent>
               <div className="space-y-4">
                 {recentTransactions.length === 0 ? (
-                  <p className="text-muted-foreground text-center py-4">
-                    No recent transactions
-                  </p>
+                  <div className="flex flex-col items-center gap-3 py-8 text-center">
+                    <p className="text-muted-foreground">{t('dashboard.no_recent_transactions')}</p>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setLocation('/income-expenses')}
+                      data-testid="button-add-first-transaction"
+                    >
+                      <TrendingUp className="w-4 h-4 ltr:mr-2 rtl:ml-2" />
+                      {t('dashboard.add_first_transaction')}
+                    </Button>
+                  </div>
                 ) : (
                   recentTransactions.map((transaction: any, index: number) => (
                     <div key={transaction.id} className="flex items-center justify-between" data-testid={`item-recent-transaction-${index}`}>

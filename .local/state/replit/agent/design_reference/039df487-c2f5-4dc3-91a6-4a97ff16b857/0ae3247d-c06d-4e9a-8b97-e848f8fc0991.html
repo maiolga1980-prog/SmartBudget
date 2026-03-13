@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBudget - תקציב חכם</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    popover: {
+                        DEFAULT: "var(--popover)",
+                        foreground: "var(--popover-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                }
+            }
+        }
+    };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --radius: 0.5rem;
+            --background: hsl(0 0% 100%);
+            --foreground: hsl(222.2 84% 4.9%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(222.2 84% 4.9%);
+            --popover: hsl(0 0% 100%);
+            --popover-foreground: hsl(222.2 84% 4.9%);
+            --primary: hsl(221.2 83.2% 53.3%);
+            --primary-foreground: hsl(210 40% 98%);
+            --secondary: hsl(210 40% 96%);
+            --secondary-foreground: hsl(222.2 84% 4.9%);
+            --muted: hsl(210 40% 96%);
+            --muted-foreground: hsl(215.4 16.3% 46.9%);
+            --accent: hsl(210 40% 96%);
+            --accent-foreground: hsl(222.2 84% 4.9%);
+            --destructive: hsl(0 84.2% 60.2%);
+            --destructive-foreground: hsl(210 40% 98%);
+            --border: hsl(214.3 31.8% 91.4%);
+            --input: hsl(214.3 31.8% 91.4%);
+            --ring: hsl(221.2 83.2% 53.3%);
+        }
+
+        .dark {
+            --background: hsl(222.2 84% 4.9%);
+            --foreground: hsl(210 40% 98%);
+            --card: hsl(222.2 84% 4.9%);
+            --card-foreground: hsl(210 40% 98%);
+            --popover: hsl(222.2 84% 4.9%);
+            --popover-foreground: hsl(210 40% 98%);
+            --primary: hsl(217.2 91.2% 59.8%);
+            --primary-foreground: hsl(222.2 84% 4.9%);
+            --secondary: hsl(217.2 32.6% 17.5%);
+            --secondary-foreground: hsl(210 40% 98%);
+            --muted: hsl(217.2 32.6% 17.5%);
+            --muted-foreground: hsl(215 20.2% 65.1%);
+            --accent: hsl(217.2 32.6% 17.5%);
+            --accent-foreground: hsl(210 40% 98%);
+            --border: hsl(217.2 32.6% 17.5%);
+            --input: hsl(217.2 32.6% 17.5%);
+            --ring: hsl(224.3 76.3% 94.1%);
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            direction: rtl;
+        }
+
+        .ltr {
+            direction: ltr;
+        }
+
+        .rtl {
+            direction: rtl;
+        }
+
+        /* Custom animations */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .progress-bar {
+            transition: width 0.3s ease-in-out;
+        }
+
+        /* Tab active state */
+        .tab-active {
+            background: linear-gradient(135deg, hsl(221.2 83.2% 53.3%), hsl(158.1 64.4% 51.6%));
+            color: white;
+        }
+
+        /* Loading spinner */
+        .loading-spinner {
+            border: 2px solid #f3f4f6;
+            border-top: 2px solid hsl(221.2 83.2% 53.3%);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Success/Error messages */
+        .message-success {
+            background: linear-gradient(135deg, hsl(158.1 64.4% 51.6%), hsl(142.1 76.2% 36.3%));
+        }
+        .message-error {
+            background: linear-gradient(135deg, hsl(0 84.2% 60.2%), hsl(0 72.2% 50.6%));
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground min-h-screen">
+    <!-- @COMPONENT: MainApp [main application container] -->
+    <div id="app" class="flex flex-col h-screen">
+        
+        <!-- @COMPONENT: Header [top navigation and language switcher] -->
+        <header class="bg-card border-b border-border shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <!-- Logo and Title -->
+                    <div class="flex items-center space-x-4 rtl:space-x-reverse">
+                        <div class="flex items-center justify-center w-10 h-10 bg-primary text-primary-foreground rounded-lg">
+                            <i class="fas fa-wallet text-lg"></i>
+                        </div>
+                        <h1 class="text-xl font-bold text-foreground" data-mock="true">SmartBudget</h1>
+                    </div>
+
+                    <!-- Language Switcher -->
+                    <div class="flex items-center space-x-2 rtl:space-x-reverse">
+                        <span class="text-sm text-muted-foreground" data-mock="true">שפה:</span>
+                        <div class="flex bg-muted rounded-lg p-1">
+                            <button class="px-3 py-1 text-xs font-medium bg-primary text-primary-foreground rounded-md transition-colors" data-event="click:switchLanguage" data-mock="true">עב</button>
+                            <button class="px-3 py-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors" data-event="click:switchLanguage" data-mock="true">EN</button>
+                            <button class="px-3 py-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors" data-event="click:switchLanguage" data-mock="true">РУ</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="flex flex-1 overflow-hidden">
+            <!-- @COMPONENT: Sidebar Navigation [mobile tab navigation] -->
+            <nav class="bg-card border-l border-border w-64 hidden lg:block overflow-y-auto">
+                <div class="p-4">
+                    <div class="space-y-1">
+                        <!-- Dashboard Tab -->
+                        <button class="tab-active w-full flex items-center px-3 py-2 rounded-lg text-sm font-medium transition-colors" data-event="click:switchTab" data-tab="dashboard">
+                            <i class="fas fa-chart-pie ml-3 rtl:ml-0 rtl:mr-3"></i>
+                            <span data-mock="true">דשבורד</span>
+                        </button>
+                        
+                        <!-- Income & Expenses Tab -->
+                        <button class="w-full flex items-center px-3 py-2 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors" data-event="click:switchTab" data-tab="income-expenses">
+                            <i class="fas fa-exchange-alt ml-3 rtl:ml-0 rtl:mr-3"></i>
+                            <span data-mock="true">הכנסות והוצאות</span>
+                        </button>
+                        
+                        <!-- Savings Tab -->
+                        <button class="w-full flex items-center px-3 py-2 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors" data-event="click:switchTab" data-tab="savings">
+                            <i class="fas fa-piggy-bank ml-3 rtl:ml-0 rtl:mr-3"></i>
+                            <span data-mock="true">חסכונות</span>
+                        </button>
+                        
+                        <!-- Goals & Wishlist Tab -->
+                        <button class="w-full flex items-center px-3 py-2 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors" data-event="click:switchTab" data-tab="goals">
+                            <i class="fas fa-bullseye ml-3 rtl:ml-0 rtl:mr-3"></i>
+                            <span data-mock="true">יעדים ומשאלות</span>
+                        </button>
+                        
+                        <!-- Calculator Tab -->
+                        <button class="w-full flex items-center px-3 py-2 rounded-lg text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors" data-event="click:switchTab" data-tab="calculator">
+                            <i class="fas fa-calculator ml-3 rtl:ml-0 rtl:mr-3"></i>
+                            <span data-mock="true">מחשבון חיסכון</span>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- @COMPONENT: Main Content Area -->
+            <main class="flex-1 overflow-y-auto">
+                
+                <!-- @COMPONENT: Mobile Tab Navigation [visible on mobile only] -->
+                <div class="lg:hidden bg-card border-b border-border">
+                    <div class="flex overflow-x-auto">
+                        <button class="tab-active flex-shrink-0 flex flex-col items-center px-4 py-3 text-xs font-medium min-w-0" data-event="click:switchTab" data-tab="dashboard">
+                            <i class="fas fa-chart-pie text-lg mb-1"></i>
+                            <span data-mock="true">דשבורד</span>
+                        </button>
+                        <button class="flex-shrink-0 flex flex-col items-center px-4 py-3 text-xs font-medium text-muted-foreground min-w-0" data-event="click:switchTab" data-tab="income-expenses">
+                            <i class="fas fa-exchange-alt text-lg mb-1"></i>
+                            <span data-mock="true">הכנסות</span>
+                        </button>
+                        <button class="flex-shrink-0 flex flex-col items-center px-4 py-3 text-xs font-medium text-muted-foreground min-w-0" data-event="click:switchTab" data-tab="savings">
+                            <i class="fas fa-piggy-bank text-lg mb-1"></i>
+                            <span data-mock="true">חסכונות</span>
+                        </button>
+                        <button class="flex-shrink-0 flex flex-col items-center px-4 py-3 text-xs font-medium text-muted-foreground min-w-0" data-event="click:switchTab" data-tab="goals">
+                            <i class="fas fa-bullseye text-lg mb-1"></i>
+                            <span data-mock="true">יעדים</span>
+                        </button>
+                        <button class="flex-shrink-0 flex flex-col items-center px-4 py-3 text-xs font-medium text-muted-foreground min-w-0" data-event="click:switchTab" data-tab="calculator">
+                            <i class="fas fa-calculator text-lg mb-1"></i>
+                            <span data-mock="true">מחשבון</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- @COMPONENT: Dashboard Screen [default active screen] -->
+                <div id="dashboard-screen" class="tab-content p-4 lg:p-8 fade-in">
+                    <div class="max-w-7xl mx-auto">
+                        <div class="mb-8">
+                            <h2 class="text-2xl font-bold text-foreground mb-2" data-mock="true">דשבורד כללי</h2>
+                            <p class="text-muted-foreground" data-mock="true">סקירה כללית של המצב הפיננסי שלך</p>
+                        </div>
+
+                        <!-- Summary Cards -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                            <!-- Total Balance Card -->
+                            <div class="bg-card rounded-lg border border-border p-6 shadow-sm">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-sm text-muted-foreground" data-mock="true">יתרה כוללת</p>
+                                        <p class="text-2xl font-bold text-foreground" data-bind="totalBalance" data-mock="true">₪25,420</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-wallet text-primary"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Monthly Income Card -->
+                            <div class="bg-card rounded-lg border border-border p-6 shadow-sm">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-sm text-muted-foreground" data-mock="true">הכנסה חודשית</p>
+                                        <p class="text-2xl font-bold text-green-600" data-bind="monthlyIncome" data-mock="true">₪12,500</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-arrow-up text-green-600"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Monthly Expenses Card -->
+                            <div class="bg-card rounded-lg border border-border p-6 shadow-sm">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-sm text-muted-foreground" data-mock="true">הוצאות חודשיות</p>
+                                        <p class="text-2xl font-bold text-red-600" data-bind="monthlyExpenses" data-mock="true">₪8,750</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-arrow-down text-red-600"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Savings Goal Card -->
+                            <div class="bg-card rounded-lg border border-border p-6 shadow-sm">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <p class="text-sm text-muted-foreground" data-mock="true">יעד חיסכון</p>
+                                        <p class="text-2xl font-bold text-amber-600" data-bind="savingsGoal" data-mock="true">₪50,000</p>
+                                    </div>
+                                    <div class="w-12 h-12 bg-amber-100 rounded-lg flex items-center justify-center">
+                                        <i class="fas fa-target text-amber-600"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Charts and Recent Activity -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                            <!-- Expense Categories Chart -->
+                            <div class="bg-card rounded-lg border border-border p-6 shadow-sm">
+                                <h3 class="text-lg font-semibold text-foreground mb-4" data-mock="true">הוצאות לפי קטגוריות</h3>
+                                <div class="space-y-4">
+                                    <!-- @MAP: expenseCategories.map(category => ( -->
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                                            <div class="w-4 h-4 bg-blue-500 rounded-full" data-mock="true"></div>
+                                            <span class="text-sm text-foreground" data-bind="category.name" data-mock="true">מזון ומשקאות</span>
+                                        </div>
+                                        <span class="text-sm font-medium text-foreground" data-bind="category.amount" data-mock="true">₪2,450</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                                            <div class="w-4 h-4 bg-green-500 rounded-full" data-mock="true"></div>
+                                            <span class="text-sm text-foreground" data-bind="category.name" data-mock="true">תחבורה</span>
+                                        </div>
+                                        <span class="text-sm font-medium text-foreground" data-bind="category.amount" data-mock="true">₪1,200</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                                            <div class="w-4 h-4 bg-yellow-500 rounded-full" data-mock="true"></div>
+                                            <span class="text-sm text-foreground" data-bind="category.name" data-mock="true">בידור</span>
+                                        </div>
+                                        <span class="text-sm font-medium text-foreground" data-bind="category.amount" data-mock="true">₪800</span>
+                                    </div>
+                                    <!-- @END_MAP )) -->
+                                </div>
+                            </div>
+
+                            <!-- Recent Transactions -->
+                            <div class="bg-card rounded-lg border border-border p-6 shadow-sm">
+                                <h3 class="text-lg font-semibold text-foreground mb-4" data-mock="true">עסקאות אחרונות</h3>
+                                <div class="space-y-4">
+                                    <!-- @MAP: recentTransactions.map(transaction => ( -->
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                                            <div class="w-8 h-8 bg-muted rounded-full flex items-center justify-center">
+                                                <i class="fas fa-shopping-cart text-xs text-muted-foreground" data-mock="true"></i>
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-medium text-foreground" data-bind="transaction.description" data-mock="true">קניות בסופר</p>
+                                                <p class="text-xs text-muted-foreground" data-bind="transaction.date" data-mock="true">12/01/2024</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-sm font-medium text-red-600" data-bind="transaction.amount" data-mock="true">-₪245</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                                            <div class="w-8 h-8 bg-muted rounded-full flex items-center justify-center">
+                                                <i class="fas fa-money-bill text-xs text-muted-foreground" data-mock="true"></i>
+                                            </div>
+                                            <div>
+                                                <p class="text-sm font-medium text-foreground" data-bind="transaction.description" data-mock="true">משכורת</p>
+                                                <p class="text-xs text-muted-foreground" data-bind="transaction.date" data-mock="true">10/01/2024</p>
+                                            </div>
+                                        </div>
+                                        <span class="text-sm font-medium text-green-600" data-bind="transaction.amount" data-mock="true">+₪12,500</span>
+                                    </div>
+                                    <!-- @END_MAP )) -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- @COMPONENT: Income & Expenses Screen [hidden by default] -->
+                <div id="income-expenses-screen" class="tab-content hidden p-4 lg:p-8 fade-in">
+                    <div class="max-w-7xl mx-auto">
+                        <div class="flex items-center justify-between mb-8">
+                            <div>
+                                <h2 class="text-2xl font-bold text-foreground mb-2" data-mock="true">הכנסות והוצאות</h2>
+                                <p class="text-muted-foreground" data-mock="true">ניהול ומעקב אחר התנועות הפיננסיות שלך</p>
+                            </div>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-lg font-medium hover:bg-primary/90 transition-colors" data-event="click:addTransaction" data-mock="true">
+                                <i class="fas fa-plus ml-2 rtl:ml-0 rtl:mr-2"></i>
+                                הוסף עסקה
+                            </button>
+                        </div>
+
+                        <!-- Add Transaction Form -->
+                        <div class="bg-card rounded-lg border border-border p-6 mb-6 shadow-sm">
+                            <h3 class="text-lg font-semibold text-foreground mb-4" data-mock="true">הוסף עסקה חדשה</h3>
+                            <form class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-foreground mb-2" data-mock="true">תיאור</label>
+                                    <input type="text" class="w-full px-3 py-2 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-ring" placeholder="תיאור העסקה" data-mock="true" data-implementation="Should validate for required field">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-foreground mb-2" data-mock="true">סכום</label>
+                                    <input type="number" class="w-full px-3 py-2 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-ring" placeholder="0.00" data-mock="true" data-implementation="Should validate for positive numbers">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-foreground mb-2" data-mock="true">קטגוריה</label>
+                                    <select class="w-full px-3 py-2 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-ring" data-mock="true" data-implementation="Should populate from categories list">
+                                        <option data-mock="true">בחר קטגוריה</option>
+                                        <option data-mock="true">מזון ומשקאות</option>
+                                        <option data-mock="true">תחבורה</option>
+                                        <option data-mock="true">בידור</option>
+                                        <option data-mock="true">בריאות</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-foreground mb-2" data-mock="true">סוג</label>
+                                    <div class="flex bg-muted rounded-lg p-1">
+                                        <button type="button" class="flex-1 px-3 py-1 text-xs font-medium bg-green-500 text-white rounded transition-colors" data-event="click:selectType" data-mock="true">הכנסה</button>
+                                        <button type="button" class="flex-1 px-3 py-1 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors" data-event="click:selectType" data-mock="true">הוצאה</button>
+                                    </div>
+                                </div>
+                                <div class="md:col-span-2 lg:col-span-4">
+                                    <button type="submit" class="bg-primary text-primary-foreground px-6 py-2 rounded-lg font-medium hover:bg-primary/90 transition-colors" data-event="click:submitTransaction" data-implementation="Should validate form before submission">
+                                        <span class="inline-flex items-center" data-mock="true">
+                                            שמור עסקה
+                                            <div class="loading-spinner hidden mr-2 rtl:mr-0 rtl:ml-2"></div>
+                                        </span>
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Transactions Table -->
+                        <div class="bg-card rounded-lg border border-border shadow-sm overflow-hidden">
+                            <div class="px-6 py-4 border-b border-border">
+                                <h3 class="text-lg font-semibold text-foreground" data-mock="true">כל העסקאות</h3>
+                            </div>
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead class="bg-muted">
+                                        <tr>
+                                            <th class="px-6 py-3 text-right text-xs font-medium text-muted-foreground uppercase tracking-wider" data-mock="true">תאריך</th>
+                                            <th class="px-6 py-3 text-right text-xs font-medium text-muted-foreground uppercase tracking-wider" data-mock="true">תיאור</th>
+                                            <th class="px-6 py-3 text-right text-xs font-medium text-muted-foreground uppercase tracking-wider" data-mock="true">קטגוריה</th>
+                                            <th class="px-6 py-3 text-right text-xs font-medium text-muted-foreground uppercase tracking-wider" data-mock="true">סכום</th>
+                                            <th class="px-6 py-3 text-right text-xs font-medium text-muted-foreground uppercase tracking-wider" data-mock="true">פעולות</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-border">
+                                        <!-- @MAP: transactions.map(transaction => ( -->
+                                        <tr class="hover:bg-muted/50">
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-foreground" data-bind="transaction.date" data-mock="true">12/01/2024</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-foreground" data-bind="transaction.description" data-mock="true">קניות בסופר</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm text-foreground" data-bind="transaction.category" data-mock="true">מזון ומשקאות</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-red-600" data-bind="transaction.amount" data-mock="true">-₪245</td>
+                                            <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                                <button class="text-primary hover:text-primary/80 ml-3 rtl:ml-0 rtl:mr-3" data-event="click:editTransaction" data-implementation="Should open edit modal">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="text-destructive hover:text-destructive/80" data-event="click:deleteTransaction" data-implementation="Should show confirmation dialog">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <!-- @END_MAP )) -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- @COMPONENT: Savings Screen [hidden by default] -->
+                <div id="savings-screen" class="tab-content hidden p-4 lg:p-8 fade-in">
+                    <div class="max-w-7xl mx-auto">
+                        <div class="mb-8">
+                            <h2 class="text-2xl font-bold text-foreground mb-2" data-mock="true">חסכונות</h2>
+                            <p class="text-muted-foreground" data-mock="true">עקוב אחר החסכונות שלך ויעדי החיסכון</p>
+                        </div>
+
+                        <!-- Savings Overview -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                            <div class="bg-card rounded-lg border border-border p-6 shadow-sm">
+                                <div class="text-center">
+                                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <i class="fas fa-piggy-bank text-2xl text-green-600"></i>
+                                    </div>
+                                    <h3 class="text-lg font-semibold text-foreground mb-2" data-mock="true">סך החסכונות</h3>
+                                    <p class="text-3xl font-bold text-green-600" data-bind="totalSavings" data-mock="true">₪15,420</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-card rounded-lg border border-border p-6 shadow-sm">
+                                <div class="text-center">
+                                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <i class="fas fa-chart-line text-2xl text-blue-600"></i>
+                                    </div>
+                                    <h3 class="text-lg font-semibold text-foreground mb-2" data-mock="true">חיסכון חודשי</h3>
+                                    <p class="text-3xl font-bold text-blue-600" data-bind="monthlySavings" data-mock="true">₪3,750</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-card rounded-lg border border-border p-6 shadow-sm">
+                                <div class="text-center">
+                                    <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <i class="fas fa-trophy text-2xl text-amber-600"></i>
+                                    </div>
+                                    <h3 class="text-lg font-semibold text-foreground mb-2" data-mock="true">יעד הושג</h3>
+                                    <p class="text-3xl font-bold text-amber-600" data-bind="achievedPercentage" data-mock="true">31%</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Savings Goals -->
+                        <div class="bg-card rounded-lg border border-border p-6 shadow-sm">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="text-lg font-semibold text-foreground" data-mock="true">יעדי חיסכון</h3>
+                                <button class="bg-primary text-primary-foreground px-4 py-2 rounded-lg font-medium hover:bg-primary/90 transition-colors" data-event="click:addSavingsGoal" data-mock="true">
+                                    <i class="fas fa-plus ml-2 rtl:ml-0 rtl:mr-2"></i>
+                                    הוסף יעד
+                                </button>
+                            </div>
+
+                            <div class="space-y-6">
+                                <!-- @MAP: savingsGoals.map(goal => ( -->
+                                <div class="border border-border rounded-lg p-4">
+                                    <div class="flex items-center justify-between mb-4">
+                                        <div>
+                                            <h4 class="font-semibold text-foreground" data-bind="goal.name" data-mock="true">קרן חירום</h4>
+                                            <p class="text-sm text-muted-foreground" data-bind="goal.description" data-mock="true">חיסכון לעתיד בעמום</p>
+                                        </div>
+                                        <div class="text-left rtl:text-right">
+                                            <p class="text-lg font-bold text-foreground">
+                                                <span data-bind="goal.currentAmount" data-mock="true">₪15,420</span>
+                                                <span class="text-sm text-muted-foreground"> / </span>
+                                                <span data-bind="goal.targetAmount" data-mock="true">₪50,000</span>
+                                            </p>
+                                            <p class="text-sm text-muted-foreground" data-bind="goal.percentage" data-mock="true">31% הושלם</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Progress Bar -->
+                                    <div class="w-full bg-muted rounded-full h-3 mb-4">
+                                        <div class="progress-bar bg-primary h-3 rounded-full" style="width: 31%" data-bind="goal.percentage" data-implementation="Width should be calculated from goal progress"></div>
+                                    </div>
+                                    
+                                    <div class="flex items-center justify-between text-sm text-muted-foreground">
+                                        <span data-bind="goal.timeRemaining" data-mock="true">עוד 18 חודשים</span>
+                                        <span data-bind="goal.monthlyNeeded" data-mock="true">נדרש ₪1,920 לחודש</span>
+                                    </div>
+                                </div>
+                                <!-- @END_MAP )) -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- @COMPONENT: Goals & Wishlist Screen [hidden by default] -->
+                <div id="goals-screen" class="tab-content hidden p-4 lg:p-8 fade-in">
+                    <div class="max-w-7xl mx-auto">
+                        <div class="flex items-center justify-between mb-8">
+                            <div>
+                                <h2 class="text-2xl font-bold text-foreground mb-2" data-mock="true">יעדים ומשאלות</h2>
+                                <p class="text-muted-foreground" data-mock="true">תכנון ומעקב אחר המטרות הפיננסיות שלך</p>
+                            </div>
+                            <button class="bg-primary text-primary-foreground px-4 py-2 rounded-lg font-medium hover:bg-primary/90 transition-colors" data-event="click:addGoal" data-mock="true">
+                                <i class="fas fa-plus ml-2 rtl:ml-0 rtl:mr-2"></i>
+                                יעד חדש
+                            </button>
+                        </div>
+
+                        <!-- Goals Grid -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- @MAP: goals.map(goal => ( -->
+                            <!-- High Priority Goal -->
+                            <div class="bg-card rounded-lg border border-border p-6 shadow-sm relative">
+                                <div class="absolute top-4 left-4 rtl:left-auto rtl:right-4">
+                                    <span class="bg-red-100 text-red-800 text-xs font-medium px-2 py-1 rounded-full" data-mock="true">עדיפות גבוהה</span>
+                                </div>
+                                <div class="pt-8">
+                                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <i class="fas fa-car text-2xl text-red-600" data-mock="true"></i>
+                                    </div>
+                                    <h3 class="text-lg font-semibold text-foreground text-center mb-2" data-bind="goal.name" data-mock="true">רכב חדש</h3>
+                                    <p class="text-sm text-muted-foreground text-center mb-4" data-bind="goal.description" data-mock="true">טויוטה קורולה 2024</p>
+                                    
+                                    <!-- Progress -->
+                                    <div class="mb-4">
+                                        <div class="flex justify-between text-sm mb-2">
+                                            <span class="text-muted-foreground" data-mock="true">התקדמות</span>
+                                            <span class="text-foreground font-medium" data-bind="goal.progress" data-mock="true">₪45,000 / ₪120,000</span>
+                                        </div>
+                                        <div class="w-full bg-muted rounded-full h-2">
+                                            <div class="progress-bar bg-red-500 h-2 rounded-full" style="width: 37.5%" data-implementation="Width should be calculated from goal progress"></div>
+                                        </div>
+                                        <p class="text-xs text-muted-foreground mt-1" data-bind="goal.percentage" data-mock="true">37.5% הושלם</p>
+                                    </div>
+
+                                    <div class="space-y-2 text-sm">
+                                        <div class="flex justify-between">
+                                            <span class="text-muted-foreground" data-mock="true">תאריך יעד:</span>
+                                            <span class="text-foreground" data-bind="goal.targetDate" data-mock="true">דצמבר 2024</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-muted-foreground" data-mock="true">נדרש לחודש:</span>
+                                            <span class="text-foreground font-medium" data-bind="goal.monthlyRequired" data-mock="true">₪8,750</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex space-x-2 rtl:space-x-reverse mt-4">
+                                        <button class="flex-1 bg-primary text-primary-foreground py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors" data-event="click:addToGoal" data-implementation="Should open add amount modal">
+                                            הוסף סכום
+                                        </button>
+                                        <button class="px-3 py-2 border border-border rounded-lg hover:bg-muted transition-colors" data-event="click:editGoal" data-implementation="Should open edit modal">
+                                            <i class="fas fa-edit text-muted-foreground"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Medium Priority Goal -->
+                            <div class="bg-card rounded-lg border border-border p-6 shadow-sm relative">
+                                <div class="absolute top-4 left-4 rtl:left-auto rtl:right-4">
+                                    <span class="bg-amber-100 text-amber-800 text-xs font-medium px-2 py-1 rounded-full" data-mock="true">עדיפות בינונית</span>
+                                </div>
+                                <div class="pt-8">
+                                    <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <i class="fas fa-plane text-2xl text-amber-600" data-mock="true"></i>
+                                    </div>
+                                    <h3 class="text-lg font-semibold text-foreground text-center mb-2" data-bind="goal.name" data-mock="true">חופשה באירופה</h3>
+                                    <p class="text-sm text-muted-foreground text-center mb-4" data-bind="goal.description" data-mock="true">טיול בן שבועיים</p>
+                                    
+                                    <div class="mb-4">
+                                        <div class="flex justify-between text-sm mb-2">
+                                            <span class="text-muted-foreground" data-mock="true">התקדמות</span>
+                                            <span class="text-foreground font-medium" data-bind="goal.progress" data-mock="true">₪8,500 / ₪15,000</span>
+                                        </div>
+                                        <div class="w-full bg-muted rounded-full h-2">
+                                            <div class="progress-bar bg-amber-500 h-2 rounded-full" style="width: 56.7%" data-implementation="Width should be calculated from goal progress"></div>
+                                        </div>
+                                        <p class="text-xs text-muted-foreground mt-1" data-bind="goal.percentage" data-mock="true">56.7% הושלם</p>
+                                    </div>
+
+                                    <div class="space-y-2 text-sm">
+                                        <div class="flex justify-between">
+                                            <span class="text-muted-foreground" data-mock="true">תאריך יעד:</span>
+                                            <span class="text-foreground" data-bind="goal.targetDate" data-mock="true">יולי 2024</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-muted-foreground" data-mock="true">נדרש לחודש:</span>
+                                            <span class="text-foreground font-medium" data-bind="goal.monthlyRequired" data-mock="true">₪1,300</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex space-x-2 rtl:space-x-reverse mt-4">
+                                        <button class="flex-1 bg-primary text-primary-foreground py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors" data-event="click:addToGoal" data-implementation="Should open add amount modal">
+                                            הוסף סכום
+                                        </button>
+                                        <button class="px-3 py-2 border border-border rounded-lg hover:bg-muted transition-colors" data-event="click:editGoal" data-implementation="Should open edit modal">
+                                            <i class="fas fa-edit text-muted-foreground"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Low Priority Goal -->
+                            <div class="bg-card rounded-lg border border-border p-6 shadow-sm relative">
+                                <div class="absolute top-4 left-4 rtl:left-auto rtl:right-4">
+                                    <span class="bg-green-100 text-green-800 text-xs font-medium px-2 py-1 rounded-full" data-mock="true">עדיפות נמוכה</span>
+                                </div>
+                                <div class="pt-8">
+                                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                        <i class="fas fa-laptop text-2xl text-green-600" data-mock="true"></i>
+                                    </div>
+                                    <h3 class="text-lg font-semibold text-foreground text-center mb-2" data-bind="goal.name" data-mock="true">מחשב נייד חדש</h3>
+                                    <p class="text-sm text-muted-foreground text-center mb-4" data-bind="goal.description" data-mock="true">MacBook Pro 16"</p>
+                                    
+                                    <div class="mb-4">
+                                        <div class="flex justify-between text-sm mb-2">
+                                            <span class="text-muted-foreground" data-mock="true">התקדמות</span>
+                                            <span class="text-foreground font-medium" data-bind="goal.progress" data-mock="true">₪2,200 / ₪12,000</span>
+                                        </div>
+                                        <div class="w-full bg-muted rounded-full h-2">
+                                            <div class="progress-bar bg-green-500 h-2 rounded-full" style="width: 18.3%" data-implementation="Width should be calculated from goal progress"></div>
+                                        </div>
+                                        <p class="text-xs text-muted-foreground mt-1" data-bind="goal.percentage" data-mock="true">18.3% הושלם</p>
+                                    </div>
+
+                                    <div class="space-y-2 text-sm">
+                                        <div class="flex justify-between">
+                                            <span class="text-muted-foreground" data-mock="true">תאריך יעד:</span>
+                                            <span class="text-foreground" data-bind="goal.targetDate" data-mock="true">מרץ 2025</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-muted-foreground" data-mock="true">נדרש לחודש:</span>
+                                            <span class="text-foreground font-medium" data-bind="goal.monthlyRequired" data-mock="true">₪700</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="flex space-x-2 rtl:space-x-reverse mt-4">
+                                        <button class="flex-1 bg-primary text-primary-foreground py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors" data-event="click:addToGoal" data-implementation="Should open add amount modal">
+                                            הוסף סכום
+                                        </button>
+                                        <button class="px-3 py-2 border border-border rounded-lg hover:bg-muted transition-colors" data-event="click:editGoal" data-implementation="Should open edit modal">
+                                            <i class="fas fa-edit text-muted-foreground"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- @COMPONENT: Calculator Screen [hidden by default] -->
+                <div id="calculator-screen" class="tab-content hidden p-4 lg:p-8 fade-in">
+                    <div class="max-w-4xl mx-auto">
+                        <div class="mb-8">
+                            <h2 class="text-2xl font-bold text-foreground mb-2" data-mock="true">מחשבון חיסכון</h2>
+                            <p class="text-muted-foreground" data-mock="true">חשב ריבית משוככת והשקעות עתידיות</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <!-- Calculator Form -->
+                            <div class="bg-card rounded-lg border border-border p-6 shadow-sm">
+                                <h3 class="text-lg font-semibold text-foreground mb-6" data-mock="true">חישוב השקעה</h3>
+                                
+                                <form class="space-y-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-foreground mb-2" data-mock="true">השקעה ראשונית (₪)</label>
+                                        <input type="number" class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-ring text-lg" placeholder="10000" value="10000" data-mock="true" data-event="input:calculate" data-implementation="Should trigger real-time calculation">
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-sm font-medium text-foreground mb-2" data-mock="true">השקעה חודשית (₪)</label>
+                                        <input type="number" class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-ring text-lg" placeholder="1000" value="1000" data-mock="true" data-event="input:calculate" data-implementation="Should trigger real-time calculation">
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-sm font-medium text-foreground mb-2" data-mock="true">תשואה שנתית (%)</label>
+                                        <div class="relative">
+                                            <input type="number" class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-ring text-lg" placeholder="7" value="7" step="0.1" data-mock="true" data-event="input:calculate" data-implementation="Should trigger real-time calculation">
+                                            <span class="absolute left-4 rtl:left-auto rtl:right-4 top-1/2 transform -translate-y-1/2 text-muted-foreground">%</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-sm font-medium text-foreground mb-2" data-mock="true">תקופה (שנים)</label>
+                                        <input type="number" class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-ring text-lg" placeholder="10" value="10" data-mock="true" data-event="input:calculate" data-implementation="Should trigger real-time calculation">
+                                    </div>
+                                    
+                                    <div>
+                                        <label class="block text-sm font-medium text-foreground mb-2" data-mock="true">תדירות ריבית</label>
+                                        <select class="w-full px-4 py-3 border border-input rounded-lg focus:ring-2 focus:ring-ring focus:border-ring text-lg" data-mock="true" data-event="change:calculate" data-implementation="Should trigger real-time calculation">
+                                            <option value="12" data-mock="true">חודשית</option>
+                                            <option value="4" data-mock="true">רבעונית</option>
+                                            <option value="1" data-mock="true">שנתית</option>
+                                        </select>
+                                    </div>
+
+                                    <button type="button" class="w-full bg-primary text-primary-foreground py-3 rounded-lg font-medium hover:bg-primary/90 transition-colors" data-event="click:calculate" data-implementation="Should perform compound interest calculation">
+                                        <i class="fas fa-calculator ml-2 rtl:ml-0 rtl:mr-2"></i>
+                                        חשב עכשיו
+                                    </button>
+                                </form>
+                            </div>
+
+                            <!-- Results -->
+                            <div class="bg-card rounded-lg border border-border p-6 shadow-sm">
+                                <h3 class="text-lg font-semibold text-foreground mb-6" data-mock="true">תוצאות החישוב</h3>
+                                
+                                <!-- Summary Cards -->
+                                <div class="space-y-4 mb-6">
+                                    <div class="bg-primary/10 rounded-lg p-4">
+                                        <div class="text-center">
+                                            <p class="text-sm text-muted-foreground mb-1" data-mock="true">סך הכל בסוף התקופה</p>
+                                            <p class="text-2xl font-bold text-primary" data-bind="calculation.total" data-mock="true">₪234,567</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="grid grid-cols-2 gap-4">
+                                        <div class="bg-green-50 rounded-lg p-4 text-center">
+                                            <p class="text-xs text-muted-foreground mb-1" data-mock="true">סך השקעות</p>
+                                            <p class="text-lg font-bold text-green-600" data-bind="calculation.totalInvestment" data-mock="true">₪130,000</p>
+                                        </div>
+                                        <div class="bg-blue-50 rounded-lg p-4 text-center">
+                                            <p class="text-xs text-muted-foreground mb-1" data-mock="true">רווח מריבית</p>
+                                            <p class="text-lg font-bold text-blue-600" data-bind="calculation.totalInterest" data-mock="true">₪104,567</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Breakdown -->
+                                <div class="space-y-4">
+                                    <h4 class="font-medium text-foreground" data-mock="true">פירוט שנתי</h4>
+                                    <div class="space-y-3 max-h-64 overflow-y-auto">
+                                        <!-- @MAP: calculation.yearlyBreakdown.map(year => ( -->
+                                        <div class="flex justify-between items-center p-3 bg-muted rounded-lg">
+                                            <div>
+                                                <p class="text-sm font-medium text-foreground" data-bind="year.year" data-mock="true">שנה 1</p>
+                                                <p class="text-xs text-muted-foreground" data-bind="year.invested" data-mock="true">השקעה: ₪22,000</p>
+                                            </div>
+                                            <div class="text-left rtl:text-right">
+                                                <p class="text-sm font-medium text-foreground" data-bind="year.total" data-mock="true">₪23,420</p>
+                                                <p class="text-xs text-green-600" data-bind="year.growth" data-mock="true">+₪1,420</p>
+                                            </div>
+                                        </div>
+                                        <!-- @END_MAP )) -->
+                                    </div>
+                                </div>
+
+                                <!-- Additional Tools -->
+                                <div class="mt-6 pt-6 border-t border-border">
+                                    <h4 class="font-medium text-foreground mb-3" data-mock="true">כלים נוספים</h4>
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <button class="p-3 border border-border rounded-lg text-sm hover:bg-muted transition-colors" data-event="click:saveCalculation" data-implementation="Should save calculation results">
+                                            <i class="fas fa-save mb-1 block"></i>
+                                            שמור חישוב
+                                        </button>
+                                        <button class="p-3 border border-border rounded-lg text-sm hover:bg-muted transition-colors" data-event="click:exportCalculation" data-implementation="Should export as PDF">
+                                            <i class="fas fa-download mb-1 block"></i>
+                                            ייצא PDF
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- @COMPONENT: Success/Error Messages [floating notifications] -->
+        <div id="toast-container" class="fixed top-20 right-4 rtl:right-auto rtl:left-4 space-y-2 z-50" data-implementation="Should show/hide based on user actions">
+            <!-- Success Message -->
+            <div class="message-success text-white px-4 py-3 rounded-lg shadow-lg hidden fade-in" id="success-toast">
+                <div class="flex items-center">
+                    <i class="fas fa-check-circle ml-2 rtl:ml-0 rtl:mr-2"></i>
+                    <span data-mock="true">הפעולה בוצעה בהצלחה!</span>
+                </div>
+            </div>
+            
+            <!-- Error Message -->
+            <div class="message-error text-white px-4 py-3 rounded-lg shadow-lg hidden fade-in" id="error-toast">
+                <div class="flex items-center">
+                    <i class="fas fa-exclamation-triangle ml-2 rtl:ml-0 rtl:mr-2"></i>
+                    <span data-mock="true">אירעה שגיאה, נא לנסות שוב.</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: MainApp -->
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        
+        // Tab switching functionality (mockup behavior)
+        (function() {
+            const tabButtons = document.querySelectorAll('[data-event*="switchTab"]');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetTab = button.dataset.tab;
+                    
+                    // Remove active class from all buttons
+                    tabButtons.forEach(btn => {
+                        btn.classList.remove('tab-active');
+                        btn.classList.add('text-muted-foreground', 'hover:text-foreground', 'hover:bg-muted');
+                    });
+                    
+                    // Add active class to clicked button
+                    button.classList.add('tab-active');
+                    button.classList.remove('text-muted-foreground', 'hover:text-foreground', 'hover:bg-muted');
+                    
+                    // Hide all tab contents
+                    tabContents.forEach(content => {
+                        content.classList.add('hidden');
+                    });
+                    
+                    // Show target tab content
+                    const targetContent = document.getElementById(`${targetTab}-screen`);
+                    if (targetContent) {
+                        targetContent.classList.remove('hidden');
+                    }
+                });
+            });
+            
+            // Language switcher mockup
+            const langButtons = document.querySelectorAll('[data-event*="switchLanguage"]');
+            langButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    langButtons.forEach(btn => {
+                        btn.classList.remove('bg-primary', 'text-primary-foreground');
+                        btn.classList.add('text-muted-foreground');
+                    });
+                    button.classList.add('bg-primary', 'text-primary-foreground');
+                    button.classList.remove('text-muted-foreground');
+                    
+                    // TODO: Implement actual language switching
+                    console.log('Language switched to:', button.textContent);
+                });
+            });
+            
+            // Form submission mockups
+            const submitButtons = document.querySelectorAll('[data-event*="submit"]');
+            submitButtons.forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    // Show loading state
+                    const spinner = button.querySelector('.loading-spinner');
+                    if (spinner) {
+                        spinner.classList.remove('hidden');
+                    }
+                    
+                    // Simulate API call
+                    setTimeout(() => {
+                        if (spinner) {
+                            spinner.classList.add('hidden');
+                        }
+                        
+                        // Show success message
+                        const successToast = document.getElementById('success-toast');
+                        if (successToast) {
+                            successToast.classList.remove('hidden');
+                            setTimeout(() => {
+                                successToast.classList.add('hidden');
+                            }, 3000);
+                        }
+                    }, 1500);
+                });
+            });
+            
+            // Calculator real-time updates mockup
+            const calculatorInputs = document.querySelectorAll('[data-event*="calculate"]');
+            calculatorInputs.forEach(input => {
+                input.addEventListener('input', () => {
+                    // TODO: Implement real-time compound interest calculation
+                    console.log('Calculating...', input.value);
+                });
+            });
+            
+            // Transaction type selector mockup
+            const typeButtons = document.querySelectorAll('[data-event*="selectType"]');
+            typeButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    typeButtons.forEach(btn => {
+                        btn.classList.remove('bg-green-500', 'bg-red-500', 'text-white');
+                        btn.classList.add('text-muted-foreground');
+                    });
+                    
+                    if (button.textContent.includes('הכנסה')) {
+                        button.classList.add('bg-green-500', 'text-white');
+                    } else {
+                        button.classList.add('bg-red-500', 'text-white');
+                    }
+                    button.classList.remove('text-muted-foreground');
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

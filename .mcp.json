@@ -1,0 +1,45 @@
+{
+  "_readme": "MCP server configurations for SmartBudget development. Fill in the env vars below and uncomment the servers you want to activate.",
+
+  "mcpServers": {
+    "postgres": {
+      "_description": "Direct PostgreSQL access to your Neon DB for live queries during development and debugging. Use: query transactions, inspect schema, debug data issues.",
+      "_activate": "npm install -g @modelcontextprotocol/server-postgres",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres", "${DATABASE_URL}"],
+      "env": {
+        "DATABASE_URL": "${DATABASE_URL}"
+      }
+    },
+
+    "github": {
+      "_description": "GitHub integration: create/review PRs, manage issues, view CI status, search code. Requires GITHUB_TOKEN with repo scope.",
+      "_activate": "Set GITHUB_TOKEN env var and uncomment",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_TOKEN": "${GITHUB_TOKEN}"
+      }
+    },
+
+    "stripe": {
+      "_description": "Stripe MCP: query subscriptions, customers, invoices, and coupon codes without leaving the editor. Critical for debugging billing issues.",
+      "_activate": "npm install -g @stripe/mcp && set STRIPE_SECRET_KEY",
+      "command": "npx",
+      "args": ["-y", "@stripe/mcp", "--tools=all"],
+      "env": {
+        "STRIPE_SECRET_KEY": "${STRIPE_SECRET_KEY}"
+      }
+    },
+
+    "filesystem": {
+      "_description": "Extended filesystem access — useful when working with the HTML static files directory or build artifacts outside the main src tree.",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "C:/Users/maiol/OneDrive/Desktop/My project/SmartBudget"
+      ]
+    }
+  }
+}

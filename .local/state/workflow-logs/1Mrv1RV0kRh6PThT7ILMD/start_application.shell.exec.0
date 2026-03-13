@@ -1,0 +1,23 @@
+
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[1G[0K[dotenv@17.2.2] injecting env (0) from .env [2m-- tip: 🔐 prevent committing .env to code: https://dotenvx.com/precommit[0m
+✅ Environment variables loaded from .env
+📦 App version: 1773349561800
+9:06:01 PM [express] serving on port 5000
+Browserslist: browsers data (caniuse-lite) is 17 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+A PostCSS plugin did not pass the `from` option to `postcss.parse`. This may cause imported assets to be incorrectly transformed. If you've recently added a PostCSS plugin that raised this warning, please contact the package author to fix the issue.
+9:06:27 PM [express] GET /api/usage-limits 401 in 3ms :: {"message":"Authentication required"}
+9:06:27 PM [express] GET /api/user 401 in 1ms
+9:06:27 PM [express] GET /api/version 200 in 1ms :: {"version":"1773349561800"}
+9:06:28 PM [express] GET /api/usage-limits 401 in 1ms :: {"message":"Authentication required"}
+9:06:28 PM [express] GET /api/version 304 in 0ms :: {"version":"1773349561800"}
+9:06:28 PM [express] GET /api/user 401 in 0ms
+9:08:28 PM [express] GET /api/version 304 in 1ms :: {"version":"1773349561800"}
+9:08:29 PM [express] GET /api/version 304 in 0ms :: {"version":"1773349561800"}
+9:10:28 PM [express] GET /api/version 304 in 0ms :: {"version":"1773349561800"}
+9:10:29 PM [express] GET /api/version 304 in 1ms :: {"version":"1773349561800"}

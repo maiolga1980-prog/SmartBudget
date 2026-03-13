@@ -1,0 +1,121 @@
+
+> rest-express@1.0.0 dev
+> NODE_ENV=development tsx server/index.ts
+
+[1G[0K[dotenv@17.2.2] injecting env (0) from .env [2m-- tip: 🔐 prevent committing .env to code: https://dotenvx.com/precommit[0m
+✅ Environment variables loaded from .env
+📦 App version: 1773337850553
+5:50:50 PM [express] serving on port 5000
+Browserslist: browsers data (caniuse-lite) is 17 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+
+A PostCSS plugin did not pass the `from` option to `postcss.parse`. This may cause imported assets to be incorrectly transformed. If you've recently added a PostCSS plugin that raised this warning, please contact the package author to fix the issue.
+5:50:55 PM [express] GET /api/usage-limits 401 in 1ms :: {"message":"Authentication required"}
+5:50:55 PM [express] GET /api/user 401 in 1ms
+5:50:55 PM [express] GET /api/version 200 in 0ms :: {"version":"1773337850553"}
+5:50:55 PM [express] GET /api/user 401 in 1ms
+5:50:55 PM [express] GET /api/usage-limits 401 in 1ms :: {"message":"Authentication required"}
+5:50:55 PM [express] GET /api/version 304 in 1ms :: {"version":"1773337850553"}
+5:52:55 PM [express] GET /api/version 304 in 1ms :: {"version":"1773337850553"}
+5:52:55 PM [express] GET /api/version 304 in 1ms :: {"version":"1773337850553"}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m5:54:04 PM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/landing-page.tsx, /src/index.css?v=dp_6C6HVU9_5Xf8JsyCjX[22m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m5:54:11 PM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/landing-page.tsx, /src/index.css?v=dp_6C6HVU9_5Xf8JsyCjX[22m [33m(x2)[39m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m5:54:16 PM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/landing-page.tsx, /src/index.css?v=dp_6C6HVU9_5Xf8JsyCjX[22m [33m(x3)[39m
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[1;1H[0J[2m5:55:04 PM[22m [36m[1m[vite][22m[39m [32mhmr update [39m[2m/src/pages/landing-page.tsx, /src/index.css?v=dp_6C6HVU9_5Xf8JsyCjX[22m [33m(x4)[39m
+5:55:06 PM [express] GET /api/version 304 in 1ms :: {"version":"1773337850553"}
+5:55:06 PM [express] GET /api/version 304 in 0ms :: {"version":"1773337850553"}
