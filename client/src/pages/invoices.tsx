@@ -13,7 +13,7 @@ import { apiRequest } from "@/lib/queryClient";
 import {
   Download, FileImage, FileText, PackageOpen,
   Calendar, Receipt, Briefcase, Building2,
-  AlertCircle, ChevronDown, Mail, Send, Loader2
+  AlertCircle, ChevronDown, Mail, Send, Loader2, Eye, X
 } from "lucide-react";
 import { format } from "date-fns";
 import { he, enUS, ru } from "date-fns/locale";
@@ -39,6 +39,7 @@ export default function Invoices() {
   const [showEmailDialog, setShowEmailDialog] = useState(false);
   const [emailAddress, setEmailAddress] = useState('');
   const [sendingEmail, setSendingEmail] = useState(false);
+  const [previewAttachment, setPreviewAttachment] = useState<AttachmentData | null>(null);
 
   const { data: currentUser } = useQuery<any>({ queryKey: ['/api/user'] });
 
@@ -281,6 +282,57 @@ export default function Invoices() {
         </DialogContent>
       </Dialog>
 
+      {/* Preview dialog */}
+      <Dialog open={!!previewAttachment} onOpenChange={() => setPreviewAttachment(null)}>
+        <DialogContent className="bg-white dark:bg-gray-900 sm:max-w-3xl max-h-[90vh] flex flex-col">
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2 truncate">
+              {previewAttachment?.type?.startsWith('image/')
+                ? <FileImage className="w-5 h-5 text-blue-500 shrink-0" />
+                : <FileText className="w-5 h-5 text-orange-500 shrink-0" />}
+              <span className="truncate">{previewAttachment?.name}</span>
+            </DialogTitle>
+          </DialogHeader>
+          <div className="flex-1 overflow-auto min-h-0 flex items-center justify-center bg-muted/30 rounded-md p-2">
+            {previewAttachment?.type?.startsWith('image/') ? (
+              <img
+                src={previewAttachment.data}
+                alt={previewAttachment.name}
+                className="max-w-full max-h-[65vh] object-contain rounded"
+              />
+            ) : previewAttachment?.type === 'application/pdf' ? (
+              <iframe
+                src={previewAttachment.data}
+                title={previewAttachment.name}
+                className="w-full h-[65vh] rounded border-0"
+              />
+            ) : (
+              <div className="text-center py-12 text-muted-foreground">
+                <FileText className="w-16 h-16 mx-auto mb-4 opacity-40" />
+                <p>{tr('תצוגה מקדימה לא זמינה לסוג קובץ זה', 'Preview not available for this file type', 'Предпросмотр недоступен для этого типа файла')}</p>
+              </div>
+            )}
+          </div>
+          <DialogFooter>
+            <Button variant="ghost" onClick={() => setPreviewAttachment(null)}>
+              {tr('סגור', 'Close', 'Закрыть')}
+            </Button>
+            <Button onClick={() => {
+              if (!previewAttachment) return;
+              const link = document.createElement('a');
+              link.href = previewAttachment.data;
+              link.download = previewAttachment.name;
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+            }}>
+              <Download className="w-4 h-4 ltr:mr-2 rtl:ml-2" />
+              {tr('הורד', 'Download', 'Скачать')}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
       {isLoading && <div className="space-y-3">{[1,2,3].map(i=><Skeleton key={i} className="h-28 w-full"/>)}</div>}
 
       {!isLoading && totalAttachments === 0 && (
@@ -328,6 +380,9 @@ export default function Invoices() {
                             ? <FileImage className="w-4 h-4 text-blue-500 shrink-0" />
                             : <FileText className="w-4 h-4 text-orange-500 shrink-0" />}
                           <span className="truncate max-w-[150px]">{att.name}</span>
+                          <Button size="icon" variant="ghost" className="h-6 w-6" title={tr('תצוגה מקדימה', 'Preview', 'Просмотр')} onClick={() => setPreviewAttachment(att)}>
+                            <Eye className="w-3 h-3" />
+                          </Button>
                           <Button size="icon" variant="ghost" className="h-6 w-6" onClick={() => downloadSingle(raw, tx.description || 'invoice')}>
                             <Download className="w-3 h-3" />
                           </Button>
