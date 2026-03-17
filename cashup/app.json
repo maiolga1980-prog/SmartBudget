@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "CashUp",
+    "slug": "cashup",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#0B0B14",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.cashup.app"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0B0B14"
+      },
+      "package": "com.cashup.app"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
