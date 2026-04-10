@@ -19,6 +19,10 @@ import {
   type InsertRecurringTransaction,
   type SavedCalculation,
   type InsertSavedCalculation,
+  type Client,
+  type InsertClient,
+  type Invoice,
+  type InsertInvoice,
   users,
   transactions,
   savingsGoals,
@@ -29,6 +33,8 @@ import {
   passwordResetTokens,
   recurringTransactions,
   savedCalculations,
+  clients,
+  invoices,
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 import session from "express-session";
@@ -116,6 +122,21 @@ export interface IStorage {
   getSavedCalculation(id: string, userId?: string): Promise<SavedCalculation | undefined>;
   createSavedCalculation(calculation: InsertSavedCalculation & { userId: string }): Promise<SavedCalculation>;
   deleteSavedCalculation(id: string): Promise<boolean>;
+
+  // Clients
+  getClients(userId: string): Promise<Client[]>;
+  getClient(id: number, userId: string): Promise<Client | undefined>;
+  createClient(client: InsertClient): Promise<Client>;
+  updateClient(id: number, userId: string, updates: Partial<InsertClient>): Promise<Client>;
+  deleteClient(id: number, userId: string): Promise<void>;
+
+  // Invoices
+  getInvoices(userId: string): Promise<Invoice[]>;
+  getInvoice(id: number, userId: string): Promise<Invoice | undefined>;
+  createInvoice(invoice: InsertInvoice): Promise<Invoice>;
+  updateInvoice(id: number, userId: string, updates: Partial<InsertInvoice>): Promise<Invoice>;
+  deleteInvoice(id: number, userId: string): Promise<void>;
+  getNextInvoiceNumber(userId: string): Promise<string>;
 }
 
 const PgSession = connectPgSimple(session);
@@ -937,6 +958,60 @@ export class DatabaseStorage implements IStorage {
       .where(eq(savedCalculations.id, id));
     return result.rowCount !== null && result.rowCount > 0;
   }
+
+  // --- CLIENTS ---
+  async getClients(userId: string): Promise<Client[]> {
+    return db.select().from(clients).where(eq(clients.userId, userId)).orderBy(desc(clients.createdAt));
+  }
+
+  async getClient(id: number, userId: string): Promise<Client | undefined> {
+    const [c] = await db.select().from(clients).where(and(eq(clients.id, id), eq(clients.userId, userId)));
+    return c;
+  }
+
+  async createClient(client: InsertClient): Promise<Client> {
+    const [c] = await db.insert(clients).values(client).returning();
+    return c;
+  }
+
+  async updateClient(id: number, userId: string, updates: Partial<InsertClient>): Promise<Client> {
+    const [c] = await db.update(clients).set(updates).where(and(eq(clients.id, id), eq(clients.userId, userId))).returning();
+    return c;
+  }
+
+  async deleteClient(id: number, userId: string): Promise<void> {
+    await db.delete(clients).where(and(eq(clients.id, id), eq(clients.userId, userId)));
+  }
+
+  // --- INVOICES ---
+  async getInvoices(userId: string): Promise<Invoice[]> {
+    return db.select().from(invoices).where(eq(invoices.userId, userId)).orderBy(desc(invoices.createdAt));
+  }
+
+  async getInvoice(id: number, userId: string): Promise<Invoice | undefined> {
+    const [inv] = await db.select().from(invoices).where(and(eq(invoices.id, id), eq(invoices.userId, userId)));
+    return inv;
+  }
+
+  async createInvoice(invoice: InsertInvoice): Promise<Invoice> {
+    const [inv] = await db.insert(invoices).values({ ...invoice, updatedAt: new Date() }).returning();
+    return inv;
+  }
+
+  async updateInvoice(id: number, userId: string, updates: Partial<InsertInvoice>): Promise<Invoice> {
+    const [inv] = await db.update(invoices).set({ ...updates, updatedAt: new Date() }).where(and(eq(invoices.id, id), eq(invoices.userId, userId))).returning();
+    return inv;
+  }
+
+  async deleteInvoice(id: number, userId: string): Promise<void> {
+    await db.delete(invoices).where(and(eq(invoices.id, id), eq(invoices.userId, userId)));
+  }
+
+  async getNextInvoiceNumber(userId: string): Promise<string> {
+    const userInvoices = await db.select().from(invoices).where(eq(invoices.userId, userId));
+    const count = userInvoices.length + 1;
+    return `INV-${String(count).padStart(4, "0")}`;
+  }
 }
 
 export class MemStorage implements IStorage {
@@ -1586,6 +1661,21 @@ export class MemStorage implements IStorage {
   async deleteSavedCalculation(id: string): Promise<boolean> {
     return this.savedCalculationsMap.delete(id);
   }
+
+  // --- CLIENTS (MemStorage stubs — not used in production) ---
+  async getClients(_userId: string): Promise<Client[]> { return []; }
+  async getClient(_id: number, _userId: string): Promise<Client | undefined> { return undefined; }
+  async createClient(_client: InsertClient): Promise<Client> { throw new Error("Not implemented in MemStorage"); }
+  async updateClient(_id: number, _userId: string, _updates: Partial<InsertClient>): Promise<Client> { throw new Error("Not implemented in MemStorage"); }
+  async deleteClient(_id: number, _userId: string): Promise<void> {}
+
+  // --- INVOICES (MemStorage stubs — not used in production) ---
+  async getInvoices(_userId: string): Promise<Invoice[]> { return []; }
+  async getInvoice(_id: number, _userId: string): Promise<Invoice | undefined> { return undefined; }
+  async createInvoice(_invoice: InsertInvoice): Promise<Invoice> { throw new Error("Not implemented in MemStorage"); }
+  async updateInvoice(_id: number, _userId: string, _updates: Partial<InsertInvoice>): Promise<Invoice> { throw new Error("Not implemented in MemStorage"); }
+  async deleteInvoice(_id: number, _userId: string): Promise<void> {}
+  async getNextInvoiceNumber(_userId: string): Promise<string> { return "INV-0001"; }
 }
 
 // Switch to Database storage for persistent data
